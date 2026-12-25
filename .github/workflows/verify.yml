@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 5
     outputs:
       ref: ${{ steps.base.outputs.ref }}
+      docs_only: ${{ steps.changes.outputs.docs_only }}
+      java: ${{ steps.changes.outputs.java }}
+      frontend: ${{ steps.changes.outputs.frontend }}
     steps:
       - id: base
         env:
@@ -40,9 +43,40 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Identify guide-only changes and formatting targets
+        id: changes
+        shell: bash
+        env:
+          BASE: ${{ steps.base.outputs.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          # 禁用重命名检测，避免把代码移入文档目录时漏掉删除的一侧。
+          git diff --no-renames --name-only -z "$BASE...HEAD" > "$RUNNER_TEMP/changes"
+          docs_only=false
+          java=false
+          frontend=false
+          # 默认分支、首次推送、标签、手动运行和空差异保留完整验证。
+          if [[ -s "$RUNNER_TEMP/changes" ]] && {
+            [[ "$GITHUB_EVENT_NAME" == pull_request ]] ||
+            [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == branch &&
+               "$GITHUB_REF_NAME" != "$DEFAULT_BRANCH" && -n "$BEFORE_SHA" && ! "$BEFORE_SHA" =~ ^0+$ ]]
+          }; then
+            docs_only=true
+          fi
+          while IFS= read -r -d '' file; do
+            # docs/evidence 下的 Markdown 也可能是测试输入，只有一级指南可走快速检查。
+            if [[ "$file" != README.md && ! "$file" =~ ^docs/[^/]+\.md$ ]]; then docs_only=false; fi
+            if [[ "$file" == backend/src/*.java ]]; then java=true; fi
+            if [[ "$file" =~ ^frontend/src/.*\.(ts|tsx|css)$ ]]; then frontend=true; fi
+          done < "$RUNNER_TEMP/changes"
+          printf 'docs_only=%s\njava=%s\nfrontend=%s\n' "$docs_only" "$java" "$frontend" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
+      - name: Check guide links and documented API operations
+        if: steps.changes.outputs.docs_only == 'true'
+        run: node --test scripts/documentation.test.mjs
       - name: Validate all Compose deployment combinations
         run: |
           docker compose --env-file .env.example --profile '*' -f docker-compose.yml config --quiet
@@ -56,8 +90,56 @@ jobs:
       - name: Verify release registration and candidate integrity
         run: node scripts/release-status.mjs check
 
+  # 格式失败仍使工作流失败，同时让构建、覆盖率和浏览器验收独立给出结果。
+  format:
+    needs: baseline
+    if: needs.baseline.outputs.java == 'true' || needs.baseline.outputs.frontend == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      FORMAT_BASE: ${{ needs.baseline.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        if: needs.baseline.outputs.java == 'true'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/cache@v4
+        if: needs.baseline.outputs.java == 'true'
+        with:
+          path: .m2/repository
+          key: spotless-${{ runner.os }}-java21-${{ hashFiles('backend/pom.xml', 'backend/.mvn/project-parent/pom.xml') }}
+          restore-keys: spotless-${{ runner.os }}-java21-
+      - uses: pnpm/action-setup@v4
+        if: needs.baseline.outputs.frontend == 'true'
+        with:
+          version: 9.15.9
+      - uses: actions/setup-node@v6
+        if: needs.baseline.outputs.frontend == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Check formatting of changed frontend files
+        if: needs.baseline.outputs.frontend == 'true'
+        working-directory: frontend
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          git diff --relative --name-only --diff-filter=ACMR -z "$FORMAT_BASE...HEAD" -- 'src/*.ts' 'src/*.tsx' 'src/*.css' |
+            xargs -0 -r pnpm exec prettier --check --
+      - name: Check formatting of changed Java files
+        if: "!cancelled() && needs.baseline.outputs.java == 'true'"
+        working-directory: backend
+        run: mvn --batch-mode --no-transfer-progress spotless:check "-Dformat.base=$FORMAT_BASE"
+
   rocketmq:
     needs: baseline
+    if: needs.baseline.outputs.docs_only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -74,29 +156,30 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .m2/repository
-          key: maven-${{ runner.os }}-java21-${{ hashFiles('backend/pom.xml', 'backend/.mvn/project-parent/pom.xml', 'backend/compatibility/langchain4j/pom.xml') }}
-          restore-keys: maven-${{ runner.os }}-java21-
+          key: maven-${{ runner.os }}-java21-mq-${{ hashFiles('backend/pom.xml', 'backend/.mvn/project-parent/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-java21-mq-
       - name: Prepare the broker fault suite
         # 故障验收离线运行，先缓存 Maven 依赖和隔离集群使用的镜像。
         working-directory: backend
         run: |
           mvn -B -ntp -DskipTests -Djacoco.skip=true verify
-          docker pull apache/rocketmq:5.3.2
-          docker pull mysql:8.4
-          docker pull redis:7.4.2
+          printf '%s\n' apache/rocketmq:5.3.2 mysql:8.4 redis:7.4.2 | xargs -n1 -P3 docker pull
       - name: Exercise RocketMQ delivery and recovery with owned fault targets
         run: node scripts/verify-run-retry-live.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rocketmq-fault-results
+          retention-days: 7
           path: |
             backend/target/mq-acceptance/*/report.json
+            backend/target/mq-acceptance/*/compile.log
             backend/target/mq-acceptance/*/acceptance.log
             backend/target/mq-acceptance/*/failsafe-reports/*.txt
 
   backend:
     needs: baseline
+    if: needs.baseline.outputs.docs_only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -130,7 +213,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -139,13 +221,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .m2/repository
-          key: maven-${{ runner.os }}-java21-${{ hashFiles('backend/pom.xml', 'backend/.mvn/project-parent/pom.xml', 'backend/compatibility/langchain4j/pom.xml') }}
-          restore-keys: maven-${{ runner.os }}-java21-
-      - name: Check formatting of changed Java files
-        working-directory: backend
-        env:
-          FORMAT_BASE: ${{ needs.baseline.outputs.ref }}
-        run: mvn --batch-mode --no-transfer-progress spotless:check "-Dformat.base=$FORMAT_BASE"
+          key: maven-${{ runner.os }}-java21-backend-${{ hashFiles('backend/pom.xml', 'backend/.mvn/project-parent/pom.xml', 'backend/compatibility/langchain4j/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-java21-backend-
       - name: Allow fault-injection triggers in the disposable MySQL service
         env:
           MYSQL_CONTAINER: ${{ job.services.mysql.id }}
@@ -157,8 +234,11 @@ jobs:
       - name: Check the isolated LangChain4j protocol suite
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress -f compatibility/langchain4j/pom.xml test "-Dmaven.repo.local=$GITHUB_WORKSPACE/.m2/repository"
-      - name: Build backend Java 21 image
-        run: docker build --build-arg DOCKER_REGISTRY=docker.io/library --tag zhizhida-backend:verify backend
+      - name: Build backend Java 21 image from the verified JAR
+        run: |
+          docker build --build-arg DOCKER_REGISTRY=docker.io/library \
+            --build-context verified=backend/target --build-arg JAR_SOURCE=verified \
+            --tag zhizhida-backend:verify backend
       - name: Smoke test Java 21 runtime image with MySQL and Redis
         shell: bash
         run: |
@@ -182,6 +262,14 @@ jobs:
             sleep 2
           done
           exit 1
+      - name: Share verified backend with browser acceptance
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar
+          path: backend/target/*.jar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
       - name: Save test and coverage reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -198,14 +286,12 @@ jobs:
 
   frontend:
     needs: baseline
+    if: needs.baseline.outputs.docs_only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    env:
-      CONTRACT_BASE_REF: ${{ needs.baseline.outputs.ref }}
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -224,12 +310,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Test scripts, documentation, MCP reference service and startup smoke checks
         run: node --test scripts/*.test.mjs frontend/scripts/*.test.mjs services/mcp-reference/*.test.mjs
-      - name: Check formatting of changed frontend files
-        working-directory: frontend
-        shell: bash
-        run: |
-          git diff --relative --name-only --diff-filter=ACMR -z "$CONTRACT_BASE_REF...HEAD" -- 'src/*.ts' 'src/*.tsx' 'src/*.css' |
-            xargs -0 -r pnpm exec prettier --check --
       - name: Check types, lint, tests and production build
         working-directory: frontend
         run: |
@@ -242,10 +322,11 @@ jobs:
         with:
           name: frontend-dist
           path: frontend/dist/
+          if-no-files-found: error
           retention-days: 7
 
   browser:
-    needs: baseline
+    needs: [backend, frontend]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -280,11 +361,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: actions/cache@v4
+      - uses: actions/download-artifact@v5
         with:
-          path: .m2/repository
-          key: maven-${{ runner.os }}-java21-${{ hashFiles('backend/pom.xml', 'backend/.mvn/project-parent/pom.xml', 'backend/compatibility/langchain4j/pom.xml') }}
-          restore-keys: maven-${{ runner.os }}-java21-
+          name: backend-jar
+          path: backend/target
+      - uses: actions/download-artifact@v5
+        with:
+          name: frontend-dist
+          path: frontend/dist
       - uses: pnpm/action-setup@v4
         with:
           version: 9.15.9
@@ -301,14 +385,6 @@ jobs:
         working-directory: frontend
         timeout-minutes: 5
         run: pnpm browser:install --with-deps
-      - name: Build backend for browser acceptance
-        working-directory: backend
-        timeout-minutes: 5
-        run: mvn --batch-mode --no-transfer-progress -DskipTests package
-      - name: Build production frontend
-        working-directory: frontend
-        timeout-minutes: 5
-        run: pnpm build
       - name: Verify demo login, interview, recovery and review over real HTTP
         working-directory: frontend
         timeout-minutes: 5

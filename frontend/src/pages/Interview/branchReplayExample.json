@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "origin": "EXAMPLE",
+  "caseId": "order-idempotency",
+  "title": "同一条消息，两种去重方案",
+  "shared": {
+    "question": "订单服务收到重复消息时，你怎么处理？",
+    "forkTurn": 1,
+    "role": "Java 后端工程师",
+    "plan": "检验订单消息消费的幂等设计、事务边界与故障验证。",
+    "history": [],
+    "materials": [
+      {
+        "id": "order-notes",
+        "version": "v1",
+        "text": "订单服务监听支付成功消息，按消息 ID 识别重复投递。消费成功后，订单只能从待支付变更为已支付一次。演练可以在提交后、回 ACK 前中断消费者。"
+      }
+    ],
+    "historyReferences": [],
+    "model": "手工设计示例",
+    "promptVersion": "synthetic-v1"
+  },
+  "contextSha256": "a986a5989931bd7b7faa2890be9b1e71134ef79a415cec979a75ae6900bc82e4",
+  "branches": [
+    {
+      "id": "A",
+      "status": "SUCCEEDED",
+      "contextSha256": "a986a5989931bd7b7faa2890be9b1e71134ef79a415cec979a75ae6900bc82e4",
+      "turns": [
+        {
+          "question": "订单服务收到重复消息时，你怎么处理？",
+          "answer": "我在 Redis 里记消息 ID，重复的就跳过。",
+          "status": "SUCCEEDED",
+          "trace": [],
+          "result": {
+            "gap": "去重标记写入与订单更新之间存在失败窗口。",
+            "followUp": "如果 Redis 写成功、订单更新失败，重投时会怎样？",
+            "reason": "回答提到标记与跳过，尚未说明何时算作业务成功。",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 17,
+                "end": 23,
+                "quote": "重复的就跳过"
+              }
+            ]
+          }
+        },
+        {
+          "question": "如果 Redis 写成功、订单更新失败，重投时会怎样？",
+          "answer": "按我原来的做法，重投会被 Redis 跳过。我会把去重记录和订单状态更新放进同一数据库事务，提交后才 ACK。",
+          "status": "SUCCEEDED",
+          "trace": [],
+          "result": {
+            "gap": "回答补上了事务边界，还需给出故障验证方式。",
+            "followUp": "怎样构造一次提交后丢失 ACK 的测试，并验证订单只更新一次？",
+            "reason": "当前回答修正了失败窗口，可以转向检验修正是否生效。",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 38,
+                "end": 54,
+                "quote": "同一数据库事务，提交后才 ACK"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "status": "SUCCEEDED",
+      "contextSha256": "a986a5989931bd7b7faa2890be9b1e71134ef79a415cec979a75ae6900bc82e4",
+      "turns": [
+        {
+          "question": "订单服务收到重复消息时，你怎么处理？",
+          "answer": "以消息 ID 建唯一键，去重记录和订单更新在同一事务里，提交成功后才 ACK。数据库失败就回滚，让消息重投。",
+          "status": "SUCCEEDED",
+          "trace": [],
+          "result": {
+            "gap": "已有事务与确认顺序，还需要验证重投后的实际写入次数。",
+            "followUp": "如果数据库已经提交，但 ACK 丢了，你怎么验证第二次消费没有重复更新订单？",
+            "reason": "先认可已交代的事务边界，再追问故障演练如何观测结果。",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 28,
+                "end": 38,
+                "quote": "提交成功后才 ACK"
+              },
+              {
+                "sourceId": "order-notes",
+                "start": 50,
+                "end": 72,
+                "quote": "演练可以在提交后、回 ACK 前中断消费者。"
+              }
+            ]
+          }
+        },
+        {
+          "question": "如果数据库已经提交，但 ACK 丢了，你怎么验证第二次消费没有重复更新订单？",
+          "answer": "我会在提交后、ACK 前中断消费者并重新投递，断言同一消息只有一条消费记录，订单状态变更日志也只有一条。",
+          "status": "SUCCEEDED",
+          "trace": [],
+          "result": {
+            "gap": "还可讨论消费记录保留多久，以及清理后的旧消息如何处理。",
+            "followUp": "你会根据什么确定消费记录的保留时间？",
+            "reason": "故障点与两条计数断言已经明确，可以继续核实存储成本与重投窗口的取舍。",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 38,
+                "end": 51,
+                "quote": "订单状态变更日志也只有一条"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

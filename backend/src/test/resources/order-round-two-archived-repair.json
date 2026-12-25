@@ -1,0 +1,66 @@
+{
+  "sourceBatchId": "36456d9d-d20d-4dc8-9756-880bd50d7fff",
+  "archivedRunIds": [
+    "68317cf2-02cd-4f4f-9cd3-2b1e7de81a82",
+    "865b8861-7d6a-4532-a459-118295e9c8ab"
+  ],
+  "question": "订单服务收到重复消息时，你怎么处理？",
+  "materials": [
+    {
+      "title": "订单消费交接笔记甲",
+      "text": "# 订单消费交接笔记甲\n\n适用订单服务生产环境的普通消费路径。消费者收到订单消息后立即 ACK，然后才执行订单更新。"
+    },
+    {
+      "title": "订单消费交接笔记乙",
+      "text": "# 订单消费交接笔记乙\n\n适用订单服务生产环境的普通消费路径。在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。"
+    }
+  ],
+  "finding": {
+    "id": "41124cf8baacfdf58099d1abb4df6f61ee63ffe6a5c459bbbf4003223ebd216c:1",
+    "kind": "CONFLICT",
+    "left": {
+      "documentId": "d207f350-c861-446f-ba53-a93abd739b8b",
+      "version": 1,
+      "chunkId": "d207f350-c861-446f-ba53-a93abd739b8b:b2:2",
+      "quote": "在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。",
+      "condition": "订单服务生产环境的普通消费路径"
+    },
+    "right": {
+      "documentId": "db3562c4-9bf1-4855-a68c-e37d3e238b9b",
+      "version": 1,
+      "chunkId": "db3562c4-9bf1-4855-a68c-e37d3e238b9b:b2:2",
+      "quote": "消费者收到订单消息后立即 ACK，然后才执行订单更新。",
+      "condition": "订单服务生产环境的普通消费路径"
+    },
+    "clarification": "两份资料对同一生产环境普通消费路径的 ACK 与订单更新顺序描述互斥：左为更新并提交后才 ACK，右为立即 ACK 后再更新。需候选人确认实际采用哪种顺序及是否同一版本。"
+  },
+  "firstAnswer": "我在 Redis 里记消息 ID，重复的就跳过。",
+  "secondAnswer": "收到消息先用 Redis 预筛。Redis 不可用、键过期或只写了 Redis 但订单更新失败时，仍由数据库校验消息 ID。数据库里去重记录和订单更新在同一事务内提交，失败就一起回滚且不 ACK。提交成功后才 ACK；如果 ACK 失败触发重投，就用唯一消息 ID 查出已提交的记录，跳过更新后重新 ACK。",
+  "responses": {
+    "firstAction": {
+      "attemptId": "7639bcdd-20b9-4cd7-a820-5fb216bf9254",
+      "sha256": "37dffcb66d62e5d0620ce4f3e6a3391c62ae033c5a5b095bc405fbd8f4fd5b79",
+      "content": "{\"version\":\"phased-v2\",\"phase\":\"ACTION\",\"action\":\"COMPLETE\",\"reason\":\"本轮回答仅说明用 Redis 记消息 ID 去重，未涉及 ACK 与订单更新的执行顺序、Redis 去重失败/崩溃路径及并发边界；两份资料记录的顺序互斥，可作为后续追问依据，但候选人实际做法未知。现有证据足以给出未知项，无需再检索。\",\"checks\":[{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"claim\":\"候选人以 Redis 记录消息 ID 实现幂等去重\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需确认去重键写入与业务更新的原子性、重复判定失败的补偿方式\"},{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"claim\":\"候选人实际采用的 ACK 与订单更新顺序\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需用户说明先 ACK 还是先落库并提交\"},{\"dimension\":\"CAUSAL_EXPLANATION\",\"claim\":\"重复消息被跳过后的处理结果与失败场景\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需用户补充去重记录丢失或更新失败时的行为\"},{\"dimension\":\"TRADEOFFS\",\"claim\":\"两份交接笔记对 ACK 与更新顺序的描述互斥\",\"status\":\"INSUFFICIENT\",\"evidence\":[{\"sourceId\":\"knowledge/d207f350-c861-446f-ba53-a93abd739b8b/d207f350-c861-446f-ba53-a93abd739b8b:b2:2\",\"quote\":\"在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。\"},{\"sourceId\":\"knowledge/db3562c4-9bf1-4855-a68c-e37d3e238b9b/db3562c4-9bf1-4855-a68c-e37d3e238b9b:b2:2\",\"quote\":\"消费者收到订单消息后立即 ACK，然后才执行订单更新。\"}],\"nextAction\":\"资料仅证明两份文档表述互斥，需用户确认采用哪一版及理由\"},{\"dimension\":\"RESPONSIBILITY\",\"claim\":\"候选人在该项目中的具体角色与负责范围\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需用户说明个人承担的实现与验证工作\"}]}"
+    },
+    "firstFinal": {
+      "attemptId": "bbfd075d-acea-4ba1-8d1a-8e8f0fe3077d",
+      "sha256": "c18a105d26f577f8eb1f6e8c73ff547cbff51cbf57990b9d88c9dcfe9694bad6",
+      "content": "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"materialCheck\":{\"findingId\":\"41124cf8baacfdf58099d1abb4df6f61ee63ffe6a5c459bbbf4003223ebd216c:1\",\"status\":\"DEFER\",\"answerQuote\":\"\"},\"result\":{\"feedback\":\"你说明了用 Redis 记录消息 ID、重复即跳过，但未说明去重键写入与订单更新的先后及失败处理，「跳过」后是否仍 ACK 也不清楚，幂等边界待核实。\",\"nextQuestion\":\"在你的方案里，先写 Redis 去重记录还是先更新订单库？如果更新订单库失败，Redis 里已有的消息 ID 怎么处理？\",\"agentDecision\":{\"level\":\"INSUFFICIENT\",\"evidence\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"gap\":\"未说明去重记录与订单更新的先后顺序、失败回滚或补偿方式，也未说明重复消息被跳过后的 ACK 行为。\",\"action\":\"FOLLOW_UP\",\"nextCompetencyId\":\"concurrency\",\"reason\":\"只给出「记 ID 跳过」的结论，缺少顺序与失败路径，无法判断 Redis 去重与数据库更新之间是否存在不一致窗口。\",\"practice\":\"用三步写出「查重-写去重键-更新订单」的失败矩阵（每步失败时数据状态与补偿动作），并标注是否 ACK。\",\"probe\":\"COUNTEREXAMPLE\",\"intent\":\"验证去重记录与订单更新顺序不一致时的具体处理，确认幂等边界与失败补偿。\"},\"assessment\":{\"detail\":{\"protocolVersion\":\"sparse-six-dimensions-v1\",\"items\":[{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"status\":\"NOT_OBSERVED\",\"claimText\":\"以 Redis 记录消息 ID 实现去重\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"未核对该方案在写库失败时是否真正幂等，缺少对照资料与失败路径。\",\"citations\":[]},{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"status\":\"NOT_OBSERVED\",\"claimText\":\"实际采用的 ACK 与订单更新顺序\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"两份交接笔记顺序互斥，候选人未说明采用哪一版。\",\"citations\":[]}]}}}}"
+    },
+    "secondAction": {
+      "attemptId": "9fb49e56-c0b5-40c3-962d-c4af553eefdf",
+      "sha256": "f09401ca933d9b2493e0509354e2e458bdc869dd4ad86e8d93fb135923ee3e0d",
+      "content": "{\"version\":\"phased-v2\",\"phase\":\"ACTION\",\"action\":\"COMPLETE\",\"reason\":\"最新回答已交代去重与订单更新的顺序、失败回滚及 ACK 重投行为，可核对并发边界主张；资料条件差异另行保留\",\"checks\":[{\"dimension\":\"CAUSAL_EXPLANATION\",\"claim\":\"数据库去重记录与订单更新同事务提交，失败一起回滚且不 ACK；提交成功后才 ACK，ACK 失败重投时按唯一消息 ID 查出已提交记录，跳过更新后重新 ACK\",\"status\":\"SUPPORTED\",\"evidence\":[{\"sourceId\":\"answer-2\",\"quote\":\"数据库里去重记录和订单更新在同一事务内提交，失败就一起回滚且不 ACK。提交成功后才 ACK；如果 ACK 失败触发重投，就用唯一消息 ID 查出已提交的记录，跳过更新后重新 ACK。\"}],\"nextAction\":\"\"},{\"dimension\":\"TRADEOFFS\",\"claim\":\"Redis 预筛仅作前置过滤，Redis 不可用、键过期或只写 Redis 而订单更新失败时，仍由数据库校验消息 ID 作为幂等兜底\",\"status\":\"SUPPORTED\",\"evidence\":[{\"sourceId\":\"answer-2\",\"quote\":\"收到消息先用 Redis 预筛。Redis 不可用、键过期或只写了 Redis 但订单更新失败时，仍由数据库校验消息 ID。\"}],\"nextAction\":\"\"},{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"claim\":\"资料甲与资料乙对同一生产环境普通消费路径的 ACK 与订单更新顺序表述互斥，资料本身未澄清；候选人自述采用提交成功后才 ACK，需通过下一问确认其与哪份版本对应及适用条件\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"请候选人确认实际参照哪份交接笔记，以及该 ACK 顺序适用的具体消息类型或场景\"},{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"claim\":\"候选人仅自述方案，未提供线上重复投递或 Redis 与数据库不一致时的实际处理记录与验证结果\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"请候选人给出一例重复消息或 Redis 与数据库不一致的实际处理结果\"}]}"
+    },
+    "staleAnswerFinal": {
+      "attemptId": "6a910941-977e-410b-8d30-60630adf85be",
+      "sha256": "11f69d7bb1daa1f343503e72f5c835895a3109a97d589ce846620d49e2530520",
+      "content": "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"materialCheck\":{\"findingId\":\"41124cf8baacfdf58099d1abb4df6f61ee63ffe6a5c459bbbf4003223ebd216c:1\",\"status\":\"DEFER\",\"answerQuote\":\"\"},\"result\":{\"feedback\":\"你说明了Redis预筛与数据库事务兜底的顺序、失败回滚及ACK重投后重新ACK；但数据库兜底中先校验还是先更新、查不到已提交记录时如何处理仍不清楚。\",\"nextQuestion\":\"假设ACK失败后重投，数据库事务里按唯一消息ID查去重记录时查不到（记录已被清理或写入丢失），此时你会让这次消费更新订单还是放弃，怎么防止重复更新？\",\"agentDecision\":{\"level\":\"PARTIAL\",\"evidence\":\"数据库里去重记录和订单更新在同一事务内提交，失败就一起回滚且不 ACK。\",\"gap\":\"未说明数据库兜底时去重校验与订单更新的具体先后，以及查不到已提交去重记录时是更新订单、放弃还是其他处理。\",\"action\":\"FOLLOW_UP\",\"nextCompetencyId\":\"concurrency\",\"reason\":\"回答已给出Redis预筛加数据库事务兜底的框架和ACK重投路径，但兜底分支里查不到记录的处理缺失，直接关系到幂等边界。\",\"practice\":\"用一页纸画出消费流程状态图，标出Redis命中/未命中、数据库去重命中/未命中、事务提交/回滚、ACK成功/失败各分支的下一步，并写明查不到记录时的策略。\",\"probe\":\"COUNTEREXAMPLE\",\"intent\":\"验证数据库兜底中去重校验与订单更新的先后，以及去重记录缺失这一失败路径下的幂等处理。\"},\"assessment\":{\"detail\":{\"protocolVersion\":\"sparse-six-dimensions-v1\",\"items\":[{\"dimension\":\"CAUSAL_EXPLANATION\",\"status\":\"OBSERVED\",\"claimText\":\"数据库去重记录与订单更新同事务提交，失败一起回滚且不ACK；提交成功后才ACK，ACK失败重投时按消息ID查出已提交记录后跳过更新并重新ACK。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"该流程为候选人自述，未提供线上重复投递下的实际执行记录。\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"dc9753b33a2c692cf8a91174f399554a26c4885c57029238890ba85faf1ea923\",\"quote\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"relation\":\"SELF_REPORT\"}]},{\"dimension\":\"TRADEOFFS\",\"status\":\"OBSERVED\",\"claimText\":\"Redis预筛仅作前置过滤，Redis不可用、键过期或只写Redis而订单更新失败时，仍由数据库校验消息ID作为幂等兜底。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未说明为何选择该兜底而非其他方案，也未给出两者的成本比较。\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"dc9753b33a2c692cf8a91174f399554a26c4885c57029238890ba85faf1ea923\",\"quote\":\"收到消息先用 Redis 预筛。\",\"relation\":\"SELF_REPORT\"}]},{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"status\":\"NOT_OBSERVED\",\"claimText\":\"资料甲主张立即ACK后更新订单，资料乙主张事务提交后才ACK，两者在普通消费路径上互斥；候选人自述属后者，但未说明参照版本与适用条件。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"资料条件差异与候选人实际采用版本的对应关系仍待确认。\",\"majorCorrection\":false,\"citations\":[]},{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"status\":\"NOT_OBSERVED\",\"claimText\":\"候选人仅描述方案设计，未提供重复消息或Redis与数据库不一致时的实际处理记录与验证结果。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"缺少实测或线上记录支撑方案有效性。\",\"citations\":[]}]}}}}"
+    },
+    "reusedProbeFinal": {
+      "attemptId": "2d2bf129-1bfe-449f-acd5-1e94ea4d752e",
+      "sha256": "7058c9a2490e2a66196c1e31e96bb23d0033ce31debb50edaf99d8a72b4cf456",
+      "content": "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"materialCheck\":{\"findingId\":\"41124cf8baacfdf58099d1abb4df6f61ee63ffe6a5c459bbbf4003223ebd216c:1\",\"status\":\"DEFER\",\"answerQuote\":\"\"},\"result\":{\"feedback\":\"你说明了Redis预筛与数据库事务兜底的顺序、失败回滚及ACK重投后重新ACK；但兜底时去重校验与订单更新谁先、查不到去重记录如何处理仍不清楚。\",\"nextQuestion\":\"假设ACK失败后重投，数据库事务里按唯一消息ID查去重记录时查不到（记录已被清理或写入丢失），此时你会让这次消费更新订单还是放弃，怎么防止重复更新？\",\"agentDecision\":{\"level\":\"PARTIAL\",\"evidence\":\"数据库里去重记录和订单更新在同一事务内提交，失败就一起回滚且不 ACK。\",\"gap\":\"未说明数据库兜底时去重校验与订单更新的具体先后，以及查不到已提交去重记录时是更新订单、放弃还是其他处理。\",\"action\":\"FOLLOW_UP\",\"nextCompetencyId\":\"concurrency\",\"reason\":\"回答已给出Redis预筛加数据库事务兜底的框架和ACK重投路径，但兜底分支里查不到记录的处理缺失，直接关系到幂等边界。\",\"practice\":\"用一页纸画出消费流程状态图，标出Redis命中/未命中、数据库去重命中/未命中、事务提交/回滚、ACK成功/失败各分支的下一步，并写明查不到记录时的策略。\",\"probe\":\"COUNTEREXAMPLE\",\"intent\":\"验证数据库兜底中去重校验与订单更新的先后，以及去重记录缺失这一失败路径下的幂等处理。\"},\"assessment\":{\"detail\":{\"protocolVersion\":\"sparse-six-dimensions-v1\",\"items\":[{\"dimension\":\"CAUSAL_EXPLANATION\",\"status\":\"OBSERVED\",\"claimText\":\"数据库去重记录与订单更新同事务提交，失败一起回滚且不ACK；提交成功后才ACK，ACK失败重投时按消息ID查出已提交记录后跳过更新并重新ACK。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"该流程为候选人自述，未提供线上重复投递下的实际执行记录。\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"dc9753b33a2c692cf8a91174f399554a26c4885c57029238890ba85faf1ea923\",\"quote\":\"数据库里去重记录和订单更新在同一事务内提交，失败就一起回滚且不 ACK。\",\"relation\":\"SELF_REPORT\"}]},{\"dimension\":\"TRADEOFFS\",\"status\":\"OBSERVED\",\"claimText\":\"Redis预筛仅作前置过滤，Redis不可用、键过期或只写Redis而订单更新失败时，仍由数据库校验消息ID作为幂等兜底。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未说明为何选择该兜底而非其他方案，也未给出两者的成本比较。\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"dc9753b33a2c692cf8a91174f399554a26c4885c57029238890ba85faf1ea923\",\"quote\":\"Redis 不可用、键过期或只写了 Redis 但订单更新失败时，仍由数据库校验消息 ID。\",\"relation\":\"SELF_REPORT\"}]},{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"status\":\"NOT_OBSERVED\",\"claimText\":\"资料甲主张立即ACK后更新订单，资料乙主张事务提交后才ACK，两者在普通消费路径上互斥；候选人自述属后者，但未说明参照版本与适用条件。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"资料条件差异与候选人实际采用版本的对应关系仍待确认。\",\"majorCorrection\":false,\"citations\":[]},{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"status\":\"NOT_OBSERVED\",\"claimText\":\"候选人仅描述方案设计，未提供重复消息或Redis与数据库不一致时的实际处理记录与验证结果。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"缺少实测或线上记录支撑方案有效性。\",\"citations\":[]}]}}}}"
+    }
+  }
+}

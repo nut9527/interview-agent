@@ -1,0 +1,89 @@
+{
+  "assignments": {
+    "5470f529-0eef-425c-aabe-4f4a79b65245": {
+      "id": "sale-limiter",
+      "arm": "FIXED"
+    },
+    "c57ba60f-cc29-4bb8-8a9a-e858531a4459": {
+      "id": "sale-limiter",
+      "arm": "TOOL"
+    },
+    "7185e4be-7850-4a31-866e-47b2ebf7c047": {
+      "id": "rag-split",
+      "arm": "FIXED"
+    },
+    "8a2c466c-d214-49ec-8c9b-3ebaae66a7a6": {
+      "id": "rag-split",
+      "arm": "TOOL"
+    },
+    "96ba53ce-710a-41b2-b940-642b5c911866": {
+      "id": "mq-order",
+      "arm": "TOOL_BEFORE"
+    },
+    "e208ea9a-3de0-48e5-94f7-bdec48769c04": {
+      "id": "mq-order",
+      "arm": "FIXED"
+    },
+    "dc311c2b-bfa3-4287-ac6d-4682033b65f5": {
+      "id": "mq-order",
+      "arm": "TOOL"
+    },
+    "b8a4d1d6-5d0b-48ca-a9a5-adf9e0dd0209": {
+      "id": "job-priority",
+      "arm": "TOOL_BEFORE"
+    },
+    "f6927f3f-f781-44b8-96f0-c1390039d400": {
+      "id": "job-priority",
+      "arm": "FIXED"
+    },
+    "c2d1fd25-ecad-445b-9fb2-d8897e6514a6": {
+      "id": "job-priority",
+      "arm": "TOOL"
+    },
+    "3d8e16cd-0789-4170-bd0e-dc21dc156933": {
+      "id": "sale-bucket",
+      "arm": "TOOL_BEFORE"
+    },
+    "34ab7628-38c2-4a4a-b0c8-8d4adfb68e85": {
+      "id": "sale-bucket",
+      "arm": "FIXED"
+    },
+    "0f61f425-fbf1-4a28-89ac-ab9db21a8a7c": {
+      "id": "sale-bucket",
+      "arm": "TOOL"
+    },
+    "be9d01f7-d382-4b59-b04a-7d84b8276d24": {
+      "id": "rag-fusion",
+      "arm": "TOOL_BEFORE"
+    },
+    "d3644f4e-c9be-40fd-afbc-cd78dcb452f3": {
+      "id": "rag-fusion",
+      "arm": "FIXED"
+    },
+    "c38e3f1c-1af1-4de5-8644-87dcf01e983f": {
+      "id": "rag-fusion",
+      "arm": "TOOL"
+    },
+    "d6dbf7ad-eb4f-4156-8910-783ab9dbf18d": {
+      "id": "mq-publish",
+      "arm": "TOOL_BEFORE"
+    },
+    "eab49a49-de0b-460d-a477-b01f3140fe23": {
+      "id": "mq-publish",
+      "arm": "FIXED"
+    },
+    "1316247e-8e95-4f71-b6ef-75c0976ea9a5": {
+      "id": "mq-publish",
+      "arm": "TOOL"
+    },
+    "903c0314-df04-4d7e-baa8-8cbc3057c7ea": {
+      "id": "job-backoff",
+      "arm": "FIXED"
+    },
+    "0ee5f69e-6aeb-48e8-9b70-9954e9d0e948": {
+      "id": "job-backoff",
+      "arm": "TOOL"
+    }
+  },
+  "sha256": "23a56b11853abd9dbf4c90cd6cad18dc61025a10df8ce57f30e56051405a356b"
+}

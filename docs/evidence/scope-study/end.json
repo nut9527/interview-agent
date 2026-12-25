@@ -1,0 +1,12 @@
+{
+  "ended": "2026-12-25T04:17:46.071Z",
+  "meter": {
+    "requests": 40,
+    "tokens": 139147,
+    "miss": 31484,
+    "output": 7567,
+    "events": 80,
+    "unknown": 0
+  },
+  "stopped": true
+}

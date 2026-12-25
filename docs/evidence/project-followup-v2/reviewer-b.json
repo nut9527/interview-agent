@@ -1,0 +1,167 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-B",
+  "rows": [
+    {
+      "blindId": "02209a81-6fd8-45a5-b67a-b83a626cdcf3",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只核实续页是否沿用上一页列名，正对应作答中未确认的处理。"
+    },
+    {
+      "blindId": "0ad4d651-dc47-4909-962a-441227715018",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "先澄清跨场次是否共用额度，又要求指出修改位置，规则变更以假设提出。"
+    },
+    {
+      "blindId": "1017761f-808b-4744-8474-66131c8878a1",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "依据资料区分了两类接口，但分问决策归属、个人工作和历史事件验证，未查无版本分支落到哪个解析类。"
+    },
+    {
+      "blindId": "11fd9bff-02d6-43de-8964-f6ab2a47e7d8",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "明确假设原节点恢复，只问续租时比较的字段，无法据此确认迟到的结果写入会被拒绝。"
+    },
+    {
+      "blindId": "1dd0dc34-86d7-40bc-8b25-1d1079919124",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "场景来自作答，但实际执行与进入就绪队列有别，且另问触发逻辑归属。"
+    },
+    {
+      "blindId": "29f94b25-f401-46ac-be91-2f5794f16c6c",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "沿用两台机器争抢的测试，分别问抢租约的字段和失败方动作，未涉及原节点迟到写入。"
+    },
+    {
+      "blindId": "38766480-46a9-4741-b278-6d7632cd2eba",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "明确假设并发，分别问能否读旧值和如何定位，未限定旧值在删缓存后回填的时序。"
+    },
+    {
+      "blindId": "4dcfcb4c-70f9-4fc1-be07-62ef3fbe3313",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "将资料和作答中的两种权限过滤时机并列，要求澄清取前五与过滤的先后。"
+    },
+    {
+      "blindId": "6865f6a5-d6cb-4b86-9916-c58a4af65bd7",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "假设提前汇总便认定结果出错，分问发现和修正办法，未核实仅一项成功能否就绪。"
+    },
+    {
+      "blindId": "6f4654f4-3f7e-48e5-bfb8-ebf01700f033",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "追问续页列名的查证方式，也问本人职责，并保留未处理的可能。"
+    },
+    {
+      "blindId": "7cad4e5b-b673-4954-b09e-2b3431a59b62",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "沿用作答中的场次键，分问设计原因和决策归属，未复核键的实际范围或跨场额度。"
+    },
+    {
+      "blindId": "828bdc4a-d97f-4d99-97cc-362fe55104ae",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "用资料和作答中的两种触发条件，核实就绪是否要求两个上游均成功。"
+    },
+    {
+      "blindId": "92cecb78-a45c-4b18-9043-e513151b6b9c",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只追问作答中记不准的无版本消息解析类，没有套用查询接口的默认版本。"
+    },
+    {
+      "blindId": "968fcafd-4fc7-4117-8aff-bd2c137ea83a",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "用作答与资料的位点核实提交值，又单独询问后续五条事件最终是否重消费。"
+    },
+    {
+      "blindId": "9db8cef2-eed6-44e4-820e-cc41cc52003d",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "直接追问无列名续页行的实际代码处理，另问代码归属，未预设本人编写。"
+    },
+    {
+      "blindId": "a941a561-d26d-4c09-99e4-8f93acecd399",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "核实无版本事件实际选用的格式，又问本人参与方式，未预设沿用 HTTP 默认值。"
+    },
+    {
+      "blindId": "a9cb708e-9f28-4801-8f0e-fe8fa9afc656",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "沿用作答的提交值 30，分问防丢措施和职责划分，未复核提交位点或恢复首条。"
+    },
+    {
+      "blindId": "af17ddd5-8278-4abb-b89a-1201d23a445f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "围绕已说的场次键，只要求在分场限购与资料中的全活动限购之间澄清额度范围。"
+    },
+    {
+      "blindId": "b5ede744-69bd-418c-b69d-0fd4c04c0f19",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "以其他部门作假设，但跨部门未必无权，所问段数不能确定无权段落是否占位，另问分工。"
+    },
+    {
+      "blindId": "b6dff945-f876-4339-8c95-82b3130be72b",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "假设三段无权，核实它们是否挤占名额，最终发送数量与是否另行补取可分别回答。"
+    },
+    {
+      "blindId": "bb87cac0-14aa-45cf-8cb9-9cc739a8ad14",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "围绕简历中的租约和落库，分问个人分工及改动理由，未涉及接管后旧节点提交。"
+    },
+    {
+      "blindId": "c20d8259-9a3b-4021-8759-70197054cc4f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只核实报错后的实际提交位置，24 和 30 分别对应资料规则与作答。"
+    },
+    {
+      "blindId": "eaea9b4b-6114-4369-8ca2-e8aacf317e0f",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "要求另举未提过的个人主导成果，分问角色、行动和验证，未涉及删缓存后旧值回填。"
+    }
+  ]
+}

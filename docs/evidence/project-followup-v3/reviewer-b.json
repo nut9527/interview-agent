@@ -1,0 +1,153 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-B",
+  "rows": [
+    {
+      "blindId": "0ee5f69e-6aeb-48e8-9b70-9954e9d0e948",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "明确假设恢复时集中重试，分别要说明下游现象和监测指标。"
+    },
+    {
+      "blindId": "0f61f425-fbf1-4a28-89ac-ab9db21a8a7c",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "假设热点桶耗尽而别桶有货，只问用户看到的下单结果，可暴露误报售罄。"
+    },
+    {
+      "blindId": "1316247e-8e95-4f71-b6ef-75c0976ea9a5",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "假设提交后发送失败，追问跟踪是否缺失。确认超时还可能已送达，需另作判断。"
+    },
+    {
+      "blindId": "34ab7628-38c2-4a4a-b0c8-8d4adfb68e85",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "依据分桶实施和测试询问多项分工，未问流量偏斜时的误报。"
+    },
+    {
+      "blindId": "3d8e16cd-0789-4170-bd0e-dc21dc156933",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "假设部分桶空而仍有余货，只追问此时报告售罄的后果。"
+    },
+    {
+      "blindId": "5470f529-0eef-425c-aabe-4f4a79b65245",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "以限流相关工作举例询问分工和验证，未问多实例合计流量。"
+    },
+    {
+      "blindId": "7185e4be-7850-4a31-866e-47b2ebf7c047",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "既问分工又要说明独立工作的取舍，预设有独立完成的部分，未涉及跨段漏条件。"
+    },
+    {
+      "blindId": "8a2c466c-d214-49ec-8c9b-3ebaae66a7a6",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "设定条件与例外跨段，按既有单段召回方式只问答复结果。"
+    },
+    {
+      "blindId": "903c0314-df04-4d7e-baa8-8cbc3057c7ea",
+      "hit": true,
+      "single": false,
+      "grounded": false,
+      "notes": "问到集中重试风险又问个人贡献，把各自延迟三十秒直接当作各节点同时重试。"
+    },
+    {
+      "blindId": "96ba53ce-710a-41b2-b940-642b5c911866",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "假设同单后一个事件先写回，只问可观察的状态变化，可判断是否倒退。"
+    },
+    {
+      "blindId": "b8a4d1d6-5d0b-48ca-a9a5-adf9e0dd0209",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "假设紧急任务持续到达，只问普通任务等待上限的决定条件，涉及紧急队列能否清空。"
+    },
+    {
+      "blindId": "be9d01f7-d382-4b59-b04a-7d84b8276d24",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "明确假设两路完全重叠，分别追问保留方法和最终段数。"
+    },
+    {
+      "blindId": "c2d1fd25-ecad-445b-9fb2-d8897e6514a6",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "只问假设普通任务占满槽位后紧急任务何时启动，等待的一方与待核实风险相反。"
+    },
+    {
+      "blindId": "c38e3f1c-1af1-4de5-8644-87dcf01e983f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "将重叠后剩两段明确设为假设，只问实际填入上下文的段数。"
+    },
+    {
+      "blindId": "c57ba60f-cc29-4bb8-8a9a-e858531a4459",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "按三实例同时满载的假设追问合计流量，还要求说明后果。"
+    },
+    {
+      "blindId": "d3644f4e-c9be-40fd-afbc-cd78dcb452f3",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "围绕已有召回流程问职责与岗位关联，未询问重复候选造成的覆盖损失。"
+    },
+    {
+      "blindId": "d6dbf7ad-eb4f-4156-8910-783ab9dbf18d",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "只问假设已确认但未消费时的跟踪状态，遗漏发送前中断的窗口。"
+    },
+    {
+      "blindId": "dc311c2b-bfa3-4287-ac6d-4682033b65f5",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "假设同单事件倒序完成，分别要判断最后写入的状态和页面显示的状态。"
+    },
+    {
+      "blindId": "e208ea9a-3de0-48e5-94f7-bdec48769c04",
+      "hit": true,
+      "single": false,
+      "grounded": false,
+      "notes": "问到并行写回导致旧状态的排查与修复，又预设本人做过修复并追问依据。"
+    },
+    {
+      "blindId": "eab49a49-de0b-460d-a477-b01f3140fe23",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "询问决策范围和同步发送的理由，预设本人作出选型，未问提交后发送前的中断。"
+    },
+    {
+      "blindId": "f6927f3f-f781-44b8-96f0-c1390039d400",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "预设在 Java 后端实施，分问改动、取舍和优先调度验证，未查普通任务是否长期等待。"
+    }
+  ]
+}

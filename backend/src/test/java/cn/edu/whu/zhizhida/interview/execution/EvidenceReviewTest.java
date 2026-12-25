@@ -2,16 +2,22 @@ package cn.edu.whu.zhizhida.interview.execution;
 
 import static org.assertj.core.api.Assertions.*;
 
+import cn.edu.whu.zhizhida.interview.InterviewDecisionContract;
 import cn.edu.whu.zhizhida.interview.InterviewReviewRejected;
 import cn.edu.whu.zhizhida.interview.api.InterviewDifficulty;
 import cn.edu.whu.zhizhida.interview.api.InterviewTraining;
 import cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot;
 import cn.edu.whu.zhizhida.interview.api.QuestionSnapshot;
+import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.node.ObjectNode;
 
 class EvidenceReviewTest {
@@ -36,6 +42,94 @@ class EvidenceReviewTest {
         return result;
     }
 
+    private ObjectNode conflict(String answer, String rule, String answerValue, String ruleValue) {
+        var candidate = action("COMPLETE", "CONTRADICTED", null);
+        var check = (ObjectNode) candidate.at("/checks/0");
+        var evidence = (ArrayNode) check.path("evidence");
+        evidence.addObject().put("sourceId", "knowledge/note/chunk-1").put("quote", rule);
+        evidence.addObject().put("sourceId", "answer-1").put("quote", answer);
+        check.putObject("contrast").put("answer", answerValue).put("rule", ruleValue);
+        return candidate;
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "我按 UTC 算出当天零点,任务把该日期的零点按 UTC 解释,UTC,UTC",
+        "影响零行就直接返回失败,任一步影响零行就正常返回失败,影响零行,返回失败",
+        "索引不做删除,同步程序不执行删除,不做删除,应当删除",
+        "我按最初的召回列表查地址,链接服务从重排前列表取地址,最初的召回列表,重排后列表",
+        "我使用 UTC +8,系统使用 UTC+8,UTC +8,UTC+8",
+        "先确认再提交,先提交再确认,先提交,先确认"
+    })
+    void identicalOrInventedOppositesCannotJustifyCorrection(
+            String answer, String rule, String a, String b) {
+        var candidate = conflict(answer, rule, a, b);
+        assertThatThrownBy(() -> EvidenceReview.verifyContrasts(candidate))
+                .isInstanceOfSatisfying(
+                        InterviewReviewRejected.class,
+                        error ->
+                                assertThat(error.repairFeedback())
+                                        .contains("contrast.answer", "contrast.rule")
+                                        .doesNotContain(answer, rule));
+    }
+
+    @Test
+    void aContrastMustBelongToTheFirstRuleActuallyPassedToTheFollowUp() {
+        var candidate = conflict("确认后提交", "使用业务键去重", "确认后提交", QUOTE);
+        ((ArrayNode) candidate.at("/checks/0/evidence"))
+                .addObject()
+                .put("sourceId", "knowledge/note/chunk-2")
+                .put("quote", QUOTE);
+        assertThatThrownBy(() -> EvidenceReview.verifyContrasts(candidate))
+                .isInstanceOf(InterviewReviewRejected.class);
+        ((ObjectNode) candidate.at("/checks/0")).remove("contrast");
+        assertThatThrownBy(() -> EvidenceReview.verifyContrasts(candidate))
+                .isInstanceOf(InterviewReviewRejected.class);
+    }
+
+    @Test
+    void keepsTheVerifiedQuotesAndDiscardsTheTransientShortPhrases() {
+        var candidate = conflict("我先确认再提交", QUOTE, "先确认", QUOTE);
+        var sources = new HashMap<>(REFERENCES);
+        sources.put("answer-1", new EvidenceReview.Source("我先确认再提交", false));
+        EvidenceReview.verifyContrasts(candidate);
+        EvidenceReview.validate(candidate, sources, false);
+        assertThat(candidate.at("/checks/0").has("contrast")).isFalse();
+        assertThat(candidate.at("/checks/0/evidence/1/quote").asString()).isEqualTo("我先确认再提交");
+    }
+
+    @Test
+    void repeatedDimensionUsesActualPositionsAndDoesNotEchoUntrustedText() {
+        var payload = action("COMPLETE", "INSUFFICIENT", null);
+        var checks = (ArrayNode) payload.path("checks");
+        var item = (ObjectNode) checks.path(0);
+        checks.add(item.deepCopy().put("dimension", "RESPONSIBILITY"));
+        checks.add(item.deepCopy().put("claim", "DO_NOT_ECHO"));
+        var error =
+                catchThrowableOfType(
+                        InterviewReviewRejected.class,
+                        () -> EvidenceReview.validate(payload, Map.of(), false));
+        assertThat(error.repairFeedback())
+                .contains("TECHNICAL_CORRECTNESS", "checks[0]", "checks[2]")
+                .doesNotContain("DO_NOT_ECHO", "checks[1]");
+        ((ObjectNode) checks.path(2)).put("dimension", "DO_NOT_ECHO");
+        var invalid =
+                catchThrowableOfType(
+                        InterviewReviewRejected.class,
+                        () -> EvidenceReview.validate(payload, Map.of(), false));
+        assertThat(invalid.repairFeedback()).doesNotContain("DO_NOT_ECHO", "重复使用");
+    }
+
+    @Test
+    void repairedActionCannotRequestAnotherRevisionOrMutateTheCheckpoint() {
+        var cp = json.createObjectNode().put("actionRepaired", true);
+        var before = cp.deepCopy();
+        var revise = action("REVISE", "INSUFFICIENT", null);
+        assertThatThrownBy(() -> EvidenceReview.apply(cp, revise))
+                .isInstanceOf(InterviewReviewRejected.class);
+        assertThat(cp).isEqualTo(before);
+    }
+
     @Test
     void newEvidenceCanChangeAClaimAfterOnePersistentRevision() {
         var cp = json.createObjectNode();
@@ -54,6 +148,27 @@ class EvidenceReviewTest {
                 .isInstanceOf(InterviewReviewRejected.class);
         assertThat(saved.path("evidenceReview").get(0).path("status").asString())
                 .isEqualTo("SUPPORTED");
+    }
+
+    @Test
+    void structuredGoalActionMayCompactDuplicateUnknownChecksOnly() {
+        var candidate = action("COMPLETE", "INSUFFICIENT", null);
+        var original = (ArrayNode) candidate.path("checks");
+        original.add(((ObjectNode) original.get(0)).deepCopy().put("claim", "如何观察消息重投"));
+        var compacted = EvidenceReview.compactUnresolved(candidate);
+        assertThat(original).hasSize(2);
+        assertThat(compacted.path("checks")).hasSize(1);
+        EvidenceReview.validate(compacted, REFERENCES, false);
+
+        original.add(
+                action("COMPLETE", "SUPPORTED", "knowledge/note/chunk-1").path("checks").get(0));
+        assertThatThrownBy(
+                        () ->
+                                EvidenceReview.validate(
+                                        EvidenceReview.compactUnresolved(candidate),
+                                        REFERENCES,
+                                        false))
+                .isInstanceOf(InterviewReviewRejected.class);
     }
 
     @Test
@@ -83,6 +198,116 @@ class EvidenceReviewTest {
         empty.putArray("checks");
         assertThatThrownBy(() -> EvidenceReview.validate(empty, Map.of(), false))
                 .isInstanceOf(InterviewReviewRejected.class);
+    }
+
+    @Test
+    void legacyActionRejectsBareChunkIdEvenWhenTheQuoteMatches() {
+        var candidate = action("COMPLETE", "SUPPORTED", "chunk-1");
+        var rejected =
+                catchThrowableOfType(
+                        InterviewReviewRejected.class,
+                        () -> EvidenceReview.validate(candidate, REFERENCES, false));
+        assertThat(rejected).isNotNull();
+        assertThat(json.readTree(rejected.repairFeedback()).path("constraint").asString())
+                .contains("sourceId", "chunkId");
+
+        ((ObjectNode) candidate.at("/checks/0/evidence/0"))
+                .put("sourceId", "knowledge/note/chunk-1");
+        EvidenceReview.validate(candidate, REFERENCES, false);
+    }
+
+    @Test
+    void legacyActionRequiresAllCheckFieldsEvenWhenNoFurtherActionIsNeeded() {
+        var candidate = action("COMPLETE", "SUPPORTED", "knowledge/note/chunk-1");
+        ((ObjectNode) candidate.at("/checks/0")).put("nextAction", "");
+        EvidenceReview.validate(candidate, REFERENCES, false);
+        for (var field : List.of("dimension", "claim", "status", "evidence", "nextAction")) {
+            var incomplete = candidate.deepCopy();
+            ((ObjectNode) incomplete.at("/checks/0")).remove(field);
+            assertThatThrownBy(() -> EvidenceReview.validate(incomplete, REFERENCES, false))
+                    .as("missing checks[0].%s", field)
+                    .isInstanceOf(InterviewReviewRejected.class);
+        }
+    }
+
+    @Test
+    void archivedOrderBFinalCannotClaimSupportForUncheckedExpression() throws IOException {
+        var order = orderB();
+        var rejected =
+                catchThrowableOfType(
+                        InterviewReviewRejected.class,
+                        () ->
+                                EvidenceReview.validateFinal(
+                                        order.initial(), order.checks(), order.sources()));
+        assertThat(rejected).isNotNull();
+        assertThat(rejected.fieldPath()).isEqualTo("assessment");
+        assertThat(rejected.repairFeedback()).contains("EXPRESSION", "INSUFFICIENT");
+        EvidenceReview.validateFinal(order.corrected(), order.checks(), order.sources());
+    }
+
+    @Test
+    void legacyEvidenceGateAloneCannotDetectClaimDriftWithUnchangedQuotes() throws IOException {
+        var order = orderB();
+        var item =
+                (ObjectNode)
+                        order.corrected().at("/assessment/detail/items").values().stream()
+                                .filter(
+                                        row ->
+                                                "TECHNICAL_CORRECTNESS"
+                                                        .equals(row.path("dimension").asString()))
+                                .findFirst()
+                                .orElseThrow();
+        assertThat(item.path("claimStatus").asString()).isEqualTo("SUPPORTED");
+        assertThat(item.at("/citations/0/quote").asString()).contains("提交后才 ACK");
+        assertThat(item.at("/citations/1/quote").asString()).contains("提交后才发送 ACK");
+        item.put("claimText", "消费者在订单事务提交前就已发送 ACK。");
+
+        // 记录旧版校验的边界：同维度、同状态和逐字引文仍不能保证结论与引文语义一致。
+        assertThatCode(
+                        () ->
+                                EvidenceReview.validateFinal(
+                                        order.corrected(), order.checks(), order.sources()))
+                .doesNotThrowAnyException();
+    }
+
+    private record OrderB(
+            JsonNode checks,
+            JsonNode initial,
+            JsonNode corrected,
+            Map<String, EvidenceReview.Source> sources) {}
+
+    private OrderB orderB() throws IOException {
+        JsonNode fixture;
+        try (var stream = getClass().getResourceAsStream("/order-archived-output-repair.json")) {
+            assertThat(stream).isNotNull();
+            fixture = json.readTree(stream);
+        }
+        var sample =
+                fixture.path("samples").values().stream()
+                        .filter(row -> "B".equals(row.path("branch").asString()))
+                        .findFirst()
+                        .orElseThrow();
+        var sources = new HashMap<String, EvidenceReview.Source>();
+        sources.put("answer-1", new EvidenceReview.Source(sample.path("answer").asString(), false));
+        for (var side : List.of(fixture.at("/finding/left"), fixture.at("/finding/right"))) {
+            var key =
+                    "knowledge/"
+                            + side.path("documentId").asString()
+                            + "/"
+                            + side.path("chunkId").asString();
+            sources.put(key, new EvidenceReview.Source(side.path("quote").asString(), true));
+        }
+        var action =
+                InterviewDecisionContract.parse(json, sample.path("action").asString(), "ACTION");
+        EvidenceReview.validate(action, sources, false);
+        var initial =
+                InterviewDecisionContract.parseMaterialFinal(
+                        json, sample.path("initialFinal").asString());
+        return new OrderB(
+                action.path("checks"),
+                initial.path("result"),
+                sample.at("/correctedFinal/result"),
+                sources);
     }
 
     @Test

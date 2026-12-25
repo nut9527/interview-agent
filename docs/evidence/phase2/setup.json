@@ -1,0 +1,43 @@
+[
+  {
+    "batch": "setup-1",
+    "label": "payment-seed",
+    "group": "seed",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 5934,
+    "calls": 2,
+    "input": 4861,
+    "output": 612,
+    "tokens": 5473,
+    "unknown": 0,
+    "tools": [],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "setup-1",
+    "label": "rag-key-seed",
+    "group": "seed",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 7702,
+    "calls": 3,
+    "input": 8356,
+    "output": 905,
+    "tokens": 9261,
+    "unknown": 0,
+    "tools": [],
+    "rejections": [
+      [
+        "MISSING_FIELD",
+        "question",
+        false
+      ]
+    ],
+    "agentVersion": "interview-agent-v6"
+  }
+]

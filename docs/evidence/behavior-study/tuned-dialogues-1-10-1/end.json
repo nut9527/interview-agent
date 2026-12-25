@@ -1,0 +1,40 @@
+{
+  "ended": "2026-12-24T16:32:36.914Z",
+  "elapsedMs": 57787,
+  "completed": 35,
+  "failures": [
+    {
+      "label": "m4-main-1",
+      "type": "environment",
+      "code": "Error"
+    },
+    {
+      "label": "m9-main-1",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m7-main-1",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m1-main-1",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m5-main-1",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m10-main-2",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 357058,
+  "requests": 88,
+  "unknown": 0
+}

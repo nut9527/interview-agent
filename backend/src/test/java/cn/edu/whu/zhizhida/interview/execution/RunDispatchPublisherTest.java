@@ -13,30 +13,63 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.time.Instant;
-import java.util.UUID;
-
-import org.junit.jupiter.api.Test;
-
 import cn.edu.whu.zhizhida.messaging.RocketTransport;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import java.time.Instant;
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
 
 class RunDispatchPublisherTest {
     final RunDispatchOutbox outbox = mock(RunDispatchOutbox.class);
     final RocketTransport transport = mock(RocketTransport.class);
-    final RunDispatchPublisher publisher = new RunDispatchPublisher(
-            outbox, transport, new JsonMapper(), new SimpleMeterRegistry(), 8, 100);
-    final RunDispatchOutbox.Delivery delivery = new RunDispatchOutbox.Delivery(
-            new RunDispatchMessage(
-                    1,
-                    UUID.randomUUID().toString(),
-                    "AGENT_RUN_READY",
-                    UUID.randomUUID().toString(),
-                    0,
-                    Instant.now()),
-            "token",
-            1);
+    final RunDispatchPublisher publisher =
+            new RunDispatchPublisher(
+                    outbox, transport, new JsonMapper(), new SimpleMeterRegistry(), 8, 100);
+    final RunDispatchOutbox.Delivery delivery =
+            new RunDispatchOutbox.Delivery(
+                    new RunDispatchMessage(
+                            1,
+                            UUID.randomUUID().toString(),
+                            "AGENT_RUN_READY",
+                            UUID.randomUUID().toString(),
+                            0,
+                            Instant.now()),
+                    "token",
+                    1);
+
+    @BeforeEach
+    void settlementSucceedsWhileLeaseIsValid() {
+        when(outbox.published(any())).thenReturn(true);
+        when(outbox.retry(any(), anyString())).thenReturn(true);
+    }
+
+    @Test
+    void lateBrokerConfirmationIsNotCountedAsCommittedAndEndsTheBatch() {
+        var metrics = new SimpleMeterRegistry();
+        var monitored =
+                new RunDispatchPublisher(outbox, transport, new JsonMapper(), metrics, 8, 1000);
+        when(outbox.claim()).thenReturn(java.util.Optional.of(delivery));
+        when(outbox.published(delivery)).thenReturn(false);
+        monitored.publish();
+        verify(outbox, times(1)).claim();
+        verify(outbox, never()).retry(any(), anyString());
+        assertThat(metrics.find("zhizhida.outbox.publish").tag("outcome", "confirmed").counter())
+                .isNull();
+        assertThat(
+                        metrics.get("zhizhida.outbox.publish")
+                                .tag("outcome", "lease_lost")
+                                .counter()
+                                .count())
+                .isEqualTo(1);
+        assertThat(
+                        metrics.get("zhizhida.outbox.publish.duration")
+                                .tag("outcome", "lease_lost")
+                                .timer()
+                                .count())
+                .isOne();
+    }
 
     @Test
     void confirmedEventIsPublishedWithOriginalBusinessKey() {
@@ -63,13 +96,15 @@ class RunDispatchPublisherTest {
     @Test
     void failedPollDoesNotLeaveStaleBacklogAndNextPollRecovers() {
         var metrics = new SimpleMeterRegistry();
-        var monitored = new RunDispatchPublisher(outbox, transport, new JsonMapper(), metrics, 8, 100);
+        var monitored =
+                new RunDispatchPublisher(outbox, transport, new JsonMapper(), metrics, 8, 100);
         when(outbox.claim())
                 .thenThrow(new IllegalStateException())
                 .thenReturn(java.util.Optional.empty());
         monitored.publish();
         assertThat(metrics.get("zhizhida.outbox.pending").gauge().value()).isNaN();
-        var lastPoll = metrics.get("zhizhida.outbox.last.successful.poll.timestamp.seconds").gauge();
+        var lastPoll =
+                metrics.get("zhizhida.outbox.last.successful.poll.timestamp.seconds").gauge();
         assertThat(lastPoll.value()).isNaN();
         when(outbox.pending()).thenReturn(3L);
         when(outbox.oldestPendingSeconds()).thenReturn(12.5);
@@ -95,16 +130,17 @@ class RunDispatchPublisherTest {
 
     @Test
     void nextLeaseIsClaimedOnlyAfterPriorConfirmAndDatabaseCommit() {
-        var second = new RunDispatchOutbox.Delivery(
-                new RunDispatchMessage(
-                        1,
-                        UUID.randomUUID().toString(),
-                        "AGENT_RUN_READY",
-                        UUID.randomUUID().toString(),
-                        0,
-                        Instant.now()),
-                "second",
-                1);
+        var second =
+                new RunDispatchOutbox.Delivery(
+                        new RunDispatchMessage(
+                                1,
+                                UUID.randomUUID().toString(),
+                                "AGENT_RUN_READY",
+                                UUID.randomUUID().toString(),
+                                0,
+                                Instant.now()),
+                        "second",
+                        1);
         when(outbox.claim())
                 .thenReturn(java.util.Optional.of(delivery), java.util.Optional.of(second));
         batched(2, 1000).publish();
@@ -148,10 +184,10 @@ class RunDispatchPublisherTest {
     void elapsedBudgetStopsFurtherClaimsWithoutAbandoningCurrentDelivery() {
         when(outbox.claim()).thenReturn(java.util.Optional.of(delivery));
         doAnswer(
-                i -> {
-                    Thread.sleep(10);
-                    return null;
-                })
+                        i -> {
+                            Thread.sleep(10);
+                            return true;
+                        })
                 .when(outbox)
                 .published(delivery);
         batched(8, 1).publish();
@@ -163,10 +199,10 @@ class RunDispatchPublisherTest {
     void interruptionPreservesFlagAndLeavesRemainingBatchUnclaimed() {
         when(outbox.claim()).thenReturn(java.util.Optional.of(delivery));
         doAnswer(
-                i -> {
-                    Thread.currentThread().interrupt();
-                    throw new IllegalStateException("stopped");
-                })
+                        i -> {
+                            Thread.currentThread().interrupt();
+                            throw new IllegalStateException("stopped");
+                        })
                 .when(transport)
                 .send(anyString(), anyString(), any());
         try {

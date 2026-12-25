@@ -82,16 +82,17 @@ export function makeSettings(env, options) {
   const mcpEnabled = env.AGENT_MCP_REFERENCE_ENABLED || 'true';
   const managedMcp = mcpEnabled.toLowerCase() === 'true' && !env.AGENT_MCP_REFERENCE_URL;
   const mcpPort = managedMcp ? port(env.MCP_PORT, 18091, 'MCP_PORT') : undefined;
+  const publicRagPort = managedMcp ? port(env.AGENT_PUBLIC_RAG_PORT, 18094, 'AGENT_PUBLIC_RAG_PORT') : undefined;
   const localPorts = [backendPort, frontendPort];
   if (!options.externalDb) {
     localPorts.push(mysqlPort, redisPort,
       port(env.REDIS_CACHE_PORT, 6380, 'REDIS_CACHE_PORT'), port(env.ROCKETMQ_PROXY_PORT, 8081, 'ROCKETMQ_PROXY_PORT'));
   }
-  if (managedMcp) localPorts.push(mcpPort);
+  if (managedMcp) localPorts.push(mcpPort, publicRagPort);
   if (new Set(localPorts).size !== localPorts.length) {
-    throw new Error('应用与依赖服务的本机监听端口冲突，请检查 MCP_PORT、Redis、RocketMQ 与前后端设置。');
+    throw new Error('应用与依赖服务的本机监听端口冲突，请检查 MCP_PORT、AGENT_PUBLIC_RAG_PORT、Redis、RocketMQ 与前后端设置。');
   }
-  return { backendPort, frontendPort, mcpPort, databaseHost: database.hostname.replace(/^\[|\]$/g, ''), databasePort: Number(database.port || 3306),
+  return { backendPort, frontendPort, mcpPort, publicRagPort, databaseHost: database.hostname.replace(/^\[|\]$/g, ''), databasePort: Number(database.port || 3306),
     redisHost, redisPort,
     childEnv: { ...env, AI_PROVIDER: aiProvider, SPRING_DOCKER_COMPOSE_ENABLED: 'false',
       QUESTION_CACHE_ENABLED: env.QUESTION_CACHE_ENABLED || String(!options.externalDb),
@@ -101,6 +102,12 @@ export function makeSettings(env, options) {
       KNOWLEDGE_DISPATCH_MODE: env.KNOWLEDGE_DISPATCH_MODE || (dispatch === 'rocketmq' ? 'rocketmq' : 'local'),
       KNOWLEDGE_IMPORT_SHARED_DIRECTORY: env.KNOWLEDGE_IMPORT_SHARED_DIRECTORY || join(PROJECT_ROOT, '.runtime', 'knowledge-shared'),
       AGENT_MCP_REFERENCE_ENABLED: mcpEnabled,
+      AGENT_PUBLIC_RAG_ENABLED: String(managedMcp),
+      AGENT_GLOBAL_LIBRARY_ENABLED: env.AGENT_GLOBAL_LIBRARY_ENABLED || 'true',
+      AGENT_GLOBAL_LIBRARY_ROOT: join(PROJECT_ROOT, 'date'),
+      AGENT_GLOBAL_LIBRARY_CONTROL: join(PROJECT_ROOT, '.runtime', 'global-library'),
+      AGENT_PUBLIC_RAG_BIND_HOST: '127.0.0.1',
+      AGENT_PUBLIC_RAG_PORT: String(publicRagPort || 18094),
       AGENT_MCP_REFERENCE_URL: env.AGENT_MCP_REFERENCE_URL || `http://127.0.0.1:${mcpPort || 18091}/mcp`,
       SPRING_DATASOURCE_URL: jdbc,
       SPRING_DATASOURCE_USERNAME: env.SPRING_DATASOURCE_USERNAME || env.MYSQL_USER || 'zhizhida',
@@ -163,13 +170,13 @@ export async function stopChild(child) {
   }
 }
 
-export function capture(executable, args, { cwd = PROJECT_ROOT, env = process.env, timeout = 15000, signal, onOutput } = {}) {
+export function capture(executable, args, { cwd = PROJECT_ROOT, env = process.env, timeout = 15000, idleTimeout, signal, onOutput } = {}) {
   return new Promise((done, reject) => {
     if (signal?.aborted) { reject(new Error('命令已取消。')); return; }
     const child = startProcess(executable, args, { cwd, env, detached: process.platform !== 'win32', stdio: ['ignore', 'pipe', 'pipe'] });
     let output = '';
     let settled = false;
-    const cleanup = () => { clearTimeout(timer); signal?.removeEventListener('abort', abort); };
+    const cleanup = () => { clearTimeout(timer); clearTimeout(idle); signal?.removeEventListener('abort', abort); };
     const stop = async (error) => {
       if (settled) return;
       settled = true;
@@ -180,8 +187,10 @@ export function capture(executable, args, { cwd = PROJECT_ROOT, env = process.en
     };
     const abort = () => { void stop(new Error('命令已取消。')); };
     const timer = setTimeout(() => { void stop(new Error('环境检查命令超时。')); }, timeout);
+    const idle = idleTimeout && setTimeout(() => { void stop(new Error('子进程长时间无输出，等待超时。')); }, idleTimeout);
     signal?.addEventListener('abort', abort, { once: true });
     for (const stream of [child.stdout, child.stderr]) stream.on('data', (data) => {
+      if (!settled && idle) idle.refresh();
       output = (output + data).slice(-24000);
       onOutput?.(data);
     });
@@ -256,7 +265,7 @@ export async function main(args = process.argv.slice(2)) {
   if (mavenJava !== 21) throw new Error('Maven 的 JAVA_HOME 必须指向 JDK 21，请在当前终端选择正确 JDK。');
   console.log(`[检查] Node ${process.version}，Java ${major}，Maven Java ${mavenJava}`);
   const errors = [];
-  for (const number of [settings.backendPort, settings.frontendPort, settings.mcpPort].filter(Boolean)) {
+  for (const number of [settings.backendPort, settings.frontendPort, settings.mcpPort, settings.publicRagPort].filter(Boolean)) {
     try { await assertPortFree(number); } catch (error) { errors.push(error.message); }
   }
   let docker;
@@ -349,7 +358,8 @@ export async function main(args = process.argv.slice(2)) {
     if (jars.length !== 1) throw new Error(`本次构建的可执行 JAR 不唯一，请检查 ${target}；脚本不会删除已有文件。`);
     if (settings.mcpPort) {
       const mcp = launch('mcp-reference', process.execPath, ['services/mcp-reference/server.mjs'], PROJECT_ROOT, false,
-        { MCP_BIND_HOST: '127.0.0.1', MCP_PORT: String(settings.mcpPort) });
+        { MCP_BIND_HOST: '127.0.0.1', MCP_PORT: String(settings.mcpPort),
+          PUBLIC_RAG_URL: `http://127.0.0.1:${settings.publicRagPort}/internal/public-rag/search` });
       void mcp.done.then(() => { if (!stopping) console.warn('[MCP] 资料服务已退出，延伸阅读暂不可用。'); },
         () => console.warn('[MCP] 资料服务启动失败，请检查 mcp-reference.log。'));
     }

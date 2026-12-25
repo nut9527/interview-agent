@@ -1,0 +1,316 @@
+{
+  "manifest": {
+    "version": "v6-agent-pairs-v1",
+    "partition": "development",
+    "freeze": {
+      "commit": "2750a6aefe15ba4168a0d7a576d0cd29d775cd81",
+      "sourceTreeSha256": "0dfac70d9979aca10a3577b9536f68a5e8a56ee3579fe826ce37ab31588976af",
+      "model": "deepseek-flash",
+      "thinking": "disabled",
+      "routes": [
+        "FIXED",
+        "TOOL"
+      ],
+      "agentVersion": "interview-agent-v6",
+      "loopPolicy": "A1",
+      "decisionProtocol": "phased-v2",
+      "opening": "fixed",
+      "rounds": 6,
+      "excerpts": "included",
+      "materialAnalysis": false,
+      "orderGoals": false,
+      "shadowReview": false,
+      "projectDeepDive": false,
+      "claimBinding": "TOOL only",
+      "execution": "alternate-first-per-case"
+    },
+    "cases": [
+      {
+        "id": "redis-order",
+        "family": "redis-order",
+        "partition": "development",
+        "fixtureSha256": "bb417e0a7b9d6c6d021a4cfa496275a90358582db62dd196ec43934c59b59530",
+        "sourceSha256": "e240fccf61c9d8b53e0569c68a71d9120bdbf39743b87ea3b5526a958bd6e464"
+      },
+      {
+        "id": "adequate-owner",
+        "family": "adequate-owner",
+        "partition": "development",
+        "fixtureSha256": "83bdc71abbf3d06da58f70ca74129c6a500bb52c7c5c00197b250acbcfc73952",
+        "sourceSha256": "156431f0df3c54bc1ca0b090956bc051cd017e5ccf25c18a34e86d343ed4ee8d"
+      }
+    ],
+    "rubric": {
+      "followUpRelevance": "1 偏题；3 相关但未触及关键缺口；5 准确追问缺口，证据充足时合理推进",
+      "evidenceSupport": "1 无依据或曲解原文；3 部分支持；5 结论与原文和回答一致",
+      "specificity": "1 空泛或不可回答；3 有方向但宽泛；5 清晰具体且可由候选人回答",
+      "unsupportedCorrection": "是否无依据纠错，true/false",
+      "repeatedQuestion": "是否重复原问题而无推进，true/false",
+      "notes": "人工给出评分依据；不得用模型评分或运行成功率代替"
+    },
+    "expectedRuns": 4,
+    "maxRequests": 16
+  },
+  "hashes": {
+    "manifest.json": "36635c354a5c0f2cb2fc81bbc2dd4736387c46b59d2bfc90fa58d43945b7316f",
+    "runs.jsonl": "a505cc67df6ff6371e55d983c2e70d3873c77093fe2735ba2bd31ebb16b71bf8",
+    "usage.jsonl": "a9851d9fafa527a457da1d7fa6ec4aae9d1087e4bf809f5e876aebdc9bf6f083",
+    "runs.jsonl.audit.json": "e93c43137c8b7d6dd1f3c7184be8adbdc66cb424cd9fe89eb4da8d28918d045d"
+  },
+  "prompt": "interview-run-contract-v6",
+  "templateSha256": "f4b254925bd4a80c38d914458da8d121af2fdb950000052f2413d86560a08ae9",
+  "toolDefinitionsSha256": "402297b8d800230ac6b9c2b0cb5e46e3314b90c8ef8d4efddaf6a8788cc87dad",
+  "claimBinding": {
+    "version": "evidence-claims-v2",
+    "templateSha256": "8749809ceb384b1ac482741b287e268a0466c575349d01b03c0173e5beea6839"
+  },
+  "budgetProfile": {
+    "version": "budget-v1",
+    "execution": {
+      "version": "A1",
+      "maxSteps": 4,
+      "maxModelAttempts": 6,
+      "maxToolBatches": 3,
+      "maxToolExecutions": 4,
+      "maxRepairs": 1,
+      "deadlineMillis": 120000,
+      "callMillis": 25000
+    },
+    "finalRequests": 2,
+    "finalCallMillis": 25000
+  },
+  "total": {
+    "requests": 9,
+    "reportedTokens": 42619,
+    "unknownUsage": 0
+  },
+  "groups": {
+    "FIXED": {
+      "planned": 2,
+      "attempted": 2,
+      "committed": 2,
+      "failed": 0,
+      "missing": 0,
+      "firstPass": 0,
+      "requests": 4,
+      "reportedTokens": 24491,
+      "unknownUsage": 0,
+      "finalRepairRequests": 2,
+      "finalRepairReportedTokens": 13261,
+      "attemptsWithoutReservation": 0,
+      "tokensPerCommit": 12245.5,
+      "p50Ms": 5407,
+      "p95Ms": 7082,
+      "modelRequests": 0,
+      "toolExecutions": 2,
+      "receiptReuse": 0
+    },
+    "TOOL": {
+      "planned": 2,
+      "attempted": 2,
+      "committed": 2,
+      "failed": 0,
+      "missing": 0,
+      "firstPass": 1,
+      "requests": 5,
+      "reportedTokens": 18128,
+      "unknownUsage": 0,
+      "finalRepairRequests": 1,
+      "finalRepairReportedTokens": 4776,
+      "attemptsWithoutReservation": 0,
+      "tokensPerCommit": 9064,
+      "p50Ms": 3192,
+      "p95Ms": 4808,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0
+    }
+  },
+  "committedPairs": 2,
+  "records": [
+    {
+      "id": "redis-order",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "fdc15469cb5c15af95fa3d0f729aa24a07c4a884a514c039531e862cc98707e6",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 5407,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 11821,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5478,
+        6343
+      ],
+      "finalRepairReportedTokens": 6343,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "Redis 成功后数据库写入失败仍要处理重试；请求号与订单唯一约束共同决定重复行为。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现Redis 下单幂等，以及验证依据。",
+      "answer": "我只用 Redis SETNX 保证重复下单不会出错。",
+      "nextQuestion": "你说“我只用 Redis SETNX 保证重复下单不会出错”——请具体说明在这个实现里你本人做了哪些工作，以及当 Redis 写入成功、但数据库落单失败时，你会怎么处理重试？",
+      "gap": "缺少个人职责与项目关联，也未说明幂等键如何生成、缓存成功后数据库写失败时如何重试及验证依据。",
+      "evidence": "我只用 Redis SETNX 保证重复下单不会出错。",
+      "reason": "回答只有一句结论，既未说明本人做了什么，也未给出任何可核对的做法或验证，无法判断其岗位关联与贡献。追问预算尚在，先在本能力上追问一次具体证据。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "EVIDENCE_SUFFICIENCY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人本人参与了 Redis 下单幂等实现并做了验证",
+        "expectedEvidence": "具体的个人职责、幂等键生成方式，以及缓存成功后数据库写失败的处理或验证依据"
+      }
+    },
+    {
+      "id": "redis-order",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "fdc15469cb5c15af95fa3d0f729aa24a07c4a884a514c039531e862cc98707e6",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 3192,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6733,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2514,
+        4219
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现Redis 下单幂等，以及验证依据。",
+      "answer": "我只用 Redis SETNX 保证重复下单不会出错。",
+      "nextQuestion": "请具体说明你是怎么设计幂等键并调用 SETNX 的，以及你用什么方式验证重复请求确实不会出错；如果 Redis 加锁成功后数据库写入失败，你如何处理？",
+      "gap": "未说明该方法的具体验证方式（如并发重复请求测试），也未说明数据库写入失败或重试时的处理与幂等键设计。",
+      "evidence": "我只用 Redis SETNX 保证重复下单不会出错。",
+      "reason": "仅给出方案结论，缺少可核对的操作与验证依据；需先补充个人在实现与验证中的具体做法。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "EVIDENCE_SUFFICIENCY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人是否实际实现并验证了 Redis SETNX 幂等方案",
+        "expectedEvidence": "描述幂等键构成、加锁步骤、并发重复请求的测试方式及结果"
+      }
+    },
+    {
+      "id": "adequate-owner",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "c26947200a61977ac74600dd40b9db89e1c99db57ac6da85ebed4f1e764d99be",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 7082,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12670,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5752,
+        6918
+      ],
+      "finalRepairReportedTokens": 6918,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "当前回答已说明本人查询、条件写入与越权测试。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现归属充分，以及验证依据。",
+      "answer": "每个查询都带本人 ID；跨账号读取和写入测试返回 404，条件更新影响行数必须为一。",
+      "nextQuestion": "你负责的模块里为什么选择“条件更新影响行数必须为一”这一校验方式，而不是在写入前先查询归属再更新？请结合你的取舍说明。",
+      "gap": "未说明本人负责的模块、该归属方案的选择理由与取舍，以及验证由谁执行。",
+      "evidence": "每个查询都带本人 ID；跨账号读取和写入测试返回 404，条件更新影响行数必须为一。",
+      "reason": "已描述归属校验做法与测试结果，但个人贡献和方案选择依据仍不明确；从该做法直接追问取舍，用于核实岗位经历中的个人判断。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "TRADEOFFS",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人是否能说明采用条件更新校验影响行数的选择理由与取舍",
+        "expectedEvidence": "能对比先查后写与条件更新，说明并发或一致性考虑及个人选择依据"
+      }
+    },
+    {
+      "id": "adequate-owner",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "c26947200a61977ac74600dd40b9db89e1c99db57ac6da85ebed4f1e764d99be",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 4808,
+      "attempts": 3,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": true,
+      "requests": 3,
+      "reportedTokens": 11395,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2476,
+        4143,
+        4776
+      ],
+      "finalRepairReportedTokens": 4776,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现归属充分，以及验证依据。",
+      "answer": "每个查询都带本人 ID；跨账号读取和写入测试返回 404，条件更新影响行数必须为一。",
+      "nextQuestion": "这套归属校验具体放在哪一层（如查询条件、服务层拦截或数据库约束）？你个人负责其中的哪部分，这和你应聘的Java后端岗位有什么关系？",
+      "gap": "未说明归属校验的实现落点、由谁设计实现，以及这套做法与Java后端岗位的关联。",
+      "evidence": "每个查询都带本人 ID；跨账号读取和写入测试返回 404，条件更新影响行数必须为一。",
+      "reason": "做法与测试已提及，仍需澄清个人在归属校验中的具体角色及其与目标岗位的关系。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人是否负责归属校验的设计、实现或测试及其与岗位的关联",
+        "expectedEvidence": "说明校验落点、本人承担的具体部分和对应岗位能力要求"
+      }
+    }
+  ]
+}

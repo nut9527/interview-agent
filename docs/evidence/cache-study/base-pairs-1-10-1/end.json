@@ -1,0 +1,15 @@
+{
+  "ended": "2026-12-24T17:46:17.868Z",
+  "elapsedMs": 95100,
+  "completed": 79,
+  "failures": [
+    {
+      "label": "mq-bytes-wrong",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 678571,
+  "requests": 191,
+  "unknown": 0
+}

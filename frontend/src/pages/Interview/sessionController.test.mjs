@@ -69,6 +69,71 @@ test('corrupt recovery markers are discarded and do not block opening a session'
   }
 });
 
+test('missing or forbidden run links cannot pin recovery over an accessible session', async () => {
+  for (const status of [403, 404]) {
+    const controller = make({ runs: { get: async () => { throw new ApiError('unavailable', { status }); } } });
+    await controller.openRun('unavailable');
+    assert.ok(controller.getSnapshot().ui.error);
+    assert.equal(localStorage.getItem('interview-run:42'), null);
+    assert.equal(controller.getSnapshot().ui.needsRecovery, false);
+    // A stale marker left by an older client must also allow a direct session link.
+    localStorage.setItem('interview-run:42', JSON.stringify({ runId: 'unavailable' }));
+    await controller.open('session-a');
+    assert.equal(controller.getSnapshot().server?.sessionId, 'session-a');
+    assert.equal(controller.getSnapshot().ui.needsRecovery, false);
+    assert.equal(localStorage.getItem('interview-run:42'), null);
+  }
+});
+
+test('a transient lookup failure keeps the run available for recovery', async () => {
+  let reads = 0;
+  const controller = make({ runs: { get: async runId => {
+    if (++reads === 1) throw new ApiError('offline', { status: 503 });
+    return { runId, sessionId: 'session-a', status: 'SUCCEEDED' };
+  } } });
+  await controller.openRun('interrupted');
+  assert.equal(controller.getSnapshot().ui.needsRecovery, true);
+  assert.equal(JSON.parse(localStorage.getItem('interview-run:42')).runId, 'interrupted');
+  await controller.recover();
+  assert.equal(controller.getSnapshot().server?.sessionId, 'session-a');
+  assert.equal(localStorage.getItem('interview-run:42'), null);
+});
+
+test('a late 404 never erases a newer run marker from another tab', async () => {
+  const lookup = deferred();
+  const controller = make({ runs: { get: async () => lookup.promise } });
+  const opened = controller.openRun('expired');
+  const newer = JSON.stringify({ runId: 'newer' });
+  localStorage.setItem('interview-run:42', newer);
+  lookup.reject(new ApiError('missing', { status: 404 }));
+  await opened;
+  assert.equal(localStorage.getItem('interview-run:42'), newer);
+});
+
+test('late cancellation errors do not leak into the next session', async () => {
+  const cancellation = deferred(), stream = deferred();
+  const controller = make({
+    getSession: async id => session({ sessionId: id }),
+    runs: {
+      answer: async () => ({ runId: 'running', status: 'RUNNING', sessionId: 'session-a' }),
+      stream: async () => stream.promise,
+      cancel: async () => cancellation.promise,
+    },
+  });
+  await controller.open('session-a');
+  controller.setDraft('my answer');
+  const submitting = controller.submit();
+  await flush();
+  assert.equal(controller.getSnapshot().ui.activeRunId, 'running');
+  const cancelling = controller.cancelRun();
+  await controller.open('session-b');
+  cancellation.reject(new Error('old cancellation failed'));
+  stream.reject(new DOMException('aborted', 'AbortError'));
+  await Promise.all([cancelling, submitting]);
+  assert.equal(controller.getSnapshot().server?.sessionId, 'session-b');
+  assert.equal(controller.getSnapshot().ui.error, '');
+});
+
 test('corrupt local marker still recovers an accepted server run without another submission', async () => {
   localStorage.setItem('interview-run:42', '{');
   let reads = 0;

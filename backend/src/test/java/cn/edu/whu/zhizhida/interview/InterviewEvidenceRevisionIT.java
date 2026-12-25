@@ -19,13 +19,20 @@ import tools.jackson.databind.node.ObjectNode;
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {
-            "interview.runs.worker-enabled=false", "ai.provider=deepseek",
-            "interview.runs.decision-protocol=phased-v2", "interview.runs.loop-policy=A1"
+            "interview.runs.worker-enabled=false",
+            "ai.provider=deepseek",
+            // 修订和旁路复核夹具沿用旧版 sourceId 与原文偏移。
+            "interview.runs.claim-binding-enabled=false",
+            "interview.shadow-review.enabled=true",
+            "interview.runs.decision-protocol=phased-v2",
+            "interview.runs.loop-policy=A1"
         })
 class InterviewEvidenceRevisionIT extends InterviewRunScenario {
     @MockitoBean ToolCallingChatClient client;
     @Autowired InterviewSessionRepository sessions;
     @Autowired InterviewStateMachine machine;
+    @Autowired cn.edu.whu.zhizhida.interview.execution.InterviewShadowReviews shadow;
+    @Autowired org.springframework.jdbc.core.JdbcTemplate shadowJdbc;
     private static final String ANSWER = "我用唯一约束保存请求号，并把业务写入放在同一事务中。";
 
     @BeforeEach
@@ -42,7 +49,10 @@ class InterviewEvidenceRevisionIT extends InterviewRunScenario {
                                 "title",
                                 "事务幂等测试资料",
                                 "content",
-                                "# 事务提交\n请求号与业务结果在同一数据库事务中提交；提交失败应回滚。\n\n# 重放测试\n重放相同请求号应返回首次结果，用故障注入核对重复执行没有副作用。"),
+                                "# 事务提交\n"
+                                        + "请求号与业务结果在同一数据库事务中提交；提交失败应回滚。\n\n"
+                                        + "# 重放测试\n"
+                                        + "重放相同请求号应返回首次结果，用故障注入核对重复执行没有副作用。"),
                         token);
         assertThat(saved.getResponse().getStatus()).isEqualTo(200);
         var document = objectMapper.valueToTree(dataMap(saved));
@@ -161,6 +171,247 @@ class InterviewEvidenceRevisionIT extends InterviewRunScenario {
                 .set("result", result);
     }
 
+    private static final String OBSERVATION = "候选人自述将请求号与业务写入放在同一事务中。";
+
+    private String submitObservedAnswer(InterviewSession session) throws Exception {
+        var action =
+                check(
+                        "COMPLETE",
+                        "SUPPORTED",
+                        List.of(Map.of("sourceId", "answer-1", "quote", ANSWER)));
+        ((ObjectNode) action.path("checks").get(0))
+                .put("dimension", "CAUSAL_EXPLANATION")
+                .put("claim", OBSERVATION);
+        var result = finalOutput(session);
+        for (var node : result.at("/result/assessment/detail/items")) {
+            if ("CAUSAL_EXPLANATION".equals(node.path("dimension").asString())) {
+                var item = (ObjectNode) node;
+                item.put("status", "OBSERVED")
+                        .put("claimStatus", "SUPPORTED")
+                        .put("claimText", OBSERVATION);
+                item.putArray("citations")
+                        .addObject()
+                        .put("sourceKey", "answer")
+                        .put("relation", "SELF_REPORT")
+                        .put("offsetStart", 0)
+                        .put("offsetEnd", ANSWER.length())
+                        .put("quote", ANSWER);
+            }
+        }
+        when(client.complete(any())).thenReturn(response(action), response(result));
+        String id = acceptAnswer(session.sessionId(), "shadow-answer", 1, ANSWER);
+        runSuccessfully(id);
+        assertThat(shadow.forSession(owner, session.sessionId()))
+                .singleElement()
+                .satisfies(
+                        v -> {
+                            assertThat(v.runId()).isEqualTo(id);
+                            assertThat(v.status()).isEqualTo("PENDING");
+                            assertThat(v.claim()).isEqualTo(OBSERVATION);
+                        });
+        return id;
+    }
+
+    @Test
+    void reviewsAnActualCommittedTurnOnceAndExposesOnlyTheOwnersShadowOpinion() throws Exception {
+        var session = session();
+        String id = submitObservedAnswer(session);
+        var committed = sessions.findById(owner, session.sessionId()).orElseThrow();
+        clearInvocations(client);
+        doAnswer(
+                        call -> {
+                            ToolCallingChatClient.Request request = call.getArgument(0);
+                            assertThat(request.attemptId()).isEqualTo("shadow-" + id);
+                            assertThat(request.toolsAllowed()).isFalse();
+                            assertThat(request.messages()).hasSize(2);
+                            var input =
+                                    objectMapper.readTree(
+                                            request.messages()
+                                                    .getLast()
+                                                    .path("content")
+                                                    .asString());
+                            assertThat(input.path("claim").asString()).isEqualTo(OBSERVATION);
+                            var verdict =
+                                    objectMapper
+                                            .createObjectNode()
+                                            .put("status", "SUPPORTED")
+                                            .put("reason", "原文明确记录了候选人描述的事务边界。");
+                            verdict.putArray("citations")
+                                    .addObject()
+                                    .put("sourceId", input.at("/sources/0/sourceId").asString())
+                                    .put("quote", ANSWER);
+                            return response(verdict);
+                        })
+                .when(client)
+                .complete(any());
+        shadow.processNext();
+        shadow.processNext();
+        verify(client, times(1)).complete(any());
+        assertThat(sessions.findById(owner, session.sessionId()).orElseThrow())
+                .isEqualTo(committed);
+        var path = "/api/interviews/sessions/" + session.sessionId() + "/shadow-reviews";
+        var read = performGet(path, token);
+        assertThat(read.getResponse().getStatus()).isEqualTo(200);
+        var view =
+                objectMapper
+                        .readTree(
+                                read.getResponse()
+                                        .getContentAsString(
+                                                java.nio.charset.StandardCharsets.UTF_8))
+                        .at("/data/0");
+        assertThat(view.path("status").asString()).isEqualTo("REVIEWED");
+        assertThat("即时反馈：" + view.path("submittedFeedback").asString())
+                .isEqualTo(
+                        committed.turns().stream()
+                                .filter(
+                                        turn ->
+                                                "system".equals(turn.speaker())
+                                                        && turn.content().startsWith("即时反馈："))
+                                .findFirst()
+                                .orElseThrow()
+                                .content());
+        assertThat(view.at("/verdict/citations/0/quote").asString()).isEqualTo(ANSWER);
+        assertThat(view.path("totalTokens").asLong()).isEqualTo(30);
+        assertThat(performGet(path, account("另一账号")).getResponse().getStatus()).isEqualTo(404);
+        var docId = session.agent().training().knowledge().getFirst().id();
+        assertThat(
+                        performDelete("/api/knowledge/documents/" + docId, token)
+                                .getResponse()
+                                .getStatus())
+                .isBetween(200, 299);
+        var redacted = shadow.forSession(owner, session.sessionId()).getFirst();
+        assertThat(redacted.failure()).isEqualTo("SOURCE_REVOKED");
+        assertThat(redacted.claim()).isNull();
+        assertThat(redacted.submittedFeedback()).isNull();
+        assertThat(redacted.verdict()).isNull();
+    }
+
+    @Test
+    void inventedCitationKeepsReportedCostAndLeavesFeedbackAsSubmitted() throws Exception {
+        var session = session();
+        submitObservedAnswer(session);
+        var committed = sessions.findById(owner, session.sessionId()).orElseThrow();
+        var invalid =
+                objectMapper
+                        .createObjectNode()
+                        .put("status", "CONTRADICTED")
+                        .put("reason", "另一份资料提供了相反的执行顺序。");
+        invalid.putArray("citations")
+                .addObject()
+                .put("sourceId", "not-in-the-window")
+                .put("quote", "另一个版本");
+        when(client.complete(any())).thenReturn(response(invalid));
+        shadow.processNext();
+        var view = shadow.forSession(owner, session.sessionId()).getFirst();
+        assertThat(view.failure()).isEqualTo("INVALID_VERDICT");
+        assertThat(view.verdict()).isNull();
+        assertThat(view.totalTokens()).isEqualTo(30L);
+        assertThat(sessions.findById(owner, session.sessionId()).orElseThrow())
+                .isEqualTo(committed);
+    }
+
+    @Test
+    void formalSessionWithholdsPendingAndCompletedOpinionsUntilFinished() throws Exception {
+        var session = session();
+        submitObservedAnswer(session);
+        var formal =
+                sessions.findById(owner, session.sessionId())
+                        .orElseThrow()
+                        .withExperience(
+                                new InterviewExperience(
+                                        InterviewExperience.Format.FORMAL, null, null));
+        sessions.save(owner, formal);
+        assertThat(shadow.forSession(owner, session.sessionId())).isEmpty();
+        var opinion =
+                objectMapper
+                        .createObjectNode()
+                        .put("status", "INSUFFICIENT")
+                        .put("reason", "需要实际提交记录。");
+        opinion.putArray("citations");
+        when(client.complete(any())).thenReturn(response(opinion));
+        shadow.processNext();
+        assertThat(shadow.forSession(owner, session.sessionId())).isEmpty();
+        shadowJdbc.update(
+                "UPDATE interview_sessions SET state='FINISHED' WHERE user_id=? AND session_id=?",
+                owner,
+                session.sessionId());
+        assertThat(shadow.forSession(owner, session.sessionId()))
+                .singleElement()
+                .satisfies(row -> assertThat(row.verdict().status()).isEqualTo("INSUFFICIENT"));
+    }
+
+    @Test
+    void revocationDuringCallDiscardsResponseAndKeepsUsage() throws Exception {
+        var session = session();
+        String id = submitObservedAnswer(session);
+        var doc = session.agent().training().knowledge().getFirst().id();
+        doAnswer(
+                        call -> {
+                            assertThat(
+                                            performDelete("/api/knowledge/documents/" + doc, token)
+                                                    .getResponse()
+                                                    .getStatus())
+                                    .isBetween(200, 299);
+                            var opinion =
+                                    objectMapper
+                                            .createObjectNode()
+                                            .put("status", "INSUFFICIENT")
+                                            .put("reason", "仅有候选人的自述。");
+                            opinion.putArray("citations");
+                            return response(opinion);
+                        })
+                .when(client)
+                .complete(any());
+        shadow.processNext();
+        var row =
+                shadowJdbc.queryForMap(
+                        "SELECT failure_code, verdict_json, total_tokens FROM"
+                                + " interview_shadow_reviews WHERE run_id=?",
+                        id);
+        assertThat(row.get("failure_code")).isEqualTo("SOURCE_REVOKED");
+        assertThat(row.get("verdict_json")).isNull();
+        assertThat(row.get("total_tokens")).isEqualTo(30L);
+    }
+
+    @Test
+    void interruptedShadowSendRemainsUnknownAndIsNotDispatchedAgain() throws Exception {
+        var session = session();
+        String id = submitObservedAnswer(session);
+        shadowJdbc.update(
+                "UPDATE interview_shadow_reviews SET"
+                        + " status='SENDING',usage_status='UNKNOWN',started_at=TIMESTAMPADD(MINUTE,-4,NOW())"
+                        + " WHERE run_id=?",
+                id);
+        clearInvocations(client);
+        shadow.processNext();
+        verify(client, never()).complete(any());
+        var opinion = shadow.forSession(owner, session.sessionId()).getFirst();
+        assertThat(opinion.failure()).isEqualTo("SEND_UNCONFIRMED");
+        assertThat(opinion.usageStatus()).isEqualTo("UNKNOWN");
+        assertThat(opinion.totalTokens()).isNull();
+    }
+
+    @Test
+    void revokedInputAfterEnqueueNeverReachesTheShadowModel() throws Exception {
+        var session = session();
+        String id = submitObservedAnswer(session);
+        var docId = session.agent().training().knowledge().getFirst().id();
+        assertThat(
+                        performDelete("/api/knowledge/documents/" + docId, token)
+                                .getResponse()
+                                .getStatus())
+                .isBetween(200, 299);
+        clearInvocations(client);
+        shadow.processNext();
+        verify(client, never()).complete(any());
+        assertThat(
+                        shadowJdbc.queryForObject(
+                                "SELECT failure_code FROM interview_shadow_reviews WHERE run_id=?",
+                                String.class,
+                                id))
+                .isEqualTo("SOURCE_REVOKED");
+    }
+
     @Test
     void revisesTheSearchAndPersistsTheUpdatedEvidenceBeforeFinalGeneration() throws Exception {
         var session = session();
@@ -174,8 +425,9 @@ class InterviewEvidenceRevisionIT extends InterviewRunScenario {
                                 case 1 -> search("first-query", "事务提交");
                                 case 2 -> response(check("REVISE", "INSUFFICIENT", List.of()));
                                 case 3 -> {
+                                    assertThat(request.toolsAllowed()).isTrue();
                                     assertThat(request.messages().toString())
-                                            .contains("改查重放测试", "重新提交完整 checks");
+                                            .contains("改查重放测试", "原生 tool_calls", "ACTION COMPLETE");
                                     yield search("revised-query", "重放测试 故障注入");
                                 }
                                 case 4 -> {
@@ -259,6 +511,19 @@ class InterviewEvidenceRevisionIT extends InterviewRunScenario {
         runSuccessfully(id);
         assertThat(store.get(owner, id).attempts()).isEqualTo(3);
         assertThat(store.get(owner, id).repairs()).isEqualTo(1);
+        var captured = org.mockito.ArgumentCaptor.forClass(ToolCallingChatClient.Request.class);
+        verify(client, times(3)).complete(captured.capture());
+        var repair = captured.getAllValues().getLast();
+        assertThat(repair.toolsAllowed()).isFalse();
+        assertThat(repair.messages().getLast().path("content").asString())
+                .contains(
+                        "\"path\":\"assessment\"",
+                        "TECHNICAL_CORRECTNESS",
+                        "NOT_OBSERVED",
+                        "claimStatus=INSUFFICIENT",
+                        "quotes",
+                        "citations",
+                        "majorCorrection=false");
         var check =
                 objectMapper
                         .readTree(store.get(owner, id).checkpoint())

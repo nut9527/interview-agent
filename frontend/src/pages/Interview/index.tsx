@@ -162,9 +162,14 @@ function InterviewPage({ userId }: { userId: number }) {
           {!session && (
             <>
               <p>按岗位要求练习面试，或选择一个主题集中练习。</p>
-              <a className={styles.historyLink} href="#interview-history-heading">
-                <HistoryOutlined aria-hidden="true" /> 查看历史记录
-              </a>
+              <Space wrap>
+                <a className={styles.historyLink} href="#interview-history-heading">
+                  <HistoryOutlined aria-hidden="true" /> 查看历史记录
+                </a>
+                <Link className={styles.historyLink} to="/interview/branch-replay">
+                  同题分支回放
+                </Link>
+              </Space>
             </>
           )}
         </div>
@@ -396,6 +401,7 @@ function InterviewPage({ userId }: { userId: number }) {
                   <Button icon={<ReloadOutlined aria-hidden="true" />} onClick={handleRestart}>
                     再来一场
                   </Button>
+                  <Link to="/interview/branch-replay">查看同题分支回放示例</Link>
                 </Space>
               </div>
             ) : (
@@ -504,8 +510,7 @@ function InterviewPage({ userId }: { userId: number }) {
                 .map((e) => (
                   <AssessmentDetails
                     key={e.round}
-                    assessment={e.assessment}
-                    round={e.round}
+                    evaluation={e}
                     sessionId={session.sessionId}
                     answer={answers[e.round - 1]}
                     training={session.agent?.training}

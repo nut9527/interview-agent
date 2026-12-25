@@ -1,0 +1,19 @@
+{
+  "n": 12,
+  "eligible": 12,
+  "skipped": 0,
+  "reviewed": 12,
+  "pending": 0,
+  "exhausted": 0,
+  "aligned": 10,
+  "single": 11,
+  "grounded": 12,
+  "repeat": 2,
+  "questionPass": 9,
+  "calls": 13,
+  "retries": 1,
+  "input": 8259,
+  "output": 961,
+  "tokens": 9220,
+  "unknownUsage": 0
+}

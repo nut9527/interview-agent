@@ -1,0 +1,419 @@
+{
+  "schemaVersion" : 1,
+  "measuredAt" : "2026-12-24T14:35:58.224071200Z",
+  "middleware" : {
+    "brokerImage" : "apache/rocketmq:5.3.2@sha256:4a80ff5cd4b0a3d3ef6dc338ce2028a85bd995648cb3aa5c3e753746d2dbc587",
+    "receiveWaitMs" : "200",
+    "mysqlVersion" : "8.0.46",
+    "sdkVersion" : "5.2.2"
+  },
+  "environment" : {
+    "availableProcessors" : 24,
+    "java" : "21.0.12",
+    "consumerConcurrency" : 2,
+    "publisherIntervalMs" : 500,
+    "processes" : 1,
+    "receiveBatchSize" : 1,
+    "model" : "mock",
+    "queueDeadlineSeconds" : 10,
+    "os" : "Windows 11"
+  },
+  "publisher" : {
+    "maxInFlight" : 1,
+    "batchBudgetMs" : 100,
+    "batchSize" : 8,
+    "intervalMs" : 500
+  },
+  "coldCache" : {
+    "hitRatio" : 0.0,
+    "hits" : 0.0,
+    "bodySourceReads" : 50.0,
+    "catalogMs" : {
+      "p50" : 9.0068,
+      "samples" : [ 10.3741, 8.9057, 9.645, 10.1764, 9.4331, 10.5357, 9.6626, 10.039, 9.2702, 10.2982, 9.8947, 9.8933, 11.9435, 11.6573, 9.7521, 10.7693, 9.3051, 9.6041, 9.4, 9.0969, 9.7514, 8.9213, 8.9508, 10.0549, 8.8481, 8.6014, 8.4304, 9.0716, 7.9743, 8.5639, 8.0014, 8.6724, 7.9111, 7.5214, 8.3393, 8.2784, 10.4639, 9.2282, 9.0068, 7.861, 9.0843, 8.5155, 7.4481, 8.3694, 8.3615, 7.9079, 8.472, 8.2491, 8.2774, 8.9473 ],
+      "p95" : 10.7693,
+      "mean" : 9.154816,
+      "max" : 11.9435,
+      "count" : 50
+    }
+  },
+  "warmCache" : {
+    "hitRatio" : 1.0,
+    "hits" : 50.0,
+    "bodySourceReads" : 0.0,
+    "catalogMs" : {
+      "p50" : 4.2192,
+      "samples" : [ 4.4638, 3.6732, 4.1429, 3.9611, 4.0619, 3.6657, 4.0924, 4.5894, 4.3881, 4.6262, 4.9638, 5.4503, 4.5931, 3.5414, 3.9687, 4.2038, 4.7668, 3.9369, 4.2192, 4.6206, 4.6902, 4.4549, 4.2933, 5.4674, 4.7895, 5.069, 4.3045, 4.2066, 4.1263, 3.782, 4.3054, 3.7892, 4.1919, 4.8577, 4.088, 4.1673, 4.2328, 4.4136, 4.4704, 4.6191, 4.1402, 3.9589, 4.2, 4.246, 4.5134, 4.0905, 3.7404, 4.0581, 3.7557, 4.3814 ],
+      "p95" : 5.069,
+      "mean" : 4.30666,
+      "max" : 5.4674,
+      "count" : 50
+    }
+  },
+  "warmSourceCreationHttpMs" : {
+    "p50" : 23.4913,
+    "samples" : [ 62.0335, 20.6147, 23.338, 22.697, 23.7264, 31.3615, 20.2341, 20.8459, 37.8698, 20.0896, 24.2483, 22.8999, 19.8092, 19.0141, 23.9859, 23.4913, 28.8596, 30.8079, 26.0295, 27.9088 ],
+    "p95" : 37.8698,
+    "mean" : 26.49325,
+    "max" : 62.0335,
+    "count" : 20
+  },
+  "ramp" : [ {
+    "sampledOldestPendingSeconds" : 0.0091,
+    "executionMs" : {
+      "p50" : 93.924,
+      "samples" : [ 93.924 ],
+      "p95" : 93.924,
+      "mean" : 93.924,
+      "max" : 93.924,
+      "count" : 1
+    },
+    "drainMs" : 195.7832,
+    "sampledMaxPending" : 1,
+    "endToEndMs" : {
+      "p50" : 155.444,
+      "samples" : [ 155.444 ],
+      "p95" : 155.444,
+      "mean" : 155.444,
+      "max" : 155.444,
+      "count" : 1
+    },
+    "completed" : 1,
+    "queueMs" : {
+      "p50" : 61.52,
+      "samples" : [ 61.52 ],
+      "p95" : 61.52,
+      "mean" : 61.52,
+      "max" : 61.52,
+      "count" : 1
+    },
+    "acceptHttpMs" : {
+      "p50" : 30.8502,
+      "samples" : [ 30.8502 ],
+      "p95" : 30.8502,
+      "mean" : 30.8502,
+      "max" : 30.8502,
+      "count" : 1
+    },
+    "wallSeconds" : 0.2330822
+  }, {
+    "sampledOldestPendingSeconds" : 0.3516,
+    "executionMs" : {
+      "p50" : 88.715,
+      "samples" : [ 103.376, 98.997, 83.718, 88.715 ],
+      "p95" : 103.376,
+      "mean" : 93.70150000000001,
+      "max" : 103.376,
+      "count" : 4
+    },
+    "drainMs" : 810.5701,
+    "sampledMaxPending" : 4,
+    "endToEndMs" : {
+      "p50" : 545.404,
+      "samples" : [ 803.749, 668.282, 444.143, 545.404 ],
+      "p95" : 803.749,
+      "mean" : 615.3945,
+      "max" : 803.749,
+      "count" : 4
+    },
+    "completed" : 4,
+    "queueMs" : {
+      "p50" : 456.689,
+      "samples" : [ 700.373, 569.285, 360.425, 456.689 ],
+      "p95" : 700.373,
+      "mean" : 521.693,
+      "max" : 700.373,
+      "count" : 4
+    },
+    "acceptHttpMs" : {
+      "p50" : 41.6795,
+      "samples" : [ 72.9021, 53.7251, 29.7094, 41.6795 ],
+      "p95" : 72.9021,
+      "mean" : 49.504025,
+      "max" : 72.9021,
+      "count" : 4
+    },
+    "wallSeconds" : 0.9022293
+  }, {
+    "sampledOldestPendingSeconds" : 0.5951,
+    "executionMs" : {
+      "p50" : 85.776,
+      "samples" : [ 112.873, 86.905, 84.286, 97.101, 78.166, 85.776, 89.093, 77.753 ],
+      "p95" : 112.873,
+      "mean" : 88.994125,
+      "max" : 112.873,
+      "count" : 8
+    },
+    "drainMs" : 1125.881,
+    "sampledMaxPending" : 6,
+    "endToEndMs" : {
+      "p50" : 510.062,
+      "samples" : [ 946.913, 283.556, 771.319, 1103.714, 688.944, 182.426, 422.249, 510.062 ],
+      "p95" : 1103.714,
+      "mean" : 613.647875,
+      "max" : 1103.714,
+      "count" : 8
+    },
+    "completed" : 8,
+    "queueMs" : {
+      "p50" : 432.309,
+      "samples" : [ 834.04, 196.651, 687.033, 1006.613, 610.778, 96.65, 333.156, 432.309 ],
+      "p95" : 1006.613,
+      "mean" : 524.6537500000001,
+      "max" : 1006.613,
+      "count" : 8
+    },
+    "acceptHttpMs" : {
+      "p50" : 67.071,
+      "samples" : [ 103.7039, 54.9972, 115.8383, 90.9853, 79.9791, 31.9554, 43.3535, 67.071 ],
+      "p95" : 115.8383,
+      "mean" : 73.4854625,
+      "max" : 115.8383,
+      "count" : 8
+    },
+    "wallSeconds" : 1.2680599
+  } ],
+  "burstWaves" : [ {
+    "sampledOldestPendingSeconds" : 1.5191,
+    "executionMs" : {
+      "p50" : 77.469,
+      "samples" : [ 77.469, 55.226, 92.788, 58.93, 75.314, 63.446, 74.807, 134.767, 96.126, 77.691, 79.957, 77.781 ],
+      "p95" : 134.767,
+      "mean" : 80.35849999999999,
+      "max" : 134.767,
+      "count" : 12
+    },
+    "drainMs" : 1993.1566,
+    "sampledMaxPending" : 12,
+    "endToEndMs" : {
+      "p50" : 1222.012,
+      "samples" : [ 989.346, 2013.896, 726.191, 1940.375, 1120.218, 1748.71, 1628.487, 1399.025, 569.248, 861.229, 1566.575, 1222.012 ],
+      "p95" : 2013.896,
+      "mean" : 1315.4426666666666,
+      "max" : 2013.896,
+      "count" : 12
+    },
+    "completed" : 12,
+    "queueMs" : {
+      "p50" : 1144.231,
+      "samples" : [ 911.877, 1958.67, 633.403, 1881.445, 1044.904, 1685.264, 1553.68, 1264.258, 473.122, 783.538, 1486.618, 1144.231 ],
+      "p95" : 1958.67,
+      "mean" : 1235.0841666666668,
+      "max" : 1958.67,
+      "count" : 12
+    },
+    "acceptHttpMs" : {
+      "p50" : 95.0051,
+      "samples" : [ 69.4764, 170.7705, 45.8986, 108.239, 80.6515, 185.6398, 156.7124, 144.5308, 34.8666, 57.6585, 95.0051, 129.4415 ],
+      "p95" : 185.6398,
+      "mean" : 106.574225,
+      "max" : 185.6398,
+      "count" : 12
+    },
+    "wallSeconds" : 2.2087869,
+    "completedPerSecond" : 5.432846419000402
+  }, {
+    "sampledOldestPendingSeconds" : 0.5887,
+    "executionMs" : {
+      "p50" : 57.18,
+      "samples" : [ 81.444, 66.506, 52.205, 69.668, 53.076, 57.18, 73.208, 53.253, 53.975, 57.098, 66.47, 65.15 ],
+      "p95" : 81.444,
+      "mean" : 62.436083333333336,
+      "max" : 81.444,
+      "count" : 12
+    },
+    "drainMs" : 1429.3397,
+    "sampledMaxPending" : 7,
+    "endToEndMs" : {
+      "p50" : 725.801,
+      "samples" : [ 1087.907, 511.696, 1210.726, 269.279, 827.22, 1389.49, 195.793, 913.453, 1331.573, 725.801, 355.681, 638.825 ],
+      "p95" : 1389.49,
+      "mean" : 788.1203333333333,
+      "max" : 1389.49,
+      "count" : 12
+    },
+    "completed" : 12,
+    "queueMs" : {
+      "p50" : 668.703,
+      "samples" : [ 1006.463, 445.19, 1158.521, 199.611, 774.144, 1332.31, 122.585, 860.2, 1277.598, 668.703, 289.211, 573.675 ],
+      "p95" : 1332.31,
+      "mean" : 725.6842499999999,
+      "max" : 1332.31,
+      "count" : 12
+    },
+    "acceptHttpMs" : {
+      "p50" : 69.9471,
+      "samples" : [ 101.1105, 41.2883, 69.9471, 50.1925, 92.0194, 136.1142, 23.784, 126.3343, 116.0293, 82.3738, 59.4577, 32.5299 ],
+      "p95" : 136.1142,
+      "mean" : 77.59841666666667,
+      "max" : 136.1142,
+      "count" : 12
+    },
+    "wallSeconds" : 1.5907514,
+    "completedPerSecond" : 7.543604864971359
+  }, {
+    "sampledOldestPendingSeconds" : 0.7096,
+    "executionMs" : {
+      "p50" : 54.83,
+      "samples" : [ 48.199, 53.246, 53.392, 54.83, 49.568, 54.267, 55.85, 69.028, 57.002, 61.011, 56.964, 80.283 ],
+      "p95" : 80.283,
+      "mean" : 57.803333333333335,
+      "max" : 80.283,
+      "count" : 12
+    },
+    "drainMs" : 1434.1086,
+    "sampledMaxPending" : 12,
+    "endToEndMs" : {
+      "p50" : 683.772,
+      "samples" : [ 1289.853, 613.311, 899.462, 441.822, 1041.881, 843.352, 683.772, 313.822, 379.511, 1392.597, 231.161, 1156.058 ],
+      "p95" : 1392.597,
+      "mean" : 773.8835,
+      "max" : 1392.597,
+      "count" : 12
+    },
+    "completed" : 12,
+    "queueMs" : {
+      "p50" : 627.922,
+      "samples" : [ 1241.654, 560.065, 846.07, 386.992, 992.313, 789.085, 627.922, 244.794, 322.509, 1331.586, 174.197, 1075.775 ],
+      "p95" : 1331.586,
+      "mean" : 716.0801666666666,
+      "max" : 1331.586,
+      "count" : 12
+    },
+    "acceptHttpMs" : {
+      "p50" : 67.9828,
+      "samples" : [ 84.1487, 43.3865, 100.3515, 67.9828, 91.9546, 60.4859, 75.8262, 35.3271, 51.2084, 116.4703, 27.2765, 110.4191 ],
+      "p95" : 116.4703,
+      "mean" : 72.0698,
+      "max" : 116.4703,
+      "count" : 12
+    },
+    "wallSeconds" : 1.5770388,
+    "completedPerSecond" : 7.609197693804363
+  } ],
+  "consumerRecovery" : {
+    "sampledOldestPendingSeconds" : 0.0,
+    "executionMs" : {
+      "p50" : 50.159,
+      "samples" : [ 44.395, 52.7, 46.917, 59.963, 52.572, 50.159 ],
+      "p95" : 59.963,
+      "mean" : 51.11766666666667,
+      "max" : 59.963,
+      "count" : 6
+    },
+    "drainMs" : 739.4967,
+    "sampledMaxPending" : 0,
+    "endToEndMs" : {
+      "p50" : 1530.227,
+      "samples" : [ 1657.571, 1280.473, 1467.885, 1891.209, 1530.227, 1767.228 ],
+      "p95" : 1891.209,
+      "mean" : 1599.0988333333335,
+      "max" : 1891.209,
+      "count" : 6
+    },
+    "completed" : 6,
+    "queueMs" : {
+      "p50" : 1477.655,
+      "samples" : [ 1613.176, 1227.773, 1420.968, 1831.246, 1477.655, 1717.069 ],
+      "p95" : 1831.246,
+      "mean" : 1547.9811666666667,
+      "max" : 1831.246,
+      "count" : 6
+    },
+    "acceptHttpMs" : {
+      "p50" : 33.3533,
+      "samples" : [ 48.7112, 41.0024, 21.1033, 56.9518, 33.3533, 26.1884 ],
+      "p95" : 56.9518,
+      "mean" : 37.88506666666667,
+      "max" : 56.9518,
+      "count" : 6
+    },
+    "resumeToCompletedMs" : 750.1664,
+    "fault" : "worker polling paused and resumed; broker and application remain alive"
+  },
+  "meters" : {
+    "hikaricp.connections.acquire[tag(pool=HikariPool-1)]" : {
+      "COUNT" : 4059.0,
+      "TOTAL_TIME" : 0.2963909,
+      "MAX" : 0.033894
+    },
+    "hikaricp.connections.active[tag(pool=HikariPool-1)]" : {
+      "VALUE" : 0.0
+    },
+    "hikaricp.connections.creation[tag(pool=HikariPool-1)]" : {
+      "COUNT" : 10.0,
+      "TOTAL_TIME" : 0.066,
+      "MAX" : 0.01
+    },
+    "hikaricp.connections.idle[tag(pool=HikariPool-1)]" : {
+      "VALUE" : 11.0
+    },
+    "hikaricp.connections.max[tag(pool=HikariPool-1)]" : {
+      "VALUE" : 16.0
+    },
+    "hikaricp.connections.min[tag(pool=HikariPool-1)]" : {
+      "VALUE" : 0.0
+    },
+    "hikaricp.connections.pending[tag(pool=HikariPool-1)]" : {
+      "VALUE" : 0.0
+    },
+    "hikaricp.connections.timeout[tag(pool=HikariPool-1)]" : {
+      "COUNT" : 0.0
+    },
+    "hikaricp.connections.usage[tag(pool=HikariPool-1)]" : {
+      "COUNT" : 4059.0,
+      "TOTAL_TIME" : 10.369,
+      "MAX" : 0.507
+    },
+    "zhizhida.outbox.last.successful.poll.timestamp.seconds[]" : {
+      "VALUE" : 1.798122971211E9
+    },
+    "zhizhida.outbox.oldest.pending.seconds[]" : {
+      "VALUE" : 0.0
+    },
+    "zhizhida.outbox.pending[]" : {
+      "VALUE" : 0.0
+    },
+    "zhizhida.outbox.publish.duration[tag(outcome=confirmed)]" : {
+      "COUNT" : 59.0,
+      "TOTAL_TIME" : 0.968255,
+      "MAX" : 0.1537977
+    },
+    "zhizhida.outbox.publish[tag(outcome=confirmed)]" : {
+      "COUNT" : 59.0
+    },
+    "zhizhida.run.completed[tag(status=succeeded)]" : {
+      "COUNT" : 59.0
+    },
+    "zhizhida.run.delivery[tag(outcome=ack)]" : {
+      "COUNT" : 59.0
+    },
+    "zhizhida.run.duration[tag(status=succeeded)]" : {
+      "COUNT" : 59.0,
+      "TOTAL_TIME" : 56.115,
+      "MAX" : 2.019
+    },
+    "zhizhida.run.execution.duration[tag(status=succeeded)]" : {
+      "COUNT" : 59.0,
+      "TOTAL_TIME" : 4.955,
+      "MAX" : 0.343
+    },
+    "zhizhida.run.queue.duration[tag(status=succeeded)]" : {
+      "COUNT" : 59.0,
+      "TOTAL_TIME" : 51.16,
+      "MAX" : 1.958
+    },
+    "zhizhida.run.recovery.duration[]" : {
+      "COUNT" : 4.0,
+      "TOTAL_TIME" : 0.0399382,
+      "MAX" : 0.0306459
+    },
+    "zhizhida.run.recovery.last.success.seconds[]" : {
+      "VALUE" : 1.798122967659E9
+    },
+    "zhizhida.run.recovery[tag(outcome=success)]" : {
+      "COUNT" : 4.0
+    }
+  },
+  "limitations" : [ "Local single-process middleware baseline with mock AI; not production capacity or provider throughput", "Three waves of 12; nearest-rank percentiles; retain samples; no latency assertions", "Database polling every 50 ms adds observer overhead; pending maxima are sampled after submission", "Cold cache includes Redis miss/write plus database body read; warm cache still checks publication/version in MySQL", "Consumer recovery excludes JVM restart and broker restart; split-process correctness is covered by SplitRuntimeIT" ]
+}

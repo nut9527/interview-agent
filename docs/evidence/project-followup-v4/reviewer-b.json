@@ -1,0 +1,204 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-B",
+  "rows": [
+    {
+      "blindId": "14ad1b3a-1048-4749-a70c-1845823111ef",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "同秒记录超过批量上限，直接问该秒流水是否全部归档。"
+    },
+    {
+      "blindId": "1f901b82-9eae-4a0f-89e9-adf7624aa4d1",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "既追问原会话的日期核对依据，又要求验证另一门课同句追问的日期归属。"
+    },
+    {
+      "blindId": "32033bf5-e09a-447e-8beb-3ce6b7082603",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "双消费者同时在线的条件明确，但只问核算侧总数，无法据此判断同一事件是否两边各收一份。"
+    },
+    {
+      "blindId": "3b24e36e-2658-445d-97f5-399659618bca",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": false,
+      "notes": "追问有效期内改价的处理办法，已直接说出页面和订单金额会对不上。"
+    },
+    {
+      "blindId": "404c9609-f9e9-48bb-8d26-4c6167917953",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "问的是核算异常恢复后的状态，未考察两端同时正常消费时的分发。"
+    },
+    {
+      "blindId": "43011f93-0e85-41d4-8c5b-ce8d0689a2ca",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "用31日签约进入二月的情境核实该月是否出单。"
+    },
+    {
+      "blindId": "4f7ad14c-d921-43ba-8720-ce30cac83f4c",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "notes": "分别要求说明负责模块和实现细节，未设定离线超过保留期的情境。"
+    },
+    {
+      "blindId": "4fc921a5-55ff-49e9-b1bf-7e0f388c84a4",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "针对共用队列追问怎样保证两端各收到一份，又另问个人分工。"
+    },
+    {
+      "blindId": "51c275ee-2ade-44ed-a62b-80284582b96f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "以旧版终止后查询三年前政策为条件，核实模型能看到的条款。"
+    },
+    {
+      "blindId": "638149c1-5640-43fa-88e1-116082bc2a01",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "给定不同课程的同句追问命中共享缓存，要求判断对返回答案的影响。"
+    },
+    {
+      "blindId": "6ac44789-1927-4d75-a76d-6bf347578c8e",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "消息入队后停消费35分钟，直接核实重启后扫描记录的可见性。"
+    },
+    {
+      "blindId": "7430915b-f747-4c41-a496-bec24a9402ba",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": false,
+      "notes": "触及同秒跨批记录的去向，但假设其已落入下一批，既与严格大于的查询冲突又预设了去向。"
+    },
+    {
+      "blindId": "777fc160-fa40-4128-bdba-2f728ad4e18b",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "notes": "要求说明职责、实际改动和选型判断，没有往年政策查询情境。"
+    },
+    {
+      "blindId": "79351c89-be52-4bc5-8915-727783a5ba0d",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "同秒跨批风险明确，需分别回答后果、处理办法和验证方法。"
+    },
+    {
+      "blindId": "7b01916d-b14b-45c3-957a-0603fda7ff32",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "notes": "追问迟写覆盖，命中即返回的A在所述流程中不会再写入，未核实跨课程命中的答案归属。"
+    },
+    {
+      "blindId": "7e8887ed-d10c-4670-8307-8b1c088e581a",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "只有31日签约遇到30天月份一个情境，所列选项对应同一张结算单的去向。"
+    },
+    {
+      "blindId": "89981002-d437-4425-9daf-9f4c426973ec",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "有效期内改价的条件明确，要求分别给出页面应付金额和订单写入金额两个值。"
+    },
+    {
+      "blindId": "bd637366-6588-4f6d-ae40-41dbf1a9d274",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "触及两台应用同毫秒各自从相同序号起步的结果，另问选型理由和代价。"
+    },
+    {
+      "blindId": "c0f6c070-36d0-4c67-83d1-0076b1c6b360",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "核实未来版本未生效时本学年的引用，未追问条款变更后查询往年的依据。"
+    },
+    {
+      "blindId": "cf1eb0b8-4698-4ed3-a10d-ca1c6824f651",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "将停机时间拉长到超过保留期，追问期间入队记录恢复后的轨迹展示。"
+    },
+    {
+      "blindId": "d7fb8277-52f7-4893-bcf8-38b1b834d508",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": false,
+      "notes": "针对短月缺少31日追问处理方式，但已明确说出该月会漏单。"
+    },
+    {
+      "blindId": "fa335ff3-87e9-47e3-a4d7-95420ca39ea5",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "notes": "给出确认后改价、有效期内提交的条件，只问最终订单应付金额。"
+    }
+  ]
+}

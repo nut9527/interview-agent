@@ -1,0 +1,5 @@
+{"at":"2026-12-14T12:05:11.774Z","kind":"LIMITS","model":"deepseek-flash","endpoint":"https://api.deepseek.com/chat/completions","requests":6,"requestBytes":160000,"outputTokensPerCall":3000}
+{"at":"2026-12-14T12:06:23.638Z","kind":"RESERVED","attemptId":"aa6c4424-f8f5-4fce-a738-83bceedef124","requestSha256":"dbf783376f75b68471dd8e8aae22deae7212670f745da4b8548cddc788e217ca","requestBytes":8379,"maxOutputTokens":3000}
+{"at":"2026-12-14T12:06:25.356Z","kind":"REPORTED","attemptId":"aa6c4424-f8f5-4fce-a738-83bceedef124","httpStatus":200,"prompt_tokens":2359,"completion_tokens":400,"total_tokens":2759,"prompt_cache_hit_tokens":1536,"prompt_cache_miss_tokens":823}
+{"at":"2026-12-14T12:06:25.555Z","kind":"RESERVED","attemptId":"aa980fb3-8798-4f09-a1f1-e2c325ecce55","requestSha256":"7ff6a8a0f8343098d63670d623eb5ba5cd5dc00690ddcc58facaf6a98bf00e74","requestBytes":8343,"maxOutputTokens":3000}
+{"at":"2026-12-14T12:06:27.500Z","kind":"REPORTED","attemptId":"aa980fb3-8798-4f09-a1f1-e2c325ecce55","httpStatus":200,"prompt_tokens":2075,"completion_tokens":511,"total_tokens":2586,"prompt_cache_hit_tokens":640,"prompt_cache_miss_tokens":1435}

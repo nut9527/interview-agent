@@ -1,15 +1,14 @@
 package cn.edu.whu.zhizhida.interview.execution;
 
-import java.util.concurrent.TimeUnit;
-
-import org.springframework.scheduling.annotation.Scheduled;
-
 import cn.edu.whu.zhizhida.messaging.RocketTransport;
 import io.micrometer.core.instrument.MeterRegistry;
+import java.util.concurrent.TimeUnit;
+import org.springframework.scheduling.annotation.Scheduled;
 import tools.jackson.databind.ObjectMapper;
 
 public class RunDispatchPublisher {
-    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RunDispatchPublisher.class);
+    private static final org.slf4j.Logger log =
+            org.slf4j.LoggerFactory.getLogger(RunDispatchPublisher.class);
     private final RunDispatchOutbox outbox;
     private final RocketTransport transport;
     private final ObjectMapper json;
@@ -45,17 +44,20 @@ public class RunDispatchPublisher {
                 value -> value.lastSuccessfulPoll);
     }
 
-    @Scheduled(scheduler = "publisherScheduler", fixedDelayString = "${app.outbox.publisher.interval-ms:500}", initialDelayString = "${app.outbox.publisher.initial-delay-ms:0}")
+    @Scheduled(
+            scheduler = "publisherScheduler",
+            fixedDelayString = "${app.outbox.publisher.interval-ms:500}",
+            initialDelayString = "${app.outbox.publisher.initial-delay-ms:0}")
     public void publish() {
         // 逐条领取、发送并写回，避免预占后续记录的租约。批次时间预算只在领取下一条前检查。
         long started = System.nanoTime();
         try {
-            for (int sent = 0; sent < batchSize && !Thread.currentThread().isInterrupted(); sent++) {
-                if (sent > 0 && System.nanoTime() - started >= batchBudgetNanos)
-                    break;
+            for (int sent = 0;
+                    sent < batchSize && !Thread.currentThread().isInterrupted();
+                    sent++) {
+                if (sent > 0 && System.nanoTime() - started >= batchBudgetNanos) break;
                 var delivery = outbox.claim();
-                if (delivery.isEmpty() || !send(delivery.get()))
-                    break;
+                if (delivery.isEmpty() || !send(delivery.get())) break;
             }
             pending = outbox.pending();
             oldestPending = outbox.oldestPendingSeconds();
@@ -82,25 +84,19 @@ public class RunDispatchPublisher {
         } catch (RuntimeException ex) {
             error = Thread.currentThread().isInterrupted() ? "INTERRUPTED" : "PUBLISH_UNAVAILABLE";
         }
-        // 发布令牌限定可写回的记录。若收到回执后写回失败，租约到期时同一事件可能再次发送。
-        if (error == null)
-            outbox.published(delivery);
-        else {
+        // Broker 回执和 Outbox 落库均成功才算 confirmed。失租时交给下一批重新领取。
+        boolean saved = error == null ? outbox.published(delivery) : outbox.retry(delivery, error);
+        String outcome = !saved ? "lease_lost" : error == null ? "confirmed" : error;
+        if (!saved || error != null) {
             log.warn(
                     "event=run.outbox.publish outcome={} runId={} eventId={} attempt={}",
-                    error,
+                    outcome,
                     delivery.message().runId(),
                     delivery.message().eventId(),
                     delivery.attempts());
-            outbox.retry(delivery, error);
         }
-        metrics.counter("zhizhida.outbox.publish", "outcome", error == null ? "confirmed" : error)
-                .increment();
-        sample.stop(
-                metrics.timer(
-                        "zhizhida.outbox.publish.duration",
-                        "outcome",
-                        error == null ? "confirmed" : error));
-        return error == null;
+        metrics.counter("zhizhida.outbox.publish", "outcome", outcome).increment();
+        sample.stop(metrics.timer("zhizhida.outbox.publish.duration", "outcome", outcome));
+        return saved && error == null;
     }
 }

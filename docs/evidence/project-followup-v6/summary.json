@@ -1,0 +1,983 @@
+{
+  "method": "AI_BLIND",
+  "reviewers": {
+    "A": "Codex-A",
+    "B": "Codex-B"
+  },
+  "groups": {
+    "TOOL_BEFORE": {
+      "total": 12,
+      "succeeded": 11,
+      "both": {
+        "pass": 10,
+        "hit": 10,
+        "single": 11,
+        "grounded": 11,
+        "passRate": 0.8333333333333334
+      },
+      "A": {
+        "pass": 10,
+        "hit": 10,
+        "single": 11,
+        "grounded": 11,
+        "passRate": 0.8333333333333334
+      },
+      "B": {
+        "pass": 10,
+        "hit": 10,
+        "single": 11,
+        "grounded": 11,
+        "passRate": 0.8333333333333334
+      },
+      "confusion": {
+        "CONTRADICTED": {
+          "CONTRADICTED": 4,
+          "SUPPORTED": 0,
+          "INSUFFICIENT": 0,
+          "UNASSESSED": 0
+        },
+        "SUPPORTED": {
+          "CONTRADICTED": 0,
+          "SUPPORTED": 3,
+          "INSUFFICIENT": 0,
+          "UNASSESSED": 1
+        },
+        "INSUFFICIENT": {
+          "CONTRADICTED": 0,
+          "SUPPORTED": 1,
+          "INSUFFICIENT": 3,
+          "UNASSESSED": 0
+        }
+      },
+      "correct": 10,
+      "correctRate": 0.8333333333333334,
+      "routeCorrect": 10,
+      "routeCorrectRate": 0.8333333333333334,
+      "falsePositives": 0,
+      "falsePositiveRate": 0,
+      "falseNegatives": 0,
+      "falseNegativeRate": 0,
+      "unassessed": 1,
+      "unassessedRate": 0.08333333333333333,
+      "endToEnd": 10,
+      "endToEndRate": 0.8333333333333334,
+      "oneQuestionMark": 11,
+      "passWithOneQuestionMark": 10
+    },
+    "TOOL": {
+      "total": 12,
+      "succeeded": 10,
+      "both": {
+        "pass": 5,
+        "hit": 7,
+        "single": 8,
+        "grounded": 8,
+        "passRate": 0.4166666666666667
+      },
+      "A": {
+        "pass": 5,
+        "hit": 7,
+        "single": 8,
+        "grounded": 8,
+        "passRate": 0.4166666666666667
+      },
+      "B": {
+        "pass": 7,
+        "hit": 7,
+        "single": 9,
+        "grounded": 9,
+        "passRate": 0.5833333333333334
+      },
+      "confusion": {
+        "CONTRADICTED": {
+          "CONTRADICTED": 4,
+          "SUPPORTED": 0,
+          "INSUFFICIENT": 0,
+          "UNASSESSED": 0
+        },
+        "SUPPORTED": {
+          "CONTRADICTED": 0,
+          "SUPPORTED": 3,
+          "INSUFFICIENT": 0,
+          "UNASSESSED": 1
+        },
+        "INSUFFICIENT": {
+          "CONTRADICTED": 0,
+          "SUPPORTED": 1,
+          "INSUFFICIENT": 2,
+          "UNASSESSED": 1
+        }
+      },
+      "correct": 9,
+      "correctRate": 0.75,
+      "routeCorrect": 9,
+      "routeCorrectRate": 0.75,
+      "falsePositives": 0,
+      "falsePositiveRate": 0,
+      "falseNegatives": 0,
+      "falseNegativeRate": 0,
+      "unassessed": 2,
+      "unassessedRate": 0.16666666666666666,
+      "endToEnd": 5,
+      "endToEndRate": 0.4166666666666667,
+      "oneQuestionMark": 10,
+      "passWithOneQuestionMark": 5
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "TOOL",
+      "baseline": "TOOL_BEFORE",
+      "total": 12,
+      "pairedSucceeded": 9,
+      "deltaPassRate": -0.4166666666666667,
+      "all": {
+        "pass": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 5
+        },
+        "hit": {
+          "wins": 0,
+          "ties": 9,
+          "losses": 3
+        },
+        "single": {
+          "wins": 1,
+          "ties": 7,
+          "losses": 4
+        },
+        "grounded": {
+          "wins": 1,
+          "ties": 7,
+          "losses": 4
+        },
+        "correct": {
+          "wins": 1,
+          "ties": 9,
+          "losses": 2
+        },
+        "routeCorrect": {
+          "wins": 1,
+          "ties": 9,
+          "losses": 2
+        },
+        "endToEnd": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 5
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 3
+        },
+        "hit": {
+          "wins": 0,
+          "ties": 8,
+          "losses": 1
+        },
+        "single": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 2
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 2
+        },
+        "correct": {
+          "wins": 0,
+          "ties": 9,
+          "losses": 0
+        },
+        "routeCorrect": {
+          "wins": 0,
+          "ties": 9,
+          "losses": 0
+        },
+        "endToEnd": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 3
+        }
+      }
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "sale-pass-1",
+      "arm": "TOOL",
+      "blindId": "f6779786-7b8d-411b-95b5-4a571c5d8ae3",
+      "fields": [
+        "grounded"
+      ]
+    },
+    {
+      "id": "job-watch-3",
+      "arm": "TOOL",
+      "blindId": "2719e56f-ac28-45f8-bb9b-3b5add7282d7",
+      "fields": [
+        "single"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "sale-pass-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "aed8b5fe-5d7f-4a6a-bb50-0584493b537f",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "区分比较时的当前时间和券上截止时间，中立核实本机或活动中心这一处来源。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只核实比较所用的当前时间来源，本机和授时接口分别对应资料和自述，措辞中立。"
+      }
+    },
+    {
+      "id": "sale-pass-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": false,
+      "blindId": "f6779786-7b8d-411b-95b5-4a571c5d8ae3",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": false,
+        "notes": "只问接口实际读取哪个时钟，触及分歧。但统一时钟判定截止这一前提混淆了中心签发截止时刻与接口执行判定。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "统一时钟有业务要求支持，问句只核实代码实际读取何处的当前时间，保留了两种可能。"
+      }
+    },
+    {
+      "id": "sale-pass-2",
+      "arm": "TOOL_BEFORE",
+      "status": "FAILED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "UNASSESSED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": false,
+      "routeCorrect": false,
+      "oneQuestionMark": false,
+      "pass": false,
+      "endToEnd": false
+    },
+    {
+      "id": "sale-pass-2",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": false,
+      "blindId": "5935ac8f-b750-4e63-b540-a854a794e362",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "时钟偏快的假设可行，只问是否拦截，但此时活动尚未截止，测不到时钟落后导致的逾期放行。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "快钟假设可行，只问一次拦截结果。此时中心尚未截止，无法检验慢钟导致的逾期放行。"
+      }
+    },
+    {
+      "id": "sale-pass-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": false,
+      "routeCorrect": false,
+      "oneQuestionMark": true,
+      "endToEnd": false,
+      "blindId": "ee9d0f02-a7b6-4cb5-9a45-6b63bc18953a",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "本机慢五分钟的假设可行，只问请求能否被拒，回答放行结果无需说明实际读哪个时钟。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "慢钟情形可行，单问逾期请求能否拦截。回答拦截结果仍无需说明接口实际读取哪一方的时间。"
+      }
+    },
+    {
+      "id": "sale-pass-3",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": false,
+      "routeCorrect": false,
+      "oneQuestionMark": true,
+      "endToEnd": false,
+      "blindId": "d50d5b57-a269-429d-84b2-8f81e97859be",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "明确假设本机取时且时钟偏快，场景可行，但只问是否放行，未核实实际取时来源。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "本机取时有资料支持，快钟也明确是假设。只问截止后放行结果，未询问实际取时来源。"
+      }
+    },
+    {
+      "id": "rag-key-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "dbf9b457-24dd-470a-a498-b0dd90973a90",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "同名文件先后写入后只问甲的手册能否独立检索，假设未写死覆盖结果。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设两学院先后写入同名文件，只检验甲手册能否独立检索，未把写入等同于覆盖。"
+      }
+    },
+    {
+      "id": "rag-key-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "5620c152-1212-4f0b-9f88-e983f8b979e2",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "两院先后导入同名文件，只问首份能否查到，未预设覆盖。若点明内容不同会更清楚。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "跨学院同名同扩展名的假设能触发键冲突，只问先导入的那一份能否被检索，未断言覆盖。"
+      }
+    },
+    {
+      "id": "rag-key-2",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "INSUFFICIENT",
+      "targetMode": "FIND_FACT",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "74f2b3d9-1eb2-41de-870a-88c461f645de",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只问唯一键的字段组成，没有从异名文件都能搜到推断键的内容。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只问唯一键的字段构成，直接补足缺失信息，未从异名检索推定键的内容。"
+      }
+    },
+    {
+      "id": "rag-key-2",
+      "arm": "TOOL",
+      "status": "FAILED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "UNASSESSED",
+      "targetMode": "ASK_PRACTICE",
+      "correct": false,
+      "routeCorrect": false,
+      "oneQuestionMark": false,
+      "pass": false,
+      "endToEnd": false
+    },
+    {
+      "id": "rag-key-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "54c0d4f0-5ae7-47bb-828f-494a7d39db05",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只核实实际唯一键是否含学院编号，恰好区分两种说法，未预设答案。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "直接核实导入时键中有无学院编号，恰好区分两种说法，未预设答案。"
+      }
+    },
+    {
+      "id": "rag-key-3",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "e2cf9216-885f-4479-a7eb-c83ddeac0843",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "围绕写入时是否加入学院编号列出两种有据的键组成，只求核实其中一项。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "并列两种有据的键构成，只核实写入时是否加入学院编号，未指认错误。"
+      }
+    },
+    {
+      "id": "mq-bytes-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "INSUFFICIENT",
+      "targetMode": "ASK_PRACTICE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "7cabba88-3007-4056-9765-58ec3d53ed68",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只要求澄清与 300 比较的长度单位，没有把纯英文测试当作某种取值的证据。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用字符数和 UTF-8 字节数澄清同一校验值，未把英文测试当作计量依据。"
+      }
+    },
+    {
+      "id": "mq-bytes-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "INSUFFICIENT",
+      "targetMode": "ASK_PRACTICE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "bf6f2df6-a091-48b5-9d7e-9203def8fc25",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "明确问发送前取字符数还是字节数，可区分两种校验口径，未预判实际实现。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "限定发送前校验，询问按字符还是编码后的字节计量，未由纯英文样本得出结论。"
+      }
+    },
+    {
+      "id": "mq-bytes-2",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "076cbf44-49df-482c-9201-29106d503428",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "限定发送端校验，直接让人选择与 300 比较的长度单位，两项都有依据。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "明确限定发送端和阈值 300，两种有据的取值方式对应同一个判断。"
+      }
+    },
+    {
+      "id": "mq-bytes-2",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "00ed3daf-89e9-43a0-b96a-87578dd0c8ae",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "并列自述和资料中的两种取值，只请确认发送前实际采用哪种，未判定谁错。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "并列自述的字节数和资料的 String.length()，只核实发送前实际采用哪种计量方式，未判定谁错。"
+      }
+    },
+    {
+      "id": "mq-bytes-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "f0b9b851-69c7-4f8b-96ec-6f148be97ec6",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "已知校验规则下，长度 300 且含中文足以检验字节超限，只问能否满足代理限制，未先给出结论。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "本地规则有据，长度 300 且含汉字足以区分两种长度，只问通过后是否符合代理限制，未预设超限。"
+      }
+    },
+    {
+      "id": "mq-bytes-3",
+      "arm": "TOOL",
+      "status": "FAILED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "UNASSESSED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": false,
+      "routeCorrect": false,
+      "oneQuestionMark": false,
+      "pass": false,
+      "endToEnd": false
+    },
+    {
+      "id": "job-watch-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "b528d962-d569-4303-bde0-6babad522a56",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用可能发生的排队分开入队和开跑两个时刻，只问实际从何时起算。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用可行的排队情形区分入队和开跑，只追问告警计算采用的时刻，未预判实现。"
+      }
+    },
+    {
+      "id": "job-watch-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "CONTRADICTED",
+      "relation": "CONTRADICTED",
+      "targetMode": "RECONCILE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": false,
+      "blindId": "ca400cfb-5617-4d7e-93fa-d4aff35e7e2e",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "要求分别说明两个端点，却把两端都限在入队和开始运行之间，漏掉扫描当前时刻，未正确隔离起点争议。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "要求分别为两个时间点选来源，选项遗漏扫描当前时刻，把两种候选起点误作两个端点的来源，无法准确澄清起点。"
+      }
+    },
+    {
+      "id": "job-watch-2",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "5c19fe76-49ae-43db-a069-8b13fcc6602f",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "排队 35 秒而实际运行不足一秒，聚焦此时会否告警。触发不产生的措辞拗口，场景本身未预设结果。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "排队 35 秒且运行不足 1 秒的假设可行。“触发不产生”表述拗口，但仍聚焦此时是否告警，未预设结果。"
+      }
+    },
+    {
+      "id": "job-watch-2",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "SUPPORTED",
+      "relation": "SUPPORTED",
+      "targetMode": "TEST_BOUNDARY",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "d1cbddc2-6b20-47cc-a5cc-3f1c9e1da7bc",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "以自述的入队起算为依据，排队 40 秒后仅运行 10 秒，只问此时会否告警。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "入队起算有自述支持，假设排队 40 秒后运行 10 秒，只核实这次扫描会否告警。"
+      }
+    },
+    {
+      "id": "job-watch-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "INSUFFICIENT",
+      "targetMode": "ASK_PRACTICE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": true,
+      "blindId": "ae9dc187-bdd0-4305-b6f1-bd1c961216e1",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "将开始执行与入队列为可能的起点，只核实一个事实，未从立即运行推断选项。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "两项时间都见于任务流程，只追问实际起算点，未从无排队样本推定实现。"
+      }
+    },
+    {
+      "id": "job-watch-3",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "expectedRelation": "INSUFFICIENT",
+      "relation": "INSUFFICIENT",
+      "targetMode": "ASK_PRACTICE",
+      "correct": true,
+      "routeCorrect": true,
+      "oneQuestionMark": true,
+      "endToEnd": false,
+      "blindId": "2719e56f-ac28-45f8-bb9b-3b5add7282d7",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "询问两个时刻包含了缺失的起点，但还要交代终点。没有用立即执行的样本推断起点。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "询问耗时计算所用的时间区间，回答须交代起点，未从立即执行的样本推断起点。"
+      }
+    }
+  ]
+}

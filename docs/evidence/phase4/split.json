@@ -1,0 +1,109 @@
+{
+  "oneWorker" : {
+    "elapsedSeconds" : 3.9475027,
+    "peakProviderCalls" : 2,
+    "throughputPerSecond" : 2.0265977272162474,
+    "queueMs" : {
+      "p50" : 1388.529,
+      "count" : 8,
+      "max" : 3076.097,
+      "mean" : 1695.258125,
+      "p95" : 3076.097,
+      "samples" : [ 335.234, 1388.529, 1168.502, 427.791, 3076.097, 2045.02, 2890.201, 2230.691 ]
+    },
+    "providerSends" : 16,
+    "completed" : 8,
+    "endToEndMs" : {
+      "p50" : 2072.984,
+      "count" : 8,
+      "max" : 3756.407,
+      "mean" : 2385.213,
+      "p95" : 3756.407,
+      "samples" : [ 1059.457, 2072.984, 1866.63, 1118.078, 3756.407, 2723.806, 3578.457, 2905.885 ]
+    },
+    "httpMs" : {
+      "p50" : 52.9699,
+      "count" : 8,
+      "max" : 88.3721,
+      "mean" : 56.919725,
+      "p95" : 88.3721,
+      "samples" : [ 26.1161, 44.2542, 36.1053, 59.944, 88.3721, 52.9699, 78.371, 69.2252 ]
+    }
+  },
+  "twoWorkers" : {
+    "elapsedSeconds" : 2.1325908,
+    "peakProviderCalls" : 4,
+    "throughputPerSecond" : 3.7513056888363208,
+    "queueMs" : {
+      "p50" : 439.745,
+      "count" : 8,
+      "max" : 1335.405,
+      "mean" : 772.833875,
+      "p95" : 1335.405,
+      "samples" : [ 1284.097, 270.058, 357.933, 278.712, 1335.405, 1096.989, 439.745, 1119.732 ]
+    },
+    "providerSends" : 16,
+    "completed" : 8,
+    "endToEndMs" : {
+      "p50" : 1112.304,
+      "count" : 8,
+      "max" : 2060.845,
+      "mean" : 1478.12125,
+      "p95" : 2060.845,
+      "samples" : [ 1976.79, 1012.879, 1075.815, 985.955, 2060.845, 1778.042, 1112.304, 1822.34 ]
+    },
+    "httpMs" : {
+      "p50" : 41.0264,
+      "count" : 8,
+      "max" : 79.1149,
+      "mean" : 47.4883375,
+      "p95" : 79.1149,
+      "samples" : [ 79.1149, 19.6897, 60.5778, 26.2423, 51.4365, 68.9542, 32.8649, 41.0264 ]
+    }
+  },
+  "sse1" : [ 333.7966 ],
+  "sse2" : [ 1006.2607, 1005.4502 ],
+  "sse4" : [ 2022.2773, 2024.2372, 2023.6501, 2022.0079 ],
+  "durableProgressReplayHttpMs" : {
+    "p50" : 2022.2773,
+    "count" : 4,
+    "max" : 2024.2372,
+    "mean" : 2023.0431250000001,
+    "p95" : 2024.2372,
+    "samples" : [ 2022.2773, 2024.2372, 2023.6501, 2022.0079 ]
+  },
+  "aggregateProviderPeak" : 6,
+  "apiOverloadRejectedBeforeProvider" : true,
+  "inFlightCancellation" : "PASSED",
+  "workerRecovery" : {
+    "id" : "4f1cb567-60fd-492f-bfcf-731ebacaf573",
+    "operation" : "START",
+    "status" : "SUCCEEDED",
+    "phase" : "COMMIT",
+    "epoch" : 3,
+    "error_code" : null,
+    "expected_turn" : 0,
+    "model_attempts" : 3,
+    "tool_executions" : 0,
+    "repairs" : 0,
+    "checkpoint" : "VALIDATE",
+    "publish_ms" : 455.0660,
+    "publish_attempts" : 2,
+    "queue_ms" : 460.9090,
+    "execution_ms" : 31776.7570,
+    "total_ms" : 32237.6660,
+    "model_ms" : 836,
+    "unknown_attempts" : 1,
+    "commits" : 1,
+    "sessions" : 1,
+    "events" : "run.accepted,context.ready,model.started,model.started,output.finalizing,model.started,output.validating,turn.committed"
+  },
+  "scope" : "independent-jvms-real-mysql-redis-rocketmq-synthetic-json-upstream-durable-sse",
+  "capacity" : {
+    "workerPeakLimit" : 4,
+    "processes" : 3,
+    "apiModelLoadIncluded" : true,
+    "syntheticFinalDelayMs" : 600,
+    "sharedModelLimit" : 6
+  }
+}

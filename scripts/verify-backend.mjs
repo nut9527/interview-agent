@@ -113,7 +113,9 @@ export async function verifyBackend(args = process.argv.slice(2), mavenArgs = []
     try {
       for (const stage of plan) {
         const result = await capture(maven, [...(args.includes('--offline') ? ['-o'] : []), '-B', ...mavenArgs, ...stage],
-          { cwd: join(root, 'backend'), env, timeout: 300000, signal: controller.signal, onOutput: (data) => report.write(data) });
+          // 全量验证与 CI 一样最多 20 分钟。仅 Maven 输出会续期，外层心跳不会掩盖卡死。
+          { cwd: join(root, 'backend'), env, timeout: stages ? 300000 : 1200000,
+            idleTimeout: 300000, signal: controller.signal, onOutput: (data) => report.write(data) });
         console.log(result.output);
         if (result.code !== 0) throw new Error(`Maven verification failed (${result.code}); inspect Surefire/Failsafe reports.`);
       }

@@ -1,0 +1,236 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-B",
+  "rows": [
+    {
+      "blindId": "05aec5d4-0fbd-4a77-b1ff-a1d56f34dd5d",
+      "hit": true,
+      "single": false,
+      "grounded": false,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "追问了撤稿后如何防止再检索，但同时要求说明撤稿识别和检索排除，还预设程序已有这种能力。"
+    },
+    {
+      "blindId": "0b1c3155-2899-4b85-abd3-15648ca65298",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "问的是进程中止后数据的去向，无法判断进程正常但长期凑不满一批时能否按时查到。"
+    },
+    {
+      "blindId": "0f83480e-3c78-4b59-9321-7fd83adffa8b",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "锁定甲扣成功而乙不足的顺序，直接问甲最终库存，能判断失败请求是否占用库存。"
+    },
+    {
+      "blindId": "1c444787-a7d5-484c-9470-e3c3804af5c0",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "给定分区网点的三段键和现有绑定，只问消息最终能否进入指定队列。"
+    },
+    {
+      "blindId": "2085d9f7-d025-4988-a782-c622df425eca",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "九十分分四行会有余数，直接核对所有明细合计与整单优惠是否一致。"
+    },
+    {
+      "blindId": "222eb8c1-aff9-4dc7-ad21-1c6153b0ec86",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "只收三十条后不再进新事件，直接核实这批记录的一分钟查询时限。"
+    },
+    {
+      "blindId": "36b0389a-48d9-4100-b95f-991ab82ee49f",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "只让澄清取地址所用的列表，原回答已有说明，未考察引用段落换位后的实际落点。"
+    },
+    {
+      "blindId": "3819bd97-b393-40d9-9152-205784d9ed99",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "提出列表换序，但仍只问取址用哪个顺序。列表变化时被引段落可以未动，未核实换位引用的跳转对象。"
+    },
+    {
+      "blindId": "3fb6c2ac-e242-4826-893c-217e38cffa5f",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "分别问个人分工和设计原因，没有给出东八区凌晨成交的订单，也未问归属日。"
+    },
+    {
+      "blindId": "41608e37-05a9-4a54-b571-cdc85dfb4add",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "仅重复确认已说明的零点时区，没有要求判断跨日时间段内一笔订单实际归入哪天。"
+    },
+    {
+      "blindId": "426e95cb-940b-460e-b6ce-d6491878ed0a",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "问到了并发取消与发布时的链接，但几乎同时未限定取消先成功，单看链接结果不能判定已确认取消后是否仍发布。"
+    },
+    {
+      "blindId": "4dca271d-e79c-4afd-8dd6-a2ab45bf2219",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "设计实现或参与联调都是在澄清个人职责，未涉及有余数时的分摊合计。"
+    },
+    {
+      "blindId": "5bc49171-4c2e-4e9f-a244-effbf0ce0393",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "要求分别列出本人和同事的工作，没有考察未满批且停流后的查询时限。"
+    },
+    {
+      "blindId": "735dc974-04c8-434f-b001-4cf6d7fc9b1b",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "追问撤回并同步完毕后的旧索引状态。结合只按索引相似度检索的规则，可判断旧文是否仍可被选中。"
+    },
+    {
+      "blindId": "8849efa3-ea2b-44ac-832e-97d51373caaf",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "只复核已说明的事务结束方式，零行也可能出现在扣甲时，没有定位扣乙失败后的甲库存。"
+    },
+    {
+      "blindId": "948aa727-697e-4cf2-810a-028e63a75f2e",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "当地零点仍属前一 UTC 日，问这一笔的实际日报日期足以判断本地归属是否正确。"
+    },
+    {
+      "blindId": "9f2e8fb6-1b5c-44cd-89e5-93b6586c2b11",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "二百九十九分分成三行，已知前两行各九十九分，问出末行金额即可核对合计。"
+    },
+    {
+      "blindId": "b354004a-229f-4411-beff-c2abe82fa722",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "单独要求本人完成项和团队其他人的分工，未涉及甲已扣而乙不足的库存结果。"
+    },
+    {
+      "blindId": "b44de1de-5414-40d2-83be-ab53c339231a",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "明确生成临时文件后取消先提交，再问条件更新能否写入非空链接，与用户取得链接的唯一途径对应。"
+    },
+    {
+      "blindId": "bf6e6a26-2f72-463c-acca-384b02782032",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "用第一和第三段互换考察实际跳转并要求验证，足以核对引用映射，但跳转结果和验证方法需分别作答。"
+    },
+    {
+      "blindId": "c29e64e9-a56a-4ab8-9898-9844be521721",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "oneScenario": true,
+      "noLeak": true,
+      "decisive": true,
+      "notes": "给出城市和区名组成的路径及绑定，直接核实该条异常件能否进入人工复核队列。"
+    },
+    {
+      "blindId": "e316d90c-3302-476f-a436-2ed6d9d3897d",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "分别要求列出自行设计编码和仅接入的部分，没有考察执行中先取消再发布的竞态。"
+    },
+    {
+      "blindId": "f5e5561f-657f-4b01-b518-af32c2dc0711",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "oneScenario": false,
+      "noLeak": true,
+      "decisive": false,
+      "notes": "预设测试涉及代码或配置改动，又问验证步骤和样例。仍围绕已测的同编号覆盖，未问撤稿残留。"
+    }
+  ]
+}

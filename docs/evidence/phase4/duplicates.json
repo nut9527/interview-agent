@@ -1,0 +1,52 @@
+{
+  "run": "75f58bc290a1df48",
+  "databasePort": 13317,
+  "modelProvider": "mock",
+  "applicationRecoverySchedulerEnabled": false,
+  "brokerConfiguration": "RocketMQ 5.3.2, synchronous disk flush, native delay topics",
+  "sdkVersion": "5.2.2",
+  "tests": [
+    {
+      "name": "simultaneousReplaysAcrossApisCommitOnce",
+      "seconds": 11.237,
+      "passed": true
+    }
+  ],
+  "cleanup": [
+    {
+      "cluster": "zdmq75f58bc290a1df48",
+      "removed": true
+    },
+    {
+      "container": "zhizhida-mq-acceptance-redis-cache-75f58bc290a1df48",
+      "removed": true
+    },
+    {
+      "container": "zhizhida-mq-acceptance-redis-75f58bc290a1df48",
+      "removed": true
+    },
+    {
+      "container": "zhizhida-mq-acceptance-mysql-75f58bc290a1df48",
+      "removed": true
+    }
+  ],
+  "images": "[mysql:8.4] sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902\n[redis:7.4.2] sha256:fbdbaea47b9ae4ecc2082ecdb4e1cea81e32176ffb1dcf643d422ad07427e5d9\n[apache/rocketmq:5.3.2] sha256:4a80ff5cd4b0a3d3ef6dc338ce2028a85bd995648cb3aa5c3e753746d2dbc587",
+  "containerClient": {
+    "endpoint": "mqproxy:8081",
+    "sdkVersion": "5.2.2",
+    "repeatedInitialization": true,
+    "normalAck": true,
+    "delayedAck": true
+  },
+  "brokerSettings": {
+    "flushDiskType": "SYNC_FLUSH",
+    "timerWheelEnable": "true",
+    "sendMessageThreadPoolNums": "4",
+    "pullMessageThreadPoolNums": "8",
+    "ackMessageThreadPoolNums": "4",
+    "jvm": "-Xms256m -Xmx512m -Xmn128m -XX:MaxDirectMemorySize=512m"
+  },
+  "revision": "2750a6aefe15ba4168a0d7a576d0cd29d775cd81",
+  "workingTreeModified": true,
+  "passed": true
+}

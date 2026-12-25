@@ -1,12 +1,5 @@
 package cn.edu.whu.zhizhida.interview.execution;
 
-import java.util.List;
-import java.util.Set;
-
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-
 import cn.edu.whu.zhizhida.auth.api.CurrentUserProvider;
 import cn.edu.whu.zhizhida.common.BusinessException;
 import cn.edu.whu.zhizhida.common.ErrorCode;
@@ -23,12 +16,25 @@ import cn.edu.whu.zhizhida.interview.api.InterviewSession;
 import cn.edu.whu.zhizhida.interview.api.InterviewState;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
 import cn.edu.whu.zhizhida.quota.RedisSubmissionRateLimiter;
+import java.util.List;
+import java.util.Set;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.CannotAcquireLockException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
 /** 面向当前登录用户受理持久运行命令，固定输入与配置，并提供归属受限的查询和取消入口。 */
 @Service
 public class InterviewRunService {
+    private static final Logger log = LoggerFactory.getLogger(InterviewRunService.class);
+    private static final int MAX_ANSWER_RETRIES = 2;
+    private static final long ANSWER_RETRY_DELAY_MILLIS = 10;
+
     private final CurrentUserProvider users;
     private final InterviewRunStore store;
     private final InterviewStateMachine machine;
@@ -86,36 +92,42 @@ public class InterviewRunService {
     public InterviewRun acceptStart(InterviewRun.Start request, String objective) {
         long owner = users.requireUserId();
         return store.accept(
-                owner,
-                "START",
-                request.requestId(),
-                startHash(request, objective),
-                null,
-                0,
-                () -> {
-                    var fixed = machine.prepareStart(request.configuration());
-                    if (objective != null)
-                        fixed = fixed.withAgent(fixed.agent().withTraining(
-                                fixed.agent().training().withObjective(objective)));
-                    var input = json.createObjectNode();
-                    input.set("session", json.valueToTree(fixed));
-                    var materials = request.configuration().retrySessionId() == null
-                            ? json.valueToTree(
-                                    machine.runProjectSections(
-                                            request.configuration()))
-                            : json.readTree(
-                                    store.materials(
-                                            owner,
-                                            request.configuration()
-                                                    .retrySessionId()));
-                    input.set("materials", materials);
-                    freezeMemory(owner, fixed, input);
-                    return new InterviewRunStore.Fixed(
-                            fixed.sessionId(),
-                            input.toString(),
-                            model.configuration(),
-                            route);
-                })
+                        owner,
+                        "START",
+                        request.requestId(),
+                        startHash(request, objective),
+                        null,
+                        0,
+                        () -> {
+                            var fixed = machine.prepareStart(request.configuration());
+                            if (objective != null)
+                                fixed =
+                                        fixed.withAgent(
+                                                fixed.agent()
+                                                        .withTraining(
+                                                                fixed.agent()
+                                                                        .training()
+                                                                        .withObjective(objective)));
+                            var input = json.createObjectNode();
+                            input.set("session", json.valueToTree(fixed));
+                            var materials =
+                                    request.configuration().retrySessionId() == null
+                                            ? json.valueToTree(
+                                                    machine.runProjectSections(
+                                                            request.configuration()))
+                                            : json.readTree(
+                                                    store.materials(
+                                                            owner,
+                                                            request.configuration()
+                                                                    .retrySessionId()));
+                            input.set("materials", materials);
+                            freezeMemory(owner, fixed, input);
+                            return new InterviewRunStore.Fixed(
+                                    fixed.sessionId(),
+                                    input.toString(),
+                                    model.configuration(),
+                                    route);
+                        })
                 .view();
     }
 
@@ -123,36 +135,57 @@ public class InterviewRunService {
         long owner = users.requireUserId();
         String intent = hash(List.of(sessionId, request.expectedTurn(), request.answer()));
         admit(owner, "ANSWER", request.requestId(), intent);
+        // 频控只做一次。独立受理事务回滚后，沿用原幂等键重查命令、会话轮次和额度。
+        for (int retry = 0; ; retry++) {
+            try {
+                return acceptAnswer(owner, sessionId, request, intent);
+            } catch (CannotAcquireLockException ex) {
+                if (retry >= MAX_ANSWER_RETRIES
+                        || TransactionSynchronizationManager.isActualTransactionActive()) throw ex;
+                log.warn("run.answer_accept_retry retry={}", retry + 1);
+                try {
+                    Thread.sleep(ANSWER_RETRY_DELAY_MILLIS * (retry + 1));
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw ex;
+                }
+            }
+        }
+    }
+
+    private InterviewRun acceptAnswer(
+            long owner, String sessionId, InterviewRun.Answer request, String intent) {
         return store.accept(
-                owner,
-                "ANSWER",
-                request.requestId(),
-                intent,
-                sessionId,
-                request.expectedTurn(),
-                () -> {
-                    var fixed = sessions.findById(owner, sessionId)
-                            .orElseThrow(
-                                    () -> new ResourceNotFoundException(
-                                            "interview session not found"));
-                    sourceGuard.require(owner, fixed);
-                    var input = json.createObjectNode();
-                    input.set("answer", json.valueToTree(request));
-                    input.put("sessionHash", hash(fixed));
-                    input.put(
-                            "materialsHash",
-                            InterviewRunStore.sha(store.materials(owner, sessionId)));
-                    freezeMemory(owner, fixed, input);
-                    return new InterviewRunStore.Fixed(
-                            sessionId, input.toString(), model.configuration(), route);
-                })
+                        owner,
+                        "ANSWER",
+                        request.requestId(),
+                        intent,
+                        sessionId,
+                        request.expectedTurn(),
+                        () -> {
+                            var fixed =
+                                    sessions.findById(owner, sessionId)
+                                            .orElseThrow(
+                                                    () ->
+                                                            new ResourceNotFoundException(
+                                                                    "interview session not found"));
+                            sourceGuard.require(owner, fixed);
+                            var input = json.createObjectNode();
+                            input.set("answer", json.valueToTree(request));
+                            input.put("sessionHash", hash(fixed));
+                            input.put(
+                                    "materialsHash",
+                                    InterviewRunStore.sha(store.materials(owner, sessionId)));
+                            freezeMemory(owner, fixed, input);
+                            return new InterviewRunStore.Fixed(
+                                    sessionId, input.toString(), model.configuration(), route);
+                        })
                 .view();
     }
 
     private void admit(long owner, String operation, String key, String hash) {
         var limiter = limiters.getIfAvailable();
-        if (limiter == null)
-            return;
+        if (limiter == null) return;
         var existing = store.command(owner, operation, key);
         if (existing.isPresent()) {
             if (!existing.get().requestHash().equals(hash))
@@ -165,13 +198,14 @@ public class InterviewRunService {
     /** 固定本命令可引用的历史观察集合，后续执行仍需检查这些观察的当前授权。 */
     private void freezeMemory(long owner, InterviewSession session, ObjectNode input) {
         var agent = session.agent();
-        var selected = agent == null || !route.equals("TOOL")
-                ? PracticeMemoryAccess.Selection.none()
-                : memory.freeze(
-                        owner,
-                        agent.plan().stream().map(c -> c.id()).toList(),
-                        agent.executionMode(),
-                        session.sessionId());
+        var selected =
+                agent == null || !route.equals("TOOL")
+                        ? PracticeMemoryAccess.Selection.none()
+                        : memory.freeze(
+                                owner,
+                                agent.plan().stream().map(c -> c.id()).toList(),
+                                agent.executionMode(),
+                                session.sessionId());
         input.set("practiceMemory", json.valueToTree(selected));
     }
 
@@ -208,19 +242,24 @@ public class InterviewRunService {
         var session = sessions.findById(owner, row.sessionId()).orElse(null);
         if (session == null && row.operation().equals("START")) {
             var archived = json.readTree(row.input()).path("session");
-            if (archived.isObject())
-                session = json.treeToValue(archived, InterviewSession.class);
+            if (archived.isObject()) session = json.treeToValue(archived, InterviewSession.class);
         }
         // 正式面试结束前隐藏取证轨迹，避免通过运行详情提前暴露参考信息。
-        boolean hidden = session == null
-                || session.experience() != null
-                        && session.experience().format() == InterviewExperience.Format.FORMAL
-                        && session.state() != InterviewState.FINISHED;
+        boolean hidden =
+                session == null
+                        || session.experience() != null
+                                && session.experience().format()
+                                        == InterviewExperience.Format.FORMAL
+                                && session.state() != InterviewState.FINISHED;
         return store.trace(owner, id, hidden);
     }
 
     public List<InterviewRun.Event> events(String id, long after) {
         return store.events(users.requireUserId(), id, after);
+    }
+
+    public List<cn.edu.whu.zhizhida.interview.api.ShadowReview> shadowReviews(String sessionId) {
+        return store.shadowReviews(users.requireUserId(), sessionId);
     }
 
     public long owner(String id) {
@@ -230,11 +269,13 @@ public class InterviewRunService {
     }
 
     private String startHash(InterviewRun.Start request, String objective) {
-        return hash(objective == null ? request.configuration() : List.of(request.configuration(), objective));
+        return hash(
+                objective == null
+                        ? request.configuration()
+                        : List.of(request.configuration(), objective));
     }
 
     private String hash(Object value) {
         return JsonFingerprint.sha(json.valueToTree(value));
     }
-
 }

@@ -1,0 +1,15 @@
+{
+  "ended": "2026-12-24T17:46:15.677Z",
+  "elapsedMs": 96673,
+  "completed": 79,
+  "failures": [
+    {
+      "label": "rag-key-adequate",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 690506,
+  "requests": 191,
+  "unknown": 0
+}

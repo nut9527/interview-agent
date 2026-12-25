@@ -17,7 +17,14 @@ import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
 import cn.edu.whu.zhizhida.observability.AgentTelemetry;
 import cn.edu.whu.zhizhida.observability.BusinessMetrics;
 import cn.edu.whu.zhizhida.quota.AiRequestQuota;
-
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.Function;
+import java.util.function.Supplier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -27,17 +34,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
-
 import tools.jackson.databind.ObjectMapper;
-
-import java.time.Instant;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
-import java.util.function.Function;
-import java.util.function.Supplier;
 
 /**
  * 编排运行生命周期，并以短事务保存受理、领取和终态变更。
@@ -112,6 +109,7 @@ public class InterviewRunStore implements ExecutionPort {
     private final RunAcceptance acceptance;
     private final RunLease lease;
     private final RunCommit completion;
+    private final InterviewShadowReviews shadowReviews;
 
     public InterviewRunStore(
             JdbcTemplate jdbc,
@@ -127,7 +125,9 @@ public class InterviewRunStore implements ExecutionPort {
             RunRetentionCoordinator retentionCoordinator,
             QuestionCatalog questions,
             PracticeMemoryAccess memory,
-            ObjectProvider<MissionBudget> missionBudget) {
+            ObjectProvider<MissionBudget> missionBudget,
+            InterviewShadowReviews shadowReviews) {
+        this.shadowReviews = shadowReviews;
         this.jdbc = jdbc;
         this.rows = new RunRepository(jdbc);
         this.retention =
@@ -296,11 +296,13 @@ public class InterviewRunStore implements ExecutionPort {
                         int changed =
                                 jdbc.update(
                                         "UPDATE interview_runs SET"
-                                            + " dispatch_seq=dispatch_seq+1,next_dispatch_at=TIMESTAMPADD(SECOND,15,CURRENT_TIMESTAMP(6))"
-                                            + " WHERE id=? AND"
-                                            + " next_dispatch_at<=CURRENT_TIMESTAMP(6) AND"
-                                            + " deadline>CURRENT_TIMESTAMP(6) AND (not_before IS"
-                                            + " NULL OR not_before<=CURRENT_TIMESTAMP(6)) AND "
+                                                + " dispatch_seq=dispatch_seq+1,next_dispatch_at=TIMESTAMPADD(SECOND,15,CURRENT_TIMESTAMP(6))"
+                                                + " WHERE id=? AND"
+                                                + " next_dispatch_at<=CURRENT_TIMESTAMP(6) AND"
+                                                + " deadline>CURRENT_TIMESTAMP(6) AND (first_started_at IS NOT NULL"
+                                                + " OR queue_deadline IS NULL OR queue_deadline>CURRENT_TIMESTAMP(6))"
+                                                + " AND (not_before IS"
+                                                + " NULL OR not_before<=CURRENT_TIMESTAMP(6)) AND "
                                                 + RunRepository.CLAIMABLE
                                                 + " AND NOT EXISTS (SELECT 1 FROM"
                                                 + " interview_run_outbox o WHERE o.run_id=? AND"
@@ -405,9 +407,9 @@ public class InterviewRunStore implements ExecutionPort {
                     journal.checkpoint(row.id(), checkpoint, "RETRY_WAIT");
                     jdbc.update(
                             "UPDATE interview_runs SET"
-                                + " status='ACCEPTED',lease_epoch=lease_epoch+1,lease_until=NULL,"
-                                + "not_before=TIMESTAMPADD(MICROSECOND,?,CURRENT_TIMESTAMP(6)),next_dispatch_at=TIMESTAMPADD(MICROSECOND,?,CURRENT_TIMESTAMP(6))"
-                                + " WHERE id=?",
+                                    + " status='ACCEPTED',lease_epoch=lease_epoch+1,lease_until=NULL,"
+                                    + "not_before=TIMESTAMPADD(MICROSECOND,?,CURRENT_TIMESTAMP(6)),next_dispatch_at=TIMESTAMPADD(MICROSECOND,?,CURRENT_TIMESTAMP(6))"
+                                    + " WHERE id=?",
                             delay * 1_000,
                             delay * 1_000,
                             row.id());
@@ -434,8 +436,8 @@ public class InterviewRunStore implements ExecutionPort {
                 .equals(
                         jdbc.queryForObject(
                                 "SELECT COUNT(*) FROM interview_runs WHERE id=? AND owner_id=? AND"
-                                    + " status='ACCEPTED' AND phase='RETRY_WAIT' AND not_before IS"
-                                    + " NOT NULL AND lease_until IS NULL AND lease_epoch>?",
+                                        + " status='ACCEPTED' AND phase='RETRY_WAIT' AND not_before IS"
+                                        + " NOT NULL AND lease_until IS NULL AND lease_epoch>?",
                                 Integer.class,
                                 c.id(),
                                 c.owner(),
@@ -486,8 +488,8 @@ public class InterviewRunStore implements ExecutionPort {
                         throw new RunFailureException("RUN_TOOL_BUDGET");
                     jdbc.update(
                             "UPDATE interview_runs SET"
-                                + " tool_batches=tool_batches+1,tool_executions=tool_executions+?"
-                                + " WHERE id=?",
+                                    + " tool_batches=tool_batches+1,tool_executions=tool_executions+?"
+                                    + " WHERE id=?",
                             count,
                             row.id());
                     journal.checkpoint(row.id(), checkpoint, "TOOL");
@@ -580,6 +582,7 @@ public class InterviewRunStore implements ExecutionPort {
                 c,
                 row -> {
                     completion.commit(c, row, candidate, opening);
+                    if (!opening) shadowReviews.register(row, candidate);
                     return null;
                 });
     }
@@ -645,10 +648,6 @@ public class InterviewRunStore implements ExecutionPort {
         }
         admission.queued(id);
         enqueue(id);
-        jdbc.update(
-                "UPDATE interview_runs SET"
-                    + " next_dispatch_at=TIMESTAMPADD(SECOND,15,CURRENT_TIMESTAMP(6)) WHERE id=?",
-                id);
         afterCommit(() -> log.info("runId={} epoch=0 phase=CONTEXT event=run.accepted", id));
     }
 
@@ -683,6 +682,11 @@ public class InterviewRunStore implements ExecutionPort {
 
     public InterviewRunTrace trace(long owner, String id, boolean hidden) {
         return journal.trace(get(owner, id), hidden);
+    }
+
+    public List<cn.edu.whu.zhizhida.interview.api.ShadowReview> shadowReviews(
+            long owner, String sessionId) {
+        return shadowReviews.forSession(owner, sessionId);
     }
 
     public List<InterviewRun.Event> events(long owner, String id, long after) {

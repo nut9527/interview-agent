@@ -76,7 +76,7 @@ function redisRequest(args, expected, allowEof = false) {
   });
 }
 
-export async function startBrowserStack({ ciServices = false, signal, offline = false } = {}) {
+export async function startBrowserStack({ ciServices = false, signal, offline = false, phaseOne } = {}) {
   // 浏览器验收始终使用本机依赖，保留 offline 参数以兼容统一启动入口。
   void offline;
   signal?.throwIfAborted();
@@ -84,15 +84,27 @@ export async function startBrowserStack({ ciServices = false, signal, offline = 
   const jar = resolve(PROJECT_ROOT, process.env.BROWSER_BACKEND_JAR || 'backend/target/zhizhida-backend-0.1.0-SNAPSHOT.jar');
   const jarRelative = relative(PROJECT_ROOT, await realpath(jar));
   if (jarRelative.startsWith('..') || isAbsolute(jarRelative)) throw new Error('BROWSER_BACKEND_JAR must stay inside this project.');
-  await access(join(PROJECT_ROOT, 'frontend/dist/index.html'));
+  const dist = await realpath(resolve(PROJECT_ROOT, process.env.BROWSER_FRONTEND_DIST || 'frontend/dist'));
+  const distRelative = relative(await realpath(PROJECT_ROOT), dist);
+  if (!distRelative || distRelative.startsWith('..') || isAbsolute(distRelative)) throw new Error('BROWSER_FRONTEND_DIST must stay inside this project.');
+  await access(join(dist, 'index.html'));
   await assertPortFree(18080); await assertPortFree(15173);
-  if (!ciServices) { await assertPortFree(13308); await assertPortFree(16379); }
+  if (!ciServices && !phaseOne) { await assertPortFree(13308); await assertPortFree(16379); }
   const parent = join(PROJECT_ROOT, '.runtime'); await mkdir(parent, { recursive: true });
   if (!(await realpath(parent)).startsWith(await realpath(PROJECT_ROOT) + sep)) throw new Error('Unsafe browser runtime directory');
   const dir = await mkdtemp(join(parent, 'browser-stack-')), tmp = join(dir, 'tmp');
   await mkdir(tmp); await writeFile(join(dir, 'empty.properties'), '');
-  const password = randomBytes(24).toString('hex');
+  const password = phaseOne?.password ?? randomBytes(24).toString('hex');
   const environment = browserEnvironment(process.env, { dir, password, ciServices });
+  // 本地全流程验收只接入本轮创建的 MySQL、Redis、全局资料目录与回环 MCP。
+  if (phaseOne) Object.assign(environment, {
+    SPRING_DATASOURCE_USERNAME: 'it_user',
+    QUOTA_REGISTER_PER_MINUTE: '50', AGENT_GLOBAL_LIBRARY_ENABLED: 'true',
+    AGENT_GLOBAL_LIBRARY_ROOT: phaseOne.libraryRoot, AGENT_GLOBAL_LIBRARY_CONTROL: phaseOne.control,
+    AGENT_PUBLIC_RAG_ENABLED: 'true', AGENT_PUBLIC_RAG_BIND_HOST: '127.0.0.1',
+    AGENT_PUBLIC_RAG_PORT: String(phaseOne.publicPort),
+    AGENT_MCP_REFERENCE_ENABLED: 'true', AGENT_MCP_REFERENCE_URL: phaseOne.mcp,
+  });
   const children = [], logs = [], failures = new Map();
   const common = ['--no-defaults', '--protocol=TCP', '--host=127.0.0.1', '--port=13308', '--user=root'];
   let mysqlServer, redisServer, cleanupPromise, interruptedStops;
@@ -129,7 +141,7 @@ export async function startBrowserStack({ ciServices = false, signal, offline = 
     await rm(actual, { recursive: true, force: false, maxRetries: 5, retryDelay: 200 });
   })();
   try {
-    if (!ciServices) {
+    if (!ciServices && !phaseOne) {
       const distro = process.env.BROWSER_REDIS_WSL_DISTRO;
       if (distro && process.platform !== 'win32') throw new Error('BROWSER_REDIS_WSL_DISTRO is only supported on Windows.');
       const redis = process.env.BROWSER_REDIS_EXECUTABLE || (distro ? 'redis-server' : findExecutable('redis-server'));
@@ -179,7 +191,7 @@ export async function startBrowserStack({ ciServices = false, signal, offline = 
     const backend = await launch(findExecutable('java'), ['-XX:-UsePerfData', '-Djava.io.tmpdir=' + tmp, '-jar', jar], 'backend.log');
     await waitForHttp(backendOrigin + '/api/health/ready', acceptsBackend, { timeout: 60000, alive: () => !signal?.aborted && active(backend) });
     // 预览已构建的 dist，沿用 vite.config.ts 中的后端代理。
-    const frontend = await launch(process.execPath, [join(PROJECT_ROOT, 'frontend/node_modules/vite/bin/vite.js'), 'preview', '--config', join(PROJECT_ROOT, 'frontend/vite.config.ts'), '--host', '127.0.0.1', '--port', '15173', '--strictPort', '--outDir', join(PROJECT_ROOT, 'frontend/dist')], 'frontend.log');
+    const frontend = await launch(process.execPath, [join(PROJECT_ROOT, 'frontend/node_modules/vite/bin/vite.js'), 'preview', '--config', join(PROJECT_ROOT, 'frontend/vite.config.ts'), '--host', '127.0.0.1', '--port', '15173', '--strictPort', '--outDir', dist], 'frontend.log');
     await waitForHttp(origin + '/api/health/ready', acceptsBackend, { timeout: 30000, alive: () => !signal?.aborted && active(frontend) });
     signal?.throwIfAborted(); signal?.addEventListener('abort', interrupted, { once: true });
     return { origin, dir, tmp, environment, cleanup };

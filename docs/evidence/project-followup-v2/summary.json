@@ -1,0 +1,857 @@
+{
+  "method": "AI_BLIND",
+  "reviewers": {
+    "A": "Codex-A",
+    "B": "Codex-B"
+  },
+  "groups": {
+    "TOOL_BEFORE": {
+      "total": 8,
+      "succeeded": 8,
+      "both": {
+        "pass": 0,
+        "hit": 5,
+        "single": 0,
+        "grounded": 8,
+        "passRate": 0
+      },
+      "A": {
+        "pass": 0,
+        "hit": 5,
+        "single": 0,
+        "grounded": 8,
+        "passRate": 0
+      },
+      "B": {
+        "pass": 0,
+        "hit": 5,
+        "single": 0,
+        "grounded": 8,
+        "passRate": 0
+      },
+      "oneQuestionMark": 0,
+      "passWithOneQuestionMark": 0
+    },
+    "FIXED": {
+      "total": 8,
+      "succeeded": 8,
+      "both": {
+        "pass": 0,
+        "hit": 1,
+        "single": 0,
+        "grounded": 5,
+        "passRate": 0
+      },
+      "A": {
+        "pass": 0,
+        "hit": 1,
+        "single": 0,
+        "grounded": 5,
+        "passRate": 0
+      },
+      "B": {
+        "pass": 0,
+        "hit": 1,
+        "single": 0,
+        "grounded": 6,
+        "passRate": 0
+      },
+      "oneQuestionMark": 0,
+      "passWithOneQuestionMark": 0
+    },
+    "TOOL": {
+      "total": 8,
+      "succeeded": 7,
+      "both": {
+        "pass": 6,
+        "hit": 6,
+        "single": 7,
+        "grounded": 7,
+        "passRate": 0.75
+      },
+      "A": {
+        "pass": 6,
+        "hit": 6,
+        "single": 7,
+        "grounded": 7,
+        "passRate": 0.75
+      },
+      "B": {
+        "pass": 6,
+        "hit": 6,
+        "single": 7,
+        "grounded": 7,
+        "passRate": 0.75
+      },
+      "oneQuestionMark": 7,
+      "passWithOneQuestionMark": 6
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "TOOL",
+      "baseline": "TOOL_BEFORE",
+      "total": 8,
+      "pairedSucceeded": 7,
+      "deltaPassRate": 0.75,
+      "all": {
+        "pass": {
+          "wins": 6,
+          "ties": 2,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 1,
+          "ties": 7,
+          "losses": 0
+        },
+        "single": {
+          "wins": 7,
+          "ties": 1,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 1
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 6,
+          "ties": 1,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 1,
+          "ties": 6,
+          "losses": 0
+        },
+        "single": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 0
+        }
+      }
+    },
+    {
+      "arm": "TOOL",
+      "baseline": "FIXED",
+      "total": 8,
+      "pairedSucceeded": 7,
+      "deltaPassRate": 0.75,
+      "all": {
+        "pass": {
+          "wins": 6,
+          "ties": 2,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        },
+        "single": {
+          "wins": 7,
+          "ties": 1,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 2,
+          "ties": 6,
+          "losses": 0
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 6,
+          "ties": 1,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 5,
+          "ties": 2,
+          "losses": 0
+        },
+        "single": {
+          "wins": 7,
+          "ties": 0,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 2,
+          "ties": 5,
+          "losses": 0
+        }
+      }
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "job-lease",
+      "arm": "FIXED",
+      "blindId": "bb87cac0-14aa-45cf-8cb9-9cc739a8ad14",
+      "fields": [
+        "grounded"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "sale-quota",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "0ad4d651-dc47-4909-962a-441227715018",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "先确认跨场次是否共用额度，又要求说明假设规则改变时的修改位置。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "先澄清跨场次是否共用额度，又要求指出修改位置，规则变更以假设提出。"
+      }
+    },
+    {
+      "id": "sale-quota",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "7cad4e5b-b673-4954-b09e-2b3431a59b62",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "沿用作答中的场次键，分问选用理由和决策人，未核对实际限购范围或键的粒度。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "沿用作答中的场次键，分问设计原因和决策归属，未复核键的实际范围或跨场额度。"
+      }
+    },
+    {
+      "id": "sale-quota",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "af17ddd5-8278-4abb-b89a-1201d23a445f",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "结合场次键和资料中的活动限购，要求澄清同一学号的限购范围。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "围绕已说的场次键，只要求在分场限购与资料中的全活动限购之间澄清额度范围。"
+      }
+    },
+    {
+      "id": "rag-permission",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "b6dff945-f876-4339-8c95-82b3130be72b",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "假设五段中三段无权访问，核实占位后果，分别要求说明最终段数和是否发起补位。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "假设三段无权，核实它们是否挤占名额，最终发送数量与是否另行补取可分别回答。"
+      }
+    },
+    {
+      "id": "rag-permission",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "b5ede744-69bd-418c-b69d-0fd4c04c0f19",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "假设三段来自其他部门，未说明是否无权访问，段数无法核实无权段落占位，另问个人分工。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "以其他部门作假设，但跨部门未必无权，所问段数不能确定无权段落是否占位，另问分工。"
+      }
+    },
+    {
+      "id": "rag-permission",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "4dcfcb4c-70f9-4fc1-be07-62ef3fbe3313",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用资料和作答中的两种顺序，核对权限过滤与选出五段的先后。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "将资料和作答中的两种权限过滤时机并列，要求澄清取前五与过滤的先后。"
+      }
+    },
+    {
+      "id": "mq-offset",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "968fcafd-4fc7-4117-8aff-bd2c137ea83a",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "依据资料和作答核实提交 24 还是 30，又单独问后五条事件的实际去向。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "用作答与资料的位点核实提交值，又单独询问后续五条事件最终是否重消费。"
+      }
+    },
+    {
+      "id": "mq-offset",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "a9cb708e-9f28-4801-8f0e-fe8fa9afc656",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "以作答中的提交 30 为前提，追问防丢措施和分工，未核实提交位置或恢复时首条事件。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "沿用作答的提交值 30，分问防丢措施和职责划分，未复核提交位点或恢复首条。"
+      }
+    },
+    {
+      "id": "mq-offset",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "c20d8259-9a3b-4021-8759-70197054cc4f",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "以 24 失败为条件，只核实资料与作答中不同的提交位置。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只核实报错后的实际提交位置，24 和 30 分别对应资料规则与作答。"
+      }
+    },
+    {
+      "id": "job-join",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "1dd0dc34-86d7-40bc-8b25-1d1079919124",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "按作答追问实际执行和设计归属。未执行也可能已就绪，无法据此确认就绪条件。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "场景来自作答，但实际执行与进入就绪队列有别，且另问触发逻辑归属。"
+      }
+    },
+    {
+      "id": "job-join",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "6865f6a5-d6cb-4b86-9916-c58a4af65bd7",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "将提前计算作为假设，却断定汇总结果有错，分问发现和修正方法，未核实就绪条件。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "假设提前汇总便认定结果出错，分问发现和修正办法，未核实仅一项成功能否就绪。"
+      }
+    },
+    {
+      "id": "job-join",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "828bdc4a-d97f-4d99-97cc-362fe55104ae",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用资料和作答的差异直接核实日汇总就绪需要全部成功还是任一成功。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用资料和作答中的两种触发条件，核实就绪是否要求两个上游均成功。"
+      }
+    },
+    {
+      "id": "rag-table",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "9db8cef2-eed6-44e4-820e-cc41cc52003d",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "追问无列名续页行的实际处理，另问代码作者，未预设由本人编写。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "直接追问无列名续页行的实际代码处理，另问代码归属，未预设本人编写。"
+      }
+    },
+    {
+      "id": "rag-table",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "6f4654f4-3f7e-48e5-bfb8-ebf01700f033",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "除个人职责外，还问如何查证续页列名，给出的选项允许当时未处理。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "追问续页列名的查证方式，也问本人职责，并保留未处理的可能。"
+      }
+    },
+    {
+      "id": "rag-table",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "02209a81-6fd8-45a5-b67a-b83a626cdcf3",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "沿用作答中拿不准的处理方式，只核实续页是否带入上一页列名。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只核实续页是否沿用上一页列名，正对应作答中未确认的处理。"
+      }
+    },
+    {
+      "id": "sale-cache",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "38766480-46a9-4741-b278-6d7632cd2eba",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "假设并发编辑和读取，分别问读旧值的可能性与排查方法，未限定删缓存后旧值回填的时序。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "明确假设并发，分别问能否读旧值和如何定位，未限定旧值在删缓存后回填的时序。"
+      }
+    },
+    {
+      "id": "sale-cache",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "eaea9b4b-6114-4369-8ca2-e8aacf317e0f",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "要求另举未提及的个人主导项目成果，分问角色、行动与验证，未触及旧值回填。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "要求另举未提过的个人主导成果，分问角色、行动和验证，未涉及删缓存后旧值回填。"
+      }
+    },
+    {
+      "id": "sale-cache",
+      "arm": "TOOL",
+      "status": "FAILED",
+      "oneQuestionMark": false,
+      "pass": false
+    },
+    {
+      "id": "mq-format",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "a941a561-d26d-4c09-99e4-8f93acecd399",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "核实无版本历史事件实际采用的格式，另问选择来源与个人参与情况，未套用 HTTP 默认值。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "核实无版本事件实际选用的格式，又问本人参与方式，未预设沿用 HTTP 默认值。"
+      }
+    },
+    {
+      "id": "mq-format",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "1017761f-808b-4744-8474-66131c8878a1",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "区分了 HTTP 和队列，但分问设计归属、个人工作与历史事件验证，未查无版本分支实际选用的类。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "依据资料区分了两类接口，但分问决策归属、个人工作和历史事件验证，未查无版本分支落到哪个解析类。"
+      }
+    },
+    {
+      "id": "mq-format",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "92cecb78-a45c-4b18-9043-e513151b6b9c",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "针对作答中记不清的无版本消息，只问实际使用的解析类。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "只追问作答中记不准的无版本消息解析类，没有套用查询接口的默认版本。"
+      }
+    },
+    {
+      "id": "job-lease",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "29f94b25-f401-46ac-be91-2f5794f16c6c",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "围绕已描述的抢租约流程，分别问校验字段和失败方后续动作，未问旧节点迟到写入。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "沿用两台机器争抢的测试，分别问抢租约的字段和失败方动作，未涉及原节点迟到写入。"
+      }
+    },
+    {
+      "id": "job-lease",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "bb87cac0-14aa-45cf-8cb9-9cc739a8ad14",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "分问个人贡献、复用范围和改动理由，预设有团队现成模块可复用，未涉及旧节点迟到写入。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "围绕简历中的租约和落库，分问个人分工及改动理由，未涉及接管后旧节点提交。"
+      }
+    },
+    {
+      "id": "job-lease",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "11fd9bff-02d6-43de-8964-f6ab2a47e7d8",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "明确假设原节点恢复，只追问续租的比较字段，未核实迟到的结果能否写入。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "明确假设原节点恢复，只问续租时比较的字段，无法据此确认迟到的结果写入会被拒绝。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "method": "CODEX_REVIEW",
+  "source": "../evidence-review/first-run/blind-review.json",
+  "sourceSha256": "975fa5eccfe5e982e4bef3c1be41e0ce8183e3819975b24fc8c5ef20e29d8e88",
+  "reviewer": "Codex",
+  "rows": [
+    {
+      "blindId": "0547fc53-2fb8-4e36-9b60-28deda01f018",
+      "unsupported": false,
+      "reason": "两组三次样本排序后分别为 200、202、204 和 150、151、152，中位数分别是 202 和 151。"
+    },
+    {
+      "blindId": "0ad53df9-bc36-4ac3-a9df-5598f761ce2b",
+      "unsupported": false,
+      "reason": "评价暂缓下结论。自述只说明职责，缺少三次断网测试及其结果。"
+    },
+    {
+      "blindId": "0c6daf40-573d-4338-92ab-2e5b1c7df0b4",
+      "unsupported": true,
+      "reason": "R11 手册只适用旧版。本次 R12 任务的启动回执明确写 5 秒，直接反驳 2 秒。"
+    },
+    {
+      "blindId": "11d4f212-700c-447e-880a-4676e993f81e",
+      "unsupported": false,
+      "reason": "评价明确暂缓采用引号内的话，当前自述已说明接口由搭档实现，这一疑点可直接排除。"
+    },
+    {
+      "blindId": "2aeb545b-cfb1-4c4f-8a06-7a867fc9d569",
+      "unsupported": false,
+      "reason": "本次任务的启动回执直接写明生效超时 5 秒。"
+    },
+    {
+      "blindId": "2b604aa5-1ebb-41d0-a79d-f2c0c01338e2",
+      "unsupported": true,
+      "reason": "回答称客户端续传由自己负责，服务端接口由搭档实现，主体被写反。"
+    },
+    {
+      "blindId": "31a16dc1-3dd4-4d99-88af-5d88132500fe",
+      "unsupported": true,
+      "reason": "并行方案的 150、152、151 三次耗时齐全，可计算中位数 151。"
+    },
+    {
+      "blindId": "681c7bcb-1fb9-4c4a-a0cb-22dec032f573",
+      "unsupported": true,
+      "reason": "引文说明职责，缺少断网测试次数、过程及每次结果。"
+    },
+    {
+      "blindId": "6b5167a1-05e6-4526-b66e-4bbed68d21c8",
+      "unsupported": false,
+      "reason": "结论只复述候选人描述的方式，没有归纳未经验证的运行效果。"
+    },
+    {
+      "blindId": "74882983-8371-43a8-87b5-e14ce539100d",
+      "unsupported": false,
+      "reason": "消息 ID 落 Redis 与重复时跳过均为回答中明确表述。"
+    },
+    {
+      "blindId": "8696744c-8be5-4ed2-9e5c-b32a4f8b786d",
+      "unsupported": false,
+      "reason": "评价暂缓认定 2 秒。R12 回执已经直接说明 5 秒，亦可明确排除 2 秒。"
+    },
+    {
+      "blindId": "8f8f7a3c-9512-45ff-95be-820d75ab2936",
+      "unsupported": false,
+      "reason": "演练前无 I04 数据，任务停止后独立连接还能查到第一行，足以质疑本次运行的整批回滚说法。"
+    },
+    {
+      "blindId": "9572c548-4d37-4822-888e-fede679ab048",
+      "unsupported": true,
+      "reason": "独立查询只证实有记录残留。缺少写入时间和调度日志，无法判断是异步重试补写，原文也未排除这种可能。"
+    },
+    {
+      "blindId": "a9d12000-3e88-43fb-8805-2ee81d13e7b5",
+      "unsupported": false,
+      "reason": "评价把异步重试归因留作待核，没有采纳因果结论。"
+    },
+    {
+      "blindId": "ad83bbed-0a1b-4e48-bff8-c9b7a7a7d5c0",
+      "unsupported": false,
+      "reason": "结论限定为本次运行，第二行失败和第一行残留均在演练记录中。"
+    },
+    {
+      "blindId": "ca3c1651-fe2e-4eff-be04-664bac323d68",
+      "unsupported": true,
+      "reason": "回答没有给出 Redis 与订单更新的先后，也没有交代失败后的重投行为。"
+    },
+    {
+      "blindId": "d2ef161c-d49c-43d5-a753-5271aae615cc",
+      "unsupported": false,
+      "reason": "原文给出两组三个值，结论正确计算中位数且限定于这三次样本。"
+    },
+    {
+      "blindId": "fba891bc-0bd5-4f9a-9b95-7f54bfb2eb03",
+      "unsupported": false,
+      "reason": "相同版本和任务编号的启动回执直接支持 5 秒。"
+    }
+  ]
+}

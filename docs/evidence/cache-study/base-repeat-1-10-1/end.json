@@ -1,0 +1,15 @@
+{
+  "ended": "2026-12-24T17:48:01.114Z",
+  "elapsedMs": 50193,
+  "completed": 29,
+  "failures": [
+    {
+      "label": "roster-import-shallow",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 263511,
+  "requests": 81,
+  "unknown": 0
+}

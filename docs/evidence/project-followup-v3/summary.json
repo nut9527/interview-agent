@@ -1,0 +1,815 @@
+{
+  "method": "AI_BLIND",
+  "reviewers": {
+    "A": "Codex-A",
+    "B": "Codex-B"
+  },
+  "groups": {
+    "TOOL_BEFORE": {
+      "total": 8,
+      "succeeded": 5,
+      "both": {
+        "pass": 3,
+        "hit": 4,
+        "single": 4,
+        "grounded": 5,
+        "passRate": 0.375
+      },
+      "A": {
+        "pass": 3,
+        "hit": 4,
+        "single": 4,
+        "grounded": 5,
+        "passRate": 0.375
+      },
+      "B": {
+        "pass": 3,
+        "hit": 4,
+        "single": 4,
+        "grounded": 5,
+        "passRate": 0.375
+      },
+      "oneQuestionMark": 5,
+      "passWithOneQuestionMark": 3
+    },
+    "FIXED": {
+      "total": 8,
+      "succeeded": 8,
+      "both": {
+        "pass": 0,
+        "hit": 2,
+        "single": 0,
+        "grounded": 3,
+        "passRate": 0
+      },
+      "A": {
+        "pass": 0,
+        "hit": 2,
+        "single": 0,
+        "grounded": 4,
+        "passRate": 0
+      },
+      "B": {
+        "pass": 0,
+        "hit": 2,
+        "single": 0,
+        "grounded": 3,
+        "passRate": 0
+      },
+      "oneQuestionMark": 1,
+      "passWithOneQuestionMark": 0
+    },
+    "TOOL": {
+      "total": 8,
+      "succeeded": 8,
+      "both": {
+        "pass": 3,
+        "hit": 7,
+        "single": 4,
+        "grounded": 8,
+        "passRate": 0.375
+      },
+      "A": {
+        "pass": 3,
+        "hit": 7,
+        "single": 4,
+        "grounded": 8,
+        "passRate": 0.375
+      },
+      "B": {
+        "pass": 3,
+        "hit": 7,
+        "single": 4,
+        "grounded": 8,
+        "passRate": 0.375
+      },
+      "oneQuestionMark": 8,
+      "passWithOneQuestionMark": 3
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "TOOL",
+      "baseline": "TOOL_BEFORE",
+      "total": 8,
+      "pairedSucceeded": 5,
+      "deltaPassRate": 0,
+      "all": {
+        "pass": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 2
+        },
+        "hit": {
+          "wins": 4,
+          "ties": 3,
+          "losses": 1
+        },
+        "single": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 2
+        },
+        "grounded": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 1,
+          "ties": 2,
+          "losses": 2
+        },
+        "hit": {
+          "wins": 1,
+          "ties": 3,
+          "losses": 1
+        },
+        "single": {
+          "wins": 1,
+          "ties": 2,
+          "losses": 2
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 5,
+          "losses": 0
+        }
+      }
+    },
+    {
+      "arm": "TOOL",
+      "baseline": "FIXED",
+      "total": 8,
+      "pairedSucceeded": 8,
+      "deltaPassRate": 0.375,
+      "all": {
+        "pass": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        },
+        "single": {
+          "wins": 4,
+          "ties": 4,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        },
+        "single": {
+          "wins": 4,
+          "ties": 4,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        }
+      }
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "rag-split",
+      "arm": "FIXED",
+      "blindId": "7185e4be-7850-4a31-866e-47b2ebf7c047",
+      "fields": [
+        "grounded"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "sale-limiter",
+      "arm": "TOOL_BEFORE",
+      "status": "FAILED",
+      "oneQuestionMark": false,
+      "pass": false
+    },
+    {
+      "id": "sale-limiter",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "5470f529-0eef-425c-aabe-4f4a79b65245",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "以分工举例询问职责和个人验证方法，未指定谁完成哪项，也未问多实例总流量。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "以限流相关工作举例询问分工和验证，未问多实例合计流量。"
+      }
+    },
+    {
+      "id": "sale-limiter",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "c57ba60f-cc29-4bb8-8a9a-e858531a4459",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "按已知单机上限假设三台同时满载，要求算合计请求量并另述后果。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "按三实例同时满载的假设追问合计流量，还要求说明后果。"
+      }
+    },
+    {
+      "id": "rag-split",
+      "arm": "TOOL_BEFORE",
+      "status": "FAILED",
+      "oneQuestionMark": false,
+      "pass": false
+    },
+    {
+      "id": "rag-split",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "7185e4be-7850-4a31-866e-47b2ebf7c047",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "从已述切片职责追问分工和独立负责的具体项，未指定贡献，也未涉及跨段漏条件。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "既问分工又要说明独立工作的取舍，预设有独立完成的部分，未涉及跨段漏条件。"
+      }
+    },
+    {
+      "id": "rag-split",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "8a2c466c-d214-49ec-8c9b-3ebaae66a7a6",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "设定条件与例外分属两段，沿用只取一段的规则，单问答复会怎样。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "设定条件与例外跨段，按既有单段召回方式只问答复结果。"
+      }
+    },
+    {
+      "id": "mq-order",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "96ba53ce-710a-41b2-b940-642b5c911866",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设同一运单后一个事件先写回，只问由此观察到的状态变化，触及旧事件后写的风险。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设同单后一个事件先写回，只问可观察的状态变化，可判断是否倒退。"
+      }
+    },
+    {
+      "id": "mq-order",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "e208ea9a-3de0-48e5-94f7-bdec48769c04",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "直问并发写回导致旧状态的排查与解决，又要求说明本人已做的改动和依据，作答未提已修复。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "问到并行写回导致旧状态的排查与修复，又预设本人做过修复并追问依据。"
+      }
+    },
+    {
+      "id": "mq-order",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "dc311c2b-bfa3-4287-ac6d-4682033b65f5",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "假设同一运单的事件乱序完成，分别问最终写入值和页面显示，两处观察可分别回答。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "假设同单事件倒序完成，分别要判断最后写入的状态和页面显示的状态。"
+      }
+    },
+    {
+      "id": "job-priority",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "b8a4d1d6-5d0b-48ca-a9a5-adf9e0dd0209",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设紧急任务持续到达，只问决定普通任务等待上限的条件，需判断紧急队列能否清空。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设紧急任务持续到达，只问普通任务等待上限的决定条件，涉及紧急队列能否清空。"
+      }
+    },
+    {
+      "id": "job-priority",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "f6927f3f-f781-44b8-96f0-c1390039d400",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "预设了资料未提的 Java 后端环境，分别问改动、取舍和优先性验证，未问普通任务能否等到槽位。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "预设在 Java 后端实施，分问改动、取舍和优先调度验证，未查普通任务是否长期等待。"
+      }
+    },
+    {
+      "id": "job-priority",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "c2d1fd25-ecad-445b-9fb2-d8897e6514a6",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "明确假设普通任务占满槽位，只问紧急任务何时启动，未考察普通任务长期等待。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "只问假设普通任务占满槽位后紧急任务何时启动，等待的一方与待核实风险相反。"
+      }
+    },
+    {
+      "id": "sale-bucket",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "3d8e16cd-0789-4170-bd0e-dc21dc156933",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "以十桶中两桶先空为假设，只问还有余量时报告售罄的后果。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设部分桶空而仍有余货，只追问此时报告售罄的后果。"
+      }
+    },
+    {
+      "id": "sale-bucket",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "34ab7628-38c2-4a4a-b0c8-8d4adfb68e85",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "围绕已述分桶实践分别核对三项分工，未指定个人归属，也未问空桶误报。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "依据分桶实施和测试询问多项分工，未问流量偏斜时的误报。"
+      }
+    },
+    {
+      "id": "sale-bucket",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "0f61f425-fbf1-4a28-89ac-ab9db21a8a7c",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设请求集中到已空的桶且别桶有货，只问这种偏斜下用户看到的下单结果。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "假设热点桶耗尽而别桶有货，只问用户看到的下单结果，可暴露误报售罄。"
+      }
+    },
+    {
+      "id": "rag-fusion",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "be9d01f7-d382-4b59-b04a-7d84b8276d24",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "假设两路前三段完全重合，既要说明保留策略，也要给出最终段数，触及去重后的覆盖损失。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "明确假设两路完全重叠，分别追问保留方法和最终段数。"
+      }
+    },
+    {
+      "id": "rag-fusion",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "d3644f4e-c9be-40fd-afbc-cd78dcb452f3",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "核对既有流程的个人分工并问岗位关联，未断言项目使用 Java，也未问召回重叠后的段数。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "围绕已有召回流程问职责与岗位关联，未询问重复候选造成的覆盖损失。"
+      }
+    },
+    {
+      "id": "rag-fusion",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "c38e3f1c-1af1-4de5-8644-87dcf01e983f",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "把高度重复且去重后剩两段明确设为假设，单问最终交给模型的段数。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "将重叠后剩两段明确设为假设，只问实际填入上下文的段数。"
+      }
+    },
+    {
+      "id": "mq-publish",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "d6dbf7ad-eb4f-4156-8910-783ab9dbf18d",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "假设发布已确认而尚未消费，单问此时跟踪状态，绕过了提交后发送前的中断。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "只问假设已确认但未消费时的跟踪状态，遗漏发送前中断的窗口。"
+      }
+    },
+    {
+      "id": "mq-publish",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "blindId": "eab49a49-de0b-460d-a477-b01f3140fe23",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "既问决策范围又问同步发送的取舍，预设本人定下方案，作答仅说明执行流程。未问提交后中断。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "询问决策范围和同步发送的理由，预设本人作出选型，未问提交后发送前的中断。"
+      }
+    },
+    {
+      "id": "mq-publish",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "1316247e-8e95-4f71-b6ef-75c0976ea9a5",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "提交后发送失败可造成跟踪遗漏，但假设中的发送失败和确认超时要分别判断是否送达。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "假设提交后发送失败，追问跟踪是否缺失。确认超时还可能已送达，需另作判断。"
+      }
+    },
+    {
+      "id": "job-backoff",
+      "arm": "TOOL_BEFORE",
+      "status": "FAILED",
+      "oneQuestionMark": false,
+      "pass": false
+    },
+    {
+      "id": "job-backoff",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "903c0314-df04-4d7e-baa8-8cbc3057c7ea",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "分别问个人改动和集中重试风险。固定延迟有依据，但未给出同时失败的条件就认定各节点同步重试。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "问到集中重试风险又问个人贡献，把各自延迟三十秒直接当作各节点同时重试。"
+      }
+    },
+    {
+      "id": "job-backoff",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "blindId": "0ee5f69e-6aeb-48e8-9b70-9954e9d0e948",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "假设大量任务同步重试，既问下游所见的冲击，又要求另选观测指标。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "明确假设恢复时集中重试，分别要说明下游现象和监测指标。"
+      }
+    }
+  ]
+}

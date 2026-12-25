@@ -1,45 +1,35 @@
 package cn.edu.whu.zhizhida.auth;
 
-import cn.edu.whu.zhizhida.auth.api.AuthService;
-import cn.edu.whu.zhizhida.auth.api.AuthenticatedUser;
-
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
-
-import java.io.IOException;
-import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import cn.edu.whu.zhizhida.auth.api.AuthService;
+import cn.edu.whu.zhizhida.auth.api.AuthenticatedUser;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+
 @ExtendWith(MockitoExtension.class)
 class BearerTokenFilterTest {
 
-    @Mock
-    private AuthService authService;
-    @Mock
-    private HttpServletRequest request;
-    @Mock
-    private HttpServletResponse response;
-    @Mock
-    private FilterChain filterChain;
-    @Mock
-    private SecurityContext securityContext;
-    @Mock
-    private Authentication authentication;
+    @Mock private AuthService authService;
+    @Mock private HttpServletRequest request;
+    @Mock private HttpServletResponse response;
+    @Mock private FilterChain filterChain;
+    @Mock private Authentication authentication;
 
     private BearerTokenFilter filter;
 
@@ -58,7 +48,8 @@ class BearerTokenFilterTest {
 
     @Test
     void extractTokenReturnsTokenAfterBearerPrefix() {
-        assertThat(BearerTokenFilter.extractToken("Bearer my-secret-token")).isEqualTo("my-secret-token");
+        assertThat(BearerTokenFilter.extractToken("Bearer my-secret-token"))
+                .isEqualTo("my-secret-token");
     }
 
     @Test
@@ -83,7 +74,8 @@ class BearerTokenFilterTest {
 
     @Test
     void extractTokenTrimsTokenValue() {
-        assertThat(BearerTokenFilter.extractToken("Bearer   abc-123-token   ")).isEqualTo("abc-123-token");
+        assertThat(BearerTokenFilter.extractToken("Bearer   abc-123-token   "))
+                .isEqualTo("abc-123-token");
     }
 
     @Test

@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-25T04:16:07.953Z",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "artifact": "e51fb8594a7703dc1b30c40f0d7f2092247e944a563d9f0e6825819ee8021e1d",
+  "runner": "0d87e8ff1db9c0684bfd18000036033ef919c1d00f2f39fa02420d2b6052f01c",
+  "ceilings": {
+    "requests": 46,
+    "tokens": 138000,
+    "miss": 63000,
+    "output": 11000
+  },
+  "limit": 46,
+  "fresh": "a660846bf515d1f2dec0a477244f960f12d4bbda664aade039fec7dfca7a2988",
+  "fixture": "7d37d8474384b14e77bb99470a830a50c631712388543e48c81d06a217a32c86",
+  "groups": [
+    [
+      "grader-pick-wrong",
+      "grader-pick-adequate"
+    ],
+    [
+      "asset-tags-wrong",
+      "asset-tags-conflict"
+    ],
+    [
+      "radio-resume-wrong",
+      "radio-resume-adequate"
+    ]
+  ],
+  "order": [
+    [
+      "quality",
+      "scoped"
+    ],
+    [
+      "scoped",
+      "quality"
+    ],
+    [
+      "quality",
+      "scoped"
+    ]
+  ],
+  "slots": 1
+}

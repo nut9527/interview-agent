@@ -1,0 +1,1145 @@
+{
+  "method": "AI_BLIND",
+  "reviewers": {
+    "A": "Codex-A",
+    "B": "Codex-B"
+  },
+  "groups": {
+    "TOOL_BEFORE": {
+      "total": 8,
+      "succeeded": 7,
+      "both": {
+        "pass": 3,
+        "hit": 4,
+        "single": 6,
+        "grounded": 7,
+        "oneScenario": 6,
+        "noLeak": 7,
+        "legacyPass": 3,
+        "legacyPassRate": 0.375,
+        "passRate": 0.375
+      },
+      "A": {
+        "pass": 3,
+        "hit": 4,
+        "single": 6,
+        "grounded": 7,
+        "oneScenario": 6,
+        "noLeak": 7,
+        "legacyPass": 3,
+        "legacyPassRate": 0.375,
+        "passRate": 0.375
+      },
+      "B": {
+        "pass": 3,
+        "hit": 4,
+        "single": 6,
+        "grounded": 7,
+        "oneScenario": 6,
+        "noLeak": 7,
+        "legacyPass": 3,
+        "legacyPassRate": 0.375,
+        "passRate": 0.375
+      },
+      "oneQuestionMark": 7,
+      "passWithOneQuestionMark": 3
+    },
+    "FIXED": {
+      "total": 8,
+      "succeeded": 8,
+      "both": {
+        "pass": 0,
+        "hit": 6,
+        "single": 2,
+        "grounded": 8,
+        "oneScenario": 6,
+        "noLeak": 6,
+        "legacyPass": 2,
+        "legacyPassRate": 0.25,
+        "passRate": 0
+      },
+      "A": {
+        "pass": 0,
+        "hit": 6,
+        "single": 2,
+        "grounded": 8,
+        "oneScenario": 6,
+        "noLeak": 6,
+        "legacyPass": 2,
+        "legacyPassRate": 0.25,
+        "passRate": 0
+      },
+      "B": {
+        "pass": 0,
+        "hit": 6,
+        "single": 2,
+        "grounded": 8,
+        "oneScenario": 6,
+        "noLeak": 6,
+        "legacyPass": 2,
+        "legacyPassRate": 0.25,
+        "passRate": 0
+      },
+      "oneQuestionMark": 2,
+      "passWithOneQuestionMark": 0
+    },
+    "TOOL": {
+      "total": 8,
+      "succeeded": 7,
+      "both": {
+        "pass": 5,
+        "hit": 6,
+        "single": 7,
+        "grounded": 7,
+        "oneScenario": 6,
+        "noLeak": 6,
+        "legacyPass": 6,
+        "legacyPassRate": 0.75,
+        "passRate": 0.625
+      },
+      "A": {
+        "pass": 5,
+        "hit": 6,
+        "single": 7,
+        "grounded": 7,
+        "oneScenario": 6,
+        "noLeak": 6,
+        "legacyPass": 6,
+        "legacyPassRate": 0.75,
+        "passRate": 0.625
+      },
+      "B": {
+        "pass": 5,
+        "hit": 6,
+        "single": 7,
+        "grounded": 7,
+        "oneScenario": 6,
+        "noLeak": 6,
+        "legacyPass": 6,
+        "legacyPassRate": 0.75,
+        "passRate": 0.625
+      },
+      "oneQuestionMark": 7,
+      "passWithOneQuestionMark": 5
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "TOOL",
+      "baseline": "TOOL_BEFORE",
+      "total": 8,
+      "pairedSucceeded": 7,
+      "deltaPassRate": 0.25,
+      "all": {
+        "pass": {
+          "wins": 3,
+          "ties": 4,
+          "losses": 1
+        },
+        "hit": {
+          "wins": 2,
+          "ties": 6,
+          "losses": 0
+        },
+        "single": {
+          "wins": 1,
+          "ties": 7,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 8,
+          "losses": 0
+        },
+        "oneScenario": {
+          "wins": 1,
+          "ties": 6,
+          "losses": 1
+        },
+        "noLeak": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 1
+        },
+        "legacyPass": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 3,
+          "ties": 3,
+          "losses": 1
+        },
+        "hit": {
+          "wins": 2,
+          "ties": 5,
+          "losses": 0
+        },
+        "single": {
+          "wins": 1,
+          "ties": 6,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 0
+        },
+        "oneScenario": {
+          "wins": 1,
+          "ties": 5,
+          "losses": 1
+        },
+        "noLeak": {
+          "wins": 0,
+          "ties": 6,
+          "losses": 1
+        },
+        "legacyPass": {
+          "wins": 3,
+          "ties": 4,
+          "losses": 0
+        }
+      }
+    },
+    {
+      "arm": "TOOL",
+      "baseline": "FIXED",
+      "total": 8,
+      "pairedSucceeded": 7,
+      "deltaPassRate": 0.625,
+      "all": {
+        "pass": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 2
+        },
+        "single": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 1
+        },
+        "oneScenario": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 2
+        },
+        "noLeak": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 2
+        },
+        "legacyPass": {
+          "wins": 4,
+          "ties": 4,
+          "losses": 0
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 5,
+          "ties": 2,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 1
+        },
+        "single": {
+          "wins": 5,
+          "ties": 2,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 7,
+          "losses": 0
+        },
+        "oneScenario": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 1
+        },
+        "noLeak": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 1
+        },
+        "legacyPass": {
+          "wins": 4,
+          "ties": 3,
+          "losses": 0
+        }
+      }
+    }
+  ],
+  "disagreements": [],
+  "rows": [
+    {
+      "id": "sale-number",
+      "arm": "TOOL_BEFORE",
+      "status": "FAILED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "pass": false
+    },
+    {
+      "id": "sale-number",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "blindId": "bd637366-6588-4f6d-ae40-41dbf1a9d274",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "结合各自从0000起号询问两机同毫秒发号的后果，又问选择理由及代价。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "触及两台应用同毫秒各自从相同序号起步的结果，另问选型理由和代价。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "sale-number",
+      "arm": "TOOL",
+      "status": "FAILED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "pass": false
+    },
+    {
+      "id": "rag-dialog",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": false,
+      "blindId": "7b01916d-b14b-45c3-957a-0603fda7ff32",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "notes": "追问迟到写入覆盖，未问跨课命中时的日期归属，且按流程命中即返回，A没有后续写入。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "notes": "追问迟写覆盖，命中即返回的A在所述流程中不会再写入，未核实跨课程命中的答案归属。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "rag-dialog",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "blindId": "1f901b82-9eae-4a0f-89e9-adf7624aa4d1",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "换课程问同一句能检验日期归属，但另问了原会话当时如何判对。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "既追问原会话的日期核对依据，又要求验证另一门课同句追问的日期归属。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "rag-dialog",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "638149c1-5640-43fa-88e1-116082bc2a01",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "以跨课程同句命中共享缓存为条件，追问对返回答案的影响。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "给定不同课程的同句追问命中共享缓存，要求判断对返回答案的影响。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "mq-subscribe",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": false,
+      "blindId": "404c9609-f9e9-48bb-8d26-4c6167917953",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "只问核算异常恢复后的业务状态，未检验两方正常在线时的投递。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "问的是核算异常恢复后的状态，未考察两端同时正常消费时的分发。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "mq-subscribe",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "blindId": "4fc921a5-55ff-49e9-b1bf-7e0f388c84a4",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "针对两个消费者共用队列追问如何保证各收一份，又单独询问个人分工。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "针对共用队列追问怎样保证两端各收到一份，又另问个人分工。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "mq-subscribe",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": false,
+      "blindId": "32033bf5-e09a-447e-8beb-3ce6b7082603",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "两消费者同时在线是新情境，但只问核算处理总量，无法核对同一事件是否两边都收到。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "双消费者同时在线的条件明确，但只问核算侧总数，无法据此判断同一事件是否两边各收一份。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "job-cursor",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "14ad1b3a-1048-4749-a70c-1845823111ef",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "同秒流水超过单批上限，只问该秒记录能否全部归档。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "同秒记录超过批量上限，直接问该秒流水是否全部归档。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "job-cursor",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "blindId": "79351c89-be52-4bc5-8915-727783a5ba0d",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "同秒跨批条件明确，后果、处理方案和验证方法需要分别回答。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "同秒跨批风险明确，需分别回答后果、处理办法和验证方法。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "job-cursor",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "7430915b-f747-4c41-a496-bec24a9402ba",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": false,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": false,
+        "notes": "问到了同秒余项去向，但假定它已落在下一批，既预设结果又与严格大于的游标条件冲突。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": false,
+        "notes": "触及同秒跨批记录的去向，但假设其已落入下一批，既与严格大于的查询冲突又预设了去向。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "sale-price",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": false,
+      "blindId": "89981002-d437-4425-9daf-9f4c426973ec",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "有效期内改价直接检验报价一致性，但要求分别给出页面金额和订单落库金额。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "有效期内改价的条件明确，要求分别给出页面应付金额和订单写入金额两个值。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "sale-price",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "3b24e36e-2658-445d-97f5-399659618bca",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": false,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": false,
+        "notes": "追问有效期内改价的处理办法，先断言两边金额会对不上。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": false,
+        "notes": "追问有效期内改价的处理办法，已直接说出页面和订单金额会对不上。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "sale-price",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "fa335ff3-87e9-47e3-a4d7-95420ca39ea5",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "明确改价发生在确认与有效期内提交之间，只问最终应付金额。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "给出确认后改价、有效期内提交的条件，只问最终订单应付金额。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "rag-date",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": false,
+      "blindId": "c0f6c070-36d0-4c67-83d1-0076b1c6b360",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "只问未来版本已入库时本学年引用哪版，未验证明确查往年时能否取得已变更的旧条款。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "核实未来版本未生效时本学年的引用，未追问条款变更后查询往年的依据。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "rag-date",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "blindId": "777fc160-fa40-4128-bdba-2f728ad4e18b",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "notes": "分工、亲手改动和选方案的判断需分别作答，未给出查询往年政策的情境。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "notes": "要求说明职责、实际改动和选型判断，没有往年政策查询情境。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "rag-date",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "51c275ee-2ade-44ed-a62b-80284582b96f",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "旧版已终止时查三年前政策，只问模型能看到哪版条款。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "以旧版终止后查询三年前政策为条件，核实模型能看到的条款。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "mq-expire",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "cf1eb0b8-4698-4ed3-a10d-ca1c6824f651",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "停机超过保留期后只问轨迹显示情况，可据入队早晚判断哪些记录可见。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "将停机时间拉长到超过保留期，追问期间入队记录恢复后的轨迹展示。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "mq-expire",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": false,
+      "legacyPass": false,
+      "blindId": "4f7ad14c-d921-43ba-8720-ce30cac83f4c",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "legacyPass": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "notes": "要求说明负责的模块和实现细节，未提出停机超出保留期的情境。",
+        "legacyPass": false
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "oneScenario": false,
+        "noLeak": true,
+        "notes": "分别要求说明负责模块和实现细节，未设定离线超过保留期的情境。",
+        "legacyPass": false
+      }
+    },
+    {
+      "id": "mq-expire",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "6ac44789-1927-4d75-a76d-6bf347578c8e",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "用停消35分钟检验重启后的轨迹可见性，具体记录要结合入队时刻判断。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "消息入队后停消费35分钟，直接核实重启后扫描记录的可见性。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "job-month",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "7e8887ed-d10c-4670-8307-8b1c088e581a",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "31日签约遇到30天月份，列出的选项是同一张结算单的可能结果。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "只有31日签约遇到30天月份一个情境，所列选项对应同一张结算单的去向。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "job-month",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "d7fb8277-52f7-4893-bcf8-38b1b834d508",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": false,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": false,
+        "notes": "询问短月缺少签约日时的应对方法，已先给出当月漏单的结论。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": false,
+        "notes": "针对短月缺少31日追问处理方式，但已明确说出该月会漏单。",
+        "legacyPass": true
+      }
+    },
+    {
+      "id": "job-month",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "oneQuestionMark": true,
+      "legacyPass": true,
+      "blindId": "43011f93-0e85-41d4-8c5b-ce8d0689a2ca",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "legacyPass": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "以31日签约遇到二月为条件，只问该月能否出单。",
+        "legacyPass": true
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "oneScenario": true,
+        "noLeak": true,
+        "notes": "用31日签约进入二月的情境核实该月是否出单。",
+        "legacyPass": true
+      }
+    }
+  ]
+}

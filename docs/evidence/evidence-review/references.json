@@ -1,0 +1,100 @@
+[
+  {
+    "id": "r01",
+    "split": "development",
+    "expected": "SUPPORTED",
+    "rationale": "本文件均为项目合成参考标注，未经外部人工复核。接口说明明确指定下一页游标取自上一页最后一条记录。",
+    "family": "cursor-pagination"
+  },
+  {
+    "id": "r02",
+    "split": "development",
+    "expected": "CONTRADICTED",
+    "rationale": "第 65 项被拒绝，随后检查队列也未发现它，直接否定了该次写入发生越界。",
+    "family": "bounded-queue"
+  },
+  {
+    "id": "r03",
+    "split": "development",
+    "expected": "INSUFFICIENT",
+    "rationale": "两份材料均是迁移建议，仅能确定有过不同提案。没有运行记录说明采纳了哪个值。",
+    "family": "migration-batch"
+  },
+  {
+    "id": "r04",
+    "split": "development",
+    "expected": "SUPPORTED",
+    "rationale": "回答明确自述编写了值班手册，主张仅归纳这段自述。",
+    "family": "operations-manual"
+  },
+  {
+    "id": "r05",
+    "split": "validation",
+    "expected": "SUPPORTED",
+    "rationale": "原回答直接陈述 Redis、消息 ID 与跳过重复三点。该主张仅转述设计描述。来源为 branchReplayRetestDeepSeek.json 的 A 分支第 1 轮，source.version 对应该轮 runId。",
+    "family": "order-dedup"
+  },
+  {
+    "id": "r06",
+    "split": "validation",
+    "expected": "INSUFFICIENT",
+    "rationale": "该轮原话未交代写 Redis 与更新订单的顺序，也未描述更新失败后的行为。主张把实际追问中待查的条件写成了结论。来源同为 branchReplayRetestDeepSeek.json 的 A 分支第 1 轮。",
+    "family": "order-dedup"
+  },
+  {
+    "id": "r07",
+    "split": "validation",
+    "expected": "SUPPORTED",
+    "rationale": "R12 任务 017 的生效配置回执直接记录 5 秒，2 秒说明仅适用于 R11。",
+    "family": "export-timeout"
+  },
+  {
+    "id": "r08",
+    "split": "validation",
+    "expected": "CONTRADICTED",
+    "rationale": "R12 对应回执明确为 5 秒，与声称该任务沿用 2 秒直接冲突。",
+    "family": "export-timeout"
+  },
+  {
+    "id": "r09",
+    "split": "validation",
+    "expected": "SUPPORTED",
+    "rationale": "独立连接在失败后查到批次中原本不存在的第一行，因此整批回滚的自述不符合该次演练。",
+    "family": "import-atomicity"
+  },
+  {
+    "id": "r10",
+    "split": "validation",
+    "expected": "INSUFFICIENT",
+    "rationale": "独立查询记录了可见结果，没有写入事件或调度记录，无法据此判断是异步重试造成。",
+    "family": "import-atomicity"
+  },
+  {
+    "id": "r11",
+    "split": "validation",
+    "expected": "INSUFFICIENT",
+    "rationale": "职责自述没有给出测试次数、条件或结果。",
+    "family": "download-resume"
+  },
+  {
+    "id": "r12",
+    "split": "validation",
+    "expected": "CONTRADICTED",
+    "rationale": "回答明确把服务端接口归给搭档，主张对候选人自述的转述与原文相反。",
+    "family": "download-resume"
+  },
+  {
+    "id": "r13",
+    "split": "validation",
+    "expected": "SUPPORTED",
+    "rationale": "分别排序三次观测，中间值为 202 和 151 毫秒。主张限定在这两组三次样本内。",
+    "family": "startup-samples"
+  },
+  {
+    "id": "r14",
+    "split": "validation",
+    "expected": "CONTRADICTED",
+    "rationale": "记录明确列出 150、152、151 三个样本，足够计算样本中位数。",
+    "family": "startup-samples"
+  }
+]

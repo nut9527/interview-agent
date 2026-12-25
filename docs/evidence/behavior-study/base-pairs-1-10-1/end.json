@@ -1,0 +1,70 @@
+{
+  "ended": "2026-12-24T16:22:53.079Z",
+  "elapsedMs": 54117,
+  "completed": 32,
+  "failures": [
+    {
+      "label": "payment-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "seat-expiry-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "rag-key-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "job-watch-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "sale-pass-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "catalog-miss-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "payment-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "rag-key-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "seat-expiry-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "sale-pass-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "job-watch-seed",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "catalog-miss-seed",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 247937,
+  "requests": 71,
+  "unknown": 0
+}

@@ -1,0 +1,15 @@
+{
+  "id": "replay-fa682255b8824b2366f73c621b17ee4c",
+  "origin": "MODEL_RUN",
+  "verdict": {
+    "status": "SUPPORTED",
+    "reason": "候选人自述原文明确表示用 Redis 记录消息 ID，并跳过重复消息，与主张一致；该证据仅支持“答题者提到了这一做法”，不证明系统实际效果。",
+    "citations": [
+      {
+        "sourceId": "answer-1",
+        "quote": "我在 Redis 里记消息 ID，重复的就跳过。"
+      }
+    ]
+  },
+  "failure": null
+}

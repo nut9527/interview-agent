@@ -1,0 +1,18 @@
+{
+  "partition": "development",
+  "provider": "deepseek",
+  "head": "2750a6aefe15ba4168a0d7a576d0cd29d775cd81",
+  "workingTreeSha256": "a3ca6168d02785099b26b0239d04bff295b7fba0bfc463059f2b2db625e25970",
+  "inputSha256": "a71edce8eb643d54cf843920963b15a069609a808b66202cb05b9d22a1184735",
+  "planned": [
+    "explicit-verification"
+  ],
+  "fixedOpening": true,
+  "route": "TOOL",
+  "maxRequests": 6,
+  "materialAnalysis": false,
+  "followUpGoals": false,
+  "projectDeepDive": false,
+  "shadowReview": false,
+  "vector": false
+}

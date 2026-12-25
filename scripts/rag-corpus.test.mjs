@@ -5,11 +5,13 @@ import { resolve } from 'node:path';
 import { loadCorpus, validateCorpus, libraryRoot } from './rag-corpus.mjs';
 
 const corpus = await loadCorpus();
-test('application library and retrieval evaluation share the same original documents', async () => {
+test('the frozen evaluation corpus remains an unchanged subset of the public library', async () => {
   const catalog = JSON.parse(await readFile(resolve(libraryRoot, 'reference-library/catalog.json'), 'utf8'));
-  assert.deepEqual(catalog.map(item => item.id).sort(), corpus.documents.map(item => item.id).sort());
-  for (const item of catalog) {
-    const document = corpus.documents.find(doc => doc.id === item.id);
+  assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
+  assert.equal(corpus.documents.length, 25);
+  for (const document of corpus.documents) {
+    const item = catalog.find(row => row.id === document.id);
+    assert.ok(item, document.id);
     assert.equal('/reference-library/' + item.resource, document.resource);
     assert.equal(item.title, document.title);
   }

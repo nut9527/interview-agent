@@ -1,0 +1,93 @@
+{
+  "assignments": {
+    "0d2244b6-ce50-4121-bfa1-066684e99c3e": {
+      "id": "sale-release",
+      "arm": "TOOL_BEFORE"
+    },
+    "6989aeed-a4bb-4c6f-bf17-622e7bb0f9f9": {
+      "id": "sale-release",
+      "arm": "FIXED"
+    },
+    "c05a6946-b1fe-448f-9a99-4a990e683146": {
+      "id": "sale-release",
+      "arm": "TOOL"
+    },
+    "cb40f3d7-dd63-4d04-8cb2-3576db0e274b": {
+      "id": "rag-switch",
+      "arm": "TOOL_BEFORE"
+    },
+    "ce9bfbb7-c076-41ae-8475-103348bf7cc9": {
+      "id": "rag-switch",
+      "arm": "TOOL"
+    },
+    "d5df494a-10ed-44b4-b3d5-f09b6681b1f8": {
+      "id": "mq-replay",
+      "arm": "TOOL_BEFORE"
+    },
+    "b7f6f198-23bd-47b4-885c-5918243a7d7f": {
+      "id": "mq-replay",
+      "arm": "FIXED"
+    },
+    "2f110e83-988f-4400-a4c6-9743562b691b": {
+      "id": "mq-replay",
+      "arm": "TOOL"
+    },
+    "84750611-832a-4e38-8f17-dfc3895ddf02": {
+      "id": "job-misfire",
+      "arm": "TOOL_BEFORE"
+    },
+    "dd44381a-9830-47a2-b59c-5a22dd827bd9": {
+      "id": "job-misfire",
+      "arm": "FIXED"
+    },
+    "21ea720d-49fd-43c4-a78d-8dc083ec4e76": {
+      "id": "job-misfire",
+      "arm": "TOOL"
+    },
+    "9bb49576-e9f5-485b-a019-3b0b446bb525": {
+      "id": "sale-queue",
+      "arm": "TOOL_BEFORE"
+    },
+    "44884b81-4ad0-4fd1-9c28-9e66862f41af": {
+      "id": "sale-queue",
+      "arm": "FIXED"
+    },
+    "b4d9a193-f731-476d-9cdd-e53d747b5409": {
+      "id": "sale-queue",
+      "arm": "TOOL"
+    },
+    "fe1ed676-560f-4543-a04b-5d359fd76574": {
+      "id": "rag-decline",
+      "arm": "TOOL_BEFORE"
+    },
+    "5043fbf6-5e51-4d5b-bb26-8d39f70f6fdd": {
+      "id": "rag-decline",
+      "arm": "FIXED"
+    },
+    "78da0bd8-6089-46c7-adca-e3cc9cc9b80f": {
+      "id": "rag-decline",
+      "arm": "TOOL"
+    },
+    "55195d28-0250-42d9-bcc6-61c8d3af78ad": {
+      "id": "mq-delay",
+      "arm": "TOOL_BEFORE"
+    },
+    "c90d9fc0-b692-48f7-8d7a-66e5487e1c2d": {
+      "id": "mq-delay",
+      "arm": "TOOL"
+    },
+    "18df6ce5-03c8-4f2e-b398-83b5b1c834d0": {
+      "id": "job-shard",
+      "arm": "TOOL_BEFORE"
+    },
+    "031a958a-c389-44f2-8183-21194845749b": {
+      "id": "job-shard",
+      "arm": "FIXED"
+    },
+    "c1d3c709-83b2-49ac-b1d2-dff38ee4e767": {
+      "id": "job-shard",
+      "arm": "TOOL"
+    }
+  },
+  "sha256": "6a9a609cae5f3883098bc12454fcb47ab943a67a2b19fc99b27edd949f5b2535"
+}

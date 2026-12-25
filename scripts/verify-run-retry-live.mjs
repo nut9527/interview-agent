@@ -9,6 +9,7 @@ import { capture, findExecutable, assertPortFree } from './dev.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const run = randomBytes(8).toString('hex');
+const phase4 = process.argv[2] === '--phase4';
 const build = join(root, 'backend', 'target', 'mq-acceptance', run);
 const runtime = join(build, 'runtime', run);
 const docker = findExecutable('docker');
@@ -16,6 +17,7 @@ const owned = [];
 const cluster = testCluster(run);
 const password = randomBytes(24).toString('hex');
 const env = { ...process.env, RUN_MIDDLEWARE_TESTS: 'true', RUN_BROKER_FAULT_TESTS: 'true',
+  RUN_PHASE4_FAULTS: String(phase4),
   MQ_ACCEPTANCE_RUN: run,
   MYSQL_ROOT_PASSWORD: password, MYSQL_DATABASE: 'zhizhida_test', MYSQL_USER: 'it_user', MYSQL_PASSWORD: password,
   IT_DATABASE_USERNAME: 'it_user', IT_DATABASE_PASSWORD: password,
@@ -67,7 +69,7 @@ try {
     '--mount', `type=bind,source=${join(runtime, 'mysql')},target=/var/lib/mysql`,
     ...['MYSQL_ROOT_PASSWORD', 'MYSQL_DATABASE', 'MYSQL_USER', 'MYSQL_PASSWORD'].flatMap(key => ['--env', key])]);
   Object.assign(env, await cluster.start());
-  if (!process.argv.slice(2).length) report.containerClient = await cluster.verifyContainerClient();
+  if (phase4 || !process.argv.slice(2).length) report.containerClient = await cluster.verifyContainerClient();
   const brokerSettings = await command(['exec', env.MQ_TEST_CONTAINER, 'cat', '/dispatch/broker.conf']);
   report.brokerSettings = Object.fromEntries(brokerSettings.split(/\r?\n/).filter(line =>
     /^(sendMessageThreadPoolNums|pullMessageThreadPoolNums|ackMessageThreadPoolNums|flushDiskType|timerWheelEnable)=/.test(line))
@@ -92,8 +94,11 @@ try {
     'abandonedPublishLeaseAndLostAckDoNotDuplicateBusinessCommit',
     'proxyRestartResumesBufferedWork', 'actualListenerExecutesAnApiAcceptedRun', 'queuedCancellationAndExpiredBudgetRemainTerminalAfterDelivery'];
   const diagnostics = ['invalidMessageIsQuarantinedAndQueryableByKey', 'exhaustedRedeliveryGoesToConsumerGroupDeadLetterTopic'];
+  if (phase4) cases.push('cacheOutageFallsBackAndStillAcceptsSubmissions','rateOutageRejectsSubmissionButKeepsCacheHits',
+    'twoIndependentApiInstancesShareTheSubmissionWindow', 'simultaneousReplaysAcrossApisCommitOnce',
+    'lostFirstNotificationIsRepublishedBeforeQueueTimeout');
   const methods = [...cases, ...diagnostics];
-  const requested = process.argv.slice(2);
+  const requested = process.argv.slice(phase4 ? 3 : 2);
   if (requested.some(name => !methods.includes(name))) throw new Error('Unknown fault scenario');
   const selected = requested.length ? [...new Set(requested)] : methods;
   fullSuite = selected.length === methods.length;
@@ -181,6 +186,6 @@ try {
   const serialized = JSON.stringify(report, null, 2) + '\n';
   await writeFile(reportPath, serialized);
   // 专项复跑保留独立报告，只有全套验收通过且清理成功才更新仓库中的验收记录。
-  if (fullSuite && report.passed && !process.exitCode) await writeFile(join(root, 'docs', 'evidence', 'rocketmq-acceptance.json'), serialized);
+  if (!phase4 && fullSuite && report.passed && !process.exitCode) await writeFile(join(root, 'docs', 'evidence', 'rocketmq-acceptance.json'), serialized);
   console.log(`[mq-acceptance] Report: ${reportPath}`);
 }

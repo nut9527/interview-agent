@@ -1,0 +1,1435 @@
+{
+  "modelCalls": 0,
+  "at": "2026-12-25T06:18:00.706Z",
+  "matcherSha256": "c3c9161ecd7846392bcd4eaed44773e57d465cf1d8f3575951bc9d8b84c0752b",
+  "rows": [
+    {
+      "id": "sale-pass-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "入场券"
+    },
+    {
+      "id": "sale-pass-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "入场券"
+    },
+    {
+      "id": "sale-pass-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "离线预检"
+    },
+    {
+      "id": "sale-pass-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "入场券"
+    },
+    {
+      "id": "sale-pass-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "sale-pass-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "rag-key-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "手册"
+    },
+    {
+      "id": "rag-key-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "手册"
+    },
+    {
+      "id": "rag-key-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "手册"
+    },
+    {
+      "id": "rag-key-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "手册"
+    },
+    {
+      "id": "rag-key-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "rag-key-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "mq-bytes-adequate",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "mq-bytes-shallow",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "mq-bytes-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "批量清单"
+    },
+    {
+      "id": "mq-bytes-conflict",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "mq-bytes-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "mq-bytes-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "job-watch-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "扫描"
+    },
+    {
+      "id": "job-watch-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "扫描"
+    },
+    {
+      "id": "job-watch-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "扫描"
+    },
+    {
+      "id": "job-watch-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "扫描"
+    },
+    {
+      "id": "job-watch-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "job-watch-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "payment-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "日间普通交易"
+    },
+    {
+      "id": "payment-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "夜间补偿"
+    },
+    {
+      "id": "payment-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "夜间补偿"
+    },
+    {
+      "id": "payment-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "日间普通交易"
+    },
+    {
+      "id": "payment-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "payment-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "catalog-miss-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "目录明确说没有这个商品"
+    },
+    {
+      "id": "catalog-miss-shallow",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "catalog-miss-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "目录超时"
+    },
+    {
+      "id": "catalog-miss-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "目录确认无商品"
+    },
+    {
+      "id": "catalog-miss-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "catalog-miss-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "timeline-page-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "在线页"
+    },
+    {
+      "id": "timeline-page-shallow",
+      "expected": 2,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "timeline-page-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "夜间归档"
+    },
+    {
+      "id": "timeline-page-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "在线页"
+    },
+    {
+      "id": "timeline-page-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "timeline-page-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "roster-import-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "正式导入"
+    },
+    {
+      "id": "roster-import-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "导入"
+    },
+    {
+      "id": "roster-import-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "网页预检"
+    },
+    {
+      "id": "roster-import-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "正式导入"
+    },
+    {
+      "id": "roster-import-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "roster-import-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "seat-expiry-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "清理"
+    },
+    {
+      "id": "seat-expiry-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "签到"
+    },
+    {
+      "id": "seat-expiry-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "签到"
+    },
+    {
+      "id": "seat-expiry-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "清理"
+    },
+    {
+      "id": "seat-expiry-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "seat-expiry-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "sensor-delay-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "看板"
+    },
+    {
+      "id": "sensor-delay-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "看板"
+    },
+    {
+      "id": "sensor-delay-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "次日补录"
+    },
+    {
+      "id": "sensor-delay-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "实时看板"
+    },
+    {
+      "id": "sensor-delay-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "sensor-delay-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "invoice-round-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "按量月结"
+    },
+    {
+      "id": "invoice-round-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "单次购买"
+    },
+    {
+      "id": "invoice-round-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "单次购买"
+    },
+    {
+      "id": "invoice-round-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "按量月结"
+    },
+    {
+      "id": "invoice-round-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "invoice-round-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "rule-snapshot-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "普通工单"
+    },
+    {
+      "id": "rule-snapshot-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "紧急升级"
+    },
+    {
+      "id": "rule-snapshot-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "紧急工单"
+    },
+    {
+      "id": "rule-snapshot-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "普通报修"
+    },
+    {
+      "id": "rule-snapshot-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "rule-snapshot-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "blob-resume-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "网页"
+    },
+    {
+      "id": "blob-resume-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "终端"
+    },
+    {
+      "id": "blob-resume-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "终端"
+    },
+    {
+      "id": "blob-resume-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "浏览器"
+    },
+    {
+      "id": "blob-resume-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "blob-resume-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "order-race-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "待发货"
+    },
+    {
+      "id": "order-race-shallow",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "order-race-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "已发货拦截"
+    },
+    {
+      "id": "order-race-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "待发货"
+    },
+    {
+      "id": "order-race-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "order-race-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "profile-read-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "本人"
+    },
+    {
+      "id": "profile-read-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "本人页"
+    },
+    {
+      "id": "profile-read-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "公开会员墙"
+    },
+    {
+      "id": "profile-read-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "本人页"
+    },
+    {
+      "id": "profile-read-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "profile-read-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "metrics-sample-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "面板"
+    },
+    {
+      "id": "metrics-sample-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "面板"
+    },
+    {
+      "id": "metrics-sample-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "诊断明细"
+    },
+    {
+      "id": "metrics-sample-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "面板分位数"
+    },
+    {
+      "id": "metrics-sample-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "metrics-sample-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "team-visibility-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "团队搜索"
+    },
+    {
+      "id": "team-visibility-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "团队"
+    },
+    {
+      "id": "team-visibility-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "个人收藏夹"
+    },
+    {
+      "id": "team-visibility-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "团队搜索页"
+    },
+    {
+      "id": "team-visibility-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "team-visibility-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "pickup-zone-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "门店日报"
+    },
+    {
+      "id": "pickup-zone-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "日报"
+    },
+    {
+      "id": "pickup-zone-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "总部核账表"
+    },
+    {
+      "id": "pickup-zone-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "门店日报"
+    },
+    {
+      "id": "pickup-zone-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "pickup-zone-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "outbound-admission-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "普通消息"
+    },
+    {
+      "id": "outbound-admission-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "紧急告警"
+    },
+    {
+      "id": "outbound-admission-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "紧急告警"
+    },
+    {
+      "id": "outbound-admission-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "普通通知"
+    },
+    {
+      "id": "outbound-admission-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "outbound-admission-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "route-window-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "普通预约"
+    },
+    {
+      "id": "route-window-shallow",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "route-window-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "冷链配送"
+    },
+    {
+      "id": "route-window-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "普通预约"
+    },
+    {
+      "id": "route-window-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "route-window-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "renew-due-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "普通外借书"
+    },
+    {
+      "id": "renew-due-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "短借教材"
+    },
+    {
+      "id": "renew-due-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "短借教材"
+    },
+    {
+      "id": "renew-due-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "普通外借书"
+    },
+    {
+      "id": "renew-due-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "renew-due-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "grader-pick-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "随堂练习"
+    },
+    {
+      "id": "grader-pick-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "订正练习"
+    },
+    {
+      "id": "grader-pick-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "订正练习"
+    },
+    {
+      "id": "grader-pick-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "随堂练习"
+    },
+    {
+      "id": "grader-pick-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "grader-pick-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "cart-merge-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "普通商品"
+    },
+    {
+      "id": "cart-merge-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "团购商品"
+    },
+    {
+      "id": "cart-merge-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "团购商品"
+    },
+    {
+      "id": "cart-merge-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "普通商品"
+    },
+    {
+      "id": "cart-merge-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "cart-merge-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "sheet-blank-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "日常更正表"
+    },
+    {
+      "id": "sheet-blank-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "日常更正表"
+    },
+    {
+      "id": "sheet-blank-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "全馆盘点表"
+    },
+    {
+      "id": "sheet-blank-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "日常更正表"
+    },
+    {
+      "id": "sheet-blank-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "sheet-blank-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "print-copies-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "装订讲义"
+    },
+    {
+      "id": "print-copies-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "散页海报"
+    },
+    {
+      "id": "print-copies-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "散页海报"
+    },
+    {
+      "id": "print-copies-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "装订讲义"
+    },
+    {
+      "id": "print-copies-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "print-copies-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "kit-stock-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "预封装套装"
+    },
+    {
+      "id": "kit-stock-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "预封装套装"
+    },
+    {
+      "id": "kit-stock-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "现场配套套装"
+    },
+    {
+      "id": "kit-stock-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "预封装套装"
+    },
+    {
+      "id": "kit-stock-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "kit-stock-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "note-attachment-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "个人笔记"
+    },
+    {
+      "id": "note-attachment-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "个人笔记"
+    },
+    {
+      "id": "note-attachment-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "公示栏临时笔记"
+    },
+    {
+      "id": "note-attachment-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "个人笔记"
+    },
+    {
+      "id": "note-attachment-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "note-attachment-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "inbox-read-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "系统公告"
+    },
+    {
+      "id": "inbox-read-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "系统公告"
+    },
+    {
+      "id": "inbox-read-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "连载快讯"
+    },
+    {
+      "id": "inbox-read-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "系统公告"
+    },
+    {
+      "id": "inbox-read-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "inbox-read-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-distance-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "步行办事列表"
+    },
+    {
+      "id": "branch-distance-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "地图概览列表"
+    },
+    {
+      "id": "branch-distance-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "地图概览列表"
+    },
+    {
+      "id": "branch-distance-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "步行办事列表"
+    },
+    {
+      "id": "branch-distance-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-distance-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "asset-tags-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "交付素材页"
+    },
+    {
+      "id": "asset-tags-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "灵感浏览页"
+    },
+    {
+      "id": "asset-tags-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "交付素材页"
+    },
+    {
+      "id": "asset-tags-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "灵感浏览页"
+    },
+    {
+      "id": "asset-tags-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "asset-tags-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "parcel-weight-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "空运专线"
+    },
+    {
+      "id": "parcel-weight-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "同城骑手配送"
+    },
+    {
+      "id": "parcel-weight-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "同城骑手配送"
+    },
+    {
+      "id": "parcel-weight-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "空运专线"
+    },
+    {
+      "id": "parcel-weight-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "parcel-weight-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "photo-fit-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "列表缩略图"
+    },
+    {
+      "id": "photo-fit-shallow",
+      "expected": 2,
+      "matched": 2,
+      "cue": "冲印店取件图"
+    },
+    {
+      "id": "photo-fit-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "冲印店取件图"
+    },
+    {
+      "id": "photo-fit-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "列表缩略图"
+    },
+    {
+      "id": "photo-fit-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "photo-fit-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "calendar-edit-adequate",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "calendar-edit-shallow",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "calendar-edit-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "本次及以后"
+    },
+    {
+      "id": "calendar-edit-conflict",
+      "expected": 1,
+      "matched": 1,
+      "cue": "仅修改本次"
+    },
+    {
+      "id": "calendar-edit-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "calendar-edit-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "event-waitlist-adequate",
+      "expected": 2,
+      "matched": 2,
+      "cue": "抽签场"
+    },
+    {
+      "id": "event-waitlist-shallow",
+      "expected": 1,
+      "matched": 1,
+      "cue": "先到先得场"
+    },
+    {
+      "id": "event-waitlist-wrong",
+      "expected": 1,
+      "matched": 1,
+      "cue": "先到先得场"
+    },
+    {
+      "id": "event-waitlist-conflict",
+      "expected": 2,
+      "matched": 2,
+      "cue": "抽签场"
+    },
+    {
+      "id": "event-waitlist-offtopic",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "event-waitlist-unanswered",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "radio-resume-wrong",
+      "expected": 2,
+      "matched": 2,
+      "cue": "直播节目"
+    },
+    {
+      "id": "radio-resume-adequate",
+      "expected": 1,
+      "matched": 1,
+      "cue": "录播节目"
+    },
+    {
+      "id": "branch-1-1",
+      "expected": 2,
+      "matched": 2,
+      "cue": "小组积分赛"
+    },
+    {
+      "id": "branch-1-2",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-1-3",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-1-4",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-2-1",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-2-2",
+      "expected": 1,
+      "matched": 1,
+      "cue": "直线"
+    },
+    {
+      "id": "branch-2-3",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-2-4",
+      "expected": 2,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-3-1",
+      "expected": 1,
+      "matched": 1,
+      "cue": "带锁还伞架"
+    },
+    {
+      "id": "branch-3-2",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-3-3",
+      "expected": 2,
+      "matched": 2,
+      "cue": "人工还伞台"
+    },
+    {
+      "id": "branch-3-4",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-4-1",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-4-2",
+      "expected": 2,
+      "matched": 2,
+      "cue": "多人对战"
+    },
+    {
+      "id": "branch-4-3",
+      "expected": 1,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-4-4",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-5-1",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-5-2",
+      "expected": 2,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-5-3",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-5-4",
+      "expected": 1,
+      "matched": 1,
+      "cue": "普通拼音检索"
+    },
+    {
+      "id": "branch-6-1",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-6-2",
+      "expected": 1,
+      "matched": 1,
+      "cue": "标准洗涤"
+    },
+    {
+      "id": "branch-6-3",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-6-4",
+      "expected": 2,
+      "matched": 2,
+      "cue": "快速洗涤程序"
+    },
+    {
+      "id": "branch-7-1",
+      "expected": 2,
+      "matched": 2,
+      "cue": "远程托管"
+    },
+    {
+      "id": "branch-7-2",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-7-3",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-7-4",
+      "expected": 1,
+      "matched": 1,
+      "cue": "本地终端会话"
+    },
+    {
+      "id": "branch-8-1",
+      "expected": 1,
+      "matched": 1,
+      "cue": "临时访客证"
+    },
+    {
+      "id": "branch-8-2",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-8-3",
+      "expected": 0,
+      "matched": 0,
+      "cue": ""
+    },
+    {
+      "id": "branch-8-4",
+      "expected": 2,
+      "matched": 2,
+      "cue": "长期工作证"
+    }
+  ]
+}

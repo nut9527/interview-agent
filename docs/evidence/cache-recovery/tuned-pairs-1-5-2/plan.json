@@ -1,0 +1,35 @@
+{
+  "build": "tuned",
+  "slots": 5,
+  "limit": 150,
+  "version": "tuned",
+  "mode": "pairs",
+  "first": 1,
+  "last": 5,
+  "batch": "tuned-pairs-1-5-2",
+  "selected": [
+    "sale-pass",
+    "rag-key",
+    "mq-bytes",
+    "job-watch",
+    "payment"
+  ],
+  "artifact": "68c0be0b18dd54de2714731a53b29f28bf131b3c347f282ec37f1ef65bd22e56",
+  "model": "deepseek-flash",
+  "fixture": "8697e6b5a58c267646a5e913737b87a137e580b05d0f51ef0f4467f7189aa17c",
+  "at": "2026-12-24T18:09:53.833Z",
+  "layout": "recovery",
+  "formal": false,
+  "waves": [
+    [
+      "sale-pass",
+      "rag-key",
+      "mq-bytes",
+      "job-watch",
+      "payment"
+    ]
+  ],
+  "tokenGuard": 725000,
+  "thinking": "disabled",
+  "runner": "a4cdde0ff8907873ba38710dd99e929c509125dea115b932b0aab8227010eb9b"
+}

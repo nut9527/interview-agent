@@ -1,0 +1,2020 @@
+{
+  "summary": {
+    "topicsSha256": "d34e9abc69a7b2dfeda110c8ee95bc6c5c05349b138e0e63b7e636c4ce7644b0",
+    "ledgerSha256": "f1400dced6c09e02999b46cdf6f888b031e746da4cc9a76acf5e92e46f0b2f41",
+    "paired": {
+      "dev": {
+        "wins": 3,
+        "losses": 2,
+        "deltaPP": 2.08,
+        "paired95": [
+          -4.17,
+          8.33
+        ],
+        "v1": {
+          "n": 48,
+          "hits": 44,
+          "percent": 91.67,
+          "invalid": 0,
+          "negative": 32,
+          "flagged": 32,
+          "missed": 0,
+          "supported": 16,
+          "falseAlerts": 3,
+          "confusion": {
+            "SUPPORTED": [
+              13,
+              0,
+              3,
+              0
+            ],
+            "CONTRADICTED": [
+              0,
+              16,
+              0,
+              0
+            ],
+            "INSUFFICIENT": [
+              0,
+              1,
+              15,
+              0
+            ]
+          },
+          "calls": 48,
+          "input": 21198,
+          "output": 3828,
+          "tokens": 25026,
+          "msP50": 632,
+          "msP95": 1107
+        },
+        "v2": {
+          "n": 48,
+          "hits": 45,
+          "percent": 93.75,
+          "invalid": 0,
+          "negative": 32,
+          "flagged": 32,
+          "missed": 0,
+          "supported": 16,
+          "falseAlerts": 1,
+          "confusion": {
+            "SUPPORTED": [
+              15,
+              1,
+              0,
+              0
+            ],
+            "CONTRADICTED": [
+              0,
+              16,
+              0,
+              0
+            ],
+            "INSUFFICIENT": [
+              0,
+              2,
+              14,
+              0
+            ]
+          },
+          "calls": 48,
+          "input": 24894,
+          "output": 3830,
+          "tokens": 28724,
+          "msP50": 634,
+          "msP95": 968
+        }
+      },
+      "heldout": {
+        "wins": 6,
+        "losses": 4,
+        "deltaPP": 1.75,
+        "paired95": [
+          -2.63,
+          6.14
+        ],
+        "v1": {
+          "n": 114,
+          "hits": 107,
+          "percent": 93.86,
+          "invalid": 0,
+          "negative": 76,
+          "flagged": 76,
+          "missed": 0,
+          "supported": 38,
+          "falseAlerts": 6,
+          "confusion": {
+            "SUPPORTED": [
+              32,
+              0,
+              6,
+              0
+            ],
+            "CONTRADICTED": [
+              0,
+              38,
+              0,
+              0
+            ],
+            "INSUFFICIENT": [
+              0,
+              1,
+              37,
+              0
+            ]
+          },
+          "calls": 114,
+          "input": 49398,
+          "output": 8792,
+          "tokens": 58190,
+          "msP50": 662,
+          "msP95": 984
+        },
+        "v2": {
+          "n": 114,
+          "hits": 109,
+          "percent": 95.61,
+          "invalid": 0,
+          "negative": 76,
+          "flagged": 76,
+          "missed": 0,
+          "supported": 38,
+          "falseAlerts": 0,
+          "confusion": {
+            "SUPPORTED": [
+              38,
+              0,
+              0,
+              0
+            ],
+            "CONTRADICTED": [
+              0,
+              38,
+              0,
+              0
+            ],
+            "INSUFFICIENT": [
+              0,
+              5,
+              33,
+              0
+            ]
+          },
+          "calls": 114,
+          "input": 58176,
+          "output": 8613,
+          "tokens": 66789,
+          "msP50": 668,
+          "msP95": 1001
+        }
+      }
+    },
+    "repeated": {
+      "v1": {
+        "n": 18,
+        "hits": 16,
+        "percent": 88.89,
+        "invalid": 0,
+        "negative": 12,
+        "flagged": 12,
+        "missed": 0,
+        "supported": 6,
+        "falseAlerts": 2,
+        "confusion": {
+          "SUPPORTED": [
+            4,
+            0,
+            2,
+            0
+          ],
+          "CONTRADICTED": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "INSUFFICIENT": [
+            0,
+            0,
+            6,
+            0
+          ]
+        }
+      },
+      "v2": {
+        "n": 18,
+        "hits": 18,
+        "percent": 100,
+        "invalid": 0,
+        "negative": 12,
+        "flagged": 12,
+        "missed": 0,
+        "supported": 6,
+        "falseAlerts": 0,
+        "confusion": {
+          "SUPPORTED": [
+            6,
+            0,
+            0,
+            0
+          ],
+          "CONTRADICTED": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "INSUFFICIENT": [
+            0,
+            0,
+            6,
+            0
+          ]
+        }
+      }
+    },
+    "handoff": {
+      "n": 162,
+      "picked": 51,
+      "supported": 51,
+      "omittedSupported": 3,
+      "agreed": 50,
+      "agreedSupported": 50,
+      "oldGate": 51,
+      "freeExact": 43,
+      "boundExact": 51,
+      "heldout": {
+        "n": 114,
+        "picked": 36,
+        "supported": 36,
+        "omittedSupported": 2,
+        "agreed": 36,
+        "agreedSupported": 36
+      }
+    },
+    "batches": {
+      "dev-v1": {
+        "calls": 48,
+        "input": 21198,
+        "output": 3828,
+        "tokens": 25026,
+        "msP50": 632,
+        "msP95": 1107
+      },
+      "dev-v2": {
+        "calls": 48,
+        "input": 24894,
+        "output": 3830,
+        "tokens": 28724,
+        "msP50": 634,
+        "msP95": 968
+      },
+      "test-1": {
+        "calls": 120,
+        "input": 56802,
+        "output": 9211,
+        "tokens": 66013,
+        "msP50": 682,
+        "msP95": 1001
+      },
+      "test-2": {
+        "calls": 108,
+        "input": 50772,
+        "output": 8194,
+        "tokens": 58966,
+        "msP50": 642,
+        "msP95": 885
+      },
+      "repeat": {
+        "calls": 24,
+        "input": 11360,
+        "output": 1890,
+        "tokens": 13250,
+        "msP50": 756,
+        "msP95": 929
+      },
+      "generate": {
+        "calls": 54,
+        "input": 10203,
+        "output": 1309,
+        "tokens": 11512,
+        "msP50": 408,
+        "msP95": 663
+      }
+    },
+    "total": {
+      "calls": 402,
+      "input": 175229,
+      "output": 28262,
+      "tokens": 203491,
+      "msP50": 641,
+      "msP95": 961
+    }
+  },
+  "claims": [
+    {
+      "family": "f01",
+      "key": "138b4279b9d4",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f01",
+      "key": "2fb908544012",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f01",
+      "key": "81328cd817d8",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f01",
+      "key": "90736bfae617",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f01",
+      "key": "94c6de5e56b9",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f01",
+      "key": "e980ea9b81be",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f02",
+      "key": "14e738afef14",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f02",
+      "key": "91bfe44d3d72",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f02",
+      "key": "9704e60b29ec",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f02",
+      "key": "c3b708dbcf52",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f02",
+      "key": "df689bf4b761",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f02",
+      "key": "e2abfceee2c9",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f03",
+      "key": "03b9ded202db",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f03",
+      "key": "229baa7033f3",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f03",
+      "key": "24a2d4f30f6d",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f03",
+      "key": "26ae00911c99",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f03",
+      "key": "6fab06038bf3",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f03",
+      "key": "7f934ca052f0",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f04",
+      "key": "29c8348f734f",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f04",
+      "key": "50ff376c1136",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f04",
+      "key": "53ea4a41ec05",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f04",
+      "key": "62040901fff4",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f04",
+      "key": "631e4f62596d",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f04",
+      "key": "675446a77421",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f05",
+      "key": "49ef8f537fd5",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f05",
+      "key": "702c4f750de0",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f05",
+      "key": "a7ad89949f6a",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f05",
+      "key": "c8924a1cfa8b",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f05",
+      "key": "e802e9064dc4",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f05",
+      "key": "f0a658b1fd96",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f06",
+      "key": "13eb0a748784",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f06",
+      "key": "1a3c5641657c",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f06",
+      "key": "5f45e0df324c",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f06",
+      "key": "6ef265dd9d6d",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f06",
+      "key": "9ec26e526b6a",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f06",
+      "key": "cace8419fd76",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f07",
+      "key": "098ee6afb518",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f07",
+      "key": "212e039afc6d",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f07",
+      "key": "39af766d1762",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f07",
+      "key": "52d2ff1a64b1",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f07",
+      "key": "76e2e73306d9",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f07",
+      "key": "ff79085b6167",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f08",
+      "key": "3436e65d92f8",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f08",
+      "key": "46f1fd7d5fec",
+      "split": "dev",
+      "truth": "INSUFFICIENT",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f08",
+      "key": "a4cc9171e285",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f08",
+      "key": "ecc915eb32d1",
+      "split": "dev",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f08",
+      "key": "ffb34d323e2d",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f08",
+      "key": "ffff331c30e3",
+      "split": "dev",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f09",
+      "key": "24c59198b24c",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v1Repeats": [
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "v2": "SUPPORTED",
+      "v2Repeats": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    {
+      "family": "f09",
+      "key": "38f47c57b042",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v1Repeats": [
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "v2": "INSUFFICIENT",
+      "v2Repeats": [
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ]
+    },
+    {
+      "family": "f09",
+      "key": "46bbcca3908f",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v1Repeats": [
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ],
+      "v2": "INSUFFICIENT",
+      "v2Repeats": [
+        "INSUFFICIENT",
+        "INSUFFICIENT"
+      ]
+    },
+    {
+      "family": "f09",
+      "key": "9164375881c5",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v1Repeats": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ],
+      "v2": "SUPPORTED",
+      "v2Repeats": [
+        "SUPPORTED",
+        "SUPPORTED"
+      ]
+    },
+    {
+      "family": "f09",
+      "key": "d5015f58baef",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v1Repeats": [
+        "CONTRADICTED",
+        "CONTRADICTED"
+      ],
+      "v2": "CONTRADICTED",
+      "v2Repeats": [
+        "CONTRADICTED",
+        "CONTRADICTED"
+      ]
+    },
+    {
+      "family": "f09",
+      "key": "f4c5cb2f9ffa",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v1Repeats": [
+        "CONTRADICTED",
+        "CONTRADICTED"
+      ],
+      "v2": "CONTRADICTED",
+      "v2Repeats": [
+        "CONTRADICTED",
+        "CONTRADICTED"
+      ]
+    },
+    {
+      "family": "f10",
+      "key": "77b91d01c66b",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f10",
+      "key": "d36d496286e2",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f10",
+      "key": "ea28823d3d24",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f10",
+      "key": "eedb87f5bbe0",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f10",
+      "key": "f7cab5c6ee9e",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f10",
+      "key": "fbefcf0c0800",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f11",
+      "key": "28ef40d7681f",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f11",
+      "key": "38ad02d66e66",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f11",
+      "key": "58e727fcedf9",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f11",
+      "key": "5939cdf90e28",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f11",
+      "key": "5dfe03005bad",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f11",
+      "key": "623af267fb26",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f12",
+      "key": "21fc14694d6c",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f12",
+      "key": "2ad741f97464",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f12",
+      "key": "566d7a35f662",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f12",
+      "key": "97af72e82f78",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f12",
+      "key": "e22348a14fb5",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f12",
+      "key": "e76a93cfb68a",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f13",
+      "key": "26e03acff39d",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f13",
+      "key": "337ee613b422",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f13",
+      "key": "36ad5e32762e",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f13",
+      "key": "687872c3d6ca",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f13",
+      "key": "7803d69eb999",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f13",
+      "key": "f7c84ddfaf1c",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f14",
+      "key": "4a7c6598e3dd",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f14",
+      "key": "7c2327633f95",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f14",
+      "key": "8c15a51c9df3",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f14",
+      "key": "9185207215ec",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f14",
+      "key": "c4326aeb5093",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f14",
+      "key": "e3f70a50fbb6",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f15",
+      "key": "1651fdf8b395",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f15",
+      "key": "659e092be149",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f15",
+      "key": "9f2bac5ac671",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f15",
+      "key": "a4a32f3a58ef",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f15",
+      "key": "ccade85d00f7",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f15",
+      "key": "ef24c8658d3b",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f16",
+      "key": "087f601e93e6",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f16",
+      "key": "11d1ead42af0",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f16",
+      "key": "3c498513b4cd",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f16",
+      "key": "40b963140be7",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f16",
+      "key": "7dde3c2f189e",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f16",
+      "key": "f27ee30e0469",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f17",
+      "key": "32680fb03e56",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f17",
+      "key": "3abcc50038f1",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f17",
+      "key": "8214cf11121d",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f17",
+      "key": "b495d38e3bf6",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f17",
+      "key": "c294d18a6591",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f17",
+      "key": "e68deec8cf50",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f18",
+      "key": "34a56d020056",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f18",
+      "key": "3f98e9a71d4b",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f18",
+      "key": "789c75cd1ffd",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f18",
+      "key": "b55594f840e3",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f18",
+      "key": "c11e88a76ce0",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f18",
+      "key": "fdc20374d278",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f19",
+      "key": "03fd5260552d",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f19",
+      "key": "18480d94293c",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f19",
+      "key": "28161058b396",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f19",
+      "key": "75930d7eeb23",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f19",
+      "key": "bbe91ab717f3",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f19",
+      "key": "d3d2a71d03de",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f20",
+      "key": "163e87286a7a",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f20",
+      "key": "3b0f94d2274f",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f20",
+      "key": "615d9e85752f",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f20",
+      "key": "928cf1ffee69",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f20",
+      "key": "cac07dc2952d",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f20",
+      "key": "d9403535c421",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f21",
+      "key": "004e1bb75c31",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f21",
+      "key": "0870c30f8ae1",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f21",
+      "key": "21b0c8b8da16",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f21",
+      "key": "2fdec977322a",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f21",
+      "key": "4331ba233b79",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f21",
+      "key": "7a953cedf0a8",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f22",
+      "key": "148e7ac3b9e8",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f22",
+      "key": "204c2c86a891",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f22",
+      "key": "629d4182cfd2",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f22",
+      "key": "9f90b129315a",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f22",
+      "key": "cb6c0066d1dd",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f22",
+      "key": "ed4e93cf25e6",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f23",
+      "key": "0cd9cf26e1ad",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f23",
+      "key": "4bf38d8027c1",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f23",
+      "key": "6e83bce05346",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f23",
+      "key": "8c0fe95e91bd",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "INSUFFICIENT",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f23",
+      "key": "bb4130478ca4",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f23",
+      "key": "c7717f5d7bc0",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f24",
+      "key": "05efcd08bd38",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f24",
+      "key": "1762d9c10c9c",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f24",
+      "key": "3c719af8f1bd",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f24",
+      "key": "9655a1285abf",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f24",
+      "key": "a393c6b06fa5",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f24",
+      "key": "ff41e0a4cd23",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f25",
+      "key": "4c90d7012244",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f25",
+      "key": "4fdce4409b72",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f25",
+      "key": "6a169b68101a",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f25",
+      "key": "9d7dea631e4a",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f25",
+      "key": "c6d988b7b59d",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f25",
+      "key": "c776b0d49a7e",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f26",
+      "key": "0b1d1d8dc0db",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f26",
+      "key": "75e9ccea5ab5",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f26",
+      "key": "86d9a4871faa",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f26",
+      "key": "9a618c699374",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f26",
+      "key": "d93c02c9b9cf",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f26",
+      "key": "de7fbbc71be0",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f27",
+      "key": "051574e77b9c",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f27",
+      "key": "830e539affa6",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f27",
+      "key": "a65937383bd6",
+      "split": "heldout",
+      "truth": "CONTRADICTED",
+      "v1": "CONTRADICTED",
+      "v2": "CONTRADICTED"
+    },
+    {
+      "family": "f27",
+      "key": "ae8c7a9f87c5",
+      "split": "heldout",
+      "truth": "INSUFFICIENT",
+      "v1": "INSUFFICIENT",
+      "v2": "INSUFFICIENT"
+    },
+    {
+      "family": "f27",
+      "key": "be35d8f23327",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    },
+    {
+      "family": "f27",
+      "key": "c50fa60061c2",
+      "split": "heldout",
+      "truth": "SUPPORTED",
+      "v1": "SUPPORTED",
+      "v2": "SUPPORTED"
+    }
+  ],
+  "generated": [
+    {
+      "family": "f01",
+      "id": "C1",
+      "key": "138b4279b9d4",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f01",
+      "id": "C5",
+      "key": "94c6de5e56b9",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f02",
+      "id": "C1",
+      "key": "14e738afef14",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f02",
+      "id": "C6",
+      "key": "e2abfceee2c9",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f03",
+      "id": "C4",
+      "key": "26ae00911c99",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f03",
+      "id": "C5",
+      "key": "6fab06038bf3",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f04",
+      "id": "C6",
+      "key": "675446a77421",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f05",
+      "id": "C2",
+      "key": "702c4f750de0",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f05",
+      "id": "C4",
+      "key": "c8924a1cfa8b",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f06",
+      "id": "C2",
+      "key": "1a3c5641657c",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f06",
+      "id": "C5",
+      "key": "9ec26e526b6a",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f07",
+      "id": "C3",
+      "key": "39af766d1762",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f07",
+      "id": "C5",
+      "key": "76e2e73306d9",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f08",
+      "id": "C3",
+      "key": "a4cc9171e285",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f08",
+      "id": "C4",
+      "key": "ecc915eb32d1",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f09",
+      "id": "C1",
+      "key": "24c59198b24c",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f09",
+      "id": "C4",
+      "key": "9164375881c5",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f10",
+      "id": "C4",
+      "key": "eedb87f5bbe0",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f10",
+      "id": "C5",
+      "key": "f7cab5c6ee9e",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f11",
+      "id": "C2",
+      "key": "38ad02d66e66",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f11",
+      "id": "C3",
+      "key": "58e727fcedf9",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f12",
+      "id": "C3",
+      "key": "566d7a35f662",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f12",
+      "id": "C4",
+      "key": "97af72e82f78",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f13",
+      "id": "C1",
+      "key": "26e03acff39d",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f13",
+      "id": "C6",
+      "key": "f7c84ddfaf1c",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f14",
+      "id": "C6",
+      "key": "e3f70a50fbb6",
+      "rawExact": false,
+      "boundExact": true
+    },
+    {
+      "family": "f15",
+      "id": "C1",
+      "key": "1651fdf8b395",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f15",
+      "id": "C5",
+      "key": "ccade85d00f7",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f16",
+      "id": "C1",
+      "key": "087f601e93e6",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f16",
+      "id": "C3",
+      "key": "3c498513b4cd",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f17",
+      "id": "C1",
+      "key": "32680fb03e56",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f17",
+      "id": "C4",
+      "key": "b495d38e3bf6",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f18",
+      "id": "C1",
+      "key": "34a56d020056",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f18",
+      "id": "C5",
+      "key": "c11e88a76ce0",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f19",
+      "id": "C1",
+      "key": "03fd5260552d",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f19",
+      "id": "C3",
+      "key": "28161058b396",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f20",
+      "id": "C2",
+      "key": "3b0f94d2274f",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f20",
+      "id": "C6",
+      "key": "d9403535c421",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f21",
+      "id": "C2",
+      "key": "0870c30f8ae1",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f22",
+      "id": "C4",
+      "key": "9f90b129315a",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f22",
+      "id": "C6",
+      "key": "ed4e93cf25e6",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f23",
+      "id": "C2",
+      "key": "4bf38d8027c1",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f23",
+      "id": "C4",
+      "key": "8c0fe95e91bd",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f24",
+      "id": "C3",
+      "key": "3c719af8f1bd",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f24",
+      "id": "C6",
+      "key": "ff41e0a4cd23",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f25",
+      "id": "C2",
+      "key": "4fdce4409b72",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f25",
+      "id": "C5",
+      "key": "c6d988b7b59d",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f26",
+      "id": "C2",
+      "key": "75e9ccea5ab5",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f26",
+      "id": "C6",
+      "key": "de7fbbc71be0",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f27",
+      "id": "C5",
+      "key": "be35d8f23327",
+      "rawExact": true,
+      "boundExact": true
+    },
+    {
+      "family": "f27",
+      "id": "C6",
+      "key": "c50fa60061c2",
+      "rawExact": true,
+      "boundExact": true
+    }
+  ]
+}

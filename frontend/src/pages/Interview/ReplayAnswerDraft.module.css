@@ -1,0 +1,32 @@
+.draft {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.draft summary,
+.draft label {
+  font-weight: 600;
+}
+
+.draft p {
+  margin: 12px 0;
+  color: var(--ink-2);
+}
+
+.draft label,
+.draft code {
+  display: block;
+  margin: 12px 0 4px;
+}
+
+.draft button {
+  margin-top: 16px;
+}
+
+.draft code {
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+}

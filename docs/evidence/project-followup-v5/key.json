@@ -1,0 +1,97 @@
+{
+  "assignments": {
+    "0f83480e-3c78-4b59-9321-7fd83adffa8b": {
+      "id": "sale-bundle",
+      "arm": "TOOL_BEFORE"
+    },
+    "b354004a-229f-4411-beff-c2abe82fa722": {
+      "id": "sale-bundle",
+      "arm": "FIXED"
+    },
+    "8849efa3-ea2b-44ac-832e-97d51373caaf": {
+      "id": "sale-bundle",
+      "arm": "TOOL"
+    },
+    "3819bd97-b393-40d9-9152-205784d9ed99": {
+      "id": "rag-cite",
+      "arm": "TOOL_BEFORE"
+    },
+    "bf6e6a26-2f72-463c-acca-384b02782032": {
+      "id": "rag-cite",
+      "arm": "FIXED"
+    },
+    "36b0389a-48d9-4100-b95f-991ab82ee49f": {
+      "id": "rag-cite",
+      "arm": "TOOL"
+    },
+    "0b1c3155-2899-4b85-abd3-15648ca65298": {
+      "id": "mq-flush",
+      "arm": "TOOL_BEFORE"
+    },
+    "5bc49171-4c2e-4e9f-a244-effbf0ce0393": {
+      "id": "mq-flush",
+      "arm": "FIXED"
+    },
+    "222eb8c1-aff9-4dc7-ad21-1c6153b0ec86": {
+      "id": "mq-flush",
+      "arm": "TOOL"
+    },
+    "948aa727-697e-4cf2-810a-028e63a75f2e": {
+      "id": "job-zone",
+      "arm": "TOOL_BEFORE"
+    },
+    "3fb6c2ac-e242-4826-893c-217e38cffa5f": {
+      "id": "job-zone",
+      "arm": "FIXED"
+    },
+    "41608e37-05a9-4a54-b571-cdc85dfb4add": {
+      "id": "job-zone",
+      "arm": "TOOL"
+    },
+    "9f2e8fb6-1b5c-44cd-89e5-93b6586c2b11": {
+      "id": "sale-discount",
+      "arm": "TOOL_BEFORE"
+    },
+    "4dca271d-e79c-4afd-8dd6-a2ab45bf2219": {
+      "id": "sale-discount",
+      "arm": "FIXED"
+    },
+    "2085d9f7-d025-4988-a782-c622df425eca": {
+      "id": "sale-discount",
+      "arm": "TOOL"
+    },
+    "735dc974-04c8-434f-b001-4cf6d7fc9b1b": {
+      "id": "rag-withdraw",
+      "arm": "TOOL_BEFORE"
+    },
+    "f5e5561f-657f-4b01-b518-af32c2dc0711": {
+      "id": "rag-withdraw",
+      "arm": "FIXED"
+    },
+    "05aec5d4-0fbd-4a77-b1ff-a1d56f34dd5d": {
+      "id": "rag-withdraw",
+      "arm": "TOOL"
+    },
+    "1c444787-a7d5-484c-9470-e3c3804af5c0": {
+      "id": "mq-route",
+      "arm": "TOOL_BEFORE"
+    },
+    "c29e64e9-a56a-4ab8-9898-9844be521721": {
+      "id": "mq-route",
+      "arm": "TOOL"
+    },
+    "426e95cb-940b-460e-b6ce-d6491878ed0a": {
+      "id": "job-cancel",
+      "arm": "TOOL_BEFORE"
+    },
+    "e316d90c-3302-476f-a436-2ed6d9d3897d": {
+      "id": "job-cancel",
+      "arm": "FIXED"
+    },
+    "b44de1de-5414-40d2-83be-ab53c339231a": {
+      "id": "job-cancel",
+      "arm": "TOOL"
+    }
+  },
+  "sha256": "d3787bf6272879f72067e67017432f1961dc4b6386a3458ce3eaf2397db2bcf9"
+}

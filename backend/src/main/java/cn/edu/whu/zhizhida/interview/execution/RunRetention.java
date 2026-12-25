@@ -3,14 +3,11 @@ package cn.edu.whu.zhizhida.interview.execution;
 import cn.edu.whu.zhizhida.common.MemoryRevokedException;
 import cn.edu.whu.zhizhida.interview.execution.InterviewRunStore.Row;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
-
+import java.util.function.Consumer;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
-
 import tools.jackson.databind.ObjectMapper;
-
-import java.util.function.Consumer;
 
 /** 私有执行快照的保留与撤销清理；保留命令去重键和公开事件，不允许再次执行已清理命令。 */
 final class RunRetention {
@@ -51,8 +48,8 @@ final class RunRetention {
         try {
             jdbc.update(
                     "DELETE o FROM interview_run_outbox o JOIN interview_runs r ON r.id=o.run_id"
-                        + " WHERE r.status NOT IN ('ACCEPTED','RUNNING') AND"
-                        + " r.updated_at<TIMESTAMPADD(DAY,-7,CURRENT_TIMESTAMP(6))");
+                            + " WHERE r.status NOT IN ('ACCEPTED','RUNNING') AND"
+                            + " r.updated_at<TIMESTAMPADD(DAY,-7,CURRENT_TIMESTAMP(6))");
             if (!pruneWithdrawnMemory(lease)) return;
             // 保留用于去重的命令记录与可公开事件，避免旧请求键再次触发执行。
             for (var known : rows.retained()) {
@@ -96,12 +93,13 @@ final class RunRetention {
     }
 
     void clearPrivate(Row row) {
-        String id=row.id();
-        if(!row.subjectType().equals("INTERVIEW")) clearSubject.accept(row);
+        String id = row.id();
+        jdbc.update("DELETE FROM interview_shadow_reviews WHERE run_id=?", id);
+        if (!row.subjectType().equals("INTERVIEW")) clearSubject.accept(row);
         jdbc.update(
                 "UPDATE interview_run_steps SET"
-                    + " before_hash=NULL,after_hash=NULL,action_key=NULL,source_keys_json=NULL"
-                    + " WHERE run_id=?",
+                        + " before_hash=NULL,after_hash=NULL,action_key=NULL,source_keys_json=NULL"
+                        + " WHERE run_id=?",
                 id);
         jdbc.update("DELETE FROM interview_tool_receipts WHERE run_id=?", id);
         jdbc.update("UPDATE interview_model_attempts SET response_json=NULL WHERE run_id=?", id);

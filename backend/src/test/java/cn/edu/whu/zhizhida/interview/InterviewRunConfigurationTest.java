@@ -6,15 +6,136 @@ import static org.mockito.Mockito.*;
 import cn.edu.whu.zhizhida.ai.api.AiMode;
 import cn.edu.whu.zhizhida.ai.api.ToolCallingChatClient;
 import cn.edu.whu.zhizhida.common.JsonFingerprint;
+import cn.edu.whu.zhizhida.interview.api.InterviewMode;
+import cn.edu.whu.zhizhida.interview.api.InterviewSession;
+import cn.edu.whu.zhizhida.interview.api.InterviewSession.InterviewTurn;
+import cn.edu.whu.zhizhida.interview.api.InterviewState;
+import cn.edu.whu.zhizhida.interview.api.InterviewTraining;
+import cn.edu.whu.zhizhida.interview.domain.InterviewTransitions;
 import cn.edu.whu.zhizhida.interview.execution.InterviewEvidenceTools;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.springframework.test.util.ReflectionTestUtils;
 import tools.jackson.databind.json.JsonMapper;
 
 class InterviewRunConfigurationTest {
     @Test
-    void fingerprintsAreStableAcrossProcessesAndObjectOrderButBindArrayOrder() throws Exception {
+    void validatesAnAuthorizedFrozenKnowledgeAnchorWithoutAToolReceipt() throws Exception {
+        var fixture =
+                ReleaseScenarioFixtures.scenarios()
+                        .filter(row -> row.path("id").asString().equals("redis-order"))
+                        .findFirst()
+                        .orElseThrow();
+        var agent = ReleaseScenarioFixtures.agent(fixture);
+        var session =
+                new InterviewSession(
+                                "frozen-knowledge",
+                                "Java",
+                                null,
+                                "",
+                                null,
+                                null,
+                                "",
+                                InterviewMode.GENERAL,
+                                6,
+                                null,
+                                InterviewState.WAITING_ANSWER,
+                                1,
+                                List.of(
+                                        new InterviewTurn(
+                                                "interviewer",
+                                                fixture.path("question").asString())))
+                        .withAgent(agent);
+        var pending =
+                (InterviewTransitions.PendingAnswer)
+                        new InterviewTransitions()
+                                .answer(
+                                        session,
+                                        fixture.path("answer").asString(),
+                                        "fixture-answer",
+                                        1);
+        var machine = InterviewMachineFixture.machine(null, null, AiMode.MODEL, null);
+        var output =
+                ReleaseScenarioFixtures.review(
+                        fixture, machine.runContext(session, pending, List.of()));
+        var contextWithoutExcerpts =
+                machine.runContext(
+                        session.withAgent(
+                                agent.withTraining(
+                                        new InterviewTraining(null, null, null, List.of()))),
+                        pending,
+                        List.of());
+
+        var committed =
+                configuredModel("A1", "phased-v2")
+                        .validate(
+                                7,
+                                machine,
+                                session,
+                                pending,
+                                contextWithoutExcerpts,
+                                output.toString(),
+                                List.of());
+
+        assertThat(committed.agent().evaluations().getFirst().assessment().detail().evidence())
+                .anySatisfy(
+                        reference -> {
+                            assertThat(reference.sourceType()).isEqualTo("KNOWLEDGE_EXCERPT");
+                            assertThat(reference.ownerId()).isEqualTo(7);
+                            assertThat(reference.quote())
+                                    .isEqualTo(fixture.path("evidenceQuote").asString());
+                        });
+
+        var detail = (tools.jackson.databind.node.ObjectNode) output.at("/assessment/detail");
+        var entries =
+                java.util.stream.StreamSupport.stream(detail.path("items").spliterator(), false)
+                        .filter(item -> item.path("status").asString().equals("OBSERVED"))
+                        .toList();
+        assertThat(entries).isNotEmpty().hasSizeLessThan(6);
+        entries.stream()
+                .filter(item -> !item.path("majorCorrection").asBoolean())
+                .forEach(
+                        item ->
+                                ((tools.jackson.databind.node.ObjectNode) item)
+                                        .remove("majorCorrection"));
+        detail.put("protocolVersion", InterviewOutputContract.SPARSE_ASSESSMENT_VERSION)
+                .putArray("items")
+                .addAll(entries);
+        var sparse =
+                configuredModel("A1", "phased-v2")
+                        .validate(
+                                7,
+                                machine,
+                                session,
+                                pending,
+                                contextWithoutExcerpts,
+                                output.toString(),
+                                List.of());
+        var items = sparse.agent().evaluations().getFirst().assessment().detail().items();
+        assertThat(items).hasSize(6);
+        assertThat(items.stream().filter(item -> item.status().name().equals("OBSERVED")))
+                .containsExactlyElementsOf(
+                        committed
+                                .agent()
+                                .evaluations()
+                                .getFirst()
+                                .assessment()
+                                .detail()
+                                .items()
+                                .stream()
+                                .filter(item -> item.status().name().equals("OBSERVED"))
+                                .toList());
+        assertThat(items.stream().filter(item -> item.status().name().equals("NOT_OBSERVED")))
+                .allSatisfy(item -> assertThat(item.citations()).isEmpty());
+    }
+
+    @Test
+    void fingerprintsAreStableAcrossProcessesAndObjectOrderButBindArrayOrder(
+            @TempDir Path directory) throws Exception {
         var json = new JsonMapper();
         var first = json.readTree("{\"b\":{\"z\":2,\"a\":1},\"a\":[1,2]}");
         var reordered = json.readTree("{\"a\":[1,2],\"b\":{\"a\":1,\"z\":2}}");
@@ -24,15 +145,17 @@ class InterviewRunConfigurationTest {
                         JsonFingerprint.sha(
                                 json.readTree("{\"a\":[2,1],\"b\":{\"a\":1,\"z\":2}}")));
         String expected = JsonFingerprint.sha(new InterviewPromptBuilder(json).templateManifest());
-        String executable =
-                java.nio.file.Path.of(System.getProperty("java.home"), "bin", "java").toString();
+        String executable = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+        // 深层 Windows 副本中的依赖列表可能超过进程启动参数上限。
+        String classpath = System.getProperty("java.class.path");
+        assertThat(classpath).doesNotContain("\r", "\n");
+        String quoted = classpath.replace("\\", "\\\\").replace("\"", "\\\"");
+        Path arguments =
+                Files.writeString(directory.resolve("probe.args"), "-cp\n\"" + quoted + "\"\n");
         for (int i = 0; i < 4; i++) {
             var process =
                     new ProcessBuilder(
-                                    executable,
-                                    "-cp",
-                                    System.getProperty("java.class.path"),
-                                    FingerprintProbe.class.getName())
+                                    executable, "@" + arguments, FingerprintProbe.class.getName())
                             .redirectError(ProcessBuilder.Redirect.INHERIT)
                             .start();
             try {
@@ -212,6 +335,87 @@ class InterviewRunConfigurationTest {
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(configuredModel("A1", "typo")::validateProtocol)
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void defaultTemplatesMatchTheBehaviorMeasurementAndRejectThePriorPrompt() throws Exception {
+        var json = new JsonMapper();
+        var model = claimBindingModel();
+        assertThat(model.evidenceContrastEnabled()).isFalse();
+        var manifest =
+                json.readTree(
+                        java.nio.file.Files.readString(
+                                java.nio.file.Path.of("../docs/evidence/phase2/manifest.json")));
+        var batch =
+                manifest.path("batches")
+                        .valueStream()
+                        .filter(row -> "final-8".equals(row.path("batch").asString()))
+                        .findFirst()
+                        .orElseThrow();
+        var old = manifest.path("configs").path(batch.path("version").asString());
+        var measured =
+                json.readTree(
+                        java.nio.file.Files.readString(
+                                java.nio.file.Path.of(
+                                        "../docs/evidence/behavior-study/tuned-pairs-1-10-2/config.jsonl")));
+        var current = (tools.jackson.databind.node.ObjectNode) json.readTree(model.configuration());
+        assertThat(current.path("templateSha256"))
+                .isEqualTo(old.path("templateSha256"))
+                .isEqualTo(measured.path("templateSha256"));
+        assertThat(current.path("claimBinding"))
+                .isEqualTo(measured.path("claimBinding"))
+                .isNotEqualTo(old.path("claimBinding"));
+        current.set("claimBinding", old.path("claimBinding"));
+        assertThatThrownBy(() -> model.requireConfiguration(current.toString()))
+                .hasMessage("MODEL_CONFIG_CHANGED");
+    }
+
+    @Test
+    void evidenceComparisonCannotChangeInEitherDirectionDuringRecovery() {
+        var json = new JsonMapper();
+        var model = claimBindingModel();
+        var baseline = model.configuration();
+        ReflectionTestUtils.setField(model, "evidenceContrastEnabled", true);
+        var contrast = model.configuration();
+        assertThat(json.readTree(contrast).at("/claimBinding/templateSha256").asString())
+                .matches("[a-f0-9]{64}")
+                .isNotEqualTo(
+                        json.readTree(baseline).at("/claimBinding/templateSha256").asString());
+        model.requireConfiguration(contrast);
+        assertThatThrownBy(() -> model.requireConfiguration(baseline))
+                .hasMessage("MODEL_CONFIG_CHANGED");
+        ReflectionTestUtils.setField(model, "evidenceContrastEnabled", false);
+        model.requireConfiguration(baseline);
+        assertThatThrownBy(() -> model.requireConfiguration(contrast))
+                .hasMessage("MODEL_CONFIG_CHANGED");
+    }
+
+    @Test
+    void historicalClaimTemplatesCannotResumeEvenWithTheSameComparisonSetting() throws Exception {
+        var json = new JsonMapper();
+        var model = claimBindingModel();
+        // 第六批对照早于第二阶段模板调整。只替换历史指纹，单独验证恢复时的版本检查。
+        var evidence =
+                json.readTree(
+                        java.nio.file.Files.readString(
+                                java.nio.file.Path.of(
+                                        "../docs/evidence/project-followup-v6/evidence.json")));
+        for (String variant : List.of("before", "after")) {
+            ReflectionTestUtils.setField(model, "evidenceContrastEnabled", variant.equals("after"));
+            var saved =
+                    (tools.jackson.databind.node.ObjectNode) json.readTree(model.configuration());
+            String previous = evidence.path(variant).path("claimBindingSha256").asString();
+            assertThat(previous).matches("[a-f0-9]{64}");
+            saved.withObject("claimBinding").put("templateSha256", previous);
+            assertThatThrownBy(() -> model.requireConfiguration(saved.toString()))
+                    .hasMessage("MODEL_CONFIG_CHANGED");
+        }
+    }
+
+    private InterviewRunModel claimBindingModel() {
+        var model = configuredModel("A1", "phased-v2");
+        ReflectionTestUtils.setField(model, "claimBindingEnabled", true);
+        return model;
     }
 
     private InterviewRunModel configuredModel(String loopPolicy, String decisionProtocol) {

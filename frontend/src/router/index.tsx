@@ -26,36 +26,58 @@ const router = createBrowserRouter([
     lazy: async () => ({ Component: (await import('@/pages/Register')).default }),
   },
   {
+    path: '/interview/branch-replay',
+    lazy: async () => ({ Component: (await import('@/pages/Interview/BranchReplay')).default }),
+  },
+  {
     path: '/',
     element: <PrivateRoute />,
     children: [
       {
         element: <MainLayout />,
         children: [
-          { path: '/learning/goals', lazy: async () => ({ Component: (await import('@/pages/Learning/Goals')).default }) },
-          { path: '/learning/memory', lazy: async () => ({ Component: (await import('@/pages/Learning/MemoryReview')).default }) },
-          { element: <PracticeLibraryLayout />, children: [
-          { path: '/knowledge', lazy: async () => ({ Component: (await import('@/pages/Knowledge')).default }) },
-          { path: '/knowledge/history', lazy: async () => ({ Component: (await import('@/pages/Knowledge/AnswerHistory')).default }) },
-          { path: '/knowledge/practice', lazy: async () => ({ Component: (await import('@/pages/Knowledge/PracticeSet')).default }) },
-          { path: '/knowledge/feedback', lazy: async () => ({ Component: (await import('@/pages/Knowledge/FeedbackLog')).default }) },
           {
-            path: '/questions',
-            lazy: async () => ({ Component: (await import('@/pages/QuestionBank')).default }),
+            path: '/learning/goals',
+            lazy: async () => ({ Component: (await import('@/pages/Learning/Goals')).default }),
           },
           {
-            path: '/questions/:id',
-            lazy: async () => ({ Component: (await import('@/pages/QuestionBank/Detail')).default }),
+            path: '/learning/memory',
+            lazy: async () => ({ Component: (await import('@/pages/Learning/MemoryReview')).default }),
           },
           {
-            path: '/questions/:id/practices',
-            lazy: async () => ({ Component: (await import('@/pages/QuestionBank/PracticeHistory')).default }),
+            element: <PracticeLibraryLayout />,
+            children: [
+              { path: '/knowledge', lazy: async () => ({ Component: (await import('@/pages/Knowledge')).default }) },
+              {
+                path: '/knowledge/history',
+                lazy: async () => ({ Component: (await import('@/pages/Knowledge/AnswerHistory')).default }),
+              },
+              {
+                path: '/knowledge/practice',
+                lazy: async () => ({ Component: (await import('@/pages/Knowledge/PracticeSet')).default }),
+              },
+              {
+                path: '/knowledge/feedback',
+                lazy: async () => ({ Component: (await import('@/pages/Knowledge/FeedbackLog')).default }),
+              },
+              {
+                path: '/questions',
+                lazy: async () => ({ Component: (await import('@/pages/QuestionBank')).default }),
+              },
+              {
+                path: '/questions/:id',
+                lazy: async () => ({ Component: (await import('@/pages/QuestionBank/Detail')).default }),
+              },
+              {
+                path: '/questions/:id/practices',
+                lazy: async () => ({ Component: (await import('@/pages/QuestionBank/PracticeHistory')).default }),
+              },
+              {
+                path: '/questions/practice',
+                lazy: async () => ({ Component: (await import('@/pages/QuestionBank/PracticeGroup')).default }),
+              },
+            ],
           },
-          {
-            path: '/questions/practice',
-            lazy: async () => ({ Component: (await import('@/pages/QuestionBank/PracticeGroup')).default }),
-          },
-          ] },
           {
             path: '/resumes',
             lazy: async () => ({ Component: (await import('@/pages/Resumes/List')).default }),

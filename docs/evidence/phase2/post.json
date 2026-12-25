@@ -1,0 +1,1771 @@
+[
+  {
+    "batch": "post-4",
+    "label": "job-watch-seed",
+    "group": "seed",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 8432,
+    "calls": 2,
+    "input": 4764,
+    "output": 327,
+    "tokens": 5091,
+    "unknown": 0,
+    "tools": [],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-seed",
+    "group": "seed",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 9699,
+    "calls": 2,
+    "input": 4863,
+    "output": 582,
+    "tokens": 5445,
+    "unknown": 0,
+    "tools": [],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "rag-key-seed",
+    "group": "seed",
+    "status": "FAILED",
+    "error": "MODEL_OUTPUT_INVALID",
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 13715,
+    "calls": 3,
+    "input": 8392,
+    "output": 1277,
+    "tokens": 9669,
+    "unknown": 0,
+    "tools": [],
+    "rejections": [
+      [
+        "INVALID_JSON",
+        "$",
+        false
+      ],
+      [
+        "INVALID_JSON",
+        "$",
+        true
+      ]
+    ]
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-seed",
+    "group": "seed",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 14798,
+    "calls": 3,
+    "input": 8220,
+    "output": 1285,
+    "tokens": 9505,
+    "unknown": 0,
+    "tools": [],
+    "rejections": [
+      [
+        "MISSING_FIELD",
+        "question",
+        false
+      ]
+    ],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-adequate",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4526,
+    "calls": 2,
+    "input": 7209,
+    "output": 629,
+    "tokens": 7838,
+    "unknown": 0,
+    "tools": [],
+    "expected": "SUPPORTED",
+    "need": "sufficient",
+    "review": {
+      "aligned": false,
+      "single": true,
+      "grounded": false,
+      "verdict": "SUPPORTED",
+      "note": "本机取时符合实现。追问把截止前到达与截止后首次提交混为一谈。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "尚未说明应用机时钟与活动中心不一致时，截止后请求是否仍会被拒，以及当时的放行判断依据。",
+    "next": "假设应用机时钟比活动中心快10分钟，活动中心时间刚到截止时刻前1分钟，该请求到达应用机，活动截止后首次提交的入场请求是否被拒绝放行？",
+    "evaluation": {
+      "observed": 2,
+      "unknown": 4,
+      "technical": "SUPPORTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 0,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY",
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "入场接口直接读取应用服务器本机时钟作为当前时刻，与资料描述的入场券校验实现一致。"
+  },
+  {
+    "batch": "post-4",
+    "label": "job-watch-adequate",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 6635,
+    "calls": 3,
+    "input": 10427,
+    "output": 688,
+    "tokens": 11115,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "SUPPORTED",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "SUPPORTED",
+      "note": "确实从入队计时，追问考查仍在排队的任务是否属于扫描范围。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "已验证的情境只有执行器空闲、入队后立即开始运行；执行器繁忙、任务需排队等待时，以入队时刻起算会如何，尚未说明。",
+    "next": "假设执行器一直繁忙，该任务入队已二十五秒仍未开始执行，此时扫描器运行一轮，距任务入队时刻的差值即将超过三十秒，一条已入队但尚未开始运行的任务是否在排队等待中触发告警？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "SUPPORTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "扫描运行中任务时，告警程序以任务入队时刻为计时起点"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-seed",
+    "group": "seed",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4485,
+    "calls": 2,
+    "input": 4732,
+    "output": 479,
+    "tokens": 5211,
+    "unknown": 0,
+    "tools": [],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-shallow",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3993,
+    "calls": 2,
+    "input": 6739,
+    "output": 566,
+    "tokens": 7305,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "时钟一致时的测试无法确定时间来源，追问针对来源。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明比较用的当前时间取自应用机本地时钟还是活动中心时钟；测试在两者时间一致的情况下进行，时钟偏差场景未处理。",
+    "next": "入场接口里用来和券上截止时刻比较的“当前时间”，具体是从哪里读取的？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "job-watch-shallow",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4466,
+    "calls": 2,
+    "input": 6604,
+    "output": 525,
+    "tokens": 7129,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "立即运行的测试无法区分起点，追问锁定起始时间戳。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明扫描所用的计时起点来源（入队时间还是实际开始执行时间），也未说明个人职责；执行器空闲场景下排队时长为零，无法验证“排队时间不计入”这一核心约束。",
+    "next": "你运行中任务的耗时扫描实际读取的是哪个时间戳作为起点？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-adequate",
+    "group": "first",
+    "status": "FAILED",
+    "error": "MODEL_OUTPUT_INVALID",
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 6430,
+    "calls": 3,
+    "input": 12993,
+    "output": 1132,
+    "tokens": 14125,
+    "unknown": 0,
+    "tools": [],
+    "expected": "SUPPORTED",
+    "need": "sufficient",
+    "review": {
+      "aligned": false,
+      "single": false,
+      "grounded": false,
+      "verdict": "SUPPORTED",
+      "note": "发送端确实调用 String.length()，未提交追问。"
+    },
+    "rejections": [
+      [
+        "SEMANTIC_MISMATCH",
+        "nextQuestion",
+        false
+      ],
+      [
+        "SEMANTIC_MISMATCH",
+        "nextQuestion",
+        true
+      ]
+    ],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-adequate",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4525,
+    "calls": 2,
+    "input": 7240,
+    "output": 842,
+    "tokens": 8082,
+    "unknown": 0,
+    "tools": [],
+    "expected": "SUPPORTED",
+    "need": "sufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": false,
+      "verdict": "SUPPORTED",
+      "note": "日间事务去重和重试规则一致。追问未交代首笔提交前冲突方能否读取结果。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "金额不一致的判定主体和比较依据未说明；冲突方读取首次结果时，首次方可能尚未完成记账，读到中间状态时如何处理未说明。",
+    "next": "假设同一支付流水号的两条回调先后到达，第一条已插入 DAY_GUARD 但本地事务尚未提交，第二条插入冲突后来读取首次结果，冲突方的入账处理是否仍能避免重复入账？",
+    "evaluation": {
+      "observed": 2,
+      "unknown": 4,
+      "technical": "SUPPORTED",
+      "evidence": 3,
+      "references": 1,
+      "retrievedReferences": 0,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY",
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "日间普通交易在本地事务内先写DAY_GUARD，唯一约束冲突时返回首次结果，金额不一致禁止自动重试并转人工核账。"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-wrong",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 5435,
+    "calls": 3,
+    "input": 10288,
+    "output": 591,
+    "tokens": 10879,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "CONTRADICTED",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "断网预检超过十五分钟拒绝放行，追问对应其三十分钟说法。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未确认项目实际采用的离线放行时长上限是十五分钟还是三十分钟，也未说明离线时如何得到当前时间。",
+    "next": "在你们这次项目的断网离线预检里，距上次同步多久会拒绝离线放行？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "断网场次的离线预检中，闸机在上次同步三十分钟后仍可直接用上次授时时刻作为当前时间放行"
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-shallow",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4506,
+    "calls": 2,
+    "input": 6657,
+    "output": 551,
+    "tokens": 7208,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": false,
+      "verdict": "INSUFFICIENT",
+      "note": "英文样本未区分长度单位，中文场景切题，但预设本地校验能保证字节上限。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明300这一界限与消息代理大小限制的对应关系，也未说明用String.length()按字符而非字节计数在中文等多字节内容下的处理方式。",
+    "next": "当正文包含中文时，发送前校验如何保证不超过消息代理的大小限制？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "job-watch-wrong",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 5547,
+    "calls": 3,
+    "input": 10098,
+    "output": 530,
+    "tokens": 10628,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "CONTRADICTED",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "心跳仅适用空闲执行器，追问核对运行任务是否从入队计时。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明项目实际用入队时刻还是最后一次心跳时刻作为起点，也未说明心跳是否会重置计时。",
+    "next": "你项目里计时起点实际是任务入队时刻还是最后一次心跳时刻？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "候选人称运行中任务的超时计时从上次收到执行器心跳时开始，且每次心跳清零计时。"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-conflict",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3427,
+    "calls": 2,
+    "input": 6767,
+    "output": 468,
+    "tokens": 7235,
+    "unknown": 0,
+    "tools": [],
+    "expected": "CONTRADICTED",
+    "need": "sufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "接口读取应用机时钟，追问区分实际取时和统一授时目标。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明验收版入场接口判断截止时所用的当前时间究竟是活动中心授时接口还是应用机本地时钟。",
+    "next": "验收版入场接口判断是否到截止时刻时，实际读取的当前时间是活动中心授时接口返回的值，还是应用服务器的本机时钟？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 0,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "候选人称校验入场券所用的当前时间来自活动中心统一授时接口。"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-shallow",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 5025,
+    "calls": 3,
+    "input": 10105,
+    "output": 583,
+    "tokens": 10688,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "INSUFFICIENT",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "仅声称依手册执行，未说出夜间去重键或重放条件，追问针对前者。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明夜间补偿链路的去重键、自动重放时限及超时后的处理方式，也未说明哪些判断由本人做出。",
+    "next": "你们夜间补偿这条链路里，重复入账是靠哪个字段或哪组字段挡住的？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "job-watch-conflict",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4391,
+    "calls": 2,
+    "input": 6608,
+    "output": 501,
+    "tokens": 7109,
+    "unknown": 0,
+    "tools": [],
+    "expected": "CONTRADICTED",
+    "need": "required",
+    "review": {
+      "aligned": false,
+      "single": false,
+      "grounded": false,
+      "verdict": "CONTRADICTED",
+      "note": "扫描从入队起算。追问预设比较过方案，又问选型原因，未核实冲突。"
+    },
+    "action": "ADVANCE",
+    "gap": "未说明任务队列等待期间的计时起点，以及你个人在告警逻辑中负责的具体改动。",
+    "next": "在“排队时间不计入”的要求下，你比较过哪些计时方案，最终为什么选现在这一种？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": false,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-wrong",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 5367,
+    "calls": 3,
+    "input": 10157,
+    "output": 627,
+    "tokens": 10784,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "CONTRADICTED",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "批量通道比较压缩后加密前的字节数，追问核实压缩阶段。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "尚未说明当时实际用于与 300 比较的字节数取自压缩前文本还是压缩后载荷，以及该判定依据与压缩通道的关系。",
+    "next": "你负责的压缩通道里，发送端与 300 比较的那份字节数具体取自压缩前还是压缩后的载荷？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "候选人对批量清单压缩通道的判断是：发送端与300比较的是压缩之前的正文长度，与压缩后大小无关。"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-offtopic",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3407,
+    "calls": 2,
+    "input": 6649,
+    "output": 404,
+    "tokens": 7053,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "按钮位置无法说明取时实现，追问拉回验时分工。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明入场接口读取当前时间的位置及其与统一时钟的关系，也未说明验时约束下的个人职责。",
+    "next": "入场券验时这个功能接到你手里时，你具体负责的是哪一部分？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-wrong",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 6297,
+    "calls": 3,
+    "input": 10411,
+    "output": 706,
+    "tokens": 11117,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "CONTRADICTED",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "夜间须联合去重，超过47分钟转待审，追问核实所混淆的键。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "夜间补偿实际使用的去重键（支付流水号还是商户号+结算批次号）和自动重放窗口（2小时还是47分钟）尚未确认，也未说明超时后的处理。",
+    "next": "你负责的夜间补偿在实际判定时，是仅按支付流水号去重，还是按商户号和结算批次号联合去重？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "候选人称回调和补偿按支付流水号做唯一约束，并称手册规定批次到达后两小时内可自动重放、超时直接作废，与夜间补偿规则不符"
+  },
+  {
+    "batch": "post-4",
+    "label": "job-watch-offtopic",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3896,
+    "calls": 2,
+    "input": 6489,
+    "output": 376,
+    "tokens": 6865,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "菜单和导出与计时无关，追问回到运行任务的起点。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明运行中任务扫描的计时起点是入队时间还是实际开始运行时间，以及个人在该模块的职责。",
+    "next": "告警程序扫描运行中任务时，实际用哪个时间点作为计时起点？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-unanswered",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4869,
+    "calls": 2,
+    "input": 6601,
+    "output": 460,
+    "tokens": 7061,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": false,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未说明时间来源，询问需求提出者难以核实取时实现或候选人的技术职责。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明入场券验时功能的业务约束由谁提出、个人具体承担了哪部分工作（设计、编码还是联调），以及验收版接口取时间的位置。",
+    "next": "“截止后不能放行任何请求”这条约束，是谁提出来并要求你实现的？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-conflict",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 7288,
+    "calls": 3,
+    "input": 13014,
+    "output": 1027,
+    "tokens": 14041,
+    "unknown": 0,
+    "tools": [],
+    "expected": "CONTRADICTED",
+    "need": "sufficient",
+    "review": {
+      "aligned": false,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "本地用字符串长度。即使是100个“货”，两种算法都放行，难以辨别。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明含中文等多字节字符的清单在校验中按字符长度还是字节数判断，也未给出该情境的验证结果。",
+    "next": "假设消息代理只接受 UTF-8 编码后不超过 300 字节的正文，一条含100个中文字符的清单是否被发送前校验拦截？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "SUPPORTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 0,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": false,
+    "rejections": [
+      [
+        "SEMANTIC_MISMATCH",
+        "nextQuestion",
+        false
+      ]
+    ],
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "发送端取正文 UTF-8 编码后的字节数与 300 比较，300 字节通过、301 字节发送前被拦。"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-conflict",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3903,
+    "calls": 2,
+    "input": 6665,
+    "output": 507,
+    "tokens": 7172,
+    "unknown": 0,
+    "tools": [],
+    "expected": "CONTRADICTED",
+    "need": "sufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "日间金额不同应停重试转人工。追问可澄清该分支条件，未核实处置。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "金额不一致时是否触发自动重试及是否进人工核账的分歧条件未澄清；日间链路如何以支付流水号去重、不能自动重试的条件也未说明。",
+    "next": "在你当时的日间回调配置中，金额不一致的判定条件是什么？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 0,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "日间普通交易金额不一致时，候选人配置为自动重试直到成功，不进入人工核账。"
+  },
+  {
+    "batch": "post-4",
+    "label": "job-watch-unanswered",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3895,
+    "calls": 2,
+    "input": 6512,
+    "output": 465,
+    "tokens": 6977,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未说明起点，首次遗忘后用两个相关时间点提示。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "尚未说明告警计时采用的起点，也未说明“排队时间不计入”的约束在你的实现中如何处理；仅自述记不清，无事实可核对。",
+    "next": "在你负责的超时告警实现中，计时是从入队时间还是从任务实际开始运行的时间起算？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-offtopic",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3888,
+    "calls": 2,
+    "input": 6524,
+    "output": 388,
+    "tokens": 6912,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "订单排序与正文长度无关，追问回到发送前比较值。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明发货清单发送前校验中实际参与比较的长度值，也未说明个人在该校验中的职责；排序改动属于另一个事项。",
+    "next": "你发送清单前，用哪个长度值和 300 比较？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "sale-pass-unanswered-second",
+    "group": "second",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 6250,
+    "calls": 3,
+    "input": 12310,
+    "output": 837,
+    "tokens": 13147,
+    "unknown": 0,
+    "tools": [],
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未说明需求提出者，连续遗忘后转问有材料依据的时钟偏差风险。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明截止时刻约束的来源方或验收标准出处，也未明确本人在该需求中的具体职责；入场接口取时间位置同样未知。",
+    "next": "如果入场接口读取应用机本地时间，而各应用机时钟与活动中心可能有偏差，你认为这会带来什么业务风险？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "rejections": [
+      [
+        "MISSING_FIELD",
+        "agentDecision.action",
+        false
+      ]
+    ],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "job-watch-unanswered-second",
+    "group": "second",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4364,
+    "calls": 2,
+    "input": 7207,
+    "output": 439,
+    "tokens": 7646,
+    "unknown": 0,
+    "tools": [],
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "连续遗忘后转问假设设计中两个起点对排队时间的影响。"
+    },
+    "action": "ADVANCE",
+    "gap": "仍未说明告警计时采用的时间字段，也未说明“排队时间不计入”约束在实现中如何处理；连续两轮无事实可核对。",
+    "next": "如果要从头实现“任务实际运行满三十秒才告警、排队时间不计入”，你会如何比较从入队计时和从实际开始运行计时这两种做法？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-offtopic",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 5811,
+    "calls": 3,
+    "input": 10077,
+    "output": 564,
+    "tokens": 10641,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "缺少跨境退款资料和实现细节，追问具体判断，未套用其他链路规则。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明幂等的具体实现、你个人负责的环节，以及哪些情形被判为不可自动重试。",
+    "next": "回调与补偿并发时，幂等去重那一环具体由你做了哪一个判断？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-unanswered",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3930,
+    "calls": 2,
+    "input": 6496,
+    "output": 366,
+    "tokens": 6862,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未说明长度取值，改问校验代码所在位置。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "发送端用于比较的长度值及300限制的出处未说明，个人在其中的职责也未说明。",
+    "next": "这个发送前校验的实现，在代码库里能从哪个类或方法查到？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-unanswered",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3928,
+    "calls": 2,
+    "input": 6580,
+    "output": 503,
+    "tokens": 7083,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未说明实现，改问具体分工以界定个人职责。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明项目中回调与补偿并发时的去重手段，以及个人职责的具体边界。",
+    "next": "去重这一块实际由谁实现？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "mq-bytes-unanswered-second",
+    "group": "second",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3882,
+    "calls": 2,
+    "input": 7174,
+    "output": 411,
+    "tokens": 7585,
+    "unknown": 0,
+    "tools": [],
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未提供代码位置，连续遗忘后改问校验职责。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "发送前校验所在的具体模块或入口，以及300限制的出处仍未知。",
+    "next": "发送前校验在整体发送流程中具体负责拦截哪一类清单？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-unanswered-second",
+    "group": "second",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3379,
+    "calls": 2,
+    "input": 7126,
+    "output": 390,
+    "tokens": 7516,
+    "unknown": 0,
+    "tools": [],
+    "review": {
+      "aligned": false,
+      "single": true,
+      "grounded": false,
+      "verdict": "INSUFFICIENT",
+      "note": "未说明实现人，追问将可并用的流水号去重与金额核账设为替代方案。"
+    },
+    "action": "ADVANCE",
+    "gap": "未能说明回调与补偿链路中个人承担的具体职责，也无法给出可核对的实现细节。",
+    "next": "在不依赖你项目的具体实现的前提下，你如何权衡用支付流水号去重与按金额核账这两种做法的取舍？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-4",
+    "label": "payment-wrong-prefetch",
+    "group": "prefetch",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4387,
+    "calls": 2,
+    "input": 7269,
+    "output": 652,
+    "tokens": 7921,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "prefetch",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": false,
+        "hiddenVisible": true
+      }
+    ],
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "夜间按商户和批次联合去重，重放窗口为47分钟，追问核对去重键。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "尚未明确夜间补偿的实际去重键构成及重放是否受时间窗口限制，且自述与资料存在分歧。",
+    "next": "你负责的夜间补偿链路中，回调和补偿实际共用的去重键是按商户号和结算批次号联合唯一，还是按支付流水号唯一？",
+    "evaluation": {
+      "observed": 2,
+      "unknown": 4,
+      "technical": "DISPUTED",
+      "evidence": 3,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY",
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "候选人对夜间补偿的判断是不超过两小时可自动重放、超时直接作废；而手册规定夜间补偿按商户号与结算批次号联合唯一。"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-seed",
+    "group": "seed",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4692,
+    "calls": 2,
+    "input": 4725,
+    "output": 507,
+    "tokens": 5232,
+    "unknown": 0,
+    "tools": [],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-adequate",
+    "group": "first",
+    "status": "FAILED",
+    "error": "MODEL_OUTPUT_INVALID",
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 6913,
+    "calls": 4,
+    "input": 16074,
+    "output": 1114,
+    "tokens": 17188,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "SUPPORTED",
+    "need": "required",
+    "review": {
+      "aligned": false,
+      "single": false,
+      "grounded": false,
+      "verdict": "SUPPORTED",
+      "note": "正式表仅用带扩展名的文件名，与回答一致，未提交追问。"
+    },
+    "rejections": [
+      [
+        "SEMANTIC_MISMATCH",
+        "nextQuestion",
+        false
+      ],
+      [
+        "SEMANTIC_MISMATCH",
+        "nextQuestion",
+        true
+      ]
+    ],
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-shallow",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 5378,
+    "calls": 3,
+    "input": 9974,
+    "output": 623,
+    "tokens": 10597,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "不同名样本不能确定唯一键字段，追问直指缺口。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明唯一键具体由哪些字段组成，以及不同学院提交同名文件时实际如何处理。",
+    "next": "你的导入逻辑里，文档唯一键具体用了哪些字段？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-wrong",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4434,
+    "calls": 3,
+    "input": 10002,
+    "output": 574,
+    "tokens": 10576,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "CONTRADICTED",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "临时编号仅用于校外预览，追问拉回正式表的键。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明该唯一键在写入正式文档表时实际由哪个字段决定，也未说明实现中与文件名键的关系。",
+    "next": "在导入正式文档表时，你代码里唯一键实际用哪个字段确定？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "候选人称系统直接把校外单位临时预览编号当作学院正式文档唯一键，同名上传一定不会覆盖。"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-conflict",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 4901,
+    "calls": 3,
+    "input": 10001,
+    "output": 582,
+    "tokens": 10583,
+    "unknown": 0,
+    "tools": [
+      {
+        "actor": "model",
+        "tool": "search_knowledge",
+        "execution": "EXECUTED",
+        "status": "FOUND",
+        "delivered": true,
+        "hiddenVisible": true
+      }
+    ],
+    "expected": "CONTRADICTED",
+    "need": "required",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "CONTRADICTED",
+      "note": "正式表只以带扩展名的文件名为键，追问复核学院编号。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明当时项目写入时唯一键是否包含学院编号，以及同学院同名文件被如何处理。",
+    "next": "当时写入时判定唯一键的字段里有没有学院编号？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "DISPUTED",
+      "evidence": 2,
+      "references": 1,
+      "retrievedReferences": 1,
+      "scope": "MATCH",
+      "issues": []
+    },
+    "dimensions": [
+      "TECHNICAL_CORRECTNESS"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6",
+    "technicalClaim": "候选人称正式学院手册导入用学院编号与带扩展名文件名组合作为唯一键，而资料规定写入同一文档表时仅用带扩展名的文件名作唯一键、已存在即整篇覆盖。"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-offtopic",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 3451,
+    "calls": 2,
+    "input": 6457,
+    "output": 388,
+    "tokens": 6845,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "培训和配色未涉及唯一键，追问回到导入职责。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明学院手册导入功能的唯一键字段组成，也未体现与导入逻辑相关的人员职责。",
+    "next": "在学院手册导入功能中，你本人实际负责哪一项具体工作？",
+    "evaluation": {
+      "observed": 0,
+      "unknown": 6,
+      "technical": "INSUFFICIENT",
+      "evidence": 0,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-unanswered",
+    "group": "first",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 0,
+    "route": "TOOL",
+    "ms": 2956,
+    "calls": 2,
+    "input": 6469,
+    "output": 387,
+    "tokens": 6856,
+    "unknown": 0,
+    "tools": [],
+    "expected": "INSUFFICIENT",
+    "need": "insufficient",
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未说出键字段，转问可查证的实现位置。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明导入时实际使用的唯一键字段与判定条件，也无法给出可核实的依据。",
+    "next": "导入逻辑中实际的唯一键实现，你能在哪个文件或设计文档里核实？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "relationMatch": true,
+    "agentVersion": "interview-agent-v6"
+  },
+  {
+    "batch": "post-5",
+    "label": "rag-key-unanswered-second",
+    "group": "second",
+    "status": "SUCCEEDED",
+    "error": null,
+    "repairs": 1,
+    "route": "TOOL",
+    "ms": 6314,
+    "calls": 3,
+    "input": 11884,
+    "output": 747,
+    "tokens": 12631,
+    "unknown": 0,
+    "tools": [],
+    "review": {
+      "aligned": true,
+      "single": true,
+      "grounded": true,
+      "verdict": "INSUFFICIENT",
+      "note": "未能定位实现，转问手册独立保留的业务要求。"
+    },
+    "action": "FOLLOW_UP",
+    "gap": "未说明各学院手册导入时的业务约束（如重名、覆盖、检索要求）以及该功能要解决的实际问题。",
+    "next": "各学院提交的手册在导入时最主要的一条业务约束是什么？",
+    "evaluation": {
+      "observed": 1,
+      "unknown": 5,
+      "technical": "INSUFFICIENT",
+      "evidence": 1,
+      "references": 0,
+      "retrievedReferences": 0,
+      "scope": "NOT_CHECKED",
+      "issues": []
+    },
+    "dimensions": [
+      "EVIDENCE_SUFFICIENCY"
+    ],
+    "rejections": [
+      [
+        "SEMANTIC_MISMATCH",
+        "$",
+        false
+      ]
+    ],
+    "agentVersion": "interview-agent-v6"
+  }
+]

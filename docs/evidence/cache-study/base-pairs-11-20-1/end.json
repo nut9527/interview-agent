@@ -1,0 +1,15 @@
+{
+  "ended": "2026-12-24T17:51:17.279Z",
+  "elapsedMs": 85157,
+  "completed": 79,
+  "failures": [
+    {
+      "label": "blob-resume-adequate",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 635928,
+  "requests": 182,
+  "unknown": 0
+}

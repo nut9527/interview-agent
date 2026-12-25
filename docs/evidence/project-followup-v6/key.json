@@ -1,0 +1,89 @@
+{
+  "assignments": {
+    "aed8b5fe-5d7f-4a6a-bb50-0584493b537f": {
+      "id": "sale-pass-1",
+      "arm": "TOOL_BEFORE"
+    },
+    "f6779786-7b8d-411b-95b5-4a571c5d8ae3": {
+      "id": "sale-pass-1",
+      "arm": "TOOL"
+    },
+    "5935ac8f-b750-4e63-b540-a854a794e362": {
+      "id": "sale-pass-2",
+      "arm": "TOOL"
+    },
+    "ee9d0f02-a7b6-4cb5-9a45-6b63bc18953a": {
+      "id": "sale-pass-3",
+      "arm": "TOOL_BEFORE"
+    },
+    "d50d5b57-a269-429d-84b2-8f81e97859be": {
+      "id": "sale-pass-3",
+      "arm": "TOOL"
+    },
+    "dbf9b457-24dd-470a-a498-b0dd90973a90": {
+      "id": "rag-key-1",
+      "arm": "TOOL_BEFORE"
+    },
+    "5620c152-1212-4f0b-9f88-e983f8b979e2": {
+      "id": "rag-key-1",
+      "arm": "TOOL"
+    },
+    "74f2b3d9-1eb2-41de-870a-88c461f645de": {
+      "id": "rag-key-2",
+      "arm": "TOOL_BEFORE"
+    },
+    "54c0d4f0-5ae7-47bb-828f-494a7d39db05": {
+      "id": "rag-key-3",
+      "arm": "TOOL_BEFORE"
+    },
+    "e2cf9216-885f-4479-a7eb-c83ddeac0843": {
+      "id": "rag-key-3",
+      "arm": "TOOL"
+    },
+    "7cabba88-3007-4056-9765-58ec3d53ed68": {
+      "id": "mq-bytes-1",
+      "arm": "TOOL_BEFORE"
+    },
+    "bf6f2df6-a091-48b5-9d7e-9203def8fc25": {
+      "id": "mq-bytes-1",
+      "arm": "TOOL"
+    },
+    "076cbf44-49df-482c-9201-29106d503428": {
+      "id": "mq-bytes-2",
+      "arm": "TOOL_BEFORE"
+    },
+    "00ed3daf-89e9-43a0-b96a-87578dd0c8ae": {
+      "id": "mq-bytes-2",
+      "arm": "TOOL"
+    },
+    "f0b9b851-69c7-4f8b-96ec-6f148be97ec6": {
+      "id": "mq-bytes-3",
+      "arm": "TOOL_BEFORE"
+    },
+    "b528d962-d569-4303-bde0-6babad522a56": {
+      "id": "job-watch-1",
+      "arm": "TOOL_BEFORE"
+    },
+    "ca400cfb-5617-4d7e-93fa-d4aff35e7e2e": {
+      "id": "job-watch-1",
+      "arm": "TOOL"
+    },
+    "5c19fe76-49ae-43db-a069-8b13fcc6602f": {
+      "id": "job-watch-2",
+      "arm": "TOOL_BEFORE"
+    },
+    "d1cbddc2-6b20-47cc-a5cc-3f1c9e1da7bc": {
+      "id": "job-watch-2",
+      "arm": "TOOL"
+    },
+    "ae9dc187-bdd0-4305-b6f1-bd1c961216e1": {
+      "id": "job-watch-3",
+      "arm": "TOOL_BEFORE"
+    },
+    "2719e56f-ac28-45f8-bb9b-3b5add7282d7": {
+      "id": "job-watch-3",
+      "arm": "TOOL"
+    }
+  },
+  "sha256": "991887fcba5c8b10d8656d21acb8ca0fea581c55090779b555efae5ce93e6700"
+}

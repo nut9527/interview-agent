@@ -1,0 +1,14 @@
+{
+  "fingerprint": "235bbec25d7ea9193e2e230e320082763cbb4a9268afbca4821a7d08fb179c2d",
+  "prompt": "interview-run-contract-v6",
+  "templateSha256": "9554af75f2dc12a32eb9c016b740128f5dd20d9c8acdd5996f18d8fc8de82649",
+  "claimBinding": {
+    "version": "evidence-claims-v2",
+    "layout": "QUALITY",
+    "templateSha256": "6d3fe64215c05fc42752fe92d25e4a677f0e58a7148b7b8572a85f0edcc9f09c"
+  },
+  "policy": "interview-agent-v3-v6",
+  "loopPolicy": "A1",
+  "decisionProtocol": "phased-v2",
+  "toolset": "evidence-v2"
+}

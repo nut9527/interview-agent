@@ -1,0 +1,239 @@
+{
+  "batch": "quality",
+  "events": [
+    {
+      "label": "grader-pick-adequate",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "0cde2922c0489d1b130d6f55d613f5c12075077385b554998b58abf4b4d0f6ab",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "nextQuestion",
+      "repaired": false,
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 2,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    }
+  ],
+  "actionEvents": [],
+  "candidates": [
+    {
+      "label": "grader-pick-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "825073352c1974e17f3c5abd495255340c1c04ffc058b1e26bfc6bbe9bde7e2b",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "grader-pick-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "a185bfc554986bbc547d9c414e1e5cfe84cc275a7b6eafc790238c9b6337c8e5",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "grader-pick-wrong",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "0405a1a5b8e30b0cb99d0d4a24374276cd2fbd01bdab11cbbdad46c480ddd1e5",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "grader-pick-wrong",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "39f6ca8dd71d12f8f83c4cae35237d3ffa7144df57be77a9f1132376dd8a234b",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "grader-pick-adequate",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "a70f0548b1eb4f84f4a17dbc5da22029144bfd65d08078a16460a2856a35da8f",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "grader-pick-adequate",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "0cde2922c0489d1b130d6f55d613f5c12075077385b554998b58abf4b4d0f6ab",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 2,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "grader-pick-adequate",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "aae363b8b0d82e56bc4645a0b6efa188cd0a892d908e0eb04dc6c08d6d3f1e88",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 2,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "asset-tags-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "d2c8d746428de8d5f9d293750c1cb10f87b78222fa67848a9b580aa9013b60cb",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "asset-tags-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "9cc6821867eb1ac84801f361fab899d613b02edbcff085d5c699bd88685043f1",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "asset-tags-wrong",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "633f0bf78bacabdf8d4b2f7c97d766422ab7a6a987e2511b4e2660baeb32b815",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "asset-tags-wrong",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "73bc303e5fb437d1b864b3f6bcfd273d3614e3d79e565019b8ec48a6d21a3e44",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 2,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "asset-tags-conflict",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "6f12e55e58b1154764c1fd80aa3f266ae4361d10e9c599a91e6ea4968af42c0f",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "CONTRADICTED",
+          "sources": [
+            "KNOWLEDGE_EXCERPT",
+            "ANSWER_SELF_REPORT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "asset-tags-conflict",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "9176b7a1a381f03e7bc232772ada893b716f728784bf3ed915d942be29020257",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "radio-resume-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "a2f5b8b833f1ecbaaf3041eae3575bbf38ab807705bfdb0c0b04d405523b5b55",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "radio-resume-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "e8fbfd33d90081d34b7f959b99b860aa91daa5fadd9f2196ecce6057852559d5",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "radio-resume-wrong",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "dc732997e094be29eaa426f8755d5dc539baf382e1a97fa3f1eb949b2ee13f7c",
+      "candidatePhase": null
+    },
+    {
+      "label": "radio-resume-wrong",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "ad64e22947e9d0c979a5c0a85de434e7e5ef630d94f7a98e904e01b3cb98d72f",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "CONTRADICTED",
+          "sources": [
+            "KNOWLEDGE_EXCERPT",
+            "ANSWER_SELF_REPORT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "radio-resume-wrong",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "db0c1ca761f7bf568ea2507facacd7dc2c1d1b59e0a7cfa29eb7295fd4ca6e1c",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    }
+  ],
+  "answerAcceptRetries": 0,
+  "commitRetries": 0,
+  "localAiGuardRejections": 0,
+  "lockExceptionLines": 0
+}

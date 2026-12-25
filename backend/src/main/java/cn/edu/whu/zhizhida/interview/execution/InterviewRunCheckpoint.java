@@ -1,7 +1,6 @@
 package cn.edu.whu.zhizhida.interview.execution;
 
 import java.util.Set;
-
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
@@ -9,11 +8,18 @@ import tools.jackson.databind.node.ObjectNode;
 
 /** 读取已有未版本化检查点，缺失或格式错误的字段不做强制转换。 */
 final class InterviewRunCheckpoint {
-    private static final Set<String> STAGES = Set.of("FIXED", "KNOWLEDGE_PREFETCH", "MODEL", "TOOL", "VALIDATE", "ACTION_VALIDATE");
+    private static final Set<String> STAGES =
+            Set.of("FIXED", "KNOWLEDGE_PREFETCH", "MODEL", "TOOL", "VALIDATE", "ACTION_VALIDATE");
     private static final Set<String> ROLES = Set.of("system", "user", "assistant", "tool");
     private static final Set<String> STOPS = Set.of("NO_PROGRESS", "STEP_LIMIT", "BUDGET_LIMIT");
 
-    enum Reason { INVALID_JSON, MISSING_FIELD, INVALID_TYPE, INVALID_VALUE, INCONSISTENT_STATE }
+    enum Reason {
+        INVALID_JSON,
+        MISSING_FIELD,
+        INVALID_TYPE,
+        INVALID_VALUE,
+        INCONSISTENT_STATE
+    }
 
     /** 仅保留固定原因和路径元数据，不保留检查点正文或解析异常消息。 */
     static final class Invalid extends IllegalStateException {
@@ -26,17 +32,25 @@ final class InterviewRunCheckpoint {
             this.path = path;
         }
 
-        Reason reason() { return reason; }
-        String path() { return path; }
+        Reason reason() {
+            return reason;
+        }
+
+        String path() {
+            return path;
+        }
     }
 
-    private InterviewRunCheckpoint() { }
+    private InterviewRunCheckpoint() {}
 
     static ObjectNode read(ObjectMapper json, String saved, String route) {
         if (saved == null) return json.createObjectNode();
         JsonNode value;
         try {
-            value = json.reader().with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).readTree(saved);
+            value =
+                    json.reader()
+                            .with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+                            .readTree(saved);
         } catch (RuntimeException ex) {
             throw invalid(Reason.INVALID_JSON, "$");
         }
@@ -64,10 +78,23 @@ final class InterviewRunCheckpoint {
         if (!Set.of("ACTION", "FINAL").contains(cp.path("outputPhase").asString()))
             throw invalid(Reason.INVALID_VALUE, "outputPhase");
         bool(cp, "actionRepaired", true);
-        if (stage.asString().equals("ACTION_VALIDATE") && !cp.path("outputPhase").asString().equals("ACTION")
-                || stage.asString().equals("VALIDATE") && !cp.path("outputPhase").asString().equals("FINAL")
-                || stage.asString().equals("TOOL") && (!cp.path("outputPhase").asString().equals("ACTION")
-                    || cp.path("actionRepaired").asBoolean()))
+        if (cp.has("evidenceDirectory") || cp.has("approvedClaims")) {
+            var directory = cp.path("evidenceDirectory");
+            var claims = cp.path("approvedClaims");
+            if (!"TOOL".equals(route)
+                    || !directory.path("E1").isObject()
+                    || !claims.isObject()
+                    || claims.size() > 6
+                    || ("ACTION".equals(cp.path("outputPhase").asString()) && !claims.isEmpty()))
+                throw invalid(Reason.INCONSISTENT_STATE, "evidenceDirectory");
+        }
+        if (stage.asString().equals("ACTION_VALIDATE")
+                        && !cp.path("outputPhase").asString().equals("ACTION")
+                || stage.asString().equals("VALIDATE")
+                        && !cp.path("outputPhase").asString().equals("FINAL")
+                || stage.asString().equals("TOOL")
+                        && (!cp.path("outputPhase").asString().equals("ACTION")
+                                || cp.path("actionRepaired").asBoolean()))
             throw invalid(Reason.INCONSISTENT_STATE, "outputPhase");
         switch (stage.asString()) {
             case "FIXED" -> {
@@ -75,8 +102,11 @@ final class InterviewRunCheckpoint {
                     throw invalid(Reason.INCONSISTENT_STATE, "stage");
             }
             case "KNOWLEDGE_PREFETCH" -> {
-                if (!"TOOL".equals(route) || cp.path("repaired").asBoolean() || cp.has("response")
-                        || !cp.path("sources").isEmpty() || cp.path("actionRepaired").asBoolean()
+                if (!"TOOL".equals(route)
+                        || cp.path("repaired").asBoolean()
+                        || cp.has("response")
+                        || !cp.path("sources").isEmpty()
+                        || cp.path("actionRepaired").asBoolean()
                         || !"ACTION".equals(cp.path("outputPhase").asString()))
                     throw invalid(Reason.INCONSISTENT_STATE, "stage");
             }
@@ -85,15 +115,19 @@ final class InterviewRunCheckpoint {
                 var response = response(cp);
                 var content = field(response, "content", "response.content");
                 if (!content.isString()) throw invalid(Reason.INVALID_TYPE, "response.content");
-                if (content.asString().isBlank()) throw invalid(Reason.INVALID_VALUE, "response.content");
-                if (response.hasNonNull("tool_calls") && (!response.path("tool_calls").isArray()
-                        || !response.path("tool_calls").isEmpty()))
+                if (content.asString().isBlank())
+                    throw invalid(Reason.INVALID_VALUE, "response.content");
+                if (response.hasNonNull("tool_calls")
+                        && (!response.path("tool_calls").isArray()
+                                || !response.path("tool_calls").isEmpty()))
                     throw invalid(Reason.INCONSISTENT_STATE, "response.tool_calls");
                 var messages = cp.path("messages");
                 if (!messages.get(messages.size() - 1).equals(response))
                     throw invalid(Reason.INCONSISTENT_STATE, "messages");
             }
-            default -> { /* MODEL 可保留上一响应及已完成的工具批次，不因此判定检查点冲突。 */ }
+            default -> {
+                /* MODEL 可保留上一响应及已完成的工具批次，不因此判定检查点冲突。 */
+            }
         }
     }
 
@@ -112,10 +146,14 @@ final class InterviewRunCheckpoint {
             throw invalid(Reason.INCONSISTENT_STATE, "batchReserved");
         var ids = new java.util.HashSet<String>();
         for (var call : calls) {
-            if (!call.isObject() || !call.path("id").isString() || call.path("id").asString().isBlank()
-                    || call.path("id").asString().length() > 160 || !ids.add(call.path("id").asString()))
+            if (!call.isObject()
+                    || !call.path("id").isString()
+                    || call.path("id").asString().isBlank()
+                    || call.path("id").asString().length() > 160
+                    || !ids.add(call.path("id").asString()))
                 throw invalid(Reason.INVALID_VALUE, "response.tool_calls.id");
-            if (!call.path("function").isObject() || !call.path("function").path("name").isString()
+            if (!call.path("function").isObject()
+                    || !call.path("function").path("name").isString()
                     || call.path("function").path("name").asString().isBlank()
                     || !call.path("function").path("arguments").isString())
                 throw invalid(Reason.INVALID_TYPE, "response.tool_calls.function");
@@ -149,13 +187,17 @@ final class InterviewRunCheckpoint {
             if (!message.isObject()) throw invalid(Reason.INVALID_TYPE, "messages");
             String role = message.path("role").asString();
             if (!ROLES.contains(role)) throw invalid(Reason.INVALID_VALUE, "messages.role");
-            boolean toolRequest = role.equals("assistant") && message.path("tool_calls").isArray()
-                    && !message.path("tool_calls").isEmpty();
+            boolean toolRequest =
+                    role.equals("assistant")
+                            && message.path("tool_calls").isArray()
+                            && !message.path("tool_calls").isEmpty();
             if (!message.path("content").isString()
-                    && !(toolRequest && (!message.has("content") || message.path("content").isNull())))
+                    && !(toolRequest
+                            && (!message.has("content") || message.path("content").isNull())))
                 throw invalid(Reason.INVALID_TYPE, "messages.content");
-            if (role.equals("tool") && (!message.path("tool_call_id").isString()
-                    || message.path("tool_call_id").asString().isBlank()))
+            if (role.equals("tool")
+                    && (!message.path("tool_call_id").isString()
+                            || message.path("tool_call_id").asString().isBlank()))
                 throw invalid(Reason.INVALID_TYPE, "messages.tool_call_id");
         }
     }
@@ -175,8 +217,9 @@ final class InterviewRunCheckpoint {
         for (String name : Set.of("closed", "lastSearchEmpty"))
             if (loop.has(name) && !loop.path(name).isBoolean())
                 throw invalid(Reason.INVALID_TYPE, "loop." + name);
-        if (loop.has("stopReason") && (!loop.path("stopReason").isString()
-                || !STOPS.contains(loop.path("stopReason").asString())))
+        if (loop.has("stopReason")
+                && (!loop.path("stopReason").isString()
+                        || !STOPS.contains(loop.path("stopReason").asString())))
             throw invalid(Reason.INVALID_VALUE, "loop.stopReason");
         if (loop.path("closed").asBoolean() && !loop.has("stopReason"))
             throw invalid(Reason.INCONSISTENT_STATE, "loop.closed");
@@ -187,7 +230,8 @@ final class InterviewRunCheckpoint {
         var array = field(node, name, name);
         if (!array.isArray()) throw invalid(Reason.INVALID_TYPE, name);
         for (var value : array)
-            if (strings ? !value.isString() : !value.isObject()) throw invalid(Reason.INVALID_TYPE, name);
+            if (strings ? !value.isString() : !value.isObject())
+                throw invalid(Reason.INVALID_TYPE, name);
     }
 
     private static void bool(JsonNode node, String name, boolean required) {
@@ -199,7 +243,8 @@ final class InterviewRunCheckpoint {
         if (!required && !node.has(name)) return;
         var value = field(node, name, path);
         if (!value.isIntegralNumber()) throw invalid(Reason.INVALID_TYPE, path);
-        if (!value.canConvertToInt() || value.asInt() < 0) throw invalid(Reason.INVALID_VALUE, path);
+        if (!value.canConvertToInt() || value.asInt() < 0)
+            throw invalid(Reason.INVALID_VALUE, path);
     }
 
     private static JsonNode field(JsonNode node, String name, String path) {
@@ -207,5 +252,7 @@ final class InterviewRunCheckpoint {
         return node.path(name);
     }
 
-    private static Invalid invalid(Reason reason, String path) { return new Invalid(reason, path); }
+    private static Invalid invalid(Reason reason, String path) {
+        return new Invalid(reason, path);
+    }
 }

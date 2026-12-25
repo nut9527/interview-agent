@@ -7,48 +7,19 @@ import { availableParallelism, cpus, platform, release, totalmem } from 'node:os
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { referenceServer } from '../services/mcp-reference/server.mjs';
+import { workload, regressionQueries, negativeQueries } from './mcp-reference-cases.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const workload = [
-  ['redis-expire', 'Redis', 'EXPIRE 设置 TTL 后覆盖键值会怎样', 'https://redis.io/docs/latest/commands/expire/'],
-  ['redis-eviction', 'Redis', 'maxmemory 配合 eviction LRU 和 LFU', 'https://redis.io/docs/latest/develop/reference/eviction/'],
-  ['mq-consumption', 'RocketMQ', 'RocketMQ 消费确认和重投', 'https://rocketmq.apache.org/docs/featureBehavior/10consumerretrypolicy/'],
-  ['mysql-isolation', 'MySQL', 'InnoDB 事务隔离和快照读', 'https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html'],
-  ['mysql-explain', 'MySQL', '慢查询 EXPLAIN 执行计划', 'https://dev.mysql.com/doc/refman/8.4/en/explain.html'],
-  ['java-map', 'Java', 'HashMap 可变键 equals hashCode 契约', 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html'],
-  ['java-executor', 'Java', 'ThreadPoolExecutor 无界队列的拒绝策略', 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html'],
-  ['java-jfr', 'Java', '用 JFR 排查 CPU 与线程等待', 'https://docs.oracle.com/en/java/javase/21/docs/specs/man/jfr.html'],
-  ['sre-monitoring', '可观测性', '监控延迟 p99 分位数指标', 'https://sre.google/workbook/monitoring/'],
-  ['rag-basis', 'RAG', '检索增强生成中 Embedding 与文档切分', 'https://javaguide.cn/ai/rag/rag-basis.html'],
-  ['rag-optimization', 'RAG', '混合检索 Hybrid Search 和 Rerank 重排', 'https://javaguide.cn/ai/rag/rag-optimization.html'],
-  ['rag-evaluation', 'RAG', 'RAG 评测中的 Evidence Recall MRR 与可回答性', 'https://javaguide.cn/ai/rag/rag-evaluation.html'],
-  ['agent-loop', 'Agent/MCP', 'Agent Loop 和 Plan-and-Execute 如何结束', 'https://javaguide.cn/ai/agent/agent-basis.html'],
-  ['mcp-calling', 'Agent/MCP', 'ＭＣＰ 与 Function Calling 的工具发现', 'https://javaguide.cn/ai/agent/mcp.html'],
-  ['cache-levels', '缓存', '本地缓存 分布式缓存 多级缓存 L1 L2', 'https://javaguide.cn/database/redis/cache-basics.html'],
-  ['cache-aside', '缓存', 'Cache Aside 旁路缓存怎样保持缓存一致性', 'https://javaguide.cn/database/redis/3-commonly-used-cache-read-and-write-strategies.html'],
-  ['thread-pool', 'Java', '线程池原理 corePoolSize maximumPoolSize 阻塞队列', 'https://javaguide.cn/java/concurrent/java-thread-pool-summary.html'],
-  ['thread-practices', 'Java', 'Future.get 超时和 cancel(true) 中断响应', 'https://javaguide.cn/java/concurrent/java-thread-pool-best-practices.html'],
-  ['transaction-levels', 'MySQL', 'READ COMMITTED 为什么会不可重复读', 'https://javaguide.cn/database/mysql/transaction-isolation-level.html'],
-  ['mysql-index', 'MySQL', '覆盖索引和二级索引如何避免回表', 'https://javaguide.cn/database/mysql/mysql-index.html'],
-  ['mysql-plan-fields', 'MySQL', 'possible_keys key_len 与 Using filesort 表示什么', 'https://javaguide.cn/database/mysql/mysql-query-execution-plan.html'],
-  ['spring-transaction', 'Spring', '@Transactional 自调用和 rollbackFor', 'https://javaguide.cn/system-design/framework/spring/spring-transaction.html'],
-  ['mq-delay', 'RocketMQ', '延迟消息的交付时间和 DELAY 主题', 'https://rocketmq.apache.org/docs/featureBehavior/02delaymessage/'],
-  ['idempotency', '可靠性', '幂等去重表和业务唯一键怎样保证重复请求安全', 'https://javaguide.cn/high-availability/idempotency.html'],
-  ['mysql-mvcc', 'MySQL', 'Read View 如何沿版本链判断事务可见性', 'https://xiaolincoding.com/mysql/transaction/mvcc.html'],
-  ['mysql-logs', 'MySQL', 'undo log redo log 和 binlog 的职责', 'https://xiaolincoding.com/mysql/log/how_update.html'],
-  ['redis-expiration', 'Redis', '惰性删除和定期删除有什么区别', 'https://xiaolincoding.com/redis/module/strategy.html'],
-  ['http-cache', '网络', 'HTTP 协商缓存 ETag 返回 304', 'https://xiaolincoding.com/network/2_http/http_interview.html'],
-  ['tcp-retry', '网络', 'TCP 重传中 RTT 与 RTO 的关系', 'https://xiaolincoding.com/network/3_tcp/tcp_feature.html'],
-  ['process-state', '操作系统', '进程状态怎样从阻塞态转为就绪态', 'https://xiaolincoding.com/os/4_process/process_base.html'],
-  ['process-ipc', '操作系统', '进程间通信中的匿名管道与共享内存', 'https://xiaolincoding.com/os/4_process/process_commu.html'],
-].map(([id, topic, query, expectedUrl]) => ({ id, topic, query, expectedUrl }));
-const negativeQueries = ['如何烘焙戚风蛋糕', '推荐一部科幻电影', '太阳系行星的轨道周期'];
-const sourcePaths = ['services/mcp-reference/server.mjs', 'services/mcp-reference/catalog.mjs', 'scripts/benchmark-mcp-reference.mjs'];
+const catalogPath = 'backend/src/main/resources/reference-library/catalog.json';
+const sourcePaths = ['services/mcp-reference/server.mjs', 'services/mcp-reference/catalog.mjs', catalogPath,
+  'backend/src/main/java/cn/edu/whu/zhizhida/knowledge/PublicReferenceSearch.java',
+  'backend/src/main/java/cn/edu/whu/zhizhida/knowledge/HybridKnowledgeSearch.java',
+  'scripts/mcp-reference-cases.mjs', 'scripts/benchmark-mcp-reference.mjs'];
 const sourceHashes = Object.fromEntries(await Promise.all(sourcePaths.map(async path => [path, createHash('sha256').update(await readFile(join(root, path))).digest('hex')])));
-const catalogSource = await readFile(join(root, 'services/mcp-reference/catalog.mjs'), 'utf8');
-const catalogUrls = [...catalogSource.matchAll(/^\s+url: '([^']+)'/gm)].map(match => match[1]);
+const catalog = JSON.parse(await readFile(join(root, catalogPath), 'utf8'));
+const catalogUrls = catalog.map(item => item.url).filter(Boolean);
 assert.equal(workload.length, 31);
-assert.deepEqual([...new Set(workload.map(item => item.expectedUrl))].sort(), catalogUrls.sort());
+for (const { expectedUrl } of [...workload, ...regressionQueries]) assert.ok(catalogUrls.includes(expectedUrl), expectedUrl);
 
 if (process.argv.includes('--server')) {
   const server = referenceServer().listen(0, '127.0.0.1');
@@ -57,7 +28,8 @@ if (process.argv.includes('--server')) {
   process.once('message', () => server.close(() => process.exit()));
   process.once('disconnect', () => server.close(() => process.exit()));
 } else if (process.argv.includes('--prepare')) {
-  console.log(JSON.stringify({ prepared: true, catalogEntries: catalogUrls.length, queries: workload.length, negativeQueries: negativeQueries.length, sourceHashes }, null, 2));
+  console.log(JSON.stringify({ prepared: true, catalogEntries: catalogUrls.length, queries: workload.length,
+    regressionQueries: regressionQueries.length, negativeQueries: negativeQueries.length, sourceHashes }, null, 2));
 } else {
   assert.equal(process.argv.length, 2, 'Usage: node scripts/benchmark-mcp-reference.mjs [--prepare]');
   const controller = new AbortController();
@@ -70,17 +42,18 @@ if (process.argv.includes('--server')) {
   const rounds = [];
   const relevance = [];
   const negatives = [];
-  const requestsPerRound = workload.length * 100;
-  const report = { schemaVersion: 'mcp-http-benchmark-v1', runId, status: 'RUNNING', sourceHashes,
+  const regressions = [];
+  const requestsPerRound = workload.length * 3;
+  const report = { schemaVersion: 'mcp-http-benchmark-v2', runId, status: 'RUNNING', sourceHashes,
     environment: { node: process.version, platform: platform(), release: release(), architecture: process.arch,
       cpu: cpus()[0].model, logicalProcessors: cpus().length, availableParallelism: availableParallelism(), memoryBytes: totalmem() },
     method: { serverProcesses: 1, clientProcesses: 1, transport: 'HTTP/1.1 JSON-RPC POST on random loopback port', protocolVersion: '2025-06-18',
       catalogEntries: catalogUrls.length, topK: 3, requestsPerRound, roundsPerConcurrency: 3, concurrency: [1, 8],
-      order: [1, 8, 8, 1, 1, 8], warmupPerRound: workload.length * 10, workloadOrder: 'round-robin from index 0 in every round',
+      order: [1, 8, 8, 1, 1, 8], warmupPerRound: workload.length, workloadOrder: 'round-robin from index 0 in every round',
       latency: 'client monotonic time from request serialization through HTTP body and nested JSON parse; excludes result assertion',
       percentiles: 'nearest rank', loadModel: 'closed loop; next request starts after prior response on each client slot',
-      realProviderCalls: 0 }, workload, negativeQueries, relevance, negatives, rounds,
-    scope: '本机预热后的真实 HTTP 闭环测试，31 条定向查询覆盖关键词目录；耗时包含客户端与 JSON 处理，无外部模型调用。' };
+      modes: { hybrid: 0, bm25f: 0 } }, workload, negativeQueries, relevance, regressions, negatives, rounds,
+    scope: '本机 MCP 通过 HTTP 调用已启动的公共 RAG 服务。记录 31 条定向查询、17 条回归查询和反例，耗时含客户端与检索。' };
   const stats = values => {
     const sorted = [...values].sort((a, b) => a - b);
     const percentile = p => sorted[Math.ceil(p * sorted.length) - 1];
@@ -95,10 +68,16 @@ if (process.argv.includes('--server')) {
       const response = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'mcp-protocol-version': '2025-06-18' },
         body: JSON.stringify({ jsonrpc: '2.0', id: ++requestId, method, params }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]) });
       const body = await response.json();
+      assert.equal(body.result?.isError, undefined, 'Public RAG unavailable. Start the backend and check PUBLIC_RAG_URL.');
       const references = body.result?.content ? JSON.parse(body.result.content[0].text) : undefined;
       const elapsedMs = performance.now() - before;
       assert.equal(response.status, 200);
       assert.equal(body.error, undefined);
+      if (method === 'tools/call') {
+        const mode = body.result._meta?.mode;
+        assert.ok(['hybrid', 'bm25f'].includes(mode));
+        report.method.modes[mode]++;
+      }
       return { body, references, elapsedMs };
     };
     const search = query => rpc('tools/call', { name: 'reference_search', arguments: { query, topK: 3 } });
@@ -108,6 +87,11 @@ if (process.argv.includes('--server')) {
       const { references } = await search(item.query);
       relevance.push({ id: item.id, expectedUrl: item.expectedUrl, actualUrls: references.map(reference => reference.url),
         top1: references[0]?.url === item.expectedUrl, top3: references.some(reference => reference.url === item.expectedUrl) });
+    }
+    for (const { query, expectedUrl } of regressionQueries) {
+      const { references } = await search(query);
+      regressions.push({ query, expectedUrl, actualUrls: references.map(reference => reference.url),
+        top1: references[0]?.url === expectedUrl, top3: references.some(reference => reference.url === expectedUrl) });
     }
     for (const query of negativeQueries) {
       const { references } = await search(query);
@@ -155,7 +139,7 @@ if (process.argv.includes('--server')) {
         latency: stats(selected.flatMap(round => round.samplesMs).filter(Number.isFinite)) };
     });
     report.protocolStatus = rounds.every(row => !row.failures.length) ? 'PASSED' : 'FAILED';
-    report.retrievalStatus = relevance.every(row => row.top1) && negatives.every(row => row.empty) ? 'PASSED' : 'MISMATCH';
+    report.retrievalStatus = [...relevance, ...regressions].every(row => row.top1) && negatives.every(row => row.empty) ? 'PASSED' : 'MISMATCH';
     report.status = report.protocolStatus === 'PASSED' && report.retrievalStatus === 'PASSED' ? 'PASSED' : 'FAILED';
   } catch (error) { report.status = 'FAILED'; report.error = error.message; }
   finally {
@@ -170,6 +154,9 @@ if (process.argv.includes('--server')) {
   const name = 'mcp-http-' + runId + '.json';
   await writeFile(join(evidenceDirectory, name), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ status: report.status, evidence: relative(root, join(evidenceDirectory, name)), summary: report.summary,
-    top1: relevance.filter(row => row.top1).length + '/' + workload.length, emptyNegatives: negatives.filter(row => row.empty).length + '/' + negativeQueries.length }, null, 2));
+    error: report.error, modes: report.method.modes, top1: relevance.filter(row => row.top1).length + '/' + workload.length,
+    top3: relevance.filter(row => row.top3).length + '/' + workload.length,
+    regressionTop1: regressions.filter(row => row.top1).length + '/' + regressionQueries.length,
+    emptyNegatives: negatives.filter(row => row.empty).length + '/' + negativeQueries.length }, null, 2));
   if (report.status !== 'PASSED') process.exitCode = 1;
 }

@@ -1,26 +1,18 @@
 // 汇总时将失败样本计入分母，并生成待人工评分的评审材料，不代填人工判断。
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { summarizeAgentRows } from './agent-evaluation-metrics.mjs';
+import { readKernelEvaluation, summarizeAgentRows } from './agent-evaluation-metrics.mjs';
 const directory = new URL('../docs/evidence/', import.meta.url);
-const ledger = JSON.parse(await readFile(new URL('kernel-model-budget.json', directory), 'utf8'));
-const rows = [];
-for (const experiment of ledger.experiments) {
-  if (experiment.state === 'PRE_MODEL_FAILURE') continue;
-  const report = (await readFile(new URL(experiment.report, directory), 'utf8')).trim();
-  for (const line of report.split('\n').filter(Boolean)) rows.push({ ...JSON.parse(line), policy: experiment.policy, report: experiment.report });
-}
+const { ledger, rows, byPolicyAndPrompt } = await readKernelEvaluation(directory);
 const ids = rows.map(r => createHash('sha256').update(r.runId).digest('hex').slice(0, 16));
-// 策略与提示词版本共同分组，避免把不同版本的开发结果混作同一组实验。
-const groups = [...new Set(rows.map(r => r.policy + '/' + r.config.prompt))].map(group => {
-  const selected = rows.filter(r => r.policy + '/' + r.config.prompt === group);
-  return { group, accepted: selected.length, succeeded: selected.filter(r => r.status === 'SUCCEEDED').length,
-    failed: selected.filter(r => r.status !== 'SUCCEEDED').length, families: [...new Set(selected.map(r => r.family))],
+const groups = Array.from(byPolicyAndPrompt, ([group, selected]) => {
+  const metrics = summarizeAgentRows(selected);
+  const failures = selected.filter(r => r.status !== 'SUCCEEDED');
+  return { group, accepted: selected.length, succeeded: selected.length - failures.length,
+    failed: failures.length, families: [...new Set(selected.map(r => r.family))],
     observedElapsedMs: selected.map(r => r.elapsedMs), attempts: selected.reduce((n, r) => n + r.attempts, 0),
-    metrics: summarizeAgentRows(selected),
-    toolRequests: selected.every(r => Array.isArray(r.modelToolRequests))
-      ? selected.reduce((n, r) => n + r.modelToolRequests.length, 0) : null,
-    failures: selected.filter(r => r.status !== 'SUCCEEDED').map(r => ({ caseId: r.caseId, error: r.error, validationFailures: r.validationFailures || [] })) };
+    metrics, toolRequests: metrics.toolRequests.calls,
+    failures: failures.map(r => ({ caseId: r.caseId, error: r.error, validationFailures: r.validationFailures || [] })) };
 });
 const blind = rows.map((r, index) => ({ blindId: ids[index], family: r.family, question: r.fixture.question, answer: r.fixture.answer, source: r.fixture.material,
   outcome: r.status, validatedEvaluation: r.status === 'SUCCEEDED' ? r.evaluation : null,

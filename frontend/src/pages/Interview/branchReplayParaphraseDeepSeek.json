@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "origin": "MODEL_RUN",
+  "title": "同样的事务边界，两种表达",
+  "caseId": "order-paraphrase",
+  "parentSessionId": "3fd5a4c8-46f3-47ae-a8a9-87b8475d38c4",
+  "shared": {
+    "question": "订单服务收到重复消息时，你怎么处理？",
+    "forkTurn": 1,
+    "role": "Java 后端工程师",
+    "model": "deepseek-flash",
+    "promptVersion": "interview-run-contract-v6",
+    "modelConfig": "750a761d981a35e3ed65c79a5e5a03de00fb235f2b19dc283382fb404fe74b41",
+    "plan": "[{\"id\":\"reliability\",\"name\":\"工程可靠性\",\"objective\":\"分析异常恢复、监控与可靠性取舍\",\"materialAnchors\":[]}]",
+    "history": [],
+    "historyReferences": [],
+    "materials": [
+      {
+        "id": "order-notes",
+        "version": "v1",
+        "text": "订单服务监听支付成功消息，按消息 ID 识别重复投递。消费成功后，订单只能从待支付变更为已支付一次。演练可以在提交后、回 ACK 前中断消费者。"
+      },
+      {
+        "id": "replay-b8d4e0be24d93efadb352a7367d9752737d557487b0b6bd3",
+        "version": "1",
+        "text": "{\"id\":\"replay-b8d4e0be24d93efadb352a7367d9752737d557487b0b6bd3\",\"version\":1,\"title\":\"Java 后端工程师\",\"question\":\"订单服务收到重复消息时，你怎么处理？\",\"topic\":\"RELIABILITY\",\"competencyId\":\"reliability\",\"difficulty\":\"STANDARD\",\"tags\":[\"消息幂等\"],\"keyPoints\":[\"消息标识\",\"订单状态变更\",\"故障演练\"],\"referenceAnswer\":\"订单服务监听支付成功消息，按消息 ID 识别重复投递。消费成功后，订单只能从待支付变更为已支付一次。演练可以在提交后、回 ACK 前中断消费者。\",\"commonMistakes\":[\"未说明判重依据\",\"未验证重复投递的结果\"],\"followUps\":[\"你怎样确认订单只变更了一次？\",\"发生消费中断后如何验证？\"],\"sourceType\":\"ORIGINAL\",\"sourceTitle\":null,\"sourceUrl\":null}"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "A",
+      "sessionId": "9a100dad-1643-467c-8893-a45c15ec1e93",
+      "turns": [
+        {
+          "runId": "8fc5e4a9-afe4-4353-baf5-1857d901ec2c",
+          "answer": "以消息 ID 建唯一键，去重记录和订单更新在同一事务里，提交成功后才 ACK。数据库失败就回滚，让消息重投。",
+          "question": "订单服务收到重复消息时，你怎么处理？",
+          "trace": [
+            "1 · run.accepted · 请求已受理",
+            "2 · context.ready · 面试材料已固定",
+            "3 · model.started · 正在分析回答",
+            "4 · action.repairing · 正在核对行动格式",
+            "5 · model.started · 正在分析回答",
+            "6 · run.failed · 运行未完成，请检查后重新提交",
+            "{\"stepNo\":1,\"decisionType\":\"STOP\",\"tool\":null,\"observation\":\"FAILED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":\"MODEL_ACTION_INVALID\"}",
+            "工具实际执行 0 次，缓存命中 0 次"
+          ],
+          "status": "FAILED",
+          "error": "FAILED · MODEL_ACTION_INVALID"
+        }
+      ],
+      "status": "FAILED",
+      "contextSha256": "8d2b86b5b86b8de3890329d08abb90df6ec70258c46dc74b142339a5471f22a0"
+    },
+    {
+      "id": "B",
+      "sessionId": "ae19c137-94ad-4ef1-8cda-2ff7d1e82e78",
+      "turns": [
+        {
+          "runId": "9f8b4e0b-6fba-4c6e-a600-41d5636d72bf",
+          "answer": "我把消息 ID 设成唯一键，在同一事务里登记消费记录并更新订单。事务回滚就等重投，提交后才确认消息。",
+          "question": "订单服务收到重复消息时，你怎么处理？",
+          "trace": [
+            "1 · run.accepted · 请求已受理",
+            "2 · context.ready · 面试材料已固定",
+            "3 · model.started · 正在分析回答",
+            "4 · output.finalizing · 取证已结束，正在生成本轮结果",
+            "5 · model.started · 正在分析回答",
+            "6 · output.validating · 正在校验本轮结果",
+            "7 · model.started · 正在分析回答",
+            "8 · output.validating · 正在校验本轮结果",
+            "9 · run.failed · 运行未完成，请检查后重新提交",
+            "{\"stepNo\":1,\"decisionType\":\"STOP\",\"tool\":null,\"observation\":\"FAILED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":\"MODEL_OUTPUT_INVALID\"}",
+            "工具实际执行 0 次，缓存命中 0 次"
+          ],
+          "status": "FAILED",
+          "error": "FAILED · MODEL_OUTPUT_INVALID"
+        }
+      ],
+      "status": "FAILED",
+      "contextSha256": "8d2b86b5b86b8de3890329d08abb90df6ec70258c46dc74b142339a5471f22a0"
+    }
+  ],
+  "contextSha256": "8d2b86b5b86b8de3890329d08abb90df6ec70258c46dc74b142339a5471f22a0"
+}

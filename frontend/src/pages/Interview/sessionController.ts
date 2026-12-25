@@ -256,7 +256,17 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
           : await api.runs.byCommand(saved.operation, saved.requestId, signal);
       } catch (error) {
         if (!current(signal)) return true;
-        if (toApiError(error).status !== 404 || saved.runId) throw error;
+        const status = toApiError(error).status;
+        if (saved.runId) {
+          // 失效的任务链接不能锁住后续会话。其他标签页写入的新标记和临时故障应保留。
+          if (status === 403 || status === 404) {
+            const marker = `interview-run:${userId}`;
+            if (localStorage.getItem(marker) === stored) localStorage.removeItem(marker);
+            if (view.ui.activeId) return false;
+          }
+          throw error;
+        }
+        if (status !== 404) throw error;
         if (saved.operation === 'ANSWER' && saved.sessionId) {
           // 命令可能迟到。保留回答及原键，先核对服务端回执、轮次与租约。
           const marker = `interview-run:${userId}`;
@@ -554,11 +564,13 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
       await recoverRun(request.signal);
     },
     cancelRun: async () => {
-      if (!view.ui.activeRunId) return;
+      const runId = view.ui.activeRunId;
+      if (!runId) return;
+      const { signal } = request;
       try {
-        await api.runs.cancel(view.ui.activeRunId, request.signal);
+        await api.runs.cancel(runId, signal);
       } catch (error) {
-        if (current(request.signal)) emit({}, { error: describeApiError(error) });
+        if (current(signal) && view.ui.activeRunId === runId) emit({}, { error: describeApiError(error) });
       }
     },
     restart,

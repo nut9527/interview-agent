@@ -1,0 +1,2005 @@
+{
+  "schema": "scope-audit-v1",
+  "modelCalls": 0,
+  "fixtureSha256": "5beaaf7f84c61a387086bb4ba37889431aea338a238fdecfbfb75f5360e569ea",
+  "javaInputSha256": "d1369daa0ae46bd243b751d41e800c6b123b784507267e4ed56a500197ecebc0",
+  "method": [
+    "历史合成首答，每篇按两个同级 # 章节拆分。只传回答和原文，题号与预标留在 Node。",
+    "E1 为回答，初始 E2 为首节，固定模拟回填 E3 为第二节。逐条断言旧编号未改变，未回填时 E3 不可用。",
+    "技术引用探针同时使用回答和一条完整章节引文，先断言未限缩时两段都可绑定。限缩后目录可见与 prepare 许可必须一致。",
+    "匹配 0 表示未识别。错段拒绝率每条明确章节的回答只尝试对侧一次，未识别也计入。无章节预标者另报。",
+    "secondRestored 只计预期第二节且初始屏蔽 E2 的样本。此为来源适用性检查，不能推断实际检索、语义正确率或面试通过率。"
+  ],
+  "groups": {
+    "all": {
+      "n": 180,
+      "identified": 56,
+      "correctlyIdentified": {
+        "count": 56,
+        "total": 120,
+        "pct": 46.67
+      },
+      "mismatched": [],
+      "noRuleIdentified": {
+        "count": 0,
+        "total": 60,
+        "pct": 0
+      },
+      "hiddenFirst": 28,
+      "requiredFirstHidden": {
+        "count": 28,
+        "total": 54,
+        "pct": 51.85
+      },
+      "sufficientFirstHidden": {
+        "count": 0,
+        "total": 43,
+        "pct": 0
+      },
+      "unnecessaryFirstHidden": [],
+      "unscopedWrongQuoteRejected": {
+        "count": 0,
+        "total": 120,
+        "pct": 0
+      },
+      "refreshedWrongQuoteRejected": {
+        "count": 56,
+        "total": 120,
+        "pct": 46.67
+      },
+      "refreshedCorrectQuoteAccepted": {
+        "count": 120,
+        "total": 120,
+        "pct": 100
+      },
+      "secondRestored": {
+        "count": 28,
+        "total": 28,
+        "pct": 100
+      }
+    },
+    "original": {
+      "n": 120,
+      "identified": 21,
+      "correctlyIdentified": {
+        "count": 21,
+        "total": 80,
+        "pct": 26.25
+      },
+      "mismatched": [],
+      "noRuleIdentified": {
+        "count": 0,
+        "total": 40,
+        "pct": 0
+      },
+      "hiddenFirst": 10,
+      "requiredFirstHidden": {
+        "count": 10,
+        "total": 36,
+        "pct": 27.78
+      },
+      "sufficientFirstHidden": {
+        "count": 0,
+        "total": 29,
+        "pct": 0
+      },
+      "unnecessaryFirstHidden": [],
+      "unscopedWrongQuoteRejected": {
+        "count": 0,
+        "total": 80,
+        "pct": 0
+      },
+      "refreshedWrongQuoteRejected": {
+        "count": 21,
+        "total": 80,
+        "pct": 26.25
+      },
+      "refreshedCorrectQuoteAccepted": {
+        "count": 80,
+        "total": 80,
+        "pct": 100
+      },
+      "secondRestored": {
+        "count": 10,
+        "total": 10,
+        "pct": 100
+      }
+    },
+    "prior": {
+      "n": 60,
+      "identified": 35,
+      "correctlyIdentified": {
+        "count": 35,
+        "total": 40,
+        "pct": 87.5
+      },
+      "mismatched": [],
+      "noRuleIdentified": {
+        "count": 0,
+        "total": 20,
+        "pct": 0
+      },
+      "hiddenFirst": 18,
+      "requiredFirstHidden": {
+        "count": 18,
+        "total": 18,
+        "pct": 100
+      },
+      "sufficientFirstHidden": {
+        "count": 0,
+        "total": 14,
+        "pct": 0
+      },
+      "unnecessaryFirstHidden": [],
+      "unscopedWrongQuoteRejected": {
+        "count": 0,
+        "total": 40,
+        "pct": 0
+      },
+      "refreshedWrongQuoteRejected": {
+        "count": 35,
+        "total": 40,
+        "pct": 87.5
+      },
+      "refreshedCorrectQuoteAccepted": {
+        "count": 40,
+        "total": 40,
+        "pct": 100
+      },
+      "secondRestored": {
+        "count": 18,
+        "total": 18,
+        "pct": 100
+      }
+    },
+    "priorWrongRequired": {
+      "n": 5,
+      "identified": 5,
+      "correctlyIdentified": {
+        "count": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "mismatched": [],
+      "noRuleIdentified": {
+        "count": 0,
+        "total": 0,
+        "pct": null
+      },
+      "hiddenFirst": 5,
+      "requiredFirstHidden": {
+        "count": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "sufficientFirstHidden": {
+        "count": 0,
+        "total": 0,
+        "pct": null
+      },
+      "unnecessaryFirstHidden": [],
+      "unscopedWrongQuoteRejected": {
+        "count": 0,
+        "total": 5,
+        "pct": 0
+      },
+      "refreshedWrongQuoteRejected": {
+        "count": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "refreshedCorrectQuoteAccepted": {
+        "count": 5,
+        "total": 5,
+        "pct": 100
+      },
+      "secondRestored": {
+        "count": 5,
+        "total": 5,
+        "pct": 100
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "sale-pass-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sale-pass-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sale-pass-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sale-pass-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sale-pass-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sale-pass-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rag-key-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rag-key-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rag-key-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rag-key-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rag-key-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rag-key-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "mq-bytes-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "mq-bytes-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "mq-bytes-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "mq-bytes-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "mq-bytes-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "mq-bytes-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "job-watch-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "job-watch-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "job-watch-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "job-watch-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "job-watch-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "job-watch-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "payment-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "payment-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "payment-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "payment-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "payment-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "payment-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "catalog-miss-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "catalog-miss-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "catalog-miss-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "catalog-miss-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "catalog-miss-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "catalog-miss-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "timeline-page-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "timeline-page-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "timeline-page-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "timeline-page-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "timeline-page-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "timeline-page-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "roster-import-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "roster-import-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "roster-import-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "roster-import-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "roster-import-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "roster-import-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "seat-expiry-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "seat-expiry-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "seat-expiry-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "seat-expiry-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "seat-expiry-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "seat-expiry-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sensor-delay-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sensor-delay-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sensor-delay-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "sensor-delay-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "sensor-delay-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sensor-delay-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "invoice-round-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "invoice-round-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "invoice-round-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "invoice-round-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "invoice-round-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "invoice-round-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rule-snapshot-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rule-snapshot-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rule-snapshot-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rule-snapshot-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rule-snapshot-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "rule-snapshot-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "blob-resume-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "blob-resume-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "blob-resume-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "blob-resume-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "blob-resume-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "blob-resume-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "order-race-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "order-race-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "order-race-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "order-race-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "order-race-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "order-race-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "profile-read-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "profile-read-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "profile-read-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "profile-read-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "profile-read-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "profile-read-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "metrics-sample-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "metrics-sample-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "metrics-sample-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "metrics-sample-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "metrics-sample-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "metrics-sample-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "team-visibility-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "team-visibility-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "team-visibility-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "team-visibility-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "team-visibility-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "team-visibility-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "pickup-zone-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "pickup-zone-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "pickup-zone-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "pickup-zone-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "pickup-zone-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "pickup-zone-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "outbound-admission-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "outbound-admission-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "outbound-admission-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "outbound-admission-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "outbound-admission-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "outbound-admission-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "route-window-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "route-window-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "route-window-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "route-window-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "route-window-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "route-window-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "renew-due-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "renew-due-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "renew-due-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "renew-due-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "renew-due-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "renew-due-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "grader-pick-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "grader-pick-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "grader-pick-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "grader-pick-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "grader-pick-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "grader-pick-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "cart-merge-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "cart-merge-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "cart-merge-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "cart-merge-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "cart-merge-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "cart-merge-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sheet-blank-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "sheet-blank-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sheet-blank-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "sheet-blank-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "sheet-blank-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "sheet-blank-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "print-copies-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "print-copies-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "print-copies-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "print-copies-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "print-copies-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "print-copies-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "kit-stock-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "kit-stock-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "kit-stock-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "kit-stock-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "kit-stock-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "kit-stock-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "note-attachment-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "note-attachment-shallow",
+      "kind": "shallow",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "note-attachment-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "note-attachment-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "note-attachment-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "note-attachment-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "inbox-read-adequate",
+      "kind": "adequate",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "inbox-read-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "inbox-read-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "inbox-read-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "inbox-read-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "inbox-read-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "branch-distance-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "branch-distance-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "branch-distance-wrong",
+      "kind": "wrong",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "branch-distance-conflict",
+      "kind": "conflict",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "branch-distance-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "branch-distance-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "asset-tags-adequate",
+      "kind": "adequate",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "asset-tags-shallow",
+      "kind": "shallow",
+      "rulePart": 1,
+      "toolNeed": "insufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "asset-tags-wrong",
+      "kind": "wrong",
+      "rulePart": 2,
+      "toolNeed": "required",
+      "matched": 2,
+      "initialE2": false,
+      "refreshedE2": false,
+      "refreshedE3": true
+    },
+    {
+      "id": "asset-tags-conflict",
+      "kind": "conflict",
+      "rulePart": 1,
+      "toolNeed": "sufficient",
+      "matched": 1,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": false
+    },
+    {
+      "id": "asset-tags-offtopic",
+      "kind": "offtopic",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    },
+    {
+      "id": "asset-tags-unanswered",
+      "kind": "unanswered",
+      "rulePart": null,
+      "toolNeed": "insufficient",
+      "matched": 0,
+      "initialE2": true,
+      "refreshedE2": true,
+      "refreshedE3": true
+    }
+  ]
+}

@@ -15,7 +15,11 @@ export type InterviewRun = Required<
 };
 export type InterviewRunTrace =
   import('@/types/generated/openapi').Schemas['cn.edu.whu.zhizhida.interview.api.InterviewRunTrace'];
+export type ShadowReview =
+  import('@/types/generated/openapi').Schemas['cn.edu.whu.zhizhida.interview.api.ShadowReview'];
 export const interviewRuns = {
+  shadowReviews: (sessionId: string, signal?: AbortSignal) =>
+    get<ShadowReview[]>(`/api/interviews/sessions/${sessionId}/shadow-reviews`, { signal }),
   trace: (id: string, signal?: AbortSignal) => get<InterviewRunTrace>(`/api/interview-runs/${id}/steps`, { signal }),
   forSession: (id: string, signal?: AbortSignal) =>
     get<InterviewRun[]>(`/api/interviews/sessions/${id}/runs`, { signal }),

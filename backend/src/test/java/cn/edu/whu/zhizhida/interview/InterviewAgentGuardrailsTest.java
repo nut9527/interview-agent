@@ -278,4 +278,33 @@ class InterviewAgentGuardrailsTest {
         assertThatCode(() -> policy.validateQuestion("storage", "请解释 B+ 树的叶子节点"))
                 .doesNotThrowAnyException();
     }
+
+    @Test
+    void aCompetingWriterCanBeAskedAboutTransactionVisibility() {
+        assertThatCode(
+                        () ->
+                                policy.validateQuestion(
+                                        "concurrency", "本地事务尚未提交时进程崩溃，另一方冲突后读取首次结果会读到什么？"))
+                .doesNotThrowAnyException();
+        assertThatCode(() -> policy.validateQuestion("concurrency", "两个请求写同一个数据库记录发生冲突，失败的一侧怎么处理？"))
+                .doesNotThrowAnyException();
+        assertThatThrownBy(() -> policy.validateQuestion("concurrency", "数据库中索引名称冲突如何修改？"))
+                .hasMessageContaining("questionCompetencyId");
+    }
+
+    @Test
+    void deduplicationAndRedeliveryRemainConcurrencyQuestionsWhenStorageIsMentioned() {
+        assertThatCode(
+                        () ->
+                                policy.validateQuestion(
+                                        "concurrency", "Redis 去重记录与订单更新、消息 ACK 的先后顺序是什么？"))
+                .doesNotThrowAnyException();
+        assertThatCode(
+                        () ->
+                                policy.validateQuestion(
+                                        "concurrency", "数据库已经提交但 ACK 丢失，重投时怎么保证订单只更新一次？"))
+                .doesNotThrowAnyException();
+        assertThatThrownBy(() -> policy.validateQuestion("concurrency", "请说明 Redis 缓存淘汰策略"))
+                .hasMessageContaining("questionCompetencyId");
+    }
 }

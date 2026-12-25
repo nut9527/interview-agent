@@ -4,6 +4,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: api
       INTERVIEW_RUNS_WORKER_ENABLED: "false"
+      KNOWLEDGE_MATERIAL_ANALYSIS_WORKER_ENABLED: "false"
       RUN_RECOVERY_ENABLED: "false"
       AGENT_VECTOR_WORKER_ENABLED: "false"
       KNOWLEDGE_IMPORT_WORKER_ENABLED: "false"
@@ -33,6 +34,8 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: worker
+      AGENT_PUBLIC_RAG_ENABLED: "false"
+      AGENT_GLOBAL_LIBRARY_ENABLED: "false"
       QUESTION_CACHE_ENABLED: "true"
       REDIS_RATE_LIMIT_ENABLED: "false"
       RUN_DISPATCH_MODE: rocketmq

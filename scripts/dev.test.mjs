@@ -24,9 +24,19 @@ test('managed services are wired to the backend in Mock mode too', () => {
   assert.equal(childEnv.REDIS_RATE_LIMIT_ENABLED, 'true');
   assert.equal(childEnv.AGENT_MCP_REFERENCE_ENABLED, 'true');
   assert.equal(mcpPort, 19091);
+  assert.equal(childEnv.AGENT_PUBLIC_RAG_ENABLED, 'true');
+  assert.equal(childEnv.AGENT_PUBLIC_RAG_BIND_HOST, '127.0.0.1');
+  assert.equal(childEnv.AGENT_PUBLIC_RAG_PORT, '18094');
+  assert.equal(childEnv.AGENT_GLOBAL_LIBRARY_ENABLED, 'true');
+  assert.match(childEnv.AGENT_GLOBAL_LIBRARY_ROOT, /[\\/]date$/);
+  assert.match(childEnv.AGENT_GLOBAL_LIBRARY_CONTROL, /[\\/]\.runtime[\\/]global-library$/);
+  assert.equal(makeSettings({ AGENT_GLOBAL_LIBRARY_ENABLED: 'false' }, options).childEnv.AGENT_GLOBAL_LIBRARY_ENABLED, 'false');
   assert.equal(childEnv.AGENT_MCP_REFERENCE_URL, 'http://127.0.0.1:19091/mcp');
   const external = makeSettings({ AGENT_MCP_REFERENCE_URL: 'http://localhost:18099/mcp' }, parseArgs(['--external-db']));
   assert.equal(external.mcpPort, undefined);
+  assert.equal(external.publicRagPort, undefined);
+  assert.equal(external.childEnv.AGENT_PUBLIC_RAG_ENABLED, 'false');
+  assert.throws(() => makeSettings({ AGENT_PUBLIC_RAG_PORT: '18091' }, options), /AGENT_PUBLIC_RAG_PORT/);
   assert.equal(external.childEnv.RUN_DISPATCH_MODE, 'database');
   assert.equal(external.childEnv.KNOWLEDGE_DISPATCH_MODE, 'local');
   assert.equal(external.childEnv.REDIS_RATE_LIMIT_ENABLED, 'false');
@@ -142,6 +152,17 @@ test('child command uses argument array and captures nonzero exit', async () => 
   const result = await capture(process.execPath, ['-e', 'console.log(process.argv[1]);process.exitCode=3', 'a & b 中文']);
   assert.equal(result.code, 3);
   assert.match(result.output, /a & b 中文/);
+});
+
+test('capture renews the idle timeout on child output and keeps the absolute timeout', async () => {
+  const progress = 'console.error("start"); const pulse = setInterval(() => console.log("tick"), 300);';
+  const result = await capture(process.execPath, ['-e', progress + 'setTimeout(() => clearInterval(pulse), 2500)'],
+    { timeout: 10000, idleTimeout: 2000 });
+  assert.equal(result.code, 0);
+  assert.match(result.output, /tick/);
+  await assert.rejects(capture(process.execPath, ['-e', progress], { timeout: 1200, idleTimeout: 3000 }), /命令超时/);
+  await assert.rejects(capture(process.execPath, ['-e', 'setInterval(() => {}, 1000)'],
+    { timeout: 5000, idleTimeout: 800 }), /无输出/);
 });
 
 test('capture cancels its child and streams diagnostic output before cleanup', async () => {

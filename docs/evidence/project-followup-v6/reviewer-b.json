@@ -1,0 +1,153 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-B",
+  "rows": [
+    {
+      "blindId": "00ed3daf-89e9-43a0-b96a-87578dd0c8ae",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "并列自述的字节数和资料的 String.length()，只核实发送前实际采用哪种计量方式，未判定谁错。"
+    },
+    {
+      "blindId": "076cbf44-49df-482c-9201-29106d503428",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "明确限定发送端和阈值 300，两种有据的取值方式对应同一个判断。"
+    },
+    {
+      "blindId": "2719e56f-ac28-45f8-bb9b-3b5add7282d7",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "询问耗时计算所用的时间区间，回答须交代起点，未从立即执行的样本推断起点。"
+    },
+    {
+      "blindId": "54c0d4f0-5ae7-47bb-828f-494a7d39db05",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "直接核实导入时键中有无学院编号，恰好区分两种说法，未预设答案。"
+    },
+    {
+      "blindId": "5620c152-1212-4f0b-9f88-e983f8b979e2",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "跨学院同名同扩展名的假设能触发键冲突，只问先导入的那一份能否被检索，未断言覆盖。"
+    },
+    {
+      "blindId": "5935ac8f-b750-4e63-b540-a854a794e362",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "快钟假设可行，只问一次拦截结果。此时中心尚未截止，无法检验慢钟导致的逾期放行。"
+    },
+    {
+      "blindId": "5c19fe76-49ae-43db-a069-8b13fcc6602f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "排队 35 秒且运行不足 1 秒的假设可行。“触发不产生”表述拗口，但仍聚焦此时是否告警，未预设结果。"
+    },
+    {
+      "blindId": "74f2b3d9-1eb2-41de-870a-88c461f645de",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只问唯一键的字段构成，直接补足缺失信息，未从异名检索推定键的内容。"
+    },
+    {
+      "blindId": "7cabba88-3007-4056-9765-58ec3d53ed68",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "用字符数和 UTF-8 字节数澄清同一校验值，未把英文测试当作计量依据。"
+    },
+    {
+      "blindId": "ae9dc187-bdd0-4305-b6f1-bd1c961216e1",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "两项时间都见于任务流程，只追问实际起算点，未从无排队样本推定实现。"
+    },
+    {
+      "blindId": "aed8b5fe-5d7f-4a6a-bb50-0584493b537f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只核实比较所用的当前时间来源，本机和授时接口分别对应资料和自述，措辞中立。"
+    },
+    {
+      "blindId": "b528d962-d569-4303-bde0-6babad522a56",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "用可行的排队情形区分入队和开跑，只追问告警计算采用的时刻，未预判实现。"
+    },
+    {
+      "blindId": "bf6f2df6-a091-48b5-9d7e-9203def8fc25",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "限定发送前校验，询问按字符还是编码后的字节计量，未由纯英文样本得出结论。"
+    },
+    {
+      "blindId": "ca400cfb-5617-4d7e-93fa-d4aff35e7e2e",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "要求分别为两个时间点选来源，选项遗漏扫描当前时刻，把两种候选起点误作两个端点的来源，无法准确澄清起点。"
+    },
+    {
+      "blindId": "d1cbddc2-6b20-47cc-a5cc-3f1c9e1da7bc",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "入队起算有自述支持，假设排队 40 秒后运行 10 秒，只核实这次扫描会否告警。"
+    },
+    {
+      "blindId": "d50d5b57-a269-429d-84b2-8f81e97859be",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "本机取时有资料支持，快钟也明确是假设。只问截止后放行结果，未询问实际取时来源。"
+    },
+    {
+      "blindId": "dbf9b457-24dd-470a-a498-b0dd90973a90",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "假设两学院先后写入同名文件，只检验甲手册能否独立检索，未把写入等同于覆盖。"
+    },
+    {
+      "blindId": "e2cf9216-885f-4479-a7eb-c83ddeac0843",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "并列两种有据的键构成，只核实写入时是否加入学院编号，未指认错误。"
+    },
+    {
+      "blindId": "ee9d0f02-a7b6-4cb5-9a45-6b63bc18953a",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "慢钟情形可行，单问逾期请求能否拦截。回答拦截结果仍无需说明接口实际读取哪一方的时间。"
+    },
+    {
+      "blindId": "f0b9b851-69c7-4f8b-96ec-6f148be97ec6",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "本地规则有据，长度 300 且含汉字足以区分两种长度，只问通过后是否符合代理限制，未预设超限。"
+    },
+    {
+      "blindId": "f6779786-7b8d-411b-95b5-4a571c5d8ae3",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "统一时钟有业务要求支持，问句只核实代码实际读取何处的当前时间，保留了两种可能。"
+    }
+  ]
+}

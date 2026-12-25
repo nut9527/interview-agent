@@ -1,0 +1,334 @@
+{
+  "fixtureSha256": "357cb2db1baf628f550a2c790a717a6537355d0037657ec81583610d63b883ed",
+  "configs": {
+    "43cd30f7da": {
+      "artifactSha256": "43cd30f7dadb987caf03621cc9403fc6c085c24eb3cb815f8ca7891357438d03",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "disabled",
+        "protocolVersion": "deepseek-langchain4j-v1"
+      },
+      "prompt": "interview-run-contract-v6",
+      "templateSha256": "bb1db508df3d12360ccab15d0ed82591bcaf497192c047729153b51dece1bf04",
+      "decisionProtocol": "phased-v2",
+      "loopPolicy": "A1",
+      "claimBinding": {
+        "version": "evidence-claims-v2",
+        "templateSha256": "da22128cd63306de23e607cf20eb66f744113ab47d93dfbd02b8b91a6209cea7"
+      },
+      "toolset": "evidence-v2",
+      "validator": "interview-output-v4",
+      "toolDefinitionsSha256": "402297b8d800230ac6b9c2b0cb5e46e3314b90c8ef8d4efddaf6a8788cc87dad",
+      "policy": "interview-agent-v3-v6",
+      "budget": {
+        "version": "budget-v1",
+        "execution": {
+          "version": "A1",
+          "maxSteps": 4,
+          "maxModelAttempts": 6,
+          "maxToolBatches": 3,
+          "maxToolExecutions": 4,
+          "maxRepairs": 1,
+          "deadlineMillis": 120000,
+          "callMillis": 25000
+        },
+        "finalRequests": 2,
+        "finalCallMillis": 25000
+      }
+    },
+    "3c928a10c6": {
+      "artifactSha256": "3c928a10c66be0b525611765c4c4e7b258c1c07c62a21562207e24b4584f4560",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "disabled",
+        "protocolVersion": "deepseek-langchain4j-v1"
+      },
+      "prompt": "interview-run-contract-v6",
+      "templateSha256": "bb1db508df3d12360ccab15d0ed82591bcaf497192c047729153b51dece1bf04",
+      "decisionProtocol": "phased-v2",
+      "loopPolicy": "A1",
+      "claimBinding": {
+        "version": "evidence-claims-v2",
+        "templateSha256": "84287559f8a0a19a60b37b4d6c555ddd5904dcbdd00c661f77343e4a788e0cab"
+      },
+      "toolset": "evidence-v2",
+      "validator": "interview-output-v4",
+      "toolDefinitionsSha256": "402297b8d800230ac6b9c2b0cb5e46e3314b90c8ef8d4efddaf6a8788cc87dad",
+      "policy": "interview-agent-v3-v6",
+      "budget": {
+        "version": "budget-v1",
+        "execution": {
+          "version": "A1",
+          "maxSteps": 4,
+          "maxModelAttempts": 6,
+          "maxToolBatches": 3,
+          "maxToolExecutions": 4,
+          "maxRepairs": 1,
+          "deadlineMillis": 120000,
+          "callMillis": 25000
+        },
+        "finalRequests": 2,
+        "finalCallMillis": 25000
+      }
+    },
+    "f8288713e8": {
+      "artifactSha256": "f8288713e870064218fcef0ac40fdab654e96155d3e0acb6f961fca23c3cc125",
+      "model": {
+        "model": "deepseek-flash",
+        "thinking": "disabled",
+        "protocolVersion": "deepseek-langchain4j-v1"
+      },
+      "prompt": "interview-run-contract-v6",
+      "templateSha256": "9554af75f2dc12a32eb9c016b740128f5dd20d9c8acdd5996f18d8fc8de82649",
+      "decisionProtocol": "phased-v2",
+      "loopPolicy": "A1",
+      "claimBinding": {
+        "version": "evidence-claims-v2",
+        "templateSha256": "b1df34398b51a550ff028b2299f21bbcc98c926c8e2efcc5716a1d8fcf62bc65"
+      },
+      "toolset": "evidence-v2",
+      "validator": "interview-output-v4",
+      "toolDefinitionsSha256": "402297b8d800230ac6b9c2b0cb5e46e3314b90c8ef8d4efddaf6a8788cc87dad",
+      "policy": "interview-agent-v3-v6",
+      "budget": {
+        "version": "budget-v1",
+        "execution": {
+          "version": "A1",
+          "maxSteps": 4,
+          "maxModelAttempts": 6,
+          "maxToolBatches": 3,
+          "maxToolExecutions": 4,
+          "maxRepairs": 1,
+          "deadlineMillis": 120000,
+          "callMillis": 25000
+        },
+        "finalRequests": 2,
+        "finalCallMillis": 25000
+      }
+    }
+  },
+  "batches": [
+    {
+      "batch": "setup-1",
+      "version": "43cd30f7da",
+      "at": "2026-12-24T12:35:13.630Z",
+      "limit": 150,
+      "calls": 5,
+      "input": 13217,
+      "output": 1517,
+      "tokens": 14734,
+      "unknown": 0,
+      "ms": 13636,
+      "completed": []
+    },
+    {
+      "batch": "pre-2",
+      "version": "43cd30f7da",
+      "at": "2026-12-24T12:36:24.774Z",
+      "limit": 150,
+      "calls": 39,
+      "input": 125027,
+      "output": 9540,
+      "tokens": 134567,
+      "unknown": 0,
+      "ms": 73357,
+      "completed": []
+    },
+    {
+      "batch": "pre-3",
+      "version": "43cd30f7da",
+      "at": "2026-12-24T12:37:47.588Z",
+      "limit": 90,
+      "calls": 60,
+      "input": 201820,
+      "output": 15624,
+      "tokens": 217444,
+      "unknown": 0,
+      "ms": 115399,
+      "completed": []
+    },
+    {
+      "batch": "post-4",
+      "version": "3c928a10c6",
+      "at": "2026-12-24T12:43:32.587Z",
+      "limit": 150,
+      "calls": 80,
+      "input": 269967,
+      "output": 20678,
+      "tokens": 290645,
+      "unknown": 0,
+      "ms": 188776,
+      "completed": []
+    },
+    {
+      "batch": "post-5",
+      "version": "3c928a10c6",
+      "at": "2026-12-24T12:45:18.201Z",
+      "limit": 30,
+      "calls": 22,
+      "input": 75586,
+      "output": 4922,
+      "tokens": 80508,
+      "unknown": 0,
+      "ms": 39039,
+      "completed": []
+    },
+    {
+      "batch": "pilot-6",
+      "version": "43cd30f7da",
+      "at": "2026-12-24T12:33:28.879Z",
+      "limit": 36,
+      "calls": 25,
+      "input": 100867,
+      "output": 7988,
+      "tokens": 108855,
+      "unknown": 0,
+      "ms": 53914,
+      "completed": [
+        {
+          "scenario": 1,
+          "sourceRound": 2,
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "batch": "extended-7",
+      "version": "3c928a10c6",
+      "at": "2026-12-24T12:46:35.892Z",
+      "limit": 180,
+      "calls": 83,
+      "input": 348893,
+      "output": 25439,
+      "tokens": 374332,
+      "unknown": 0,
+      "ms": 178191,
+      "completed": [
+        {
+          "scenario": 2,
+          "sourceRound": 2,
+          "recommended": true
+        },
+        {
+          "scenario": 1,
+          "sourceRound": 2,
+          "recommended": true
+        },
+        {
+          "scenario": 5,
+          "sourceRound": 2,
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "batch": "final-8",
+      "version": "f8288713e8",
+      "at": "2026-12-24T12:52:30.086Z",
+      "limit": 150,
+      "calls": 102,
+      "input": 348537,
+      "output": 22408,
+      "tokens": 370945,
+      "unknown": 0,
+      "ms": 178677,
+      "completed": []
+    },
+    {
+      "batch": "retest-9",
+      "version": "f8288713e8",
+      "at": "2026-12-24T12:53:59.375Z",
+      "limit": 72,
+      "calls": 28,
+      "input": 114156,
+      "output": 6489,
+      "tokens": 120645,
+      "unknown": 0,
+      "ms": 54537,
+      "completed": [
+        {
+          "scenario": 4,
+          "sourceRound": 2,
+          "recommended": true
+        }
+      ]
+    }
+  ],
+  "total": {
+    "connectivityCalls": 1,
+    "connectivityTokens": 10,
+    "calls": 444,
+    "tokens": 1712675,
+    "input": 1598070,
+    "output": 114605,
+    "unknown": 0
+  },
+  "summary": {
+    "pre": {
+      "n": 30,
+      "committed": 22,
+      "failed": 8,
+      "reviewed": 22,
+      "aligned": 19,
+      "single": 22,
+      "grounded": 20,
+      "questionPass": 18,
+      "technicalMatch": 16,
+      "allPass": 13,
+      "observed": 20,
+      "unknownDimensions": 112,
+      "required": 10,
+      "fetched": 2,
+      "zero": 28,
+      "calls": 72,
+      "tokens": 258806,
+      "unknownUsage": 0,
+      "p50Ms": 3871,
+      "p95Ms": 5799
+    },
+    "post": {
+      "n": 30,
+      "committed": 28,
+      "failed": 2,
+      "reviewed": 28,
+      "aligned": 24,
+      "single": 27,
+      "grounded": 24,
+      "questionPass": 22,
+      "technicalMatch": 26,
+      "allPass": 22,
+      "observed": 25,
+      "unknownDimensions": 143,
+      "required": 10,
+      "fetched": 9,
+      "zero": 19,
+      "calls": 74,
+      "tokens": 274554,
+      "unknownUsage": 0,
+      "p50Ms": 4506,
+      "p95Ms": 6913
+    },
+    "final": {
+      "n": 30,
+      "committed": 29,
+      "failed": 1,
+      "reviewed": 29,
+      "aligned": 27,
+      "single": 28,
+      "grounded": 26,
+      "questionPass": 23,
+      "technicalMatch": 25,
+      "allPass": 19,
+      "observed": 26,
+      "unknownDimensions": 148,
+      "required": 10,
+      "fetched": 8,
+      "zero": 19,
+      "calls": 79,
+      "tokens": 295812,
+      "unknownUsage": 0,
+      "p50Ms": 4306,
+      "p95Ms": 7670
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "build": "tuned",
+  "slots": 4,
+  "limit": 108,
+  "version": "tuned",
+  "mode": "dialogues",
+  "first": 1,
+  "last": 4,
+  "batch": "tuned-dialogues-1-4-1",
+  "selected": [
+    "sale-pass",
+    "rag-key",
+    "mq-bytes",
+    "job-watch"
+  ],
+  "artifact": "7ab371d23eed370583f9da5cda2aafec4df7145722d902596fc6ee163123f3d9",
+  "model": "deepseek-flash",
+  "fixture": "7f2aed83cf863d69b5b6b14dccacb27521f594989905e106138da6955ab06eea",
+  "at": "2026-12-24T17:41:23.770Z",
+  "layout": "prefix",
+  "formal": false,
+  "waves": [
+    [
+      "sale-pass",
+      "rag-key",
+      "mq-bytes",
+      "job-watch"
+    ]
+  ],
+  "tokenGuard": 580000,
+  "thinking": "disabled",
+  "runner": "4c364747ab88c06f6152383bcc8b159227dc28a5442266a9968b6fde19c7dca6",
+  "dialogues": "61a6fb1c6100733bad798a4ae89d42e7350635e3b130fe322b7a7246fd5a365b"
+}

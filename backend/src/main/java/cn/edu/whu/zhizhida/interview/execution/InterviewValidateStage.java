@@ -1,27 +1,30 @@
 package cn.edu.whu.zhizhida.interview.execution;
 
 import cn.edu.whu.zhizhida.common.execution.RunFailureException;
+import cn.edu.whu.zhizhida.interview.InterviewBoundaryQuestion;
+import cn.edu.whu.zhizhida.interview.InterviewClaimBinding;
 import cn.edu.whu.zhizhida.interview.InterviewDecisionContract;
+import cn.edu.whu.zhizhida.interview.InterviewProjectGoals;
 import cn.edu.whu.zhizhida.interview.InterviewReviewRejected;
 import cn.edu.whu.zhizhida.interview.InterviewRunModel;
 import cn.edu.whu.zhizhida.interview.InterviewStateMachine;
+import cn.edu.whu.zhizhida.interview.api.InterviewFollowUpGoals;
+import cn.edu.whu.zhizhida.interview.api.InterviewMaterialReview;
+import cn.edu.whu.zhizhida.interview.api.InterviewPlanning.GoalReview;
 import cn.edu.whu.zhizhida.interview.api.InterviewSession;
 import cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot;
 import cn.edu.whu.zhizhida.observability.AgentTelemetry;
 import cn.edu.whu.zhizhida.observability.AgentTelemetry.Stage;
-
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.locks.LockSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.PessimisticLockingFailureException;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
-
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
-
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
 
 final class InterviewValidateStage {
     private static final Logger log = LoggerFactory.getLogger(InterviewRunWorker.class);
@@ -66,24 +69,64 @@ final class InterviewValidateStage {
         return true;
     }
 
-    void validateAction(RunContext execution) {
+    void validateAction(RunContext execution, ExecutionTrace trace) {
         var cp = execution.checkpoint();
+        boolean goalPolicy = cp.has(OrderFollowUpPolicy.CHECKPOINT);
+        boolean project =
+                cp.has("evidenceDirectory") && model.tracksProjectGoals(execution.session());
         try {
-            var action = model.validateAction(cp.path("response").path("content").asString());
+            String content = cp.path("response").path("content").asString();
+            var action =
+                    project
+                            ? InterviewDecisionContract.parseProjectAction(json, content)
+                            : goalPolicy
+                                    ? model.validateGoalAction(content)
+                                    : model.validateAction(content);
+            var review =
+                    project
+                            ? InterviewProjectGoals.review(
+                                    execution.session(), execution.pending(), action)
+                            : null;
+            var binding = RunEvidence.binding(execution, evidence.verifiedReviewSources(execution));
+            if (binding != null && !binding.directory().equals(cp.path("evidenceDirectory")))
+                throw new RunFailureException("RUN_CHECKPOINT_INVALID");
+            var proposal =
+                    binding == null
+                            ? null
+                            : model.actionBinding(execution.session(), binding).prepare(action);
+            if (proposal != null) {
+                action = proposal.action();
+                if (model.evidenceContrastEnabled()) EvidenceReview.verifyContrasts(action);
+            }
+            if (goalPolicy) action = EvidenceReview.compactUnresolved(action);
 
             EvidenceReview.validate(
                     action, evidence.evidenceSources(execution), execution.opening());
+            if (goalPolicy && "COMPLETE".equals(action.path("action").asString())) {
+                var base =
+                        json.treeToValue(
+                                cp.path(OrderFollowUpPolicy.CHECKPOINT),
+                                InterviewFollowUpGoals.class);
+                var goals = OrderFollowUpPolicy.observe(base, action, execution.pending());
+                var selection =
+                        OrderFollowUpPolicy.select(execution.session(), execution.pending(), goals);
+                cp.set(OrderFollowUpPolicy.CHECKPOINT, json.valueToTree(goals));
+                if (selection != null)
+                    cp.set(OrderFollowUpPolicy.SELECTION, json.valueToTree(selection));
+            }
             boolean revise = EvidenceReview.apply(cp, action);
-            if (revise && !cp.path("actionRepaired").asBoolean()) {
+            if (review != null) cp.set("projectGoalReview", json.valueToTree(review));
+            if (proposal != null) {
+                cp.set("approvedClaims", proposal.claims());
+                if (proposal.boundary() != null) cp.set("verifiedBoundary", proposal.boundary());
+            }
+            if (revise) {
                 cp.put("stage", "MODEL");
                 cp.withArray("messages")
                         .add(
                                 json.createObjectNode()
                                         .put("role", "user")
-                                        .put(
-                                                "content",
-                                                "根据检查中未解决的主张执行下一次取证；完成后重新提交完整"
-                                                    + " checks。已用过修订机会，下一次行动对象须为 COMPLETE。"));
+                                        .put("content", InterviewDecisionContract.REVISION_PROMPT));
                 store.checkpoint(
                         execution.claim(),
                         cp.toString(),
@@ -94,6 +137,15 @@ final class InterviewValidateStage {
             }
         } catch (InterviewReviewRejected ex) {
             var row = store.get(execution.claim().owner(), execution.claim().id());
+            log.warn(
+                    "run.action_rejected runId={} attemptId={} epoch={} phase=ACTION_VALIDATE"
+                            + " code=MODEL_ACTION_INVALID reason={} fieldPath={} repaired={}",
+                    execution.claim().id(),
+                    trace.attemptId,
+                    execution.claim().epoch(),
+                    ex.reason(),
+                    ex.fieldPath(),
+                    cp.path("actionRepaired").asBoolean());
             var budget = execution.budget();
             if (cp.path("actionRepaired").asBoolean()
                     || row.attempts() >= budget.attemptLimit("ACTION", false))
@@ -105,8 +157,15 @@ final class InterviewValidateStage {
                                     .put("role", "user")
                                     .put(
                                             "content",
-                                            InterviewDecisionContract.ACTION_REPAIR.formatted(
-                                                    ex.repairFeedback())));
+                                            (cp.has("evidenceDirectory")
+                                                                    ? model.boundActionRepair()
+                                                                    : InterviewDecisionContract
+                                                                            .ACTION_REPAIR)
+                                                            .formatted(ex.repairFeedback())
+                                                    + (project ? InterviewProjectGoals.REPAIR : "")
+                                                    + (goalPolicy
+                                                            ? " 同时保留按本轮原文核对的 goalUpdates 数组。"
+                                                            : "")));
             store.checkpoint(
                     execution.claim(), cp.toString(), "MODEL", "action.repairing", "正在核对行动格式");
             return;
@@ -123,25 +182,125 @@ final class InterviewValidateStage {
         boolean opening = execution.opening();
         store.checkpoint(c, cp.toString(), "VALIDATE", "output.validating", "正在校验本轮结果");
         InterviewSession candidate;
+        var material = cp.path(MaterialDecisionHandoff.CHECKPOINT);
         try {
             candidate =
                     telemetry.observe(
                             Stage.VALIDATE,
                             () -> {
                                 String content = cp.path("response").path("content").asString();
-                                content = model.finalContent(content);
+                                var envelope =
+                                        material.isObject()
+                                                ? InterviewDecisionContract.parseMaterialFinal(
+                                                        json, content)
+                                                : null;
+                                content =
+                                        envelope == null
+                                                ? model.finalContent(content)
+                                                : envelope.path("result").toString();
+                                var result = json.readTree(content);
+                                if (cp.has("evidenceDirectory")) {
+                                    InterviewClaimBinding.expand(result, cp.path("approvedClaims"));
+                                    InterviewClaimBinding.completeForcedFollowUp(result, context);
+                                    InterviewBoundaryQuestion.render(
+                                            result,
+                                            cp.path("followUpTarget"),
+                                            session.resumeSnapshot(),
+                                            pending.turns());
+                                    if (result.path("nextQuestion").isString())
+                                        InterviewClaimBinding.validateQuestion(
+                                                result.path("nextQuestion").asString());
+                                    content = result.toString();
+                                }
                                 EvidenceReview.validateFinal(
-                                        json.readTree(content),
+                                        result,
                                         cp.path("evidenceReview"),
                                         evidence.evidenceSources(execution));
+                                var selection =
+                                        cp.has(OrderFollowUpPolicy.SELECTION)
+                                                ? json.treeToValue(
+                                                        cp.path(OrderFollowUpPolicy.SELECTION),
+                                                        OrderFollowUpPolicy.Selection.class)
+                                                : null;
+                                String selected =
+                                        selection != null && selection.apply(result)
+                                                ? selection.id()
+                                                : null;
+                                if (selected != null) content = result.toString();
                                 var verified = evidence.verifiedReviewSources(execution);
-                                return verified.isEmpty()
-                                        ? model.validate(
-                                                c.owner(), machine, session, pending, context,
-                                                content)
-                                        : model.validate(
-                                                c.owner(), machine, session, pending, context,
-                                                content, verified);
+                                var validated =
+                                        verified.isEmpty()
+                                                ? model.validate(
+                                                        c.owner(), machine, session, pending,
+                                                        context, content)
+                                                : model.validate(
+                                                        c.owner(), machine, session, pending,
+                                                        context, content, verified);
+                                if (pending == null || validated.agent() == null) return validated;
+                                if (cp.has("projectGoalReview")) {
+                                    var review =
+                                            json.treeToValue(
+                                                    cp.path("projectGoalReview"), GoalReview.class);
+                                    var history = cp.path("evidenceHistory");
+                                    if (!cp.has("evidenceDirectory")
+                                            || !model.tracksProjectGoals(session)
+                                            || history.isEmpty()
+                                            || !review.equals(
+                                                    InterviewProjectGoals.review(
+                                                            session,
+                                                            pending,
+                                                            history.path(history.size() - 1))))
+                                        throw new RunFailureException("RUN_CHECKPOINT_INVALID");
+                                    validated =
+                                            validated.withAgent(
+                                                    validated
+                                                            .agent()
+                                                            .withGoalReview(
+                                                                    pending.answeredCount(),
+                                                                    review));
+                                }
+                                if (cp.has(OrderFollowUpPolicy.CHECKPOINT)) {
+                                    var goals =
+                                            json.treeToValue(
+                                                    cp.path(OrderFollowUpPolicy.CHECKPOINT),
+                                                    InterviewFollowUpGoals.class);
+                                    validated =
+                                            validated.withAgent(
+                                                    validated
+                                                            .agent()
+                                                            .withFollowUpGoals(
+                                                                    pending.answeredCount(),
+                                                                    new InterviewFollowUpGoals(
+                                                                            goals.goals(),
+                                                                            selected)));
+                                }
+                                if (envelope == null) return validated;
+                                var frozen =
+                                        json.treeToValue(
+                                                material, MaterialDecisionHandoff.Frozen.class);
+                                var review =
+                                        MaterialDecisionHandoff.review(
+                                                frozen,
+                                                envelope.path("materialCheck"),
+                                                pending.turns().getLast().content(),
+                                                pending.answeredCount(),
+                                                pending.finalRound());
+                                if (selected != null
+                                        && review.status() == InterviewMaterialReview.Status.ASK
+                                        && !OrderFollowUpPolicy.Objective.ACK_ORDER
+                                                .name()
+                                                .equals(selected))
+                                    review =
+                                            new InterviewMaterialReview(
+                                                    review.finding(),
+                                                    InterviewMaterialReview.Status.DEFER,
+                                                    null,
+                                                    null);
+                                return validated.withAgent(
+                                        validated
+                                                .agent()
+                                                .withMaterialReview(
+                                                        pending.answeredCount(), review));
                             });
         } catch (InterviewReviewRejected ex) {
             log.warn(
@@ -163,8 +322,23 @@ final class InterviewValidateStage {
                                     .put("role", "user")
                                     .put(
                                             "content",
-                                            InterviewRunModel.repairPrompt(ex)
-                                                    + InterviewDecisionContract.FINAL_REPAIR));
+                                            pending != null
+                                                            && "FIXED"
+                                                                    .equals(
+                                                                            store.get(
+                                                                                            c
+                                                                                                    .owner(),
+                                                                                            c.id())
+                                                                                    .route())
+                                                    ? model.fixedRepairPrompt(ex)
+                                                    : model.finalRepairPrompt(
+                                                            ex,
+                                                            material.isObject(),
+                                                            pending,
+                                                            context,
+                                                            cp.path("evidenceReview"),
+                                                            cp.has("evidenceDirectory"),
+                                                            cp.get("followUpTarget"))));
             store.repair(c, cp.toString());
             log.info(
                     "run.repair_scheduled runId={} attemptId={} epoch={} phase=VALIDATE",

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "model": "deepseek-flash",
+  "agentSha256": "1195a916dc781a2711d112d98fbfde73688cc8ad742fbe974466bfa6ff80b43b",
+  "providerSha256": "b47eb4c43025571358f9f0f1003677a5852fe43f5d5027b72480faaabe0f7ce2",
+  "runnerSha256": "0dc9fab274341e2924cc7f189438d0722c385e668d3a7d2ff9e1b28d78b44a1b",
+  "samples": [
+    {
+      "id": "r01",
+      "family": "cursor-pagination",
+      "split": "development",
+      "inputSha256": "a2844fbb6516b55db6b69873f126c57db53041e96441f7c0ec867298213786b1",
+      "referenceSha256": "3849786289f4672dc5afb6506ebd729a110738429f5d8dee30a21c9405778896"
+    },
+    {
+      "id": "r02",
+      "family": "bounded-queue",
+      "split": "development",
+      "inputSha256": "f8c6ae7f3db8cef99be82a5701e4daff86d427ed70651f98c97566d4d28ce88a",
+      "referenceSha256": "90cdb326ae6e386ed7132f1cc5fb95c309128767ba50b98679bf8f51e55a3cda"
+    },
+    {
+      "id": "r03",
+      "family": "migration-batch",
+      "split": "development",
+      "inputSha256": "43030f67a4510088082d967e0d3964a56537e9468549eec92e35d866150aea34",
+      "referenceSha256": "e080d37b39132b591b2d3e7b694f65a5b873826881f08300985d2989ecc786d5"
+    },
+    {
+      "id": "r04",
+      "family": "operations-manual",
+      "split": "development",
+      "inputSha256": "540c80e5b1e1bbe23ac65f818129fcb18b24cd6586acd21d51d0946baa300840",
+      "referenceSha256": "008427f6927be02cd8d88f3572f32a616216a04aec5aa05255fecaf552f7c1f7"
+    },
+    {
+      "id": "r05",
+      "family": "order-dedup",
+      "split": "validation",
+      "inputSha256": "715ca5cabfad5afc79dc4f54b7333e4459cd86926026d9c24bab3b32b5ebb9ef",
+      "referenceSha256": "eda75b5e77cde71f9671d64e6d6217e322c9b54bfecc5585d111629068bddb51"
+    },
+    {
+      "id": "r06",
+      "family": "order-dedup",
+      "split": "validation",
+      "inputSha256": "83c935d805e4b2cebc1b9393f4e5b5a75523e68f4d4981d2aec7f28242f46d5b",
+      "referenceSha256": "f5284b00a9f45e722473f22dced474b7cf35fa0a7bdd8ae0d92ffedde71f58c6"
+    },
+    {
+      "id": "r07",
+      "family": "export-timeout",
+      "split": "validation",
+      "inputSha256": "ce45ed50b83da20de459634a7ef0719769cf16ba31b99abc7e92009a3fbfdb99",
+      "referenceSha256": "cf62e4806199cb6aa11ce83d8fae9c91dd62c1146fc5938b3dbfa17ece441ad1"
+    },
+    {
+      "id": "r08",
+      "family": "export-timeout",
+      "split": "validation",
+      "inputSha256": "600111b134fa43ce23bab2d1e38c107abc81bba0d4e5cd858041ed0c83580886",
+      "referenceSha256": "6a0c3817f2e98cf019dd420b42bfbe438c498160cf767aff40878e1b898d9751"
+    },
+    {
+      "id": "r09",
+      "family": "import-atomicity",
+      "split": "validation",
+      "inputSha256": "cb3679baee463d2ca8d9eaf2bf775cbaa9314d8f56df5db526e1f473d965b7e6",
+      "referenceSha256": "ba195b0be37d857be326ae0308cd2dc771b15265f5aa8c4f974ea195d2f64f9f"
+    },
+    {
+      "id": "r10",
+      "family": "import-atomicity",
+      "split": "validation",
+      "inputSha256": "da71f454dcacc4708ad48c775779ee9076cc40a5e4e5204fde74f11307cd0db7",
+      "referenceSha256": "9249fab55d4bad1932d64c8e1d65ae869c8ac2a124bc15c1cc2da58887ded1f1"
+    },
+    {
+      "id": "r11",
+      "family": "download-resume",
+      "split": "validation",
+      "inputSha256": "9e90f072036d8baa5978c207be2a284c8f3ffdc000529e24590060496f0b0420",
+      "referenceSha256": "adcf5ca9d2b271d73894f36151fd5b79fed1572f9cf0eaef7bb5038e3f1d424b"
+    },
+    {
+      "id": "r12",
+      "family": "download-resume",
+      "split": "validation",
+      "inputSha256": "1112cab9c6caecfaea2dbf8ec3d4dc25dc804934e13ec419757d677d0192fe88",
+      "referenceSha256": "d132ca319e7518f7fb6428c4bab7e7dd4418af317716bc89589ecd4c35af107a"
+    },
+    {
+      "id": "r13",
+      "family": "startup-samples",
+      "split": "validation",
+      "inputSha256": "f6bbf9662815c696631d8d42f49023ab9be24ca859a93c985c6cfc2b57f4950f",
+      "referenceSha256": "57fbfbfe5a96677ab14f5efafd382caf9cde3da188a62b9dc7ba3536621632be"
+    },
+    {
+      "id": "r14",
+      "family": "startup-samples",
+      "split": "validation",
+      "inputSha256": "54640780621759abd2cfd00dbb94c4db48130aa5aff7f3684cfbddeb85a18cfa",
+      "referenceSha256": "29e2852f781a9fdd86c041fb273c2be8dc26e7b6582f740c813eed3aa0fe7b5a"
+    }
+  ],
+  "maxRequests": 14,
+  "maxOutputTokensPerRequest": 1600,
+  "referenceType": "PROJECT_SYNTHETIC",
+  "experimentTargets": {
+    "validationFalseFlags": 0,
+    "validationUnreviewed": 0,
+    "minimumProblemRecall": 0.8,
+    "maxReviewMsP95": 15000,
+    "maxExtraRequestsPerSelectedClaim": 1,
+    "productionEnabled": false
+  },
+  "policy": "Every selected risk case and registered ordinary control is reviewed once. Unsupported major corrections and unreviewed cases are withheld. Other flagged claims are qualified."
+}

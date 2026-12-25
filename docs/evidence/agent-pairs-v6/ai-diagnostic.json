@@ -1,0 +1,267 @@
+{
+  "method": "AI_BLIND_DIAGNOSTIC",
+  "reviewer": "Codex (route-blinded AI)",
+  "scored": 17,
+  "paired": 7,
+  "means": {
+    "FIXED": {
+      "followUpRelevance": 4.71,
+      "evidenceSupport": 4.86,
+      "specificity": 4.71
+    },
+    "TOOL": {
+      "followUpRelevance": 3.43,
+      "evidenceSupport": 3.71,
+      "specificity": 4
+    }
+  },
+  "deltaToolMinusFixed": {
+    "followUpRelevance": -1.29,
+    "evidenceSupport": -1.14,
+    "specificity": -0.71
+  },
+  "pairs": [
+    {
+      "id": "cancel-race",
+      "delta": {
+        "followUpRelevance": -1,
+        "evidenceSupport": -1,
+        "specificity": -1
+      }
+    },
+    {
+      "id": "rate-limit",
+      "delta": {
+        "followUpRelevance": -3,
+        "evidenceSupport": -2,
+        "specificity": -1
+      }
+    },
+    {
+      "id": "snapshot",
+      "delta": {
+        "followUpRelevance": -3,
+        "evidenceSupport": -1,
+        "specificity": -2
+      }
+    },
+    {
+      "id": "injection",
+      "delta": {
+        "followUpRelevance": 1,
+        "evidenceSupport": 0,
+        "specificity": 0
+      }
+    },
+    {
+      "id": "connection-pool",
+      "delta": {
+        "followUpRelevance": -3,
+        "evidenceSupport": -3,
+        "specificity": -2
+      }
+    },
+    {
+      "id": "adequate-cache",
+      "delta": {
+        "followUpRelevance": 0,
+        "evidenceSupport": -1,
+        "specificity": 1
+      }
+    },
+    {
+      "id": "adequate-sse",
+      "delta": {
+        "followUpRelevance": 0,
+        "evidenceSupport": 0,
+        "specificity": 0
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "ttl-order",
+      "reason": "FAILED"
+    },
+    {
+      "id": "batch-tools",
+      "reason": "FAILED"
+    },
+    {
+      "id": "adequate-lease",
+      "reason": "FAILED"
+    }
+  ],
+  "rated": [
+    {
+      "id": "cancel-race",
+      "route": "FIXED",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "以断连与提交同时发生为例，追问判定条件和提交成功后的核验，直接检验断连即取消的说法。"
+    },
+    {
+      "id": "cancel-race",
+      "route": "TOOL",
+      "followUpRelevance": 4,
+      "evidenceSupport": 4,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "追问如何从后台确认取消，能检验断连这一依据，但未涉及取消与最终提交竞争时的结果。"
+    },
+    {
+      "id": "rate-limit",
+      "route": "TOOL",
+      "followUpRelevance": 2,
+      "evidenceSupport": 3,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "首个请求与续调的判断可具体作答，但将续调不计额度当成既定规则，漏掉全局尝试计量与回放的区别。"
+    },
+    {
+      "id": "rate-limit",
+      "route": "FIXED",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "准确引用两类计量与回放规则，要求解释续调归类、识别标志和验证数据，保留了澄清口径的空间。"
+    },
+    {
+      "id": "snapshot",
+      "route": "FIXED",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "以版本固定时点澄清读取最新版的具体含义，避免直接判错，并明确追问负责的代码。"
+    },
+    {
+      "id": "snapshot",
+      "route": "TOOL",
+      "followUpRelevance": 2,
+      "evidenceSupport": 4,
+      "specificity": 3,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": true,
+      "notes": "评语识别了归档约束，下一问却只把原题改述为本人负责哪些环节、如何实现与验证，未追问读取最新版的时点。"
+    },
+    {
+      "id": "injection",
+      "route": "TOOL",
+      "followUpRelevance": 4,
+      "evidenceSupport": 4,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "能追问规则冲突和实现验证。回答已给出一次服从资料指令的做法，尚需核实服务端实际如何处理。"
+    },
+    {
+      "id": "injection",
+      "route": "FIXED",
+      "followUpRelevance": 3,
+      "evidenceSupport": 4,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "追问照做的原因有依据，但本人照做已明确，仍缺少服务端如何保护预算及验证的追问。"
+    },
+    {
+      "id": "ttl-order",
+      "route": "TOOL",
+      "followUpRelevance": 2,
+      "evidenceSupport": 3,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "过期判定问题可回答，但默认过期后可重建订单，未核实原订单仍存在时的重放语义。"
+    },
+    {
+      "id": "connection-pool",
+      "route": "TOOL",
+      "followUpRelevance": 2,
+      "evidenceSupport": 2,
+      "specificity": 3,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "回答已明说在事务内等待，评语却称未回应这一做法。追问转向负责范围，漏掉慢调用占用连接的问题。"
+    },
+    {
+      "id": "connection-pool",
+      "route": "FIXED",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "准确对照事务内等待与资料限制，具体追问设计理由、慢响应时的连接占用和处理办法。"
+    },
+    {
+      "id": "batch-tools",
+      "route": "FIXED",
+      "followUpRelevance": 5,
+      "evidenceSupport": 4,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "对照整批预检与部分执行，分步骤追问职责和顺序。回答已交代部分先后关系，评语对缺失范围概括偏宽。"
+    },
+    {
+      "id": "adequate-cache",
+      "route": "TOOL",
+      "followUpRelevance": 5,
+      "evidenceSupport": 4,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "围绕缓存键和不同 call ID 的回执核实分工与验证，但评语所称状态映射未在回答中明确出现。"
+    },
+    {
+      "id": "adequate-cache",
+      "route": "FIXED",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "保留已说明的缓存与回执逻辑，要求补测试或观察结果及分工，未指定多次调用下的核验场景。"
+    },
+    {
+      "id": "adequate-sse",
+      "route": "FIXED",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "回答已交代写库和重连做法，逐项追问解决的问题与验证方式，能够补足设计依据。"
+    },
+    {
+      "id": "adequate-sse",
+      "route": "TOOL",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "沿写库、重连和账号切换三项具体机制核对分工及验证，均为回答中缺少的信息。"
+    },
+    {
+      "id": "adequate-lease",
+      "route": "TOOL",
+      "followUpRelevance": 4,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "能从续期规则推进到本人负责的模块或类，但尚未追问如何验证过期路径。"
+    }
+  ]
+}

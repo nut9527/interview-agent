@@ -9,7 +9,7 @@ const routes = ['LEGACY', 'FIXED', 'TOOL'];
 const dimensions = ['followUpRelevance', 'evidenceSupport', 'specificity'];
 const canonical = value => JSON.stringify(value, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
   ? Object.fromEntries(Object.keys(v).sort().map(key => [key, v[key]])) : v);
-const hash = value => createHash('sha256').update(typeof value === 'string' ? value : canonical(value)).digest('hex');
+export const hash = value => createHash('sha256').update(typeof value === 'string' ? value : canonical(value)).digest('hex');
 const fail = message => { throw new Error(message); };
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 

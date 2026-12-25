@@ -5,16 +5,13 @@ import cn.edu.whu.zhizhida.common.execution.RunFailureException;
 import cn.edu.whu.zhizhida.interview.InterviewRunModel;
 import cn.edu.whu.zhizhida.observability.AgentTelemetry;
 import cn.edu.whu.zhizhida.observability.AgentTelemetry.Stage;
-
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
-
-import java.util.List;
 
 final class InterviewModelStage {
     private static final Logger log = LoggerFactory.getLogger(InterviewRunWorker.class);
@@ -85,7 +82,9 @@ final class InterviewModelStage {
                                     .put(
                                             "content",
                                             InterviewRunModel.stopPrompt(
-                                                    cp.path("loop").path("stopReason").asString())));
+                                                    cp.path("loop")
+                                                            .path("stopReason")
+                                                            .asString())));
             store.checkpoint(c, cp.toString(), "MODEL", "loop.stopped", "已停止继续取证，正在核对已有结果");
         }
         // 为最终输出保留一次模型尝试；修正输出或触及停止条件后不再开放工具。
@@ -109,9 +108,20 @@ final class InterviewModelStage {
                         cp.path("repaired").asBoolean(),
                         remaining);
         var verified = evidence.verifiedReviewSources(execution);
-        if (!verified.isEmpty())
+        var binding = RunEvidence.binding(execution, verified);
+        if (binding != null) cp.set("evidenceDirectory", binding.directory());
+        // 绑定模式在进入 FINAL 时已经完成证据筛选，生成和修正都不得重新展开检索目录。
+        if (binding == null
+                ? !verified.isEmpty()
+                : "ACTION".equals(cp.path("outputPhase").asString()))
             model.projectRetrievedSources(
-                    c.owner(), session, pending, context, verified, cp.withArray("messages"));
+                    c.owner(),
+                    session,
+                    pending,
+                    context,
+                    verified,
+                    cp.withArray("messages"),
+                    binding);
         List<JsonNode> messages = json.convertValue(cp.path("messages"), new TypeReference<>() {});
         List<JsonNode> definitions = allowed ? tools.definitions(memorySelection) : List.of();
         // 预占尝试前编译输入，被拒输入不消耗模型或全局请求名额。
@@ -218,7 +228,8 @@ final class InterviewModelStage {
                 execution.checkpoint(),
                 execution.session(),
                 execution.pending(),
-                execution.context());
+                execution.context(),
+                RunEvidence.binding(execution, evidence.verifiedReviewSources(execution)));
         store.checkpoint(
                 execution.claim(),
                 execution.checkpoint().toString(),

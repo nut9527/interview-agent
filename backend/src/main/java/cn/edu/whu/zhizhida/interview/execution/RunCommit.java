@@ -10,14 +10,11 @@ import cn.edu.whu.zhizhida.interview.execution.InterviewRunStore.Claim;
 import cn.edu.whu.zhizhida.interview.execution.InterviewRunStore.Row;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
 import cn.edu.whu.zhizhida.observability.BusinessMetrics;
-
+import java.util.function.Consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
-
 import tools.jackson.databind.ObjectMapper;
-
-import java.util.function.Consumer;
 
 /** 在调用方持有有效租约及行锁的事务中保存业务结果和运行终态。 */
 final class RunCommit {
@@ -115,10 +112,10 @@ final class RunCommit {
         int finished =
                 jdbc.update(
                         "UPDATE interview_runs SET"
-                            + " status=?,error_code=?,phase=IF(?='SUCCEEDED','COMMIT',phase),lease_epoch=lease_epoch+1,lease_until=NULL,not_before=NULL,updated_at=CURRENT_TIMESTAMP(6)"
-                            + " WHERE id=? AND (?<>'SUCCEEDED' OR (status='RUNNING' AND"
-                            + " lease_epoch=? AND lease_until>CURRENT_TIMESTAMP(6) AND"
-                            + " deadline>CURRENT_TIMESTAMP(6) AND cancel_requested=FALSE))",
+                                + " status=?,error_code=?,phase=IF(?='SUCCEEDED','COMMIT',phase),lease_epoch=lease_epoch+1,lease_until=NULL,not_before=NULL,updated_at=CURRENT_TIMESTAMP(6)"
+                                + " WHERE id=? AND (?<>'SUCCEEDED' OR (status='RUNNING' AND"
+                                + " lease_epoch=? AND lease_until>CURRENT_TIMESTAMP(6) AND"
+                                + " deadline>CURRENT_TIMESTAMP(6) AND cancel_requested=FALSE))",
                         status,
                         code,
                         status,
@@ -159,25 +156,28 @@ final class RunCommit {
                 row.id());
         journal.event(row.id(), type, status.equals("SUCCEEDED") ? "COMMIT" : row.phase(), message);
         // 使用数据库时间包含排队及恢复耗时；只有事务真正提交后才计一次终态。
-        Long elapsed =
+        record Timing(long elapsed, Long queue) {}
+        var timing =
                 jdbc.queryForObject(
-                        "SELECT TIMESTAMPDIFF(MICROSECOND,created_at,CURRENT_TIMESTAMP(6)) DIV 1000"
+                        "SELECT TIMESTAMPDIFF(MICROSECOND,created_at,CURRENT_TIMESTAMP(6)) DIV 1000,"
+                                + " TIMESTAMPDIFF(MICROSECOND,created_at,first_started_at) DIV 1000"
                                 + " FROM interview_runs WHERE id=?",
-                        Long.class,
+                        (rs, n) -> new Timing(rs.getLong(1), rs.getObject(2, Long.class)),
                         row.id());
         var outcome = BusinessMetrics.RunOutcome.valueOf(status);
         afterCommit.accept(
                 () -> {
-                    metrics.runFinished(outcome, elapsed == null ? 0 : elapsed);
+                    metrics.runFinished(outcome, timing.elapsed(), timing.queue());
                     log.info(
                             "runId={} epoch={} phase={} event=run.finished status={} code={}"
-                                    + " elapsedMs={}",
+                                    + " elapsedMs={} queueMs={}",
                             row.id(),
                             row.epoch(),
                             status.equals("SUCCEEDED") ? "COMMIT" : row.phase(),
                             status,
                             code,
-                            elapsed);
+                            timing.elapsed(),
+                            timing.queue());
                 });
     }
 }

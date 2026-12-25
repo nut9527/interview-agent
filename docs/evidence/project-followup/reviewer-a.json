@@ -1,0 +1,160 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-A",
+  "rows": [
+    {
+      "blindId": "031a958a-c389-44f2-8183-21194845749b",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "围绕已有分片方案，只问个人实现与平台能力的分界，未追问单片负载偏斜。"
+    },
+    {
+      "blindId": "0d2244b6-ce50-4121-bfa1-066684e99c3e",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "从先回库存的作答追问释放顺序，并假设关单成功才释放，另问代码归属和改法。"
+    },
+    {
+      "blindId": "18df6ce5-03c8-4f2e-b398-83b5b1c834d0",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "依据作答分别问分片总数的确定、取模与计时的分工，未核实耗时是否失衡。"
+    },
+    {
+      "blindId": "21ea720d-49fd-43c4-a78d-8dc083ec4e76",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "用作答和资料中的两种可能澄清同一事实，即恢复后实际执行的报表实例数。"
+    },
+    {
+      "blindId": "2f110e83-988f-4400-a4c6-9743562b691b",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "沿用原标签问查出的记录和通知数量，未核实重投得到的标签能否跨通道标识同一通知。"
+    },
+    {
+      "blindId": "44884b81-4ad0-4fd1-9c28-9e66862f41af",
+      "hit": true,
+      "single": false,
+      "grounded": false,
+      "notes": "问到了候补配置位置，还问制定者和实现分工，引用时把“好像”不同说成了确定不同。"
+    },
+    {
+      "blindId": "5043fbf6-5e51-4d5b-bb26-8d39f70f6fdd",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "要求讲一次未提过的双指标同升经历，分别问归因、改动和结果，未追问阈值取舍的依据。"
+    },
+    {
+      "blindId": "55195d28-0250-42d9-bcc6-61c8d3af78ad",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "依据过滤逻辑追问作者、个人分工和技术，未问入队后是否重查选课状态。"
+    },
+    {
+      "blindId": "6989aeed-a4bb-4c6f-bf17-622e7bb0f9f9",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "用假设的并发场景核实先回库存会否多放名额，还要求说明如何核对顺序及处理失败。"
+    },
+    {
+      "blindId": "78da0bd8-6089-46c7-adca-e3cc9cc9b80f",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "两项工作均与简历和作答相关，但只讲标注集也能作答，且改动内容和数据依据可分别回答。"
+    },
+    {
+      "blindId": "84750611-832a-4e38-8f17-dfc3895ddf02",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "准确列出两种策略后，问的是负责模块与逐次补发的理由，未核实实际生成哪几次实例。"
+    },
+    {
+      "blindId": "9bb49576-e9f5-485b-a019-3b0b446bb525",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "从简历中的排队和异步通知问到个人分工、消息丢失及重复处理，未问候补交接触发条件。"
+    },
+    {
+      "blindId": "b4d9a193-f731-476d-9cdd-e53d747b5409",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "按作答定位候补超时配置，未套用普通购票时限。定义位置和具体取值是两个事实。"
+    },
+    {
+      "blindId": "b7f6f198-23bd-47b4-885c-5918243a7d7f",
+      "hit": true,
+      "single": false,
+      "grounded": false,
+      "notes": "假设换通道后标签变化，分别问去重键和判断时机。负责补发不能证明本人写了补发逻辑。"
+    },
+    {
+      "blindId": "c05a6946-b1fe-448f-9a99-4a990e683146",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "结合给出的两种执行顺序，用关单影响零行时是否已释放澄清同一个释放条件。"
+    },
+    {
+      "blindId": "c1d3c709-83b2-49ac-b1d2-dff38ee4e767",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "沿用已记录的耗时，只问同批执行器的耗时分布，可直接检查是否有个别执行器明显拖慢。"
+    },
+    {
+      "blindId": "c90d9fc0-b692-48f7-8d7a-66e5487e1c2d",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "按作答中的两个时间点核实检查时机，另问过滤代码的来源。"
+    },
+    {
+      "blindId": "cb40f3d7-dd63-4d04-8cb2-3576db0e274b",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "对照资料与作答核实实际切换条件，还要求解释原因和切换、验证的人员分工。"
+    },
+    {
+      "blindId": "ce9bfbb7-c076-41ae-8475-103348bf7cc9",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "依据后台补写的描述，用读请求去向澄清同一判断，即全量写完前是否已读新索引。"
+    },
+    {
+      "blindId": "d5df494a-10ed-44b4-b3d5-f09b6681b1f8",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "依据补发约定追问跨通道实际使用的去重字段，另问个人职责。"
+    },
+    {
+      "blindId": "dd44381a-9830-47a2-b59c-5a22dd827bd9",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "沿用本人写恢复逻辑的陈述，问独立完成部分和触发机制，未区分逐次补发与只补最近一次。"
+    },
+    {
+      "blindId": "fe1ed676-560f-4543-a04b-5d359fd76574",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "围绕已提到的阈值和两组回放题核实选值依据，候选阈值和具体样本批次需分别说明。"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "metrics": {
+    "development": {
+      "cases": 4,
+      "problems": 2,
+      "supported": 2,
+      "detected": 2,
+      "falseFlags": 0,
+      "exact": 4,
+      "unreviewed": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "off": {
+        "submitted": 4,
+        "withheld": 0,
+        "retainedUnsupportedClaims": 2
+      },
+      "on": {
+        "submitted": 3,
+        "withheld": 1,
+        "retainedUnsupportedClaims": 0
+      },
+      "requests": 4,
+      "reportedTokens": 2038,
+      "unknownUsage": 0,
+      "reviewMsP95All": 940,
+      "reviewMsP95Requested": 940
+    },
+    "validation": {
+      "cases": 10,
+      "problems": 6,
+      "supported": 4,
+      "detected": 6,
+      "falseFlags": 0,
+      "exact": 9,
+      "unreviewed": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "off": {
+        "submitted": 10,
+        "withheld": 0,
+        "retainedUnsupportedClaims": 6
+      },
+      "on": {
+        "submitted": 8,
+        "withheld": 2,
+        "retainedUnsupportedClaims": 0
+      },
+      "requests": 10,
+      "reportedTokens": 5521,
+      "unknownUsage": 0,
+      "reviewMsP95All": 1137,
+      "reviewMsP95Requested": 1137
+    }
+  },
+  "human": {
+    "off": {
+      "submitted": 10,
+      "withheld": 0,
+      "reviewed": 0,
+      "pending": 10,
+      "unsupported": 0
+    },
+    "on": {
+      "submitted": 8,
+      "withheld": 2,
+      "reviewed": 0,
+      "pending": 8,
+      "unsupported": 0
+    },
+    "reviewed": 0,
+    "pending": 18,
+    "paired": 0
+  }
+}

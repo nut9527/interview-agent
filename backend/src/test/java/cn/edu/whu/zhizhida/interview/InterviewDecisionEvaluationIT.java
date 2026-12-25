@@ -49,6 +49,8 @@ class InterviewDecisionEvaluationIT {
             properties = {
                 "interview.runs.worker-enabled=false",
                 "interview.agent.adaptive-routing-enabled=true",
+                // 路由夹具按旧 ACTION 提示识别阶段，并回放未绑定主张的 FINAL。
+                "interview.runs.claim-binding-enabled=false",
                 "interview.runs.decision-protocol=phased-v2",
                 "interview.runs.loop-policy=A1",
                 "ai.provider=deepseek"
@@ -413,7 +415,12 @@ class InterviewDecisionEvaluationIT {
 
     @SpringBootTest(
             webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-            properties = {"interview.runs.worker-enabled=false", "ai.provider=deepseek"})
+            properties = {
+                "interview.runs.worker-enabled=false",
+                "ai.provider=deepseek",
+                // 旧证据夹具使用 sourceId 和完整引文，覆盖偏移及冲突校验。
+                "interview.runs.claim-binding-enabled=false"
+            })
     @Nested
     class Evidence extends InterviewRunScenario {
         @MockitoBean ToolCallingChatClient client;
@@ -650,7 +657,9 @@ class InterviewDecisionEvaluationIT {
                                     .getStatus())
                     .isEqualTo(404);
             java.nio.file.Files.writeString(
-                    java.nio.file.Path.of("target/m0-assessment-session.json"),
+                    java.nio.file.Path.of(
+                            System.getProperty("zhizhida.build.directory", "target"),
+                            "m0-assessment-session.json"),
                     saved.toPrettyString());
             assertThat(
                             performDelete("/api/interviews/sessions/" + sid, token)
@@ -671,15 +680,22 @@ class InterviewDecisionEvaluationIT {
         }
 
         String openedKnowledge(String format) throws Exception {
+            // 两个短段可被合并为同一片段。用两份独立快照明确提供支持与反证来源。
             var doc =
                     data(
                             performPost(
                                     "/api/knowledge/documents",
                                     Map.of(
                                             "title",
-                                            "相互矛盾的合成资料",
+                                            "合成资料甲",
                                             "content",
-                                            "唯一约束冲突一律返回下单成功。\n\n唯一约束冲突必须查询原请求结果，不能一律返回成功。"),
+                                            "数据库唯一约束冲突必须查询原请求结果，不能一律返回成功。"),
+                                    token));
+            var contrary =
+                    data(
+                            performPost(
+                                    "/api/knowledge/documents",
+                                    Map.of("title", "合成资料乙", "content", "数据库唯一约束冲突一律返回下单成功。"),
                                     token));
             doAnswer(
                             inv ->
@@ -710,7 +726,9 @@ class InterviewDecisionEvaluationIT {
                                             "trainingTopic",
                                             "DATABASE",
                                             "knowledgeDocumentIds",
-                                            List.of(doc.path("id").asString()))),
+                                            List.of(
+                                                    doc.path("id").asString(),
+                                                    contrary.path("id").asString()))),
                             token);
             assertThat(accepted.getResponse().getStatus()).isEqualTo(202);
             String id = data(accepted).path("runId").asString();
@@ -723,6 +741,7 @@ class InterviewDecisionEvaluationIT {
             var refs =
                     InterviewAssessmentSources.references(
                             owner, sessions.findById(owner, sid).orElseThrow().agent().training());
+            assertThat(refs).hasSize(2);
             var items =
                     new ArrayList<
                             cn.edu.whu.zhizhida.evaluation.api.DetailedAssessmentDraft.Item>();
@@ -839,7 +858,9 @@ class InterviewDecisionEvaluationIT {
             assertThat(data(replay).path("status").asString()).isEqualTo("SUCCEEDED");
             assertThat(data(performGet("/api/interviews/sessions/" + sid, token))).isEqualTo(saved);
             java.nio.file.Files.writeString(
-                    java.nio.file.Path.of("target/p1-assessment-session.json"),
+                    java.nio.file.Path.of(
+                            System.getProperty("zhizhida.build.directory", "target"),
+                            "p1-assessment-session.json"),
                     saved.toPrettyString());
         }
 
@@ -859,6 +880,8 @@ class InterviewDecisionEvaluationIT {
             properties = {
                 "interview.runs.worker-enabled=false",
                 "ai.provider=deepseek",
+                // 分阶段回放使用旧版 Mock 生成的完整六维评价。
+                "interview.runs.claim-binding-enabled=false",
                 "interview.runs.decision-protocol=phased-v2",
                 "interview.runs.loop-policy=B0"
             })
@@ -1432,8 +1455,27 @@ class InterviewDecisionEvaluationIT {
             properties = {"interview.runs.worker-enabled=false", "ai.provider=deepseek"})
     @Nested
     class RealEvaluation extends IntegrationTestBase {
+        private static final boolean PAIRED = System.getenv("AGENT_PAIR_OUTPUT") != null;
+
         @DynamicPropertySource
         static void provider(DynamicPropertyRegistry r) {
+            if (PAIRED) {
+                assertThat(System.getenv("DEEPSEEK_BASE_URL"))
+                        .matches("http://127\\.0\\.0\\.1:[0-9]+/?");
+                r.add("interview.agent.adaptive-routing-enabled", () -> true);
+                r.add("interview.agent.project-deep-dive-enabled", () -> false);
+                r.add("interview.material-analysis.enabled", () -> false);
+                r.add("interview.follow-up-goals.enabled", () -> false);
+                r.add("interview.shadow-review.enabled", () -> false);
+                r.add("interview.runs.loop-policy", () -> "A1");
+                r.add("interview.runs.claim-binding-enabled", () -> true);
+                r.add(
+                        "interview.runs.evidence-contrast-enabled",
+                        () ->
+                                "v6".equals(System.getenv("RUN_EVAL_PROJECT_VERSION"))
+                                        && "after".equals(System.getenv("RUN_EVAL_PROJECT_PHASE")));
+                r.add("app.redis.namespace", () -> System.getenv("APP_REDIS_NAMESPACE"));
+            }
             r.add(
                     "ai.api-key",
                     () ->
@@ -1465,6 +1507,11 @@ class InterviewDecisionEvaluationIT {
         @Test
         void evaluateWithTheSameRunnerAndSyntheticSources() throws Exception {
             Path directory = Path.of("../docs/evidence").toAbsolutePath().normalize();
+            if (PAIRED) {
+                directory = Path.of(System.getenv("AGENT_PAIR_OUTPUT")).toRealPath();
+                assertThat(directory.getParent())
+                        .isEqualTo(Path.of("../outputs/agent-pairs").toRealPath());
+            }
             String name =
                     System.getenv()
                             .getOrDefault(
@@ -1473,8 +1520,8 @@ class InterviewDecisionEvaluationIT {
             assertThat(name).matches("[A-Za-z0-9_-]+\\.jsonl");
             Path report = directory.resolve(name);
             Files.writeString(report, "", java.nio.file.StandardOpenOption.CREATE_NEW);
-            String route = System.getenv().getOrDefault("RUN_EVAL_ROUTE", "TOOL");
-            assertThat(route).isIn("LEGACY", "FIXED", "TOOL");
+            String defaultRoute = System.getenv().getOrDefault("RUN_EVAL_ROUTE", "TOOL");
+            assertThat(defaultRoute).isIn("LEGACY", "FIXED", "TOOL");
             String token = registerUniqueUserToken("password123", "合成评测");
             long owner =
                     objectMapper
@@ -1485,14 +1532,22 @@ class InterviewDecisionEvaluationIT {
                             .path("data")
                             .path("id")
                             .asLong();
-            var cases =
-                    objectMapper.readTree(getClass().getResourceAsStream("/agent-evaluation.json"));
+            String phase = PAIRED ? System.getenv().getOrDefault("RUN_EVAL_PROJECT_PHASE", "") : "";
+            assertThat(phase).isIn("", "before", "after");
+            boolean projects = !phase.isEmpty();
+            String version = System.getenv().getOrDefault("RUN_EVAL_PROJECT_VERSION", "v1");
+            assertThat(version).isIn("v1", "v2", "v3", "v4", "v5", "v6");
+            boolean relationPairs = projects && version.equals("v6");
+            boolean pairedRoutes = PAIRED && !phase.equals("before") && !relationPairs;
+            String resource =
+                    projects ? "/project-followup-" + version + ".json" : "/agent-evaluation.json";
+            var cases = objectMapper.readTree(getClass().getResourceAsStream(resource));
             String ids = System.getenv().getOrDefault("RUN_EVAL_IDS", "redis-order,adequate-owner");
             boolean withholdExcerpts =
                     Boolean.parseBoolean(System.getenv("RUN_EVAL_WITHHOLD_EXCERPTS"));
             if (withholdExcerpts) {
                 assertThat(ids).isEqualTo("redis-order");
-                assertThat(route).isEqualTo("TOOL");
+                assertThat(defaultRoute).isEqualTo("TOOL");
             }
             if (System.getenv("RUN_EVAL_MAX_ATTEMPTS") != null) {
                 var config = objectMapper.readTree(model.configuration());
@@ -1525,6 +1580,7 @@ class InterviewDecisionEvaluationIT {
                         .isBetween(1, 2000);
             }
             var outputs = new ArrayList<JsonNode>();
+            var documents = new java.util.HashMap<String, KnowledgeSnapshot>();
             try {
                 for (var fixture : cases) {
                     String id = fixture.path("id").asString();
@@ -1532,208 +1588,305 @@ class InterviewDecisionEvaluationIT {
                     assertThat(fixture.path("partition").asString())
                             .as("Heldout evaluation requires a separate frozen release process")
                             .isIn("development", "validation");
-                    var saved =
-                            performPost(
-                                    "/api/knowledge/documents",
-                                    Map.of(
-                                            "title",
-                                            fixture.path("title").asString(),
-                                            "content",
-                                            fixture.path("material").asString()),
-                                    token);
-                    assertThat(saved.getResponse().getStatus()).isEqualTo(200);
-                    var document =
-                            objectMapper
-                                    .readTree(
-                                            saved.getResponse()
-                                                    .getContentAsString(
-                                                            java.nio.charset.StandardCharsets
-                                                                    .UTF_8))
-                                    .path("data");
-                    String source = document.path("content").asString();
-                    var excerpts = new ArrayList<KnowledgeSnapshot.Excerpt>();
-                    for (var chunk : document.path("chunks"))
-                        excerpts.add(
-                                new KnowledgeSnapshot.Excerpt(
-                                        chunk.path("id").asString(),
-                                        chunk.path("heading").asString(),
-                                        chunk.path("startLine").asInt(),
-                                        chunk.path("endLine").asInt(),
-                                        chunk.path("content").asString()));
-                    var doc =
-                            new KnowledgeSnapshot(
-                                    document.path("id").asString(),
-                                    document.path("title").asString(),
-                                    document.path("sourceName").asString(),
-                                    document.path("version").asInt(),
-                                    InterviewRunStore.sha(source),
-                                    source,
-                                    withholdExcerpts ? List.of() : excerpts);
+                    // 三种自述只改变回答，复用同一份知识快照。
+                    String documentKey = relationPairs ? fixture.path("family").asString() : id;
+                    var doc = documents.get(documentKey);
+                    if (doc == null) {
+                        var saved =
+                                performPost(
+                                        "/api/knowledge/documents",
+                                        Map.of(
+                                                "title",
+                                                fixture.path("title").asString(),
+                                                "content",
+                                                fixture.path("material").asString()),
+                                        token);
+                        assertThat(saved.getResponse().getStatus()).isEqualTo(200);
+                        var document =
+                                objectMapper
+                                        .readTree(
+                                                saved.getResponse()
+                                                        .getContentAsString(
+                                                                java.nio.charset.StandardCharsets
+                                                                        .UTF_8))
+                                        .path("data");
+                        String source = document.path("content").asString();
+                        var excerpts = new ArrayList<KnowledgeSnapshot.Excerpt>();
+                        for (var chunk : document.path("chunks"))
+                            excerpts.add(
+                                    new KnowledgeSnapshot.Excerpt(
+                                            chunk.path("id").asString(),
+                                            chunk.path("heading").asString(),
+                                            chunk.path("startLine").asInt(),
+                                            chunk.path("endLine").asInt(),
+                                            chunk.path("content").asString()));
+                        doc =
+                                new KnowledgeSnapshot(
+                                        document.path("id").asString(),
+                                        document.path("title").asString(),
+                                        document.path("sourceName").asString(),
+                                        document.path("version").asInt(),
+                                        InterviewRunStore.sha(source),
+                                        source,
+                                        withholdExcerpts ? List.of() : excerpts);
+                        documents.put(documentKey, doc);
+                    }
                     var policy = new InterviewAgentPolicy();
-                    var agent =
-                            policy.plan(
-                                    InterviewMode.GENERAL,
-                                    6,
-                                    new InterviewPlanningContext(
-                                            "Java 后端", List.of(), List.of(), List.of(), "合成练习项目"),
-                                    "deepseek",
-                                    List.of());
-                    agent =
-                            new InterviewAgentState(
-                                    agent.version(),
-                                    agent.executionMode(),
-                                    agent.plan(),
-                                    agent.activeCompetencyId(),
-                                    agent.evaluations(),
-                                    agent.digest(),
-                                    agent.practiceMemory(),
-                                    new InterviewTraining(null, null, null, List.of(doc)));
-                    String sid = UUID.randomUUID().toString();
-                    var fixed =
-                            new InterviewSession(
-                                    sid,
-                                    "Java 后端",
-                                    null,
-                                    "合成练习项目：" + fixture.path("title").asString(),
-                                    null,
-                                    null,
-                                    "Java 后端",
-                                    InterviewMode.GENERAL,
-                                    6,
-                                    null,
-                                    InterviewState.WAITING_ANSWER,
-                                    1,
-                                    List.of(
-                                            new InterviewTurn(
-                                                    "interviewer",
-                                                    fixture.path("question").asString())),
-                                    null,
-                                    agent,
-                                    InterviewDifficulty.STANDARD);
-                    sessions.save(owner, fixed);
-                    var answer =
-                            new InterviewRun.Answer(
-                                    UUID.randomUUID().toString(),
-                                    1,
-                                    fixture.path("answer").asString());
-                    var input = objectMapper.createObjectNode();
-                    input.set("answer", objectMapper.valueToTree(answer));
-                    input.put(
-                            "sessionHash",
-                            InterviewRunStore.sha(objectMapper.writeValueAsString(fixed)));
-                    var run =
-                            store.accept(
-                                    owner,
-                                    "ANSWER",
-                                    answer.requestId(),
-                                    InterviewRunStore.sha(input.toString()),
-                                    sid,
-                                    1,
-                                    () ->
-                                            new InterviewRunStore.Fixed(
-                                                    sid,
-                                                    input.toString(),
-                                                    model.configuration(),
-                                                    route));
-                    long started = System.nanoTime();
-                    // 手动领取并运行同一生产工作器，避免后台调度与计时过程竞争。
-                    while (!store.get(owner, run.id()).terminal()) {
-                        var claim = store.claim(store.get(owner, run.id()));
-                        if (claim != null) worker.execute(claim);
-                        else Thread.sleep(100);
-                        assertThat((System.nanoTime() - started) / 1000000)
-                                .as("Worker deadline")
-                                .isLessThan(100_000L);
-                    }
-                    long elapsed = (System.nanoTime() - started) / 1000000;
-                    var done = store.get(owner, run.id());
-                    var output =
-                            objectMapper
-                                    .createObjectNode()
-                                    .put("caseId", id)
-                                    .put("family", fixture.path("family").asString())
-                                    .put("partition", fixture.path("partition").asString())
-                                    .put("route", route)
-                                    .put("runId", done.id())
-                                    .put("status", done.status())
-                                    .put("error", done.error())
-                                    .put("elapsedMs", elapsed)
-                                    .put("attempts", done.attempts())
-                                    .put("toolExecutions", done.tools())
-                                    .put("repairs", done.repairs())
-                                    .put("inputHash", done.inputHash())
-                                    .put("sourceHash", doc.sha256())
-                                    .put("humanReviewRequired", true);
-                    output.set("config", objectMapper.readTree(done.config()));
-                    var checkpoint =
-                            done.checkpoint() == null
-                                    ? objectMapper.createObjectNode()
-                                    : objectMapper.readTree(done.checkpoint());
-                    var validation = output.putArray("validationFailures");
-                    for (var message : checkpoint.path("messages"))
-                        if (message.path("role").asString().equals("user")
-                                && message.path("content").asString().startsWith("服务端校验未通过："))
-                            validation.add(message.path("content").asString());
-                    output.put(
-                            "lastPublicCandidate",
-                            checkpoint.path("response").path("content").asString());
-                    output.set("fixture", fixture);
-                    if (withholdExcerpts) output.put("initialKnowledgeExcerpts", "WITHHELD");
-                    output.set(
-                            "attemptLedger",
-                            objectMapper.valueToTree(
-                                    jdbc.queryForList(
-                                            "SELECT ordinal,status,error_code,usage_json,elapsed_ms FROM interview_model_attempts WHERE run_id=? ORDER BY ordinal",
-                                            done.id())));
-                    var trace = output.putArray("modelToolRequests");
-                    var responses = output.putArray("attemptResponses");
-                    for (String response :
-                            jdbc.queryForList(
-                                    "SELECT response_json FROM interview_model_attempts WHERE run_id=? AND response_json IS NOT NULL ORDER BY ordinal",
-                                    String.class,
-                                    done.id())) {
-                        var savedResponse = objectMapper.readTree(response);
-                        var calls = savedResponse.path("message").path("tool_calls");
-                        responses
-                                .addObject()
-                                .put("finish", savedResponse.path("finish").asString())
-                                .put("toolCallCount", calls.isArray() ? calls.size() : 0);
-                        if (calls.isArray())
-                            trace.addAll((tools.jackson.databind.node.ArrayNode) calls);
-                    }
-                    output.set(
-                            "receipts",
-                            objectMapper.valueToTree(
-                                    jdbc.queryForList(
-                                            "SELECT tool_name,args_json,source_hash,result_json,execution_kind FROM interview_tool_receipts WHERE run_id=? ORDER BY id",
-                                            done.id())));
-                    if (done.status().equals("SUCCEEDED")) {
-                        var completed = sessions.findById(owner, sid).orElseThrow();
+                    // 两条路线共用刚写入的同一份资料快照，逐题交替谁先运行。
+                    String title = fixture.path("title").asString();
+                    String resume =
+                            projects
+                                    ? title + "\n" + fixture.path("resume").asString()
+                                    : "合成练习项目：" + title;
+                    var routes =
+                            !pairedRoutes
+                                    ? List.of(defaultRoute)
+                                    : outputs.size() % 4 == 0
+                                            ? List.of("FIXED", "TOOL")
+                                            : List.of("TOOL", "FIXED");
+                    for (String route : routes) {
+                        var agent =
+                                policy.plan(
+                                        InterviewMode.GENERAL,
+                                        6,
+                                        new InterviewPlanningContext(
+                                                "Java 后端",
+                                                List.of(),
+                                                List.of(),
+                                                List.of(),
+                                                projects ? resume : "合成练习项目"),
+                                        "deepseek",
+                                        List.of());
+                        agent =
+                                new InterviewAgentState(
+                                        agent.version(),
+                                        agent.executionMode(),
+                                        agent.plan(),
+                                        agent.activeCompetencyId(),
+                                        agent.evaluations(),
+                                        agent.digest(),
+                                        agent.practiceMemory(),
+                                        new InterviewTraining(null, null, null, List.of(doc)));
+                        if (PAIRED) {
+                            agent = policy.adaptivePlan(agent);
+                            assertThat(agent.version())
+                                    .isEqualTo(InterviewAgentPolicy.ADAPTIVE_VERSION);
+                            assertThat(doc.excerpts()).isNotEmpty();
+                        }
+                        String sid = UUID.randomUUID().toString();
+                        var fixed =
+                                new InterviewSession(
+                                        sid,
+                                        "Java 后端",
+                                        null,
+                                        resume,
+                                        null,
+                                        null,
+                                        "Java 后端",
+                                        InterviewMode.GENERAL,
+                                        6,
+                                        null,
+                                        InterviewState.WAITING_ANSWER,
+                                        1,
+                                        List.of(
+                                                new InterviewTurn(
+                                                        "interviewer",
+                                                        fixture.path("question").asString())),
+                                        null,
+                                        agent,
+                                        InterviewDifficulty.STANDARD);
+                        sessions.save(owner, fixed);
+                        var answer =
+                                new InterviewRun.Answer(
+                                        UUID.randomUUID().toString(),
+                                        1,
+                                        fixture.path("answer").asString());
+                        var input = objectMapper.createObjectNode();
+                        input.set("answer", objectMapper.valueToTree(answer));
+                        input.put(
+                                "sessionHash",
+                                InterviewRunStore.sha(objectMapper.writeValueAsString(fixed)));
+                        var run =
+                                store.accept(
+                                        owner,
+                                        "ANSWER",
+                                        answer.requestId(),
+                                        InterviewRunStore.sha(input.toString()),
+                                        sid,
+                                        1,
+                                        () ->
+                                                new InterviewRunStore.Fixed(
+                                                        sid,
+                                                        input.toString(),
+                                                        model.configuration(),
+                                                        route));
+                        long started = System.nanoTime();
+                        // 手动领取并运行同一生产工作器，避免后台调度与计时过程竞争。
+                        while (!store.get(owner, run.id()).terminal()) {
+                            var claim = store.claim(store.get(owner, run.id()));
+                            if (claim != null) worker.execute(claim);
+                            else Thread.sleep(100);
+                            assertThat((System.nanoTime() - started) / 1000000)
+                                    .as("Worker deadline")
+                                    .isLessThan(100_000L);
+                        }
+                        long elapsed = (System.nanoTime() - started) / 1000000;
+                        var done = store.get(owner, run.id());
+                        var output =
+                                objectMapper
+                                        .createObjectNode()
+                                        .put("caseId", id)
+                                        .put("family", fixture.path("family").asString())
+                                        .put("partition", fixture.path("partition").asString())
+                                        .put("route", route)
+                                        .put("runId", done.id())
+                                        .put("status", done.status())
+                                        .put("error", done.error())
+                                        .put("elapsedMs", elapsed)
+                                        .put("attempts", done.attempts())
+                                        .put("toolExecutions", done.tools())
+                                        .put("repairs", done.repairs())
+                                        .put("inputHash", done.inputHash())
+                                        .put("sourceHash", doc.sha256())
+                                        .put("humanReviewRequired", true);
+                        output.set("config", objectMapper.readTree(done.config()));
+                        var checkpoint =
+                                done.checkpoint() == null
+                                        ? objectMapper.createObjectNode()
+                                        : objectMapper.readTree(done.checkpoint());
+                        if (PAIRED) {
+                            assertThat(done.route()).isEqualTo(route);
+                            assertThat(
+                                            checkpoint.has("materialAnalysis")
+                                                    || checkpoint.has("followUpGoals"))
+                                    .isFalse();
+                            output.put("agentVersion", agent.version())
+                                    .put(
+                                            "snapshotHash",
+                                            InterviewRunStore.sha(
+                                                    objectMapper.writeValueAsString(doc)))
+                                    .put(
+                                            "planHash",
+                                            InterviewRunStore.sha(
+                                                    objectMapper.writeValueAsString(agent.plan())))
+                                    .put("boundClaims", checkpoint.has("evidenceDirectory"))
+                                    .put(
+                                            "actionRepaired",
+                                            checkpoint.path("actionRepaired").asBoolean())
+                                    .put("finalRepaired", checkpoint.path("repaired").asBoolean());
+                            if (projects && route.equals("TOOL")) {
+                                var history = checkpoint.path("evidenceHistory");
+                                var checks = checkpoint.path("evidenceReview");
+                                output.set(
+                                        "checks",
+                                        checks.isArray() ? checks : objectMapper.createArrayNode());
+                                output.set(
+                                        "checkedRules",
+                                        InterviewClaimBinding.checkedRules(history));
+                                if (!"v1".equals(version)) {
+                                    for (var message : checkpoint.path("messages")) {
+                                        if (!"user".equals(message.path("role").asString()))
+                                            continue;
+                                        String text = message.path("content").asString();
+                                        int start = text.lastIndexOf("\n{\"finalRoundControls\":");
+                                        if (start < 0) continue;
+                                        var target =
+                                                objectMapper
+                                                        .readTree(text.substring(start + 1))
+                                                        .at("/finalRoundControls/followUpTarget");
+                                        if (target.isObject()) output.set("followUpTarget", target);
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        var validation = output.putArray("validationFailures");
+                        for (var message : checkpoint.path("messages"))
+                            if (message.path("role").asString().equals("user")
+                                    && message.path("content").asString().startsWith("服务端校验未通过："))
+                                validation.add(message.path("content").asString());
+                        output.put(
+                                "lastPublicCandidate",
+                                checkpoint.path("response").path("content").asString());
+                        output.set("fixture", fixture);
+                        if (withholdExcerpts) output.put("initialKnowledgeExcerpts", "WITHHELD");
                         output.set(
-                                "evaluation",
+                                "attemptLedger",
                                 objectMapper.valueToTree(
-                                        completed.agent().evaluations().getFirst()));
-                        output.put("nextQuestion", completed.turns().getLast().content());
+                                        jdbc.queryForList(
+                                                "SELECT "
+                                                        + (PAIRED ? "attempt_id," : "")
+                                                        + "ordinal,status,error_code,usage_json,elapsed_ms FROM interview_model_attempts WHERE run_id=? ORDER BY ordinal",
+                                                done.id())));
+                        var trace = output.putArray("modelToolRequests");
+                        var responses = output.putArray("attemptResponses");
+                        for (String response :
+                                jdbc.queryForList(
+                                        "SELECT response_json FROM interview_model_attempts WHERE run_id=? AND response_json IS NOT NULL ORDER BY ordinal",
+                                        String.class,
+                                        done.id())) {
+                            var savedResponse = objectMapper.readTree(response);
+                            var calls = savedResponse.path("message").path("tool_calls");
+                            responses
+                                    .addObject()
+                                    .put("finish", savedResponse.path("finish").asString())
+                                    .put("toolCallCount", calls.isArray() ? calls.size() : 0);
+                            if (calls.isArray())
+                                trace.addAll((tools.jackson.databind.node.ArrayNode) calls);
+                        }
+                        output.set(
+                                "receipts",
+                                objectMapper.valueToTree(
+                                        jdbc.queryForList(
+                                                "SELECT tool_name,args_json,source_hash,result_json,execution_kind FROM interview_tool_receipts WHERE run_id=? ORDER BY id",
+                                                done.id())));
+                        if (done.status().equals("SUCCEEDED")) {
+                            var completed = sessions.findById(owner, sid).orElseThrow();
+                            assertThat(completed.turns().size())
+                                    .isGreaterThan(fixed.turns().size());
+                            assertThat(completed.turns().getLast().speaker())
+                                    .isEqualTo("interviewer");
+                            output.set(
+                                    "evaluation",
+                                    objectMapper.valueToTree(
+                                            completed.agent().evaluations().getFirst()));
+                            output.put("nextQuestion", completed.turns().getLast().content());
+                            if (("v4".equals(version) || "v5".equals(version) || relationPairs)
+                                    && "TOOL".equals(route)) {
+                                var question =
+                                        objectMapper
+                                                .readTree(
+                                                        checkpoint
+                                                                .at("/response/content")
+                                                                .asString())
+                                                .at("/result/nextQuestion");
+                                if (question.isObject()) output.set("questionPlan", question);
+                            }
+                        }
+                        // 失败样本同样进入报告，只有提交成功的运行才附带通过校验的评估。
+                        outputs.add(output);
+                        Files.writeString(
+                                report, output + "\n", java.nio.file.StandardOpenOption.APPEND);
+                        System.out.println(
+                                "[agent-evaluation] "
+                                        + route
+                                        + " "
+                                        + id
+                                        + " status="
+                                        + done.status()
+                                        + " attempts="
+                                        + done.attempts()
+                                        + " tools="
+                                        + done.tools()
+                                        + " elapsedMs="
+                                        + elapsed);
                     }
-                    // 失败样本同样进入报告，只有提交成功的运行才附带通过校验的评估。
-                    outputs.add(output);
-                    Files.writeString(
-                            report, output + "\n", java.nio.file.StandardOpenOption.APPEND);
-                    System.out.println(
-                            "[agent-evaluation] "
-                                    + route
-                                    + " "
-                                    + id
-                                    + " status="
-                                    + done.status()
-                                    + " attempts="
-                                    + done.attempts()
-                                    + " tools="
-                                    + done.tools()
-                                    + " elapsedMs="
-                                    + elapsed);
                 }
                 assertThat(outputs).isNotEmpty();
+                if (PAIRED) {
+                    assertThat(outputs).hasSize(ids.split(",").length * (pairedRoutes ? 2 : 1));
+                    return; // 保留整批失败，禁止从较好的重跑中挑选。
+                }
                 assertThat(
                                 outputs.stream()
                                         .filter(

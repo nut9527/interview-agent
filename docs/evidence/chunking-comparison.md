@@ -11,10 +11,4 @@
 | 全部资料 | 词项 | 78.13% | 89.38% |
 | 全部资料 | 词项与 BGE 融合 | 75.63% | 85.63% |
 
-融合实验固定两路各 30 个候选，使用 RRF（k=60）和每章节优先 2 块的规则，再取 Top-6。报告保存每种范围的逐题排名、三次计时、标注和源码指纹。[本轮分块对照报告](reference-chunking.json)
-
-在项目根目录运行以下命令可生成独立的复测报告。旧版和新版各用同一组 Java 诊断断言检查引文和排名。相关单测运行 95 项，其中 93 项通过、2 项按配置跳过，两版真实 BGE 对照各通过 1 项。
-
-```text
-node scripts/evaluate-reference-retrieval.mjs --chunking
-```
+两路各取 30 个候选，用 RRF（k=60）融合，每章优先取 2 块。详见[候选诊断](retrieval-candidate-diagnostics.md)。在项目根目录运行 `node scripts/evaluate-reference-retrieval.mjs --chunking` 可重测两版。原回归中 95 项单测通过 93 项、按配置跳过 2 项，两版 BGE 对照均通过。

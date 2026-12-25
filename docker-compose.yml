@@ -118,6 +118,7 @@ services:
     restart: unless-stopped
     environment:
       MCP_BIND_HOST: 0.0.0.0
+      PUBLIC_RAG_URL: http://backend:18094/internal/public-rag/search
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:18091/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
@@ -144,11 +145,26 @@ services:
     volumes:
       - ./.runtime/compose-vectors:/var/lib/postgresql/data
       - ./services/embedding/init-vectors.sql:/docker-entrypoint-initdb.d/01-vectors.sql:ro
+      - ./services/embedding/global-vectors.sql:/docker-entrypoint-initdb.d/02-global-vectors.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d agent_vectors"]
       interval: 10s
       timeout: 5s
       retries: 5
+
+  # 已有的 PG 数据卷不会重新执行 initdb，使用相同的幂等脚本补齐全局表。
+  global-vector-init:
+    profiles: ["app"]
+    image: pgvector/pgvector:pg17
+    depends_on:
+      pgvector:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${VECTOR_POSTGRES_PASSWORD:-vector-admin-local}
+    volumes:
+      - ./services/embedding/global-vectors.sql:/global-vectors.sql:ro
+    entrypoint: ["psql","-h","pgvector","-U","postgres","-d","agent_vectors","-f","/global-vectors.sql"]
+    restart: "no"
 
   mysql:
     image: ${MYSQL_IMAGE:-${DOCKER_REGISTRY:-docker.io/library}/mysql:8.4}
@@ -179,6 +195,8 @@ services:
     restart: unless-stopped
     volumes:
       - ./.runtime/knowledge-shared:/app/data/knowledge-imports
+      - ./date:/app/data/global-library:ro
+      - ./.runtime/global-library:/app/data/global-control
     depends_on:
       mysql:
         condition: service_healthy
@@ -192,6 +210,8 @@ services:
         condition: service_healthy
       pgvector:
         condition: service_healthy
+      global-vector-init:
+        condition: service_completed_successfully
       mcp-reference:
         condition: service_started
         required: false
@@ -226,6 +246,11 @@ services:
       KNOWLEDGE_DISPATCH_INDEX_SCAN_MS: "60000"
       AGENT_MCP_REFERENCE_ENABLED: ${AGENT_MCP_REFERENCE_ENABLED:-true}
       AGENT_MCP_REFERENCE_URL: http://mcp-reference:18091/mcp
+      AGENT_PUBLIC_RAG_ENABLED: ${AGENT_MCP_REFERENCE_ENABLED:-true}
+      AGENT_PUBLIC_RAG_BIND_HOST: 0.0.0.0
+      AGENT_GLOBAL_LIBRARY_ENABLED: ${AGENT_GLOBAL_LIBRARY_ENABLED:-true}
+      AGENT_GLOBAL_LIBRARY_ROOT: /app/data/global-library
+      AGENT_GLOBAL_LIBRARY_CONTROL: /app/data/global-control
       AGENT_VECTOR_ENABLED: ${AGENT_VECTOR_ENABLED:-true}
       AGENT_VECTOR_EMBEDDING_URL: http://embedding:18092/v1
       AGENT_VECTOR_EMBEDDING_MODEL: bge-small-zh-v1.5-q
@@ -238,6 +263,12 @@ services:
       AGENT_VECTOR_PG_PASSWORD: ${AGENT_VECTOR_PG_PASSWORD:-vector-app-local}
       LEARNING_PRACTICE_TOOLS_ENABLED: ${LEARNING_PRACTICE_TOOLS_ENABLED:-true}
       INTERVIEW_RUNS_LOOP_POLICY: ${INTERVIEW_RUNS_LOOP_POLICY:-A1}
+      INTERVIEW_SHADOW_REVIEW_ENABLED: ${INTERVIEW_SHADOW_REVIEW_ENABLED:-false}
+      INTERVIEW_MATERIAL_ANALYSIS_ENABLED: ${INTERVIEW_MATERIAL_ANALYSIS_ENABLED:-false}
+      INTERVIEW_FOLLOW_UP_GOALS_ENABLED: ${INTERVIEW_FOLLOW_UP_GOALS_ENABLED:-false}
+      KNOWLEDGE_MATERIAL_ANALYSIS_ENABLED: ${KNOWLEDGE_MATERIAL_ANALYSIS_ENABLED:-false}
+      KNOWLEDGE_MATERIAL_ANALYSIS_WORKER_ENABLED: ${KNOWLEDGE_MATERIAL_ANALYSIS_WORKER_ENABLED:-true}
+      INTERVIEW_SHADOW_REVIEW_CONTROL_PERCENT: ${INTERVIEW_SHADOW_REVIEW_CONTROL_PERCENT:-10}
       INTERVIEW_RUNS_DECISION_PROTOCOL: ${INTERVIEW_RUNS_DECISION_PROTOCOL:-phased-v2}
       INTERVIEW_ADAPTIVE_ROUTING_ENABLED: ${INTERVIEW_ADAPTIVE_ROUTING_ENABLED:-true}
       AGENT_VECTOR_MIN_SCORE: ${AGENT_VECTOR_MIN_SCORE:-0.55}

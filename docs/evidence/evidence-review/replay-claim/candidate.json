@@ -1,0 +1,44 @@
+{
+  "provenance": {
+    "caseId": "order-idempotency",
+    "origin": "MODEL_RUN",
+    "contextSha256": "5fadad01618f7436a83ba697d8fd380c136a0f15d8811e2641d6321d75681a37",
+    "branch": "A",
+    "turn": 1,
+    "runId": "ec97f4a0-5924-44df-ad32-a4929101a689",
+    "field": "feedback",
+    "start": 5,
+    "end": 28,
+    "locations": [
+      {
+        "id": "answer-1",
+        "sourceId": "answer",
+        "version": "sha256-d727f12ad607656b020af536c0b8272dc261d25403c29e9ceece2455a5954e8b",
+        "start": 0,
+        "end": 24,
+        "excerptStart": 0
+      }
+    ],
+    "archiveSha256": "420491ac24db644047358b59141eeeefc8683723a89183eb337283172351f0b5"
+  },
+  "candidate": {
+    "id": "replay-fa682255b8824b2366f73c621b17ee4c",
+    "dimension": "面试评价（归档未标注维度）",
+    "claim": "仅说明用 Redis 记消息 ID 并跳过重复",
+    "trigger": "USER_SELECTED",
+    "sources": [
+      {
+        "id": "answer-1",
+        "version": "sha256-00156d5396546b0970b026fff6d190cfa153cb9a48a6a41a286a34d47109e97b",
+        "text": "我在 Redis 里记消息 ID，重复的就跳过。"
+      }
+    ],
+    "citations": [
+      {
+        "sourceId": "answer-1",
+        "quote": "我在 Redis 里记消息 ID，重复的就跳过。"
+      }
+    ]
+  },
+  "model": "deepseek-flash"
+}

@@ -48,6 +48,20 @@ try {
       streamStatuses.push(response.status());
   });
   await page.goto(stack.origin + '/login');
+  const replayRequests = [];
+  const recordReplayRequest = request => {
+    if (new URL(request.url()).pathname.startsWith('/api/')) replayRequests.push(request.url());
+  };
+  page.on('request', recordReplayRequest);
+  await page.getByRole('link', { name: '查看同题分支回放', exact: true }).click();
+  const branches = page.getByRole('region', { name: '回答与追问对照' });
+  await branches.getByRole('button', { name: '第 2 轮' }).click();
+  assert.equal(await branches.locator('article').count(), 2);
+  await page.getByText('归档标注 · 本地 Mock 运行', { exact: true }).waitFor();
+  assert.deepEqual(replayRequests, []);
+  page.off('request', recordReplayRequest);
+  checkpoint('未登录即可对照两条运行分支，切换轮次未请求业务 API');
+  await page.goBack();
   await page.getByRole('button', { name: '进入独立演示空间', exact: true }).click();
   await page.waitForURL('**/interview');
   checkpoint('通过浏览器创建独立演示空间');
@@ -98,22 +112,23 @@ try {
   await page.getByText('面试结束', { exact: true }).waitFor();
   await page.getByRole('button', { name: '查看能力复盘', exact: true }).click();
   const review = page.getByRole('region', { name: '面试能力复盘', exact: true });
-  await review.getByRole('heading', { name: '回答证据与练习建议', exact: true }).waitFor();
-  await review.getByText('当前为规则演示，评估用于体验流程，不代表真实模型判断。', { exact: true }).waitFor();
-  const finished = await getSession(id);
-  assert.equal(finished.state, 'FINISHED');
-  assert.equal(finished.agent.executionMode, 'mock');
-  assert.equal(finished.agent.evaluations.length, 3);
-  assert.equal(commands.length, 4, 'Exactly one start command and three answers');
+  const verifyMockReview = async () => {
+    await review.getByRole('heading', { name: '回答证据与练习建议', exact: true }).waitFor();
+    await review.getByRole('alert').filter({ hasText: /流程演示.*不代表真实模型判断/ }).waitFor();
+    const finished = await getSession(id);
+    assert.equal(finished.state, 'FINISHED');
+    assert.equal(finished.agent.executionMode, 'mock');
+    assert.equal(finished.agent.evaluations.length, 3);
+    assert.equal(commands.length, 4, 'Exactly one start command and three answers');
+  };
+  await verifyMockReview();
   checkpoint('完成三轮面试并显示明确标注 Mock 的能力复盘');
   await page.reload();
-  await review.getByRole('heading', { name: '回答证据与练习建议', exact: true }).waitFor();
-  assert.equal((await getSession(id)).state, 'FINISHED');
-  assert.equal(commands.length, 4);
+  await verifyMockReview();
   assert.ok(streamStatuses.includes(200), 'At least one real SSE connection must succeed');
   assert.ok(streamStatuses.every(status => status === 200), `Unexpected SSE response: ${streamStatuses}`);
   assert.deepEqual(errors, []);
-  checkpoint('复盘刷新后仍可读取，真实 SSE 连接成功，无页面运行时异常');
+  checkpoint('刷新后仍显示 Mock 提示并保留三轮评价，真实 SSE 连接成功，无页面运行时异常');
   await page.screenshot({ path: join(reportDirectory, 'review.png'), fullPage: true });
   Object.assign(report, { status: 'MOCK_DEMO_FLOW_PASSED', commands: commands.length, streamStatuses });
 } catch (error) {

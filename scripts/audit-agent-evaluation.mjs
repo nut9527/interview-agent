@@ -1,17 +1,9 @@
 // 只读历史证据，不访问数据库、.env 或供应商；另写 v2 审计，不覆盖历史结论/盲评。
-import { readFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { summarizeAgentRows } from './agent-evaluation-metrics.mjs';
+import { readKernelEvaluation, summarizeAgentRows } from './agent-evaluation-metrics.mjs';
 const directory = new URL('../docs/evidence/', import.meta.url);
-const ledger = JSON.parse(await readFile(new URL('kernel-model-budget.json', directory), 'utf8'));
-const rows = [];
-for (const experiment of ledger.experiments) {
-  if (experiment.state === 'PRE_MODEL_FAILURE') continue;
-  const text = await readFile(new URL(experiment.report, directory), 'utf8');
-  for (const line of text.trim().split('\n').filter(Boolean)) {
-    rows.push({ ...JSON.parse(line), policy: experiment.policy, report: experiment.report });
-  }
-}
+const { rows, byPolicyAndPrompt } = await readKernelEvaluation(directory);
 const failures = rows.filter(r => r.status !== 'SUCCEEDED').map(row => {
   const candidate = row.lastPublicCandidate || '';
   let parsed;
@@ -35,8 +27,7 @@ const failures = rows.filter(r => r.status !== 'SUCCEEDED').map(row => {
           : 'No candidate or rejection detail retained; output failure cannot be replayed from this export.',
     fullAttemptReplay: 'UNAVAILABLE_IN_EXPORTED_EVIDENCE; evaluation account was cleaned after export' };
 });
-const groups = [...new Set(rows.map(r => `${r.policy}/${r.config.prompt}`))].map(group => ({ group,
-  metrics: summarizeAgentRows(rows.filter(r => `${r.policy}/${r.config.prompt}` === group)) }));
+const groups = Array.from(byPolicyAndPrompt, ([group, selected]) => ({ group, metrics: summarizeAgentRows(selected) }));
 const report = { version: 'agent-offline-audit-v1', source: 'retained synthetic development exports',
   acceptedRuns: rows.length, failures, groups,
   additionalProviderCalls: 0, qualityGate: 'NOT_PASSED', policyBenefit: 'INCONCLUSIVE', heldoutExecuted: false,

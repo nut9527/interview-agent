@@ -692,6 +692,25 @@
         },
         "type" : "object"
       },
+      "cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView" : {
+        "properties" : {
+          "code" : {
+            "enum" : [ "INVALID_REQUEST", "VALIDATION_FAILED", "FILE_TOO_LARGE", "AUTH_REQUIRED", "AUTH_INVALID_CREDENTIALS", "FORBIDDEN", "RESOURCE_NOT_FOUND", "METHOD_NOT_ALLOWED", "CONFLICT", "UNSUPPORTED_MEDIA_TYPE", "QUOTA_EXCEEDED", "INTERNAL_ERROR", "NOT_IMPLEMENTED", "UPSTREAM_FAILURE", "SERVICE_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK_ERROR", "AI_AUTH_FAILED", "AI_CONFIGURATION_ERROR", "AI_RATE_LIMITED", "AI_INVALID_RESPONSE", "AI_CIRCUIT_OPEN", "RESUME_IMPORT_VALIDATION_FAILED", "AUTH_USERNAME_UNAVAILABLE", "RESUME_REVISION_CONFLICT", "TARGET_JOB_REVISION_CONFLICT", "INTERVIEW_STATE_CONFLICT", "RUN_USER_CAPACITY", "RUN_QUEUE_FULL" ],
+            "nullable" : true,
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        },
+        "type" : "object"
+      },
       "cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.learning.api.LearningGoal" : {
         "properties" : {
           "code" : {
@@ -1050,6 +1069,28 @@
           "data" : {
             "items" : {
               "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.QuestionPracticeHistory$Progress"
+            },
+            "type" : "array"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.common.ApiResponseJava.util.ListCn.edu.whu.zhizhida.interview.api.ShadowReview" : {
+        "properties" : {
+          "code" : {
+            "enum" : [ "INVALID_REQUEST", "VALIDATION_FAILED", "FILE_TOO_LARGE", "AUTH_REQUIRED", "AUTH_INVALID_CREDENTIALS", "FORBIDDEN", "RESOURCE_NOT_FOUND", "METHOD_NOT_ALLOWED", "CONFLICT", "UNSUPPORTED_MEDIA_TYPE", "QUOTA_EXCEEDED", "INTERNAL_ERROR", "NOT_IMPLEMENTED", "UPSTREAM_FAILURE", "SERVICE_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK_ERROR", "AI_AUTH_FAILED", "AI_CONFIGURATION_ERROR", "AI_RATE_LIMITED", "AI_INVALID_RESPONSE", "AI_CIRCUIT_OPEN", "RESUME_IMPORT_VALIDATION_FAILED", "AUTH_USERNAME_UNAVAILABLE", "RESUME_REVISION_CONFLICT", "TARGET_JOB_REVISION_CONFLICT", "INTERVIEW_STATE_CONFLICT", "RUN_USER_CAPACITY", "RUN_QUEUE_FULL" ],
+            "nullable" : true,
+            "type" : "string"
+          },
+          "data" : {
+            "items" : {
+              "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.ShadowReview"
             },
             "type" : "array"
           },
@@ -1950,11 +1991,17 @@
           "decision" : {
             "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewAgentState$Decision"
           },
+          "followUpGoals" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewFollowUpGoals"
+          },
           "knowledgeSources" : {
             "items" : {
               "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot$Reference"
             },
             "type" : "array"
+          },
+          "materialReview" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewMaterialReview"
           },
           "round" : {
             "format" : "int32",
@@ -2057,6 +2104,45 @@
         },
         "type" : "object"
       },
+      "cn.edu.whu.zhizhida.interview.api.InterviewFollowUpGoals" : {
+        "properties" : {
+          "goals" : {
+            "items" : {
+              "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewFollowUpGoals$Goal"
+            },
+            "type" : "array"
+          },
+          "selectedGoalId" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.interview.api.InterviewFollowUpGoals$Goal" : {
+        "properties" : {
+          "answerRound" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "condition" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "quote" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "OPEN", "CLARIFIED", "DISPUTED" ],
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
       "cn.edu.whu.zhizhida.interview.api.InterviewHistoryItem" : {
         "properties" : {
           "answeredCount" : {
@@ -2098,6 +2184,66 @@
           },
           "updatedAt" : {
             "format" : "date-time",
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.interview.api.InterviewMaterialAnalysisAccess$Finding" : {
+        "properties" : {
+          "clarification" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "left" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewMaterialAnalysisAccess$Side"
+          },
+          "right" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewMaterialAnalysisAccess$Side"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.interview.api.InterviewMaterialAnalysisAccess$Side" : {
+        "properties" : {
+          "chunkId" : {
+            "type" : "string"
+          },
+          "condition" : {
+            "type" : "string"
+          },
+          "documentId" : {
+            "type" : "string"
+          },
+          "quote" : {
+            "type" : "string"
+          },
+          "version" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.interview.api.InterviewMaterialReview" : {
+        "properties" : {
+          "answerQuote" : {
+            "type" : "string"
+          },
+          "answerRound" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "finding" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewMaterialAnalysisAccess$Finding"
+          },
+          "status" : {
+            "enum" : [ "ASK", "CLARIFIED", "DEFER" ],
             "type" : "string"
           }
         },
@@ -2179,6 +2325,36 @@
         },
         "type" : "object"
       },
+      "cn.edu.whu.zhizhida.interview.api.InterviewPlanning$GoalReview" : {
+        "properties" : {
+          "offsetEnd" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "offsetStart" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "quote" : {
+            "type" : "string"
+          },
+          "sourceId" : {
+            "type" : "string"
+          },
+          "sourceVersion" : {
+            "type" : "string"
+          },
+          "status" : {
+            "enum" : [ "OPEN", "CLARIFIED", "DISPUTED" ],
+            "type" : "string"
+          },
+          "targetRound" : {
+            "format" : "int32",
+            "type" : "integer"
+          }
+        },
+        "type" : "object"
+      },
       "cn.edu.whu.zhizhida.interview.api.InterviewPlanning$PlanRevision" : {
         "properties" : {
           "afterRound" : {
@@ -2197,6 +2373,9 @@
           },
           "fallback" : {
             "type" : "boolean"
+          },
+          "goalReview" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewPlanning$GoalReview"
           },
           "policyVersion" : {
             "type" : "string"
@@ -3013,6 +3192,87 @@
           "version" : {
             "format" : "int32",
             "type" : "integer"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.interview.api.ShadowReview" : {
+        "properties" : {
+          "claim" : {
+            "type" : "string"
+          },
+          "elapsedMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "evidence" : {
+            "items" : {
+              "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.ShadowReview$Quote"
+            },
+            "type" : "array"
+          },
+          "failure" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "policyVersion" : {
+            "type" : "string"
+          },
+          "round" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "runId" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "submittedFeedback" : {
+            "type" : "string"
+          },
+          "totalTokens" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "trigger" : {
+            "type" : "string"
+          },
+          "usageStatus" : {
+            "type" : "string"
+          },
+          "verdict" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.ShadowReview$Verdict"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.interview.api.ShadowReview$Quote" : {
+        "properties" : {
+          "quote" : {
+            "type" : "string"
+          },
+          "sourceId" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.interview.api.ShadowReview$Verdict" : {
+        "properties" : {
+          "citations" : {
+            "items" : {
+              "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.ShadowReview$Quote"
+            },
+            "type" : "array"
+          },
+          "reason" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
           }
         },
         "type" : "object"
@@ -4090,6 +4350,97 @@
               "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.knowledge.api.KnowledgeAnswerRecord$Source"
             },
             "type" : "array"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView" : {
+        "properties" : {
+          "elapsedMs" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "failure" : {
+            "type" : "string"
+          },
+          "findings" : {
+            "items" : {
+              "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.interview.api.InterviewMaterialAnalysisAccess$Finding"
+            },
+            "type" : "array"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "leftDocumentId" : {
+            "type" : "string"
+          },
+          "leftVersion" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "policyVersion" : {
+            "type" : "string"
+          },
+          "rightDocumentId" : {
+            "type" : "string"
+          },
+          "rightVersion" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "scope" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView$Scope"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "totalTokens" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "usageStatus" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView$Request" : {
+        "properties" : {
+          "leftDocumentId" : {
+            "maxLength" : 64,
+            "minLength" : 0,
+            "type" : "string"
+          },
+          "rightDocumentId" : {
+            "maxLength" : 64,
+            "minLength" : 0,
+            "type" : "string"
+          }
+        },
+        "required" : [ "leftDocumentId", "rightDocumentId" ],
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView$Scope" : {
+        "properties" : {
+          "leftCompared" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "leftTotal" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "rightCompared" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "rightTotal" : {
+            "format" : "int32",
+            "type" : "integer"
           }
         },
         "type" : "object"
@@ -8216,6 +8567,165 @@
               "application/json" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.common.ApiResponseJava.util.ListCn.edu.whu.zhizhida.interview.api.InterviewRun"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "401" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "405" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "415" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "429" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "500" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "501" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "502" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "503" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "504" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
+        "tags" : [ "interview-run-controller" ]
+      }
+    },
+    "/api/interviews/sessions/{id}/shadow-reviews" : {
+      "get" : {
+        "operationId" : "shadowReviews",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.common.ApiResponseJava.util.ListCn.edu.whu.zhizhida.interview.api.ShadowReview"
                 }
               }
             },
@@ -14079,6 +14589,326 @@
           "bearerAuth" : [ ]
         } ],
         "tags" : [ "reference-library-controller" ]
+      }
+    },
+    "/api/knowledge/material-analyses" : {
+      "post" : {
+        "operationId" : "compare_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView$Request"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "401" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "405" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "415" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "429" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "500" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "501" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "502" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "503" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "504" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
+        "tags" : [ "knowledge-material-analysis-controller" ]
+      }
+    },
+    "/api/knowledge/material-analyses/{id}" : {
+      "get" : {
+        "operationId" : "get_1",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "id",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.knowledge.api.KnowledgeMaterialAnalysisView"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "401" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "405" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "415" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "429" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "500" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "501" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "502" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "503" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "504" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
+        "tags" : [ "knowledge-material-analysis-controller" ]
       }
     },
     "/api/knowledge/organization" : {

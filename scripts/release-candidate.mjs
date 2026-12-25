@@ -14,7 +14,7 @@ const files = new Set(['README.md', 'LICENSE', '.gitignore', '.dockerignore', '.
 const trees = ['.github/workflows/', 'backend/.mvn/', 'backend/src/', 'backend/docker/',
   'backend/compatibility/', 'frontend/src/', 'frontend/public/', 'frontend/scripts/', 'services/mcp-reference/', 'services/embedding/',
   'services/rocketmq/', 'contracts/', 'scripts/', 'docs/'];
-const forbidden = /^(?:\.git|\.runtime|\.cache|\.m2|\.pnpm-store|node_modules|target|dist|coverage|outputs|tmp|logs|__pycache__)$/;
+const forbidden = /^(?:\.git|\.runtime|\.cache|\.m2|\.pnpm-store|node_modules|target|dist|coverage|outputs|tmp|logs|__pycache__)$/i;
 export const sha256 = value => createHash('sha256').update(value).digest('hex');
 export const jsonBytes = value => JSON.stringify(value, null, 2) + '\n';
 
@@ -27,10 +27,10 @@ export function safePath(path) {
 export function allowed(path) {
   safePath(path);
   const parts = path.split('/');
-  if (/^docs\/evidence\/resume-retest-[^/]{8}\//.test(path) || parts.some(part => forbidden.test(part))
-      || /(?:^|\/)\.env(?:\.|$)/.test(path) && path !== '.env.example'
-      || /(?:\.pem|\.key|\.p12|\.pfx|\.jks|\.log|\.class|\.tsbuildinfo)$/i.test(path)
-      || /(?:^|\/)(?:application-local\.[^/]+|_tmp_[^/]+|.*~)$/.test(path)) return false;
+  if (/^docs\/evidence\/resume-retest-[^/]{8}\//i.test(path) || parts.some(part => forbidden.test(part))
+      || /(?:^|\/)\.env(?:\.|$)/i.test(path) && path !== '.env.example'
+      || /(?:\.pem|\.key|\.p12|\.pfx|\.jks|\.log|\.class|\.tsbuildinfo|\.py[cod]|\.swp|\.swo)$/i.test(path)
+      || /(?:^|\/)(?:application-local\.[^/]+|_tmp_[^/]+|.*~)$/i.test(path)) return false;
   return files.has(path) || trees.some(prefix => path.startsWith(prefix));
 }
 

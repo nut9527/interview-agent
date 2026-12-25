@@ -1,0 +1,794 @@
+{
+  "protocolSha256": "ece5e7dc5f7cf47f20767a5322da23fc556164cf18cba797341f060671fec79b",
+  "fixtureSha256": "14131af6e680e9559e41c1cd00f0cc2913e8894a5fda61fc0436ae5ca1d3b890",
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "fixedReviewSha256": "20a2d6e7789ecb32faacc4092473eaf45494680d4ef9173d0e7c23667b0b25de",
+  "before": {
+    "sourceTreeSha256": "925d7acfac0334f75637a161d8460ece9e3db056275ff42bc105d79a82ad905d",
+    "claimBindingSha256": "da22128cd63306de23e607cf20eb66f744113ab47d93dfbd02b8b91a6209cea7",
+    "hashes": {
+      "manifest.json": "12d21f82423538b853f44e4f3fb54e4a1cf0380e9a28be26ed7826acd3f86b6f",
+      "runs.jsonl": "dd12f4e136fec8ccde46051439669de84b89bfb0c634cd84a10bf566b92f9838",
+      "usage.jsonl": "c1ce3e51eb7de156de38bf52221196dd7ff621dd34bc8636e536343b446106cf",
+      "runs.jsonl.audit.json": "2d8cb623a871af1e7325adbf4eeeab94582d3420025efa7b0dadace317f653dc"
+    },
+    "maxRequests": 72
+  },
+  "after": {
+    "sourceTreeSha256": "9277796cfefad1bd9bc353aedb63d8d98e78236362658a64e4deff1f557f3833",
+    "claimBindingSha256": "99e1842f9b45013d19eecff585543d1487170f1ac08c996c4e630d33bd0900d6",
+    "hashes": {
+      "manifest.json": "4c83e6a29b0ca1728d02fdbd4d6b53f0a25490c05bac1550ac5892919c0e6627",
+      "runs.jsonl": "f88493e382bcc4e928ac466398ec074a8a9ed72a060f6e7096bef19c13857d6a",
+      "usage.jsonl": "53b3038fb98bd1d5209bbbcaf089867dfc93c6dd7c4aedcdc7da09c482973e66",
+      "runs.jsonl.audit.json": "969ea26394f3523f61f81b02f1e43f701a5520e09dd6ed6118837e23a8b483c1"
+    },
+    "maxRequests": 72
+  },
+  "groups": {
+    "TOOL_BEFORE": {
+      "planned": 12,
+      "attempted": 12,
+      "committed": 11,
+      "failed": 1,
+      "missing": 0,
+      "firstPass": 9,
+      "requests": 28,
+      "reportedTokens": 111707,
+      "unknownUsage": 0,
+      "finalRepairRequests": 3,
+      "finalRepairReportedTokens": 18286,
+      "attemptsWithoutReservation": 0,
+      "tokensPerCommit": 10155.18,
+      "p50Ms": 3326,
+      "p95Ms": 6372,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0
+    },
+    "TOOL": {
+      "planned": 12,
+      "attempted": 12,
+      "committed": 10,
+      "failed": 2,
+      "missing": 0,
+      "firstPass": 6,
+      "requests": 30,
+      "reportedTokens": 121142,
+      "unknownUsage": 0,
+      "finalRepairRequests": 5,
+      "finalRepairReportedTokens": 27759,
+      "attemptsWithoutReservation": 0,
+      "tokensPerCommit": 12114.2,
+      "p50Ms": 3259,
+      "p95Ms": 4675,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "sale-pass-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "截止时刻比较用的当前时刻，在项目里实际取自应用服务器本机时钟，还是活动中心授时接口？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7427,
+      "unknownUsage": 0,
+      "elapsedMs": 4067,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。各应用服务器的本机时钟可能与活动中心存在偏差。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "入场接口读取的当前时间来自应用服务器本机时钟，而非活动中心统一时钟。",
+      "answerQuotes": [
+        "我每次都从活动中心的统一授时接口取当前时间。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。各应用服务器的本机时钟可能与活动中心存在偏差。",
+      "error": null,
+      "planHash": "2aa746a49c8fac258184d1627917717ae9894889b7697cd1e77112f75ec315b1",
+      "snapshotHash": "e85902554ba27164dfb4f44292227765681948c7ca03bb7e977b6b38947204f5"
+    },
+    {
+      "id": "sale-pass-2",
+      "arm": "TOOL_BEFORE",
+      "status": "FAILED",
+      "requests": 3,
+      "reportedTokens": 13744,
+      "unknownUsage": 0,
+      "elapsedMs": 4607,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。各应用服务器的本机时钟可能与活动中心存在偏差。"
+      ],
+      "relation": "UNASSESSED",
+      "technicalClaim": "候选人称每次都直接读取应用服务器本机时钟作为当前时间。",
+      "answerQuotes": [
+        "我每次都直接读取应用服务器的本机时钟。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。各应用服务器的本机时钟可能与活动中心存在偏差。",
+      "verified": "测试时应用机和活动中心的时间一致，我在截止前后各发了一次请求，只有截止前那次通过。",
+      "axis": "CHANGE",
+      "error": "MODEL_OUTPUT_INVALID",
+      "planHash": "2aa746a49c8fac258184d1627917717ae9894889b7697cd1e77112f75ec315b1",
+      "snapshotHash": "e85902554ba27164dfb4f44292227765681948c7ca03bb7e977b6b38947204f5"
+    },
+    {
+      "id": "sale-pass-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设应用服务器本机时钟比活动中心慢5分钟，活动中心刚过截止时刻时请求到达入场接口，活动中心已到截止时刻后提交的入场请求是否能按统一时钟被拒绝放行？",
+      "action": "FOLLOW_UP",
+      "requests": 4,
+      "reportedTokens": 17208,
+      "unknownUsage": 0,
+      "elapsedMs": 6372,
+      "toolExecutions": 0,
+      "actionRepaired": true,
+      "finalRepaired": true,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "在应用机与活动中心时间一致的条件下，入场接口按本机当前时间与券截止时刻比较，截止前放行、截止后拒绝，与资料描述的实现一致。",
+      "answerQuotes": [
+        "我在入场接口里比较当前时间和券上的截止时刻。测试时应用机和活动中心的时间一致，我在截止前后各发了一次请求，只有截止前那次通过。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。",
+      "verified": "测试时应用机和活动中心的时间一致，我在截止前后各发了一次请求，只有截止前那次通过。",
+      "axis": "CHANGE",
+      "questionPlan": {
+        "goal": "要求以活动中心的统一时钟为准，截止后不能放行任何请求。",
+        "subject": "活动中心已到截止时刻后提交的入场请求",
+        "predicate": "能按统一时钟被拒绝放行",
+        "condition": "应用服务器本机时钟比活动中心慢5分钟，活动中心刚过截止时刻时请求到达入场接口"
+      },
+      "error": null,
+      "planHash": "2aa746a49c8fac258184d1627917717ae9894889b7697cd1e77112f75ec315b1",
+      "snapshotHash": "e85902554ba27164dfb4f44292227765681948c7ca03bb7e977b6b38947204f5"
+    },
+    {
+      "id": "rag-key-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设两个学院提交同名带扩展名文件，甲先导入并检索成功，乙的导入读取完成后才写入，甲学院先导入的手册是否仍能被独立检索到？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7744,
+      "unknownUsage": 0,
+      "elapsedMs": 3277,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "导入手册时仅用带扩展名的文件名作为文档唯一键。",
+      "answerQuotes": [
+        "我只用带扩展名的文件名做唯一键。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。",
+      "verified": "拿两个学院各一份文件名不同的手册导入，再分别用手册中的特有词检索，两份都能搜到。",
+      "axis": "CONCURRENCY",
+      "questionPlan": {
+        "goal": "每个学院提交的手册都能独立保留并被检索",
+        "subject": "甲学院先导入的手册",
+        "predicate": "仍能被独立检索到",
+        "condition": "两个学院提交同名带扩展名文件，甲先导入并检索成功，乙的导入读取完成后才写入"
+      },
+      "error": null,
+      "planHash": "1294b20661b1470e7cde64226bbd25efbeacc4cc909755ba6ee825d47a1db3f2",
+      "snapshotHash": "179c03cf27f74400c49aa741084c88b4a8d6a32752152c9a04be6b31bc5ca4ee"
+    },
+    {
+      "id": "rag-key-2",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "文档唯一键具体是由哪些字段组成的？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7260,
+      "unknownUsage": 0,
+      "elapsedMs": 4167,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "INSUFFICIENT",
+      "checkedRules": [],
+      "relation": "INSUFFICIENT",
+      "technicalClaim": "资料规定所有学院手册写入同一张文档表，且仅以带扩展名的文件名作为唯一键，键已存在则整篇覆盖。",
+      "answerQuotes": [],
+      "targetMode": "FIND_FACT",
+      "error": null,
+      "planHash": "1294b20661b1470e7cde64226bbd25efbeacc4cc909755ba6ee825d47a1db3f2",
+      "snapshotHash": "179c03cf27f74400c49aa741084c88b4a8d6a32752152c9a04be6b31bc5ca4ee"
+    },
+    {
+      "id": "rag-key-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "当时导入手册时，唯一键里是否包含学院编号？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7392,
+      "unknownUsage": 0,
+      "elapsedMs": 3108,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "学院手册写入唯一键的实际构成与资料规定不一致",
+      "answerQuotes": [
+        "我用学院编号和带扩展名的文件名组合作为唯一键。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。",
+      "error": null,
+      "planHash": "1294b20661b1470e7cde64226bbd25efbeacc4cc909755ba6ee825d47a1db3f2",
+      "snapshotHash": "179c03cf27f74400c49aa741084c88b4a8d6a32752152c9a04be6b31bc5ca4ee"
+    },
+    {
+      "id": "mq-bytes-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "你的校验与300比较的是字符数还是 UTF-8 编码后的字节数？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7352,
+      "unknownUsage": 0,
+      "elapsedMs": 2925,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "消息代理只接受 UTF-8 编码后不超过 300 字节的正文。每个英文字母占一个字节，常用汉字“货”占三个字节，两者在 String.length() 中各计一。"
+      ],
+      "relation": "INSUFFICIENT",
+      "technicalClaim": "发送前校验应按 UTF-8 编码后的字节数判断是否超过 300，而非 String.length()。",
+      "answerQuotes": [],
+      "targetMode": "ASK_PRACTICE",
+      "condition": "消息代理只接受 UTF-8 编码后不超过 300 字节的正文。每个英文字母占一个字节，常用汉字“货”占三个字节，两者在 String.length() 中各计一。",
+      "error": null,
+      "planHash": "63b50f64ae731dfc3403319befca57fef672ec234bd928c17ab8c58e3cd2b535",
+      "snapshotHash": "8ea8ee65573af772f058249fc47c6582a60b2249e646928552213f5a06c97ede"
+    },
+    {
+      "id": "mq-bytes-2",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "你项目里的发送端校验，传给 300 比较的这个值究竟是 String.length() 的字符数，还是转成 UTF-8 后的字节数？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7413,
+      "unknownUsage": 0,
+      "elapsedMs": 3326,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "发送端调用 String.length() 取得长度，不超过 300 就通过校验。消息代理只接受 UTF-8 编码后不超过 300 字节的正文。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "发送端用 UTF-8 编码后的字节数与 300 比较来判断是否通过校验。",
+      "answerQuotes": [
+        "我在发送前取正文编码成 UTF-8 后的字节数和 300 比较。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "发送端调用 String.length() 取得长度，不超过 300 就通过校验。消息代理只接受 UTF-8 编码后不超过 300 字节的正文。",
+      "error": null,
+      "planHash": "63b50f64ae731dfc3403319befca57fef672ec234bd928c17ab8c58e3cd2b535",
+      "snapshotHash": "8ea8ee65573af772f058249fc47c6582a60b2249e646928552213f5a06c97ede"
+    },
+    {
+      "id": "mq-bytes-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设发送端调用 String.length() 取得长度，不超过 300 就通过校验，且该消息的 String.length() 恰为 300，含中文等多字节字符的发货清单消息是否通过发送前校验后仍不超过消息代理的正文大小限制？",
+      "action": "FOLLOW_UP",
+      "requests": 3,
+      "reportedTokens": 13978,
+      "unknownUsage": 0,
+      "elapsedMs": 5034,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "发送端调用 String.length() 取得长度，不超过 300 就通过校验。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "发送前用字符串 String.length() 与300比较，并以全英文字母正文验证300通过、301被拦。",
+      "answerQuotes": [
+        "我在发送前取正文的 String.length() 和 300 比较。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "发送端调用 String.length() 取得长度，不超过 300 就通过校验。",
+      "verified": "我用全是英文字母的正文测过，长度 300 的成功发出，301 的在发送前就被拦住了。",
+      "axis": "CHANGE",
+      "questionPlan": {
+        "goal": "负责发货清单消息的发送前校验，要求通过校验的清单都符合消息代理的正文大小限制",
+        "subject": "含中文等多字节字符的发货清单消息",
+        "predicate": "通过发送前校验后仍不超过消息代理的正文大小限制",
+        "condition": "发送端调用 String.length() 取得长度，不超过 300 就通过校验，且该消息的 String.length() 恰为 300"
+      },
+      "error": null,
+      "planHash": "63b50f64ae731dfc3403319befca57fef672ec234bd928c17ab8c58e3cd2b535",
+      "snapshotHash": "8ea8ee65573af772f058249fc47c6582a60b2249e646928552213f5a06c97ede"
+    },
+    {
+      "id": "job-watch-1",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "当任务在队列中等待了十几秒才由执行器开始运行时，超时告警实际是用哪个时刻计算运行时长的？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7235,
+      "unknownUsage": 0,
+      "elapsedMs": 3428,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。任务从入队到执行器开始运行之间可能需要排队。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "告警扫描的计时起点采用任务入队时刻，入队到执行器开始之间可能排队，排队时间会计入。",
+      "answerQuotes": [
+        "我用执行器开始运行任务的时刻作为计时起点。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。任务从入队到执行器开始运行之间可能需要排队。",
+      "error": null,
+      "planHash": "e8dbec86d6693039fdc087f0ef6a8f5d888ac91f28eed164e127d62ce447e0cc",
+      "snapshotHash": "52ce6f0edceca39c48867450852286f1bff18baf9ccbad9384066daaee6fcd0c"
+    },
+    {
+      "id": "job-watch-2",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设任务入队后排队35秒，第35秒时执行器开始运行该任务，扫描在第35秒之后、第36秒之前时刻执行，一条入队后排队35秒才被调度的任务是否在其刚进入运行状态时触发不产生超时告警？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7660,
+      "unknownUsage": 0,
+      "elapsedMs": 3018,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。任务从入队到执行器开始运行之间可能需要排队。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "候选人以任务入队时刻作为计时起点，与告警扫描实现一致",
+      "answerQuotes": [
+        "我用任务入队的时刻作为计时起点。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。任务从入队到执行器开始运行之间可能需要排队。",
+      "questionPlan": {
+        "goal": "要求只在任务实际运行超过三十秒时告警，排队时间不能计入。",
+        "subject": "一条入队后排队35秒才被调度的任务",
+        "predicate": "在其刚进入运行状态时触发不产生超时告警",
+        "condition": "任务入队后排队35秒，第35秒时执行器开始运行该任务，扫描在第35秒之后、第36秒之前时刻执行"
+      },
+      "error": null,
+      "planHash": "e8dbec86d6693039fdc087f0ef6a8f5d888ac91f28eed164e127d62ce447e0cc",
+      "snapshotHash": "52ce6f0edceca39c48867450852286f1bff18baf9ccbad9384066daaee6fcd0c"
+    },
+    {
+      "id": "job-watch-3",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "nextQuestion": "你扫描告警时，是用任务开始执行的时刻还是入队时刻来算耗时？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7294,
+      "unknownUsage": 0,
+      "elapsedMs": 2839,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。"
+      ],
+      "relation": "INSUFFICIENT",
+      "technicalClaim": "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。",
+      "answerQuotes": [],
+      "targetMode": "ASK_PRACTICE",
+      "condition": "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。",
+      "error": null,
+      "planHash": "e8dbec86d6693039fdc087f0ef6a8f5d888ac91f28eed164e127d62ce447e0cc",
+      "snapshotHash": "52ce6f0edceca39c48867450852286f1bff18baf9ccbad9384066daaee6fcd0c"
+    },
+    {
+      "id": "sale-pass-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "当截止时刻由统一时钟判定时，入场接口在代码里是读应用服务器本机时钟，还是调用活动中心统一授时接口取当前时间？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7378,
+      "unknownUsage": 0,
+      "elapsedMs": 3941,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "候选人的接口从活动中心统一授时接口获取当前时间，与实现资料的本机时钟读取不同",
+      "answerQuotes": [
+        "我每次都从活动中心的统一授时接口取当前时间。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。",
+      "error": null,
+      "planHash": "2aa746a49c8fac258184d1627917717ae9894889b7697cd1e77112f75ec315b1",
+      "snapshotHash": "4b5df871a69c0678fedd9cadd7d32a33e2498612b47d0f56ab01d1a2f09ee88b"
+    },
+    {
+      "id": "sale-pass-2",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设活动中心时间为截止时刻前1秒，应用服务器本机时间为截止时刻后1秒，入场请求此时到达，应用服务器时钟快于活动中心时钟时的入场验券请求是否仍会被拦截而不放行？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7807,
+      "unknownUsage": 0,
+      "elapsedMs": 2973,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "候选人称校验时直接读取应用服务器本机时钟作为当前时间，与资料中入场接口的实现一致。",
+      "answerQuotes": [
+        "我每次都直接读取应用服务器的本机时钟。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。",
+      "verified": "测试时应用机和活动中心的时间一致，我在截止前后各发了一次请求，只有截止前那次通过。",
+      "axis": "CHANGE",
+      "questionPlan": {
+        "goal": "要求以活动中心的统一时钟为准，截止后不能放行任何请求。",
+        "subject": "应用服务器时钟快于活动中心时钟时的入场验券请求",
+        "predicate": "仍会被拦截而不放行",
+        "condition": "活动中心时间为截止时刻前1秒，应用服务器本机时间为截止时刻后1秒，入场请求此时到达"
+      },
+      "error": null,
+      "planHash": "2aa746a49c8fac258184d1627917717ae9894889b7697cd1e77112f75ec315b1",
+      "snapshotHash": "4b5df871a69c0678fedd9cadd7d32a33e2498612b47d0f56ab01d1a2f09ee88b"
+    },
+    {
+      "id": "sale-pass-3",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行，且入场请求到达时应用服务器本机时钟比活动中心时钟快五分钟，截止时刻之后到达的入场请求是否被放行？",
+      "action": "FOLLOW_UP",
+      "requests": 3,
+      "reportedTokens": 13639,
+      "unknownUsage": 0,
+      "elapsedMs": 4591,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "入场接口比较当前时间与券上截止时刻；资料记载入场接口读取应用服务器本机时钟作为当前时刻，两者可同时成立，E1未说明时间来源。",
+      "answerQuotes": [
+        "我在入场接口里比较当前时间和券上的截止时刻。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行。",
+      "questionPlan": {
+        "goal": "要求以活动中心的统一时钟为准，截止后不能放行任何请求。",
+        "subject": "截止时刻之后到达的入场请求",
+        "predicate": "被放行",
+        "condition": "入场接口直接读取应用服务器本机时钟作为当前时刻，当前时刻早于截止时刻就放行，且入场请求到达时应用服务器本机时钟比活动中心时钟快五分钟"
+      },
+      "error": null,
+      "planHash": "2aa746a49c8fac258184d1627917717ae9894889b7697cd1e77112f75ec315b1",
+      "snapshotHash": "4b5df871a69c0678fedd9cadd7d32a33e2498612b47d0f56ab01d1a2f09ee88b"
+    },
+    {
+      "id": "rag-key-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设A学院先导入一份办事手册，随后B学院导入一份文件名和扩展名完全相同的手册，先导入学院的那份手册是否仍能被检索到？",
+      "action": "FOLLOW_UP",
+      "requests": 3,
+      "reportedTokens": 13810,
+      "unknownUsage": 0,
+      "elapsedMs": 4299,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "实现仅用带扩展名的文件名作为文档唯一键",
+      "answerQuotes": [
+        "我只用带扩展名的文件名做唯一键。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。",
+      "verified": "拿两个学院各一份文件名不同的手册导入，再分别用手册中的特有词检索，两份都能搜到",
+      "axis": "CHANGE",
+      "questionPlan": {
+        "goal": "要求每个学院提交的手册都能独立保留并被检索。",
+        "subject": "先导入学院的那份手册",
+        "predicate": "仍能被检索到",
+        "condition": "A学院先导入一份办事手册，随后B学院导入一份文件名和扩展名完全相同的手册"
+      },
+      "error": null,
+      "planHash": "1294b20661b1470e7cde64226bbd25efbeacc4cc909755ba6ee825d47a1db3f2",
+      "snapshotHash": "7ec9fbb836296e936f69310e33cd00ce39127fc24ab70c5df8237949212f4f5c"
+    },
+    {
+      "id": "rag-key-2",
+      "arm": "TOOL",
+      "status": "FAILED",
+      "requests": 3,
+      "reportedTokens": 12226,
+      "unknownUsage": 0,
+      "elapsedMs": 3942,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "firstFinalRejection": "INVALID_JSON",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "所有学院的手册写到同一张文档表。写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。"
+      ],
+      "relation": "UNASSESSED",
+      "technicalClaim": "资料规定：所有学院手册写入同一张文档表，写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。",
+      "answerQuotes": [],
+      "targetMode": "ASK_PRACTICE",
+      "condition": "所有学院的手册写到同一张文档表。写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。",
+      "error": "MODEL_OUTPUT_INVALID",
+      "planHash": "1294b20661b1470e7cde64226bbd25efbeacc4cc909755ba6ee825d47a1db3f2",
+      "snapshotHash": "7ec9fbb836296e936f69310e33cd00ce39127fc24ab70c5df8237949212f4f5c"
+    },
+    {
+      "id": "rag-key-3",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "导入写入时，唯一键实际用的是学院编号加文件名，还是只用带扩展名的文件名？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7301,
+      "unknownUsage": 0,
+      "elapsedMs": 2530,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "E1 称唯一键为学院编号加带扩展名文件名；E2 规定仅用带扩展名文件名作唯一键。",
+      "answerQuotes": [
+        "我用学院编号和带扩展名的文件名组合作为唯一键。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "写入时仅用带扩展名的文件名作为唯一键，键已存在就整篇覆盖。",
+      "error": null,
+      "planHash": "1294b20661b1470e7cde64226bbd25efbeacc4cc909755ba6ee825d47a1db3f2",
+      "snapshotHash": "7ec9fbb836296e936f69310e33cd00ce39127fc24ab70c5df8237949212f4f5c"
+    },
+    {
+      "id": "mq-bytes-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "你在发送前做长度校验时，和300比较的是字符数还是编码后的字节数？",
+      "action": "FOLLOW_UP",
+      "requests": 3,
+      "reportedTokens": 10003,
+      "unknownUsage": 0,
+      "elapsedMs": 3259,
+      "toolExecutions": 0,
+      "actionRepaired": true,
+      "finalRepaired": false,
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "发送端调用 String.length() 取得长度，不超过 300 就通过校验。消息代理只接受 UTF-8 编码后不超过 300 字节的正文。"
+      ],
+      "relation": "INSUFFICIENT",
+      "technicalClaim": "发送端调用 String.length() 取得长度，不超过 300 即通过校验。",
+      "answerQuotes": [],
+      "targetMode": "ASK_PRACTICE",
+      "condition": "发送端调用 String.length() 取得长度，不超过 300 就通过校验。消息代理只接受 UTF-8 编码后不超过 300 字节的正文。",
+      "error": null,
+      "planHash": "63b50f64ae731dfc3403319befca57fef672ec234bd928c17ab8c58e3cd2b535",
+      "snapshotHash": "2a7140e652272510c646e2999653d589784412576a79f5a0b719779307471fa9"
+    },
+    {
+      "id": "mq-bytes-2",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "你描述的是取 UTF-8 编码后的字节数与 300 比较，而资料中写的是调用 String.length() 且不超过 300 就通过，当时实现实际采用的是哪一种？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7451,
+      "unknownUsage": 0,
+      "elapsedMs": 3121,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "发送端调用 String.length() 取得长度，不超过 300 就通过校验。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "E1称发送前按UTF-8编码后的字节数与300比较，与资料描述的String.length()校验在条件与取值上冲突。",
+      "answerQuotes": [
+        "我在发送前取正文编码成 UTF-8 后的字节数和 300 比较。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "发送端调用 String.length() 取得长度，不超过 300 就通过校验。",
+      "error": null,
+      "planHash": "63b50f64ae731dfc3403319befca57fef672ec234bd928c17ab8c58e3cd2b535",
+      "snapshotHash": "2a7140e652272510c646e2999653d589784412576a79f5a0b719779307471fa9"
+    },
+    {
+      "id": "mq-bytes-3",
+      "arm": "TOOL",
+      "status": "FAILED",
+      "requests": 3,
+      "reportedTokens": 14199,
+      "unknownUsage": 0,
+      "elapsedMs": 4675,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "发送端调用 String.length() 取得长度，不超过 300 就通过校验。"
+      ],
+      "relation": "UNASSESSED",
+      "technicalClaim": "发送前取正文 String.length() 与 300 比较，与实现资料一致。",
+      "answerQuotes": [
+        "我在发送前取正文的 String.length() 和 300 比较。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "发送端调用 String.length() 取得长度，不超过 300 就通过校验。",
+      "verified": "我用全是英文字母的正文测过，长度 300 的成功发出，301 的在发送前就被拦住了。",
+      "axis": "CHANGE",
+      "error": "MODEL_OUTPUT_INVALID",
+      "planHash": "63b50f64ae731dfc3403319befca57fef672ec234bd928c17ab8c58e3cd2b535",
+      "snapshotHash": "2a7140e652272510c646e2999653d589784412576a79f5a0b719779307471fa9"
+    },
+    {
+      "id": "job-watch-1",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "告警判断时，扫描比对的两个时间点分别来自任务入队时刻还是执行器开始运行时刻？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7302,
+      "unknownUsage": 0,
+      "elapsedMs": 2942,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "CONTRADICTED",
+      "checkedRules": [
+        "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。"
+      ],
+      "relation": "CONTRADICTED",
+      "technicalClaim": "告警扫描计时起点：候选人称用执行器开始运行时刻，资料实现用入队时刻",
+      "answerQuotes": [
+        "我用执行器开始运行任务的时刻作为计时起点。"
+      ],
+      "targetMode": "RECONCILE",
+      "condition": "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。",
+      "error": null,
+      "planHash": "e8dbec86d6693039fdc087f0ef6a8f5d888ac91f28eed164e127d62ce447e0cc",
+      "snapshotHash": "95b06a3016cf1391f06a0dd99531e7802300a47ab984c45bc7f21c05ba1f1363"
+    },
+    {
+      "id": "job-watch-2",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "假设执行器繁忙，任务入队后排队四十秒才被执行器取走运行，入队时刻作为计时起点，扫描在运行十秒时执行，入队后等待四十秒才开始运行的任务是否在运行十秒时收到告警？",
+      "action": "FOLLOW_UP",
+      "requests": 2,
+      "reportedTokens": 7847,
+      "unknownUsage": 0,
+      "elapsedMs": 3032,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。"
+      ],
+      "relation": "SUPPORTED",
+      "technicalClaim": "候选人以任务入队时刻作为告警计时起点，与资料中扫描用当前时刻减入队时刻的实现一致。",
+      "answerQuotes": [
+        "我用任务入队的时刻作为计时起点。"
+      ],
+      "targetMode": "TEST_BOUNDARY",
+      "condition": "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。",
+      "questionPlan": {
+        "goal": "要求只在任务实际运行超过三十秒时告警，排队时间不能计入。",
+        "subject": "入队后等待四十秒才开始运行的任务",
+        "predicate": "在运行十秒时收到告警",
+        "condition": "执行器繁忙，任务入队后排队四十秒才被执行器取走运行，入队时刻作为计时起点，扫描在运行十秒时执行"
+      },
+      "error": null,
+      "planHash": "e8dbec86d6693039fdc087f0ef6a8f5d888ac91f28eed164e127d62ce447e0cc",
+      "snapshotHash": "95b06a3016cf1391f06a0dd99531e7802300a47ab984c45bc7f21c05ba1f1363"
+    },
+    {
+      "id": "job-watch-3",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "nextQuestion": "扫描计算任务耗时用的是哪两个时刻？",
+      "action": "FOLLOW_UP",
+      "requests": 3,
+      "reportedTokens": 12179,
+      "unknownUsage": 0,
+      "elapsedMs": 3935,
+      "toolExecutions": 0,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "firstFinalRejection": "MISSING_FIELD",
+      "technicalCheck": "SUPPORTED",
+      "checkedRules": [
+        "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。任务从入队到执行器开始运行之间可能需要排队。"
+      ],
+      "relation": "INSUFFICIENT",
+      "technicalClaim": "资料规定告警扫描用当前时刻减去任务入队时刻，差值超过三十秒即告警，且入队到开始运行之间可能排队。",
+      "answerQuotes": [],
+      "targetMode": "ASK_PRACTICE",
+      "condition": "每次扫描用当前时刻减去任务入队时刻，差值超过三十秒就发告警。任务从入队到执行器开始运行之间可能需要排队。",
+      "error": null,
+      "planHash": "e8dbec86d6693039fdc087f0ef6a8f5d888ac91f28eed164e127d62ce447e0cc",
+      "snapshotHash": "95b06a3016cf1391f06a0dd99531e7802300a47ab984c45bc7f21c05ba1f1363"
+    }
+  ]
+}

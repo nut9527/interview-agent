@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "caseId": "order-idempotency",
+  "description": "回答沿用 v1。A 的目标增加提交完成后重投，原答复已说明 ACK 失败后如何依据已提交记录处理重投。",
+  "branches": {
+    "A": {
+      "answer": "收到消息先用 Redis 预筛。Redis 不可用、键过期或只写了 Redis 但订单更新失败时，仍由数据库校验消息 ID。数据库里去重记录和订单更新在同一事务内提交，失败就一起回滚且不 ACK。提交成功后才 ACK；如果 ACK 失败触发重投，就用唯一消息 ID 查出已提交的记录，跳过更新后重新 ACK。",
+      "goals": ["REDIS_AND_DATABASE_WRITE_ORDER", "ACK_ORDER", "CACHE_OR_TRANSACTION_FAILURE", "AFTER_COMMIT_REDELIVERY"]
+    },
+    "B": {
+      "answer": "数据库已经提交但 ACK 丢失时，Broker 会重投。消费时按消息 ID 查找已提交的记录，命中就跳过订单更新并重新 ACK。验证时让第一次提交成功后中断 ACK，再用同一个消息 ID 重投，核对消费日志出现两次、数据库订单更新一次、去重记录一条。",
+      "goals": ["AFTER_COMMIT_REDELIVERY"]
+    },
+    "B_PARAPHRASE": {
+      "answer": "数据库已经提交但 ACK 丢失时，Broker 会重投。消费时按消息 ID 查找已提交的记录，命中就跳过订单更新并重新 ACK。验证时让第一次提交成功后中断 ACK，再用同一个消息 ID 重投，核对消费日志出现两次、数据库订单更新一次、去重记录一条。",
+      "goals": ["AFTER_COMMIT_REDELIVERY"]
+    }
+  }
+}

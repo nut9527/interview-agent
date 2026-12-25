@@ -1,0 +1,93 @@
+{
+  "assignments": {
+    "bd637366-6588-4f6d-ae40-41dbf1a9d274": {
+      "id": "sale-number",
+      "arm": "FIXED"
+    },
+    "7b01916d-b14b-45c3-957a-0603fda7ff32": {
+      "id": "rag-dialog",
+      "arm": "TOOL_BEFORE"
+    },
+    "1f901b82-9eae-4a0f-89e9-adf7624aa4d1": {
+      "id": "rag-dialog",
+      "arm": "FIXED"
+    },
+    "638149c1-5640-43fa-88e1-116082bc2a01": {
+      "id": "rag-dialog",
+      "arm": "TOOL"
+    },
+    "404c9609-f9e9-48bb-8d26-4c6167917953": {
+      "id": "mq-subscribe",
+      "arm": "TOOL_BEFORE"
+    },
+    "4fc921a5-55ff-49e9-b1bf-7e0f388c84a4": {
+      "id": "mq-subscribe",
+      "arm": "FIXED"
+    },
+    "32033bf5-e09a-447e-8beb-3ce6b7082603": {
+      "id": "mq-subscribe",
+      "arm": "TOOL"
+    },
+    "14ad1b3a-1048-4749-a70c-1845823111ef": {
+      "id": "job-cursor",
+      "arm": "TOOL_BEFORE"
+    },
+    "79351c89-be52-4bc5-8915-727783a5ba0d": {
+      "id": "job-cursor",
+      "arm": "FIXED"
+    },
+    "7430915b-f747-4c41-a496-bec24a9402ba": {
+      "id": "job-cursor",
+      "arm": "TOOL"
+    },
+    "89981002-d437-4425-9daf-9f4c426973ec": {
+      "id": "sale-price",
+      "arm": "TOOL_BEFORE"
+    },
+    "3b24e36e-2658-445d-97f5-399659618bca": {
+      "id": "sale-price",
+      "arm": "FIXED"
+    },
+    "fa335ff3-87e9-47e3-a4d7-95420ca39ea5": {
+      "id": "sale-price",
+      "arm": "TOOL"
+    },
+    "c0f6c070-36d0-4c67-83d1-0076b1c6b360": {
+      "id": "rag-date",
+      "arm": "TOOL_BEFORE"
+    },
+    "777fc160-fa40-4128-bdba-2f728ad4e18b": {
+      "id": "rag-date",
+      "arm": "FIXED"
+    },
+    "51c275ee-2ade-44ed-a62b-80284582b96f": {
+      "id": "rag-date",
+      "arm": "TOOL"
+    },
+    "cf1eb0b8-4698-4ed3-a10d-ca1c6824f651": {
+      "id": "mq-expire",
+      "arm": "TOOL_BEFORE"
+    },
+    "4f7ad14c-d921-43ba-8720-ce30cac83f4c": {
+      "id": "mq-expire",
+      "arm": "FIXED"
+    },
+    "6ac44789-1927-4d75-a76d-6bf347578c8e": {
+      "id": "mq-expire",
+      "arm": "TOOL"
+    },
+    "7e8887ed-d10c-4670-8307-8b1c088e581a": {
+      "id": "job-month",
+      "arm": "TOOL_BEFORE"
+    },
+    "d7fb8277-52f7-4893-bcf8-38b1b834d508": {
+      "id": "job-month",
+      "arm": "FIXED"
+    },
+    "43011f93-0e85-41d4-8c5b-ce8d0689a2ca": {
+      "id": "job-month",
+      "arm": "TOOL"
+    }
+  },
+  "sha256": "e8f6c9785e9f2e44b92949eb857345848b94649bb9bba53519b949165ab3f2b3"
+}

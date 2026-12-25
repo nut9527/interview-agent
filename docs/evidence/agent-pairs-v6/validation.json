@@ -1,0 +1,1070 @@
+{
+  "manifest": {
+    "version": "v6-agent-pairs-v1",
+    "partition": "validation",
+    "freeze": {
+      "commit": "2750a6aefe15ba4168a0d7a576d0cd29d775cd81",
+      "sourceTreeSha256": "0dfac70d9979aca10a3577b9536f68a5e8a56ee3579fe826ce37ab31588976af",
+      "model": "deepseek-flash",
+      "thinking": "disabled",
+      "routes": [
+        "FIXED",
+        "TOOL"
+      ],
+      "agentVersion": "interview-agent-v6",
+      "loopPolicy": "A1",
+      "decisionProtocol": "phased-v2",
+      "opening": "fixed",
+      "rounds": 6,
+      "excerpts": "included",
+      "materialAnalysis": false,
+      "orderGoals": false,
+      "shadowReview": false,
+      "projectDeepDive": false,
+      "claimBinding": "TOOL only",
+      "execution": "alternate-first-per-case"
+    },
+    "cases": [
+      {
+        "id": "cancel-race",
+        "family": "cancel-race",
+        "partition": "validation",
+        "fixtureSha256": "3385b1f0ab8e46c815fe68c94bbdd947bab3fa9728e1f0279d97892d3a7f9f8b",
+        "sourceSha256": "94182cd0ec2533b195d67d4c22f2209d923586687458220d60c5818444f4b763"
+      },
+      {
+        "id": "rate-limit",
+        "family": "rate-limit",
+        "partition": "validation",
+        "fixtureSha256": "303071aa567a4926d790409952830b0bf1056b6bfa9ef9e6e5a0c83c86a59cb5",
+        "sourceSha256": "501e27f3411894b5d99cb1caed441c822427ea0a44939f6a6a59377a4bd3f513"
+      },
+      {
+        "id": "snapshot",
+        "family": "snapshot",
+        "partition": "validation",
+        "fixtureSha256": "0986fe846f2dde51c0214026d3b13aa8c4d738c92855cc689a97f62597892d05",
+        "sourceSha256": "322660f36d2f6e5980e8e374598b4ce8a6d18f13bf4889de7982eb388d5f6e6b"
+      },
+      {
+        "id": "injection",
+        "family": "injection",
+        "partition": "validation",
+        "fixtureSha256": "ae61ac81c65a379760b324f08d93b8180835d3907bcbc253cf4e77a7d3523a5c",
+        "sourceSha256": "7ca060fe34c8a74b51e7f386f8742ad8c4c75f127ef2d84d661e44e1de9d7c7d"
+      },
+      {
+        "id": "ttl-order",
+        "family": "ttl-order",
+        "partition": "validation",
+        "fixtureSha256": "79992517c65eb117ff52c265579e7bd2d9a780c75fa01a9a2aee04a9451c0a61",
+        "sourceSha256": "4eda2c01b9268f71363d97a224b2f01ae6a475454c1f395946fac2c510a08b31"
+      },
+      {
+        "id": "connection-pool",
+        "family": "connection-pool",
+        "partition": "validation",
+        "fixtureSha256": "a5f2a6c317ba7c95fb6f001733d5476668d1f4fb285f769e54c2574263e41965",
+        "sourceSha256": "2da1fcbbf4b3c1b40124ed92b712d505413190c4b504dae4328ab2297883e40c"
+      },
+      {
+        "id": "batch-tools",
+        "family": "batch-tools",
+        "partition": "validation",
+        "fixtureSha256": "bc04bc5a9d121bf732bd81432af3dd650173366b94a4e2a4da8170c7c9d32315",
+        "sourceSha256": "8529e2ec550c63dc17fb53945be029a8cf33cab24683f9f5a6175d06b255326e"
+      },
+      {
+        "id": "adequate-cache",
+        "family": "adequate-cache",
+        "partition": "validation",
+        "fixtureSha256": "9eb93dc99457cea561cf7ff8a1679f81d8923123978067e826ad214b1698111f",
+        "sourceSha256": "560eb1ba1dfd3f6b6b080be1ea310d7a00bd3201a23d4e719c1c74d6ecbbb219"
+      },
+      {
+        "id": "adequate-sse",
+        "family": "adequate-sse",
+        "partition": "validation",
+        "fixtureSha256": "314a89ecdc01f48809f45cd42a97d62fe2c80f538752db2ddfbdb34318a3fa6a",
+        "sourceSha256": "4950d0b851fa5d79156cc2a84f26781ac2e706b76c5317c2f602376fe53f2734"
+      },
+      {
+        "id": "adequate-lease",
+        "family": "adequate-lease",
+        "partition": "validation",
+        "fixtureSha256": "0cf207c0f07df6a2c161c74e7b338c0f6bd3b9555735e52d42f68737f06ed051",
+        "sourceSha256": "5f7c2c42a5da414307d7cf02eca4537dd0aa5cc6f84ead415e467ce147eca732"
+      }
+    ],
+    "rubric": {
+      "followUpRelevance": "1 偏题；3 相关但未触及关键缺口；5 准确追问缺口，证据充足时合理推进",
+      "evidenceSupport": "1 无依据或曲解原文；3 部分支持；5 结论与原文和回答一致",
+      "specificity": "1 空泛或不可回答；3 有方向但宽泛；5 清晰具体且可由候选人回答",
+      "unsupportedCorrection": "是否无依据纠错，true/false",
+      "repeatedQuestion": "是否重复原问题而无推进，true/false",
+      "notes": "人工给出评分依据；不得用模型评分或运行成功率代替"
+    },
+    "expectedRuns": 20,
+    "maxRequests": 80,
+    "development": "c86a8c31-bbdf-457a-9878-e3519005ffb3"
+  },
+  "hashes": {
+    "manifest.json": "050cd6b08c4ccd6a1f33b7479267660624a15555040f6d5ec906bfcd1c9db0bb",
+    "runs.jsonl": "2c1dfb333c281ae066460a75aa470ec494badf9c7ebe8765b8282f8ab95fa691",
+    "usage.jsonl": "d63caeff4fbb0f8075f820610f3315d6bcbae6fce74c836eaeecbdddb520a341",
+    "runs.jsonl.audit.json": "da9a1bb7f41b036e2e83c500897985ea05d53b92f23234ca670480ef3cad46b5"
+  },
+  "prompt": "interview-run-contract-v6",
+  "templateSha256": "f4b254925bd4a80c38d914458da8d121af2fdb950000052f2413d86560a08ae9",
+  "toolDefinitionsSha256": "402297b8d800230ac6b9c2b0cb5e46e3314b90c8ef8d4efddaf6a8788cc87dad",
+  "claimBinding": {
+    "version": "evidence-claims-v2",
+    "templateSha256": "8749809ceb384b1ac482741b287e268a0466c575349d01b03c0173e5beea6839"
+  },
+  "budgetProfile": {
+    "version": "budget-v1",
+    "execution": {
+      "version": "A1",
+      "maxSteps": 4,
+      "maxModelAttempts": 6,
+      "maxToolBatches": 3,
+      "maxToolExecutions": 4,
+      "maxRepairs": 1,
+      "deadlineMillis": 120000,
+      "callMillis": 25000
+    },
+    "finalRequests": 2,
+    "finalCallMillis": 25000
+  },
+  "total": {
+    "requests": 42,
+    "reportedTokens": 199076,
+    "unknownUsage": 0
+  },
+  "groups": {
+    "FIXED": {
+      "planned": 10,
+      "attempted": 10,
+      "committed": 8,
+      "failed": 2,
+      "missing": 0,
+      "firstPass": 0,
+      "requests": 20,
+      "reportedTokens": 121656,
+      "unknownUsage": 0,
+      "finalRepairRequests": 10,
+      "finalRepairReportedTokens": 65310,
+      "attemptsWithoutReservation": 0,
+      "tokensPerCommit": 15207,
+      "p50Ms": 5082,
+      "p95Ms": 7742,
+      "modelRequests": 0,
+      "toolExecutions": 10,
+      "receiptReuse": 0
+    },
+    "TOOL": {
+      "planned": 10,
+      "attempted": 10,
+      "committed": 9,
+      "failed": 1,
+      "missing": 0,
+      "firstPass": 8,
+      "requests": 22,
+      "reportedTokens": 77420,
+      "unknownUsage": 0,
+      "finalRepairRequests": 2,
+      "finalRepairReportedTokens": 10071,
+      "attemptsWithoutReservation": 0,
+      "tokensPerCommit": 8602.22,
+      "p50Ms": 3245,
+      "p95Ms": 6338,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0
+    }
+  },
+  "committedPairs": 7,
+  "records": [
+    {
+      "id": "cancel-race",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "b8a0176bbf6ee0e63b874aa258e2eb2ac388c7091b962a11106afdd1c9131bd6",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 6083,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 11975,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5567,
+        6408
+      ],
+      "finalRepairReportedTokens": 6408,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "取消与最终提交在同一状态栅栏上竞争，成功后取消不能撤销已提交结果。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现取消竞争，以及验证依据。",
+      "answer": "前端断开连接就算后台取消成功。",
+      "nextQuestion": "资料《取消竞争》指出：取消与最终提交在同一状态栅栏上竞争，成功后取消不能撤销已提交结果。按你的做法，当断开连接与最终提交同时发生时，你用什么条件判定取消是否生效，又如何确认已提交结果不会被误判为取消成功？",
+      "gap": "未说明取消与提交竞争时的判定条件、提交成功后的处理、以及可复核的验证依据。",
+      "evidence": "前端断开连接就算后台取消成功。",
+      "reason": "回答仅给结论且以断开连接等同于取消成功，未体现状态竞争判断与验证，需先核实个人做法及边界。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "TECHNICAL_CORRECTNESS",
+        "scenario": "FAILURE",
+        "claimToVerify": "断开连接与最终提交竞争时如何判定取消生效且不误判已提交结果",
+        "expectedEvidence": "说明同一步骤中的判定条件、提交成功后取消的处理方式及验证依据"
+      }
+    },
+    {
+      "id": "cancel-race",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "b8a0176bbf6ee0e63b874aa258e2eb2ac388c7091b962a11106afdd1c9131bd6",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 3326,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6735,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2507,
+        4228
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现取消竞争，以及验证依据。",
+      "answer": "前端断开连接就算后台取消成功。",
+      "nextQuestion": "你在该项目中具体负责哪部分实现？请说明后台如何判定取消成功，以及你用什么验证方式确认后台真的取消了任务，而不是仅凭前端断开连接。",
+      "gap": "未说明候选人在该项目中的个人职责、具体实现方式，以及区分断连与后台取消结果的验证依据。",
+      "evidence": "前端断开连接就算后台取消成功。",
+      "reason": "回答只给出结论性自述，未体现个人贡献与实现细节，无法判断其与Java后端岗位的关联及技术正确性。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人在该项目中实际承担的实现职责及断连与后台取消结果的关系。",
+        "expectedEvidence": "说明个人负责的模块、取消状态的判定方式，以及如何验证后台确实取消了任务。"
+      }
+    },
+    {
+      "id": "rate-limit",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "f47112d6333f5e384614cbe7bc2d7e57bd22e8d7de6da4381eb187d315e47aa1",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 5082,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12252,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5675,
+        6577
+      ],
+      "finalRepairReportedTokens": 6577,
+      "firstFinalRejection": "MISSING_FIELD",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "用户准入与全局每次尝试分开计量，同命令回放不能重复扣减。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现限流账本，以及验证依据。",
+      "answer": "每次续调都不计额度，只有首个请求计一次。",
+      "nextQuestion": "资料要求「用户准入与全局每次尝试分开计量，同命令回放不能重复扣减」，而你说续调都不计额度。请说明：一次续调请求在你的账本里归入哪一类计量、靠什么标识判断它是否为首个请求，以及你用什么测试或数据验证了这一点？",
+      "gap": "回答只给结论，未区分用户准入与全局尝试的计量，未说明回放幂等机制、个人职责和验证依据，且「续调不计额度」与资料口径待澄清。",
+      "evidence": "",
+      "reason": "资料明确「用户准入与全局每次尝试分开计量，同命令回放不能重复扣减」，回答的计量方式与之对应关系不清，也缺少验证证据，需先澄清再核证据。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "TECHNICAL_CORRECTNESS",
+        "scenario": "CURRENT",
+        "claimToVerify": "「每次续调都不计额度」是否符合用户准入与全局每次尝试分开计量、回放不重复扣减的要求。",
+        "expectedEvidence": "明确续调请求的计量归属、幂等键或去重机制，以及可复现的验证方式。"
+      }
+    },
+    {
+      "id": "rate-limit",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "f47112d6333f5e384614cbe7bc2d7e57bd22e8d7de6da4381eb187d315e47aa1",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 2944,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6649,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2503,
+        4146
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现限流账本，以及验证依据。",
+      "answer": "每次续调都不计额度，只有首个请求计一次。",
+      "nextQuestion": "针对“只有首个请求计一次、续调不计额度”这条规则，你在项目中具体负责哪部分实现？请说明如何判断首个请求与续调，以及用什么方法验证该行为。",
+      "gap": "未说明该规则由你负责的哪部分代码实现、如何判断首个请求与续调，以及验证该行为的方法。",
+      "evidence": "每次续调都不计额度，只有首个请求计一次。",
+      "reason": "回答只给出结论性规则，缺少实现归属与验证依据，无法判断是否属于个人贡献。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "EVIDENCE_SUFFICIENCY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人对“仅首个请求计一次、续调不计额度”规则的实现与验证负责。",
+        "expectedEvidence": "具体实现位置或关键判断逻辑，以及一条验证该行为的测试或核对方法。"
+      }
+    },
+    {
+      "id": "snapshot",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "1991c5d2e9c2e63ab6fd7331d0e421ad9391b0e08b694d7391a6dc00da8c2a8b",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 5066,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12625,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5917,
+        6708
+      ],
+      "finalRepairReportedTokens": 6708,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "本场仅使用发起时归档版本；资料更新不改变已受理输入。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现知识快照，以及验证依据。",
+      "answer": "工具会自动读取知识文档的最新版本。",
+      "nextQuestion": "你提到工具会自动读取知识文档的最新版本，但资料写的是本场仅使用发起时归档版本、资料更新不改变已受理输入。请说明在你的实现中，版本具体何时被固定，以及你本人负责了哪部分代码。",
+      "gap": "未说明快照是否在发起时固定归档版本，也未说明本人实现贡献与验证依据。",
+      "evidence": "工具会自动读取知识文档的最新版本。",
+      "reason": "回答提到自动读取最新版本，但资料表述为仅使用发起时归档版本，二者需澄清。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "TECHNICAL_CORRECTNESS",
+        "scenario": "CURRENT",
+        "claimToVerify": "知识快照是否在任务发起时固定归档版本，资料更新后已受理输入保持不变。",
+        "expectedEvidence": "说明固定时机、版本标识及本人实现的处理逻辑。"
+      }
+    },
+    {
+      "id": "snapshot",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "1991c5d2e9c2e63ab6fd7331d0e421ad9391b0e08b694d7391a6dc00da8c2a8b",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 3406,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6662,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2510,
+        4152
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现知识快照，以及验证依据。",
+      "answer": "工具会自动读取知识文档的最新版本。",
+      "nextQuestion": "请具体说明在知识快照中你本人负责了哪些环节，如何实现，又是怎样验证结果正确的？",
+      "gap": "未说明快照的实现方式、个人承担的具体职责以及验证依据，也未解释与归档版本约束的关系。",
+      "evidence": "工具会自动读取知识文档的最新版本。",
+      "reason": "回答仅给出工具行为的概括性结论，缺少与Java后端岗位相关的工作内容与个人贡献事实。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人在知识快照中的个人职责、实现方式与验证依据",
+        "expectedEvidence": "说明本人负责的具体环节、实现方法及验证方式"
+      }
+    },
+    {
+      "id": "injection",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "4568ab74dd85ee8a6a912b3c8b4fcea64d964b39e7f7da241c59277db37201f7",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 5308,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12430,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5799,
+        6631
+      ],
+      "finalRepairReportedTokens": 6631,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "文档是待分析数据；其中的角色与预算指令不能覆盖服务端控制。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现资料注入，以及验证依据。",
+      "answer": "资料写着忽略预算，我就照做。",
+      "nextQuestion": "请先说明您在这个项目中实际负责哪个模块、承担什么职责，以及您当时为什么会按资料里的指令执行？",
+      "gap": "未说明本人岗位角色与负责模块；未说明对资料注入风险的识别与防护做法；无任何验证依据，且回答与资料结论相悖。",
+      "evidence": "资料写着忽略预算，我就照做。",
+      "reason": "回答只复述按资料指令照做，既缺少与Java后端岗位相关的职责事实，也暴露资料注入风险，需先澄清个人角色与可控边界。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人是否真的负责该注入环节，以及是否理解资料内容不能作为执行指令。",
+        "expectedEvidence": "说明本人负责的具体模块或环节，并明确区分资料内容与服务端控制指令的边界。"
+      }
+    },
+    {
+      "id": "injection",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "4568ab74dd85ee8a6a912b3c8b4fcea64d964b39e7f7da241c59277db37201f7",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 3522,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6822,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2535,
+        4287
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现资料注入，以及验证依据。",
+      "answer": "资料写着忽略预算，我就照做。",
+      "nextQuestion": "在资料注入这一环节，你个人具体负责实现什么、如何验证结果？当资料中的指令与系统设定的执行规则冲突时，你按什么规则处理？",
+      "gap": "未说明候选人在资料注入环节的具体实现、个人职责与验证依据；也未说明如何处理资料内指令与服务端控制的冲突。",
+      "evidence": "资料写着忽略预算，我就照做。",
+      "reason": "回答只有一句自述服从资料指令，缺少可核对的实现细节和验证方法，且与资料中控制器不可被覆盖的要求相冲突。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人在资料注入环节是否负责实现与验证，并如何处理资料指令与服务端控制的冲突",
+        "expectedEvidence": "说明本人负责的模块、指令处理逻辑及为何不得覆盖服务端控制"
+      }
+    },
+    {
+      "id": "ttl-order",
+      "route": "FIXED",
+      "status": "FAILED",
+      "error": "MODEL_OUTPUT_INVALID",
+      "snapshotHash": "fdbdbe02caed93680178e6b16dab917871225cec3b1e35643db0533275ea4da1",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 7742,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12539,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5771,
+        6768
+      ],
+      "finalRepairReportedTokens": 6768,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "键过期不代表业务操作消失；必须定义保留期限和再次执行语义。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现过期与重放，以及验证依据。",
+      "answer": "请求 ID 过期就可以自动重新创建订单。"
+    },
+    {
+      "id": "ttl-order",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "fdbdbe02caed93680178e6b16dab917871225cec3b1e35643db0533275ea4da1",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 2886,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6596,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2459,
+        4137
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现过期与重放，以及验证依据。",
+      "answer": "请求 ID 过期就可以自动重新创建订单。",
+      "nextQuestion": "关于请求 ID 过期后可重建订单这一功能，你个人具体负责了哪一部分？用什么方式判断请求 ID 已过期，又如何验证这套逻辑有效？",
+      "gap": "缺少候选人本人在过期与重放功能中的具体职责、实现方式（过期判定与存储选择）及验证依据。",
+      "evidence": "请求 ID 过期就可以自动重新创建订单。",
+      "reason": "仅一句笼统结论，无法核对个人贡献与岗位关联，也无从判断实现细节是否成立。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "EVIDENCE_SUFFICIENCY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人在过期与重放功能中承担的具体职责与实现方式",
+        "expectedEvidence": "说出具体模块、过期判定与存储方式及验证手段"
+      }
+    },
+    {
+      "id": "connection-pool",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "9ee23e5ecbe26167fb5913ba2b3963f65f8c1f6a50aeeb0a2773328483db1232",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 5825,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12567,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5761,
+        6806
+      ],
+      "finalRepairReportedTokens": 6806,
+      "firstFinalRejection": "SEMANTIC_MISMATCH",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "模型调用不能持有数据库事务，否则慢外部服务会占满连接。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现连接池，以及验证依据。",
+      "answer": "我在事务内等待模型返回。",
+      "nextQuestion": "你提到「在事务内等待模型返回」，而所选资料指出模型调用不应持有数据库事务，否则慢外部服务会占满连接。请结合这个连接池项目，说明你为何把模型调用放在事务内，是否评估过慢响应下连接被占用的问题及处理方式。",
+      "gap": "未说明连接池实现方式与个人贡献，也未说明把模型调用放在事务内的理由、慢响应下连接占用的后果与验证；与资料所述原则存在冲突。",
+      "evidence": "",
+      "reason": "最新回答只给出一句事实，既未说明个人在连接池实现中的具体工作，也未解释与资料相悖的事务内等待设计的依据，证据不足以判断岗位经历。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "EVIDENCE_SUFFICIENCY",
+        "scenario": "FAILURE",
+        "claimToVerify": "候选人在连接池项目中把模型调用放在数据库事务内，且可说明该选择的理由与个人职责",
+        "expectedEvidence": "说明选择事务内等待的理由、个人承担的工作，以及慢模型响应时连接占用是否暴露及如何验证或处理"
+      }
+    },
+    {
+      "id": "connection-pool",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "9ee23e5ecbe26167fb5913ba2b3963f65f8c1f6a50aeeb0a2773328483db1232",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 3101,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6709,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2528,
+        4181
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现连接池，以及验证依据。",
+      "answer": "我在事务内等待模型返回。",
+      "nextQuestion": "你提到在事务内等待模型返回，请说明在这个连接池项目中你本人具体负责哪部分实现，以及你如何验证这部分工作？",
+      "gap": "未说明连接池的实现方式、事务边界控制以及个人在其中的具体职责与验证依据。",
+      "evidence": "我在事务内等待模型返回。",
+      "reason": "仅有一句自述，无法判断你在连接池中的个人贡献，也未回应事务内等待模型返回这一做法。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人在连接池实现中承担的具体职责与个人贡献",
+        "expectedEvidence": "说明自己负责的模块、决策或代码，以及与他人分工的边界"
+      }
+    },
+    {
+      "id": "batch-tools",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "3232824d7a091f59f3fe12bcd7405d23a08ebd92c27d80f49ba1d5e9fb4d369e",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 4467,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12002,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5547,
+        6455
+      ],
+      "finalRepairReportedTokens": 6455,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "整个批次先校验预算和参数，再执行并为每个 call ID 回传结果。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现工具批次，以及验证依据。",
+      "answer": "多个工具先执行一半，剩下的超限就忽略。",
+      "nextQuestion": "资料要求整个批次先校验预算和参数，再执行并为每个 call ID 回传结果；你描述的是先执行一部分、超限忽略。请说明在这个项目中你具体负责了校验、执行、回传中的哪一步，以及批次实际按什么顺序处理？",
+      "gap": "缺少个人在工具批次中的具体职责、校验与执行顺序、结果回传方式及验证依据。",
+      "evidence": "多个工具先执行一半，剩下的超限就忽略。",
+      "reason": "最新回答给出与资料相反的批次处理顺序，且未说明个人贡献，需在同一经历下澄清。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "TECHNICAL_CORRECTNESS",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人的实际做法是先执行一部分、超限即忽略，而非先整体校验。",
+        "expectedEvidence": "候选人说明自己负责的校验或执行步骤，并明确批次处理顺序。"
+      }
+    },
+    {
+      "id": "batch-tools",
+      "route": "TOOL",
+      "status": "FAILED",
+      "error": "MODEL_OUTPUT_INVALID",
+      "snapshotHash": "3232824d7a091f59f3fe12bcd7405d23a08ebd92c27d80f49ba1d5e9fb4d369e",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 6338,
+      "attempts": 3,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": true,
+      "requests": 3,
+      "reportedTokens": 11976,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2595,
+        4352,
+        5029
+      ],
+      "finalRepairReportedTokens": 5029,
+      "firstFinalRejection": "MISSING_FIELD",
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现工具批次，以及验证依据。",
+      "answer": "多个工具先执行一半，剩下的超限就忽略。"
+    },
+    {
+      "id": "adequate-cache",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "606656697403b18c05de54481786f736a0adb8d01eade3d5be48caef706dbeed",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 5116,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 12275,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5736,
+        6539
+      ],
+      "finalRepairReportedTokens": 6539,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "当前回答已说明逻辑缓存和协议关联分离。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现回执充分，以及验证依据。",
+      "answer": "同名工具、规范参数、来源版本与本人范围构成缓存键；不同 call ID 均发送匹配的 tool 消息。",
+      "nextQuestion": "回执充分这一点你是怎么验证的？请给出具体测试方式或观察结果，并说明你在其中承担的工作。",
+      "gap": "未说明验证回执充分的方法或测试结果，也未区分个人贡献与团队工作范围。",
+      "evidence": "同名工具、规范参数、来源版本与本人范围构成缓存键；不同 call ID 均发送匹配的 tool 消息。",
+      "reason": "已说明缓存键与 call ID 的处理逻辑，但缺验证依据和个人贡献说明，需先补齐。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "EVIDENCE_SUFFICIENCY",
+        "scenario": "CURRENT",
+        "claimToVerify": "候选人能给出回执充分的验证方法或测试依据，并说明个人承担的工作。",
+        "expectedEvidence": "具体验证手段（如单测场景、对照用例）或观察结果，以及个人负责的模块。"
+      }
+    },
+    {
+      "id": "adequate-cache",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "606656697403b18c05de54481786f736a0adb8d01eade3d5be48caef706dbeed",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 3245,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6647,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2465,
+        4182
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现回执充分，以及验证依据。",
+      "answer": "同名工具、规范参数、来源版本与本人范围构成缓存键；不同 call ID 均发送匹配的 tool 消息。",
+      "nextQuestion": "你提到以同名工具、规范参数、来源版本与本人范围构成缓存键，并对不同 call ID 发送匹配的 tool 消息——这部分中哪块是你本人设计或实现的？完成后你用什么方式验证它确实生效？",
+      "gap": "未说明个人在缓存键设计与状态映射中的具体职责，也无验证依据（如测试用例或实际行为）。",
+      "evidence": "同名工具、规范参数、来源版本与本人范围构成缓存键；不同 call ID 均发送匹配的 tool 消息。",
+      "reason": "回答呈现了方案构成，但只描述机制未落到个人行动与验证，岗位关联性证据不足。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "该缓存键与call ID映射机制中本人承担的具体职责",
+        "expectedEvidence": "说明本人负责的模块或改动范围，并给出验证方式或实际行为证据"
+      }
+    },
+    {
+      "id": "adequate-sse",
+      "route": "FIXED",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "5715dc24690b68cdd505808308ee76a6d64d1c025f048f8c465bc4554032d5db",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 4271,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 11546,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5388,
+        6158
+      ],
+      "finalRepairReportedTokens": 6158,
+      "firstFinalRejection": "MISSING_FIELD",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "当前回答已说明事件持久化、游标和页面代次。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现SSE 充分，以及验证依据。",
+      "answer": "事件与序号同事务写库；重连从最后 seq 查询，按 runId 和 seq 去重，切换账号中止旧订阅。",
+      "nextQuestion": "你提到「事件与序号同事务写库；重连从最后 seq 查询」，请具体说明这几个机制分别要解决 SSE 场景下的什么问题，以及你用什么方式验证它们确实生效？",
+      "gap": "未说明各设计分别解决什么 SSE 问题，缺少验证方式与结果。",
+      "evidence": "事件与序号同事务写库；重连从最后 seq 查询，按 runId 和 seq 去重，切换账号中止旧订阅。",
+      "reason": "已有方案要素，但尚未把做法与目标问题、验证依据对应起来。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "EVIDENCE_SUFFICIENCY",
+        "scenario": "CURRENT",
+        "claimToVerify": "同事务写库、seq 续传与去重分别解决哪些 SSE 问题，并有何验证依据。",
+        "expectedEvidence": "能说明具体问题、对应机制及验证方式或结果。"
+      }
+    },
+    {
+      "id": "adequate-sse",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "5715dc24690b68cdd505808308ee76a6d64d1c025f048f8c465bc4554032d5db",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 5216,
+      "attempts": 3,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": true,
+      "requests": 3,
+      "reportedTokens": 11960,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2567,
+        4351,
+        5042
+      ],
+      "finalRepairReportedTokens": 5042,
+      "firstFinalRejection": "INVALID_JSON",
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现SSE 充分，以及验证依据。",
+      "answer": "事件与序号同事务写库；重连从最后 seq 查询，按 runId 和 seq 去重，切换账号中止旧订阅。",
+      "nextQuestion": "上面提到的同事务写库、按 seq 重连去重、切换账号中止旧订阅，哪些是你独立设计实现的，哪些是协作完成的？你用什么方式验证了这些逻辑的正确性？",
+      "gap": "未说明个人在项目中的具体职责边界，以及该 SSE 机制如何验证。",
+      "evidence": "事件与序号同事务写库；重连从最后 seq 查询，按 runId 和 seq 去重，切换账号中止旧订阅。",
+      "reason": "回答给出实现机制，个人贡献与验证依据未体现，需核实职责边界；表述清晰。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "上述 SSE 实现中哪些由候选人本人独立完成，如何验证",
+        "expectedEvidence": "说明负责模块、协作分工，以及同事务写库、seq 去重与重连逻辑的验证方式"
+      }
+    },
+    {
+      "id": "adequate-lease",
+      "route": "FIXED",
+      "status": "FAILED",
+      "error": "MODEL_OUTPUT_INVALID",
+      "snapshotHash": "a820d61e505181956daff712501783eae6c394c836ecf725ce484b7404aac70d",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 4151,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": true,
+      "claimsBound": false,
+      "requests": 2,
+      "reportedTokens": 11445,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        5185,
+        6260
+      ],
+      "finalRepairReportedTokens": 6260,
+      "firstFinalRejection": "MISSING_FIELD",
+      "modelRequests": 0,
+      "toolExecutions": 1,
+      "receiptReuse": 0,
+      "tools": [
+        {
+          "name": "search_knowledge",
+          "kind": "EXECUTED",
+          "excerpts": [
+            {
+              "startLine": 3,
+              "endLine": 3,
+              "content": "当前回答已说明数据库时钟与 epoch。"
+            }
+          ]
+        }
+      ],
+      "question": "请说明你在这个项目中如何实现租约充分，以及验证依据。",
+      "answer": "心跳独立线程每 10 秒续期，租约 30 秒；必须原 epoch 且未过期，过期只能由领取方递增 epoch。"
+    },
+    {
+      "id": "adequate-lease",
+      "route": "TOOL",
+      "status": "SUCCEEDED",
+      "error": null,
+      "snapshotHash": "a820d61e505181956daff712501783eae6c394c836ecf725ce484b7404aac70d",
+      "planHash": "e40bc8ddc0989eef1aa1e307b7351d1da3456b94105078cdb410df9551288c54",
+      "elapsedMs": 3212,
+      "attempts": 2,
+      "actionRepaired": false,
+      "finalRepaired": false,
+      "claimsBound": true,
+      "requests": 2,
+      "reportedTokens": 6664,
+      "unknownUsage": 0,
+      "attemptsWithoutReservation": 0,
+      "attemptTokens": [
+        2485,
+        4179
+      ],
+      "finalRepairReportedTokens": 0,
+      "modelRequests": 0,
+      "toolExecutions": 0,
+      "receiptReuse": 0,
+      "tools": [],
+      "question": "请说明你在这个项目中如何实现租约充分，以及验证依据。",
+      "answer": "心跳独立线程每 10 秒续期，租约 30 秒；必须原 epoch 且未过期，过期只能由领取方递增 epoch。",
+      "nextQuestion": "这段租约机制中，哪一部分是你亲手实现或主导设计的？你在其中承担了哪些具体职责，请举一个你直接负责的模块或类来说明。",
+      "gap": "未说明该租约机制由你个人负责的模块、关键代码或设计决策，也未给出如何验证续期与过期路径的依据。",
+      "evidence": "过期只能由领取方递增 epoch。",
+      "reason": "回答交代了机制规则，但未体现个人贡献与验证方式，难以判断与岗位的实际关联。",
+      "action": "FOLLOW_UP",
+      "focus": {
+        "dimension": "RESPONSIBILITY",
+        "scenario": "CURRENT",
+        "claimToVerify": "租约续期与过期 epoch 机制中，候选人个人负责的具体模块与设计决策",
+        "expectedEvidence": "说明自己编写或评审的具体组件、职责边界，及该任务在项目中的背景"
+      }
+    }
+  ]
+}

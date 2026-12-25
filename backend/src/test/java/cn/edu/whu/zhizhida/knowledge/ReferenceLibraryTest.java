@@ -8,6 +8,7 @@ import static org.mockito.Mockito.verify;
 import cn.edu.whu.zhizhida.common.ResourceNotFoundException;
 import cn.edu.whu.zhizhida.knowledge.api.KnowledgeImport;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
 import tools.jackson.databind.json.JsonMapper;
@@ -21,18 +22,53 @@ class ReferenceLibraryTest {
                         .readTree(
                                 new ClassPathResource("reference-library/catalog.json")
                                         .getInputStream());
-        assertThat(library.list()).hasSize(25);
+        assertThat(library.list()).hasSize(manifest.size()).hasSizeGreaterThanOrEqualTo(35);
+        assertThat(library.entries().stream().filter(e -> e.url() != null))
+                .hasSizeGreaterThanOrEqualTo(31);
         for (var item : manifest) {
             var preview = library.preview(item.path("id").asString());
             String original =
-                    new ClassPathResource("reference-library/" + item.path("resource").asString())
-                            .getContentAsString(StandardCharsets.UTF_8);
+                    item.path("resource").isNull()
+                            ? item.path("summary").asString()
+                            : new ClassPathResource(
+                                            "reference-library/" + item.path("resource").asString())
+                                    .getContentAsString(StandardCharsets.UTF_8);
             assertThat(preview.content()).isEqualTo(original);
             assertThat(preview.sourceName()).isEqualTo(item.path("sourceName").asString());
             assertThat(preview.content()).isNotBlank();
         }
         assertThat(new JsonMapper().writeValueAsString(library.list()))
-                .doesNotContain("D:/", "D:\\", "resource");
+                .doesNotContain("D:/", "D:\\", "\"resource\":", "\"terms\":", "\"url\":");
+    }
+
+    @Test
+    void rejectsUntrustedResourcesAndExternalLinks() {
+        for (String resource :
+                List.of("../private.md", "safe/../private.md", "/notes.md", "a\\b.md")) {
+            assertThatThrownBy(
+                            () ->
+                                    new ReferenceLibrary.Entry(
+                                            "test", "测试", "java", "test.md", "来源", resource, null,
+                                            null, List.of(), null))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
+        for (String url :
+                List.of("file:///private", "https://user@example.org", "http://example.org")) {
+            assertThatThrownBy(
+                            () ->
+                                    new ReferenceLibrary.Entry(
+                                            "test",
+                                            "测试",
+                                            "java",
+                                            "test.md",
+                                            "来源",
+                                            null,
+                                            url,
+                                            "摘要",
+                                            List.of("术语"),
+                                            "标题"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
     }
 
     @Test
@@ -46,6 +82,7 @@ class ReferenceLibraryTest {
                 .confirmImport(
                         new KnowledgeImport.Confirm(
                                 request.title(), source.sourceName(), request.content(), true));
+        assertThat(library.preview(source.id()).content()).doesNotContain(request.content());
     }
 
     @Test

@@ -1,0 +1,35 @@
+{
+  "ended": "2026-12-25T03:43:27.433Z",
+  "elapsedMs": 95808,
+  "completed": 51,
+  "failures": [
+    {
+      "label": "m4-main-3",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m10-main-3",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m9-main-3",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m3-main-3",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m7-main-4",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 501564,
+  "requests": 120,
+  "unknown": 0
+}

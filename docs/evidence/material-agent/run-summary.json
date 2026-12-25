@@ -1,0 +1,698 @@
+{
+  "provider": "deepseek-flash",
+  "fixtureSha256": "c15d5511239dba7c482be1addebf7bc02981ff9975fa8a14727484fbf17d2ab4",
+  "batches": [
+    {
+      "batch": "652c3f11-b428-496a-8960-0b9a6b9b0005",
+      "experiment": "diagnosis",
+      "reportedRequests": 24,
+      "unknownRequests": 1,
+      "reportedTokens": 158068,
+      "usageSha256": "74cbe26dee10a20b347be0c73992972ed062a57e09a38f395884d850aa4166e4",
+      "cases": [
+        {
+          "id": "order-idempotency",
+          "rawSha256": "805d60b2538aa769b53795523cb5159e3ea4073e45ea36f26d0f1305d4298cc8",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "READY",
+          "classifications": [
+            "CONFLICT"
+          ],
+          "analysisTokens": 699,
+          "analysisMs": 2180,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 10572
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 11962
+            },
+            "ANALYSIS_ON": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 12859
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 4,
+          "failed": {
+            "MODEL_OUTPUT_INVALID": 8,
+            "MODEL_ACTION_INVALID": 1
+          },
+          "shadow": []
+        },
+        {
+          "id": "ack-conditions",
+          "rawSha256": "4e3bc1f656ef6d8727d7862373a32c865abda1dbbc9b16d9d05a99c7e136ff86",
+          "expectedClassification": "DIFFERENT_CONDITIONS",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 761,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 268
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 1377
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 78
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_HTTP_502": 1,
+            "MODEL_UNAVAILABLE": 5
+          },
+          "shadow": []
+        },
+        {
+          "id": "cache-delete",
+          "rawSha256": "5b08aacb233d8f804d96de9518fab569526753ffedad0342f8f765094c564b53",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 693,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 406
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 108
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 124
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        },
+        {
+          "id": "cas-version",
+          "rawSha256": "2ba388d255bc4fb29b04fe2a13ebfd8bc79ff62824afb0f114fb6e85dbd7c96f",
+          "expectedClassification": "INSUFFICIENT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 843,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 381
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 131
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 130
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        }
+      ]
+    },
+    {
+      "batch": "2cbe85b3-819d-477b-aae1-c9af439d55c6",
+      "experiment": "diagnosis",
+      "reportedRequests": 25,
+      "unknownRequests": 0,
+      "reportedTokens": 161614,
+      "usageSha256": "53e02dacd124f360e01a5cfda9a32e8c8b0fb487b13d1d049517533959f1a23f",
+      "cases": [
+        {
+          "id": "order-idempotency",
+          "rawSha256": "22aa466b05943ce8915f449c77d107c3ce2353ce028b71c0fcfeba585f7c1969",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "READY",
+          "classifications": [
+            "CONFLICT"
+          ],
+          "analysisTokens": 681,
+          "analysisMs": 2277,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 9199
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 11176
+            },
+            "ANALYSIS_ON": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 13879
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 4,
+          "failed": {
+            "MODEL_OUTPUT_INVALID": 8,
+            "MODEL_ACTION_INVALID": 1
+          },
+          "shadow": []
+        }
+      ]
+    },
+    {
+      "batch": "589ef64b-4949-4fb8-8c27-4efe481b3ae9",
+      "experiment": "diagnosis",
+      "reportedRequests": 0,
+      "unknownRequests": 1,
+      "reportedTokens": 0,
+      "usageSha256": "8e5d591c8bcb327d46d87968dbee4ad43a8a478b6cdc71f718d7fc061a1e1f0a",
+      "cases": [
+        {
+          "id": "order-idempotency",
+          "rawSha256": "22242efc2c3b33ee06ed1017adb84ee0111b1ea9dfc9bc000c40eb0b3e7f83d8",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 1051,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 231
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 1279
+            },
+            "ANALYSIS_ON": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 57
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 4,
+          "failed": {
+            "MODEL_HTTP_502": 1,
+            "MODEL_UNAVAILABLE": 8
+          },
+          "shadow": []
+        },
+        {
+          "id": "ack-conditions",
+          "rawSha256": "3ebec59482ecea3fc8573f2c896fad025333cf0ee1bda4bb836b1fcf879d53d0",
+          "expectedClassification": "DIFFERENT_CONDITIONS",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 606,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 332
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 105
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 86
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        },
+        {
+          "id": "cache-delete",
+          "rawSha256": "3e811ff13eb726c51a77f52e802add035c6cc8e456fd9de268fb2c7821548f8f",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 652,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 288
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 88
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 93
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        },
+        {
+          "id": "cas-version",
+          "rawSha256": "136f5d8460fa22560bd5ce2beae6808ae715bf9fe7b8933c6a858b4577aa88a2",
+          "expectedClassification": "INSUFFICIENT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 987,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 477
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 132
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 119
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        }
+      ]
+    },
+    {
+      "batch": "32f91184-dcaa-4cfd-b5cd-2ca5b6782e80",
+      "experiment": "diagnosis",
+      "reportedRequests": 0,
+      "unknownRequests": 1,
+      "reportedTokens": 0,
+      "usageSha256": "40ecbcc3ff6c5de92ba5cad981315a0e398f50ba4cae8f26e354e29307d8c0f0",
+      "cases": [
+        {
+          "id": "order-idempotency",
+          "rawSha256": "0dbf518e0a8da458801df46494bf3c5a31310175a00ce8a74ff010266ae5d331",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 890,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 406
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 1406
+            },
+            "ANALYSIS_ON": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 57
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 4,
+          "failed": {
+            "MODEL_HTTP_502": 1,
+            "MODEL_UNAVAILABLE": 8
+          },
+          "shadow": []
+        },
+        {
+          "id": "ack-conditions",
+          "rawSha256": "81c887de0f29bce52b26251ebfdcdf9623738123d9486d5a621415f6a05e91c2",
+          "expectedClassification": "DIFFERENT_CONDITIONS",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 633,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 390
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 119
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 124
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        },
+        {
+          "id": "cache-delete",
+          "rawSha256": "79f1fdf39731a9a6d2d2dcbc2c775e78fcb46c22d8b0e34df22eb2dd8c954899",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 952,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 386
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 119
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 97
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        },
+        {
+          "id": "cas-version",
+          "rawSha256": "56f350b0d64b1acda7608b30b30e582a062d21cd85ad0520360beacee1fa045a",
+          "expectedClassification": "INSUFFICIENT",
+          "analysisStatus": "UNREVIEWED",
+          "classifications": [],
+          "analysisTokens": null,
+          "analysisMs": 697,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 392
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 90
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 89
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_UNAVAILABLE": 6
+          },
+          "shadow": []
+        }
+      ]
+    },
+    {
+      "batch": "09b4c460-de0f-41ec-b73b-f715fb255d91",
+      "experiment": "development",
+      "reportedRequests": 81,
+      "unknownRequests": 0,
+      "reportedTokens": 525134,
+      "usageSha256": "58c7f62bcee7175a880643c10628c90da2a62c245e2287977dfb0f3c0a814c3b",
+      "cases": [
+        {
+          "id": "order-idempotency",
+          "rawSha256": "f45e336e0ba690cdb33b20fa60f4bf1e7a359e04b35fe3b6f9f78356ff68d062",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "READY",
+          "classifications": [
+            "CONFLICT"
+          ],
+          "analysisTokens": 707,
+          "analysisMs": 1952,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 9712
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 3,
+              "committed": 2,
+              "p95MsAllAttempts": 12235
+            },
+            "ANALYSIS_ON": {
+              "attempted": 3,
+              "committed": 0,
+              "p95MsAllAttempts": 12442
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 2,
+          "secondRoundSkipped": 2,
+          "failed": {
+            "MODEL_OUTPUT_INVALID": 8,
+            "MODEL_ACTION_INVALID": 1
+          },
+          "shadow": [
+            {
+              "run_id": "a55ed8a3-b849-4b7b-b885-2513046ee8f7",
+              "trigger_kind": "CONTROL",
+              "status": "REVIEWED",
+              "failure_code": null,
+              "usage_status": "REPORTED",
+              "total_tokens": 770,
+              "elapsed_ms": 2959,
+              "verdict_json": "{\"status\":\"SUPPORTED\",\"reason\":\"主张称候选人的说法与资料乙一致：候选人自述事务内写去重记录与订单更新、提交后才ACK，知识摘录在同一普通消费路径下也明确要求在数据库事务内写去重记录和订单更新、事务提交后才发送ACK，两者在主体、条件、范围与因果上一致。\",\"citations\":[{\"sourceId\":\"37bbfeea25cefd58909014c316785a31807adb5003788843b2a33e00577fafd4\",\"quote\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\"},{\"sourceId\":\"a0aa8d63600bffb8bb7da26cdbc13a4c666013039a05284e5d0d15d9770c60bf\",\"quote\":\"在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。\"}]}"
+            }
+          ]
+        },
+        {
+          "id": "ack-conditions",
+          "rawSha256": "cc9365312569eb2ae36301da6bc9c43508861c2c6c8574504f9cfc5d13edc5dd",
+          "expectedClassification": "DIFFERENT_CONDITIONS",
+          "analysisStatus": "READY",
+          "classifications": [
+            "DIFFERENT_CONDITIONS"
+          ],
+          "analysisTokens": 726,
+          "analysisMs": 2298,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 9592
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 1,
+              "p95MsAllAttempts": 10427
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 11871
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_OUTPUT_INVALID": 4,
+            "MODEL_ACTION_INVALID": 1
+          },
+          "shadow": []
+        },
+        {
+          "id": "cache-delete",
+          "rawSha256": "cf4cea73fc0e167c3aeaba4cc9e33aea393433fe96e3b4317356ad5444b6d4eb",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "READY",
+          "classifications": [
+            "CONFLICT"
+          ],
+          "analysisTokens": 733,
+          "analysisMs": 2599,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 11244
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 1,
+              "p95MsAllAttempts": 10494
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 10862
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_OUTPUT_INVALID": 4,
+            "MODEL_ACTION_INVALID": 1
+          },
+          "shadow": []
+        },
+        {
+          "id": "cas-version",
+          "rawSha256": "fd7fc7aed11f0d5b3c86bf2ea4a15734e9e517089fce9a1363a9be52fd1237b3",
+          "expectedClassification": "INSUFFICIENT",
+          "analysisStatus": "READY",
+          "classifications": [
+            "INSUFFICIENT"
+          ],
+          "analysisTokens": 707,
+          "analysisMs": 2419,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 11763
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 2,
+              "committed": 2,
+              "p95MsAllAttempts": 14377
+            },
+            "ANALYSIS_ON": {
+              "attempted": 2,
+              "committed": 0,
+              "p95MsAllAttempts": 17268
+            }
+          },
+          "pairedBranches": [],
+          "secondRoundAttempts": 0,
+          "secondRoundSkipped": 0,
+          "failed": {
+            "MODEL_OUTPUT_INVALID": 4
+          },
+          "shadow": []
+        }
+      ]
+    },
+    {
+      "batch": "c47361b2-1b38-48d4-8b70-e2073543de98",
+      "experiment": "order-retest",
+      "reportedRequests": 20,
+      "unknownRequests": 0,
+      "reportedTokens": 137053,
+      "usageSha256": "613fa9ed4fd42ee7ac658ef170e8c84780b0f6d9ac34d2b0f0b03c760d8f532e",
+      "cases": [
+        {
+          "id": "order-idempotency",
+          "rawSha256": "4f86e5f4b36320dfd732544e91f13cf1e218b790bcd211f4ea64453fccfd47ba",
+          "expectedClassification": "CONFLICT",
+          "analysisStatus": "READY",
+          "classifications": [
+            "CONFLICT",
+            "INSUFFICIENT"
+          ],
+          "analysisTokens": 878,
+          "analysisMs": 3361,
+          "firstRound": {
+            "FIXED": {
+              "attempted": 3,
+              "committed": 1,
+              "p95MsAllAttempts": 25088
+            },
+            "ANALYSIS_OFF": {
+              "attempted": 3,
+              "committed": 1,
+              "p95MsAllAttempts": 13763
+            },
+            "ANALYSIS_ON": {
+              "attempted": 3,
+              "committed": 1,
+              "p95MsAllAttempts": 14421
+            }
+          },
+          "pairedBranches": [
+            "A"
+          ],
+          "secondRoundAttempts": 1,
+          "secondRoundSkipped": 3,
+          "failed": {
+            "MODEL_OUTPUT_INVALID": 4,
+            "MODEL_NETWORK": 1,
+            "MODEL_UNAVAILABLE": 2
+          },
+          "shadow": []
+        }
+      ]
+    }
+  ]
+}

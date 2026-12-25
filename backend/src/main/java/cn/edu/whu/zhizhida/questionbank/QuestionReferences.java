@@ -20,7 +20,8 @@ public class QuestionReferences {
     private final Optional<ReferenceToolClient> client;
     private final ObjectMapper json;
 
-    public QuestionReferences(QuestionService questions, Optional<ReferenceToolClient> client, ObjectMapper json) {
+    public QuestionReferences(
+            QuestionService questions, Optional<ReferenceToolClient> client, ObjectMapper json) {
         this.questions = questions;
         this.client = client;
         this.json = json;
@@ -28,12 +29,22 @@ public class QuestionReferences {
 
     public List<ReadingReference> find(String questionId) {
         var question = questions.find(questionId);
-        var reference = client.orElseThrow(() -> new BusinessException(ErrorCode.SERVICE_UNAVAILABLE, "延伸阅读服务未启用"));
-        var query = question.title() + " " + String.join(" ", question.tags());
+        var reference =
+                client.orElseThrow(
+                        () -> new BusinessException(ErrorCode.SERVICE_UNAVAILABLE, "延伸阅读服务未启用"));
+        // 只从已发布的公共题目取上下文，不传用户答案、账号或个人资料。
+        var query =
+                question.title()
+                        + " "
+                        + String.join(" ", question.tags())
+                        + " "
+                        + question.question();
         try {
             var result = reference.search(query.substring(0, Math.min(300, query.length())), 3);
             var hits = json.readValue(result, ReadingReference[].class);
-            if (hits == null || hits.length > 3 || Arrays.stream(hits).anyMatch(hit -> !valid(hit))) {
+            if (hits == null
+                    || hits.length > 3
+                    || Arrays.stream(hits).anyMatch(hit -> !valid(hit))) {
                 throw new IllegalArgumentException("Malformed reference result");
             }
             return List.of(hits);
@@ -43,9 +54,16 @@ public class QuestionReferences {
     }
 
     private boolean valid(ReadingReference hit) {
-        if (hit == null || hit.title() == null || hit.title().isBlank() || hit.summary() == null
-                || hit.summary().isBlank() || hit.url() == null) return false;
+        if (hit == null
+                || hit.title() == null
+                || hit.title().isBlank()
+                || hit.summary() == null
+                || hit.summary().isBlank()
+                || hit.url() == null) return false;
+        if (hit.url().matches("/knowledge[?]reference=global-[0-9a-f]{64}")) return true;
         var url = URI.create(hit.url());
-        return "https".equals(url.getScheme()) && url.getHost() != null && url.getUserInfo() == null;
+        return "https".equals(url.getScheme())
+                && url.getHost() != null
+                && url.getUserInfo() == null;
     }
 }

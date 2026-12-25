@@ -1,0 +1,47 @@
+{
+  "build": "tuned",
+  "slots": 5,
+  "limit": 300,
+  "version": "tuned",
+  "mode": "pairs",
+  "first": 1,
+  "last": 10,
+  "batch": "tuned-pairs-1-10-2",
+  "selected": [
+    "sale-pass",
+    "rag-key",
+    "mq-bytes",
+    "job-watch",
+    "payment",
+    "catalog-miss",
+    "timeline-page",
+    "roster-import",
+    "seat-expiry",
+    "sensor-delay"
+  ],
+  "artifact": "14eaf7060dcf62e25bb96c83025a60a62a4e05619fcc8982ec266d7d956471b0",
+  "model": "deepseek-flash",
+  "fixture": "a8d086b9dd65a714d13e36bc8f9915df87d84a23b763d5b9384e14c5ced20f92",
+  "at": "2026-12-25T03:41:55.118Z",
+  "layout": "quality",
+  "formal": false,
+  "waves": [
+    [
+      "rag-key",
+      "job-watch",
+      "catalog-miss",
+      "roster-import",
+      "sensor-delay"
+    ],
+    [
+      "sale-pass",
+      "mq-bytes",
+      "payment",
+      "timeline-page",
+      "seat-expiry"
+    ]
+  ],
+  "tokenGuard": 1450000,
+  "thinking": "disabled",
+  "runner": "6692b410d2eb5d0c15b4bb4ab9884607689f721dfc983789537895d249f415b8"
+}

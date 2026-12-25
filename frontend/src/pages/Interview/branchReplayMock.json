@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "origin": "MOCK_RUN",
+  "title": "同一条消息，两种去重方案",
+  "caseId": "order-idempotency",
+  "parentSessionId": "1c9a66be-8bba-4e4f-a014-a9b79f9883bc",
+  "shared": {
+    "question": "订单服务收到重复消息时，你怎么处理？",
+    "forkTurn": 1,
+    "role": "Java 后端工程师",
+    "model": "MOCK",
+    "promptVersion": "interview-run-contract-v6",
+    "modelConfig": "4ae5e0277ef6268c925ce4760e041816b2897bd416e4fed322564e9af0b25399",
+    "plan": "[{\"id\":\"reliability\",\"name\":\"工程可靠性\",\"objective\":\"分析异常恢复、监控与可靠性取舍\",\"materialAnchors\":[]}]",
+    "history": [],
+    "historyReferences": [],
+    "materials": [
+      {
+        "id": "order-notes",
+        "version": "v1",
+        "text": "订单服务监听支付成功消息，按消息 ID 识别重复投递。消费成功后，订单只能从待支付变更为已支付一次。演练可以在提交后、回 ACK 前中断消费者。"
+      },
+      {
+        "id": "replay-b8d4e0be24d93efadb352a7367d9752737d557487b0b6bd3",
+        "version": "1",
+        "text": "{\"id\":\"replay-b8d4e0be24d93efadb352a7367d9752737d557487b0b6bd3\",\"version\":1,\"title\":\"Java 后端工程师\",\"question\":\"订单服务收到重复消息时，你怎么处理？\",\"topic\":\"RELIABILITY\",\"competencyId\":\"reliability\",\"difficulty\":\"STANDARD\",\"tags\":[\"消息幂等\"],\"keyPoints\":[\"消息标识\",\"订单状态变更\",\"故障演练\"],\"referenceAnswer\":\"订单服务监听支付成功消息，按消息 ID 识别重复投递。消费成功后，订单只能从待支付变更为已支付一次。演练可以在提交后、回 ACK 前中断消费者。\",\"commonMistakes\":[\"未说明判重依据\",\"未验证重复投递的结果\"],\"followUps\":[\"你怎样确认订单只变更了一次？\",\"发生消费中断后如何验证？\"],\"sourceType\":\"ORIGINAL\",\"sourceTitle\":null,\"sourceUrl\":null}"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "A",
+      "sessionId": "8168ccc9-4d6c-403d-8b32-7f74c3d686e2",
+      "turns": [
+        {
+          "runId": "53af6e6d-b69b-4cea-9210-655280a3771b",
+          "answer": "我在 Redis 里记消息 ID，重复的就跳过。",
+          "question": "订单服务收到重复消息时，你怎么处理？",
+          "trace": [
+            "1 · run.accepted · 请求已受理",
+            "2 · context.ready · 面试材料已固定",
+            "3 · model.started · 正在分析回答",
+            "4 · output.finalizing · 取证已结束，正在生成本轮结果",
+            "5 · model.started · 正在分析回答",
+            "6 · output.validating · 正在校验本轮结果",
+            "7 · turn.committed · 本轮结果已保存",
+            "{\"stepNo\":1,\"decisionType\":\"PROPOSE\",\"tool\":null,\"observation\":\"VALIDATED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":null}",
+            "{\"stepNo\":2,\"decisionType\":\"STOP\",\"tool\":null,\"observation\":\"SUCCEEDED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":\"COMPLETED\"}",
+            "工具实际执行 0 次，缓存命中 0 次"
+          ],
+          "status": "SUCCEEDED",
+          "result": {
+            "gap": "需要进一步核对「工程可靠性」的事实与验证依据",
+            "reason": "演示按路由允许的顺序选择继续补充当前能力的事实。",
+            "followUp": "关于「工程可靠性 · Java 后端工程师」：请提供能核对个人行动与判断依据的具体细节。",
+            "feedback": "即时反馈：演示反馈：已收到你的回答。请结合「工程可靠性」核对个人行动，补充实际验证依据；此模式不提供真实模型能力判断。",
+            "stopReason": "COMPLETED",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 0,
+                "end": 24,
+                "quote": "我在 Redis 里记消息 ID，重复的就跳过。"
+              }
+            ]
+          }
+        },
+        {
+          "runId": "6a4555ef-c8ad-4275-aa24-d8e095699a8f",
+          "answer": "按我原来的做法，重投会被 Redis 跳过。我会把去重记录和订单状态更新放进同一数据库事务，提交后才 ACK。",
+          "question": "关于「工程可靠性 · Java 后端工程师」：请提供能核对个人行动与判断依据的具体细节。",
+          "trace": [
+            "1 · run.accepted · 请求已受理",
+            "2 · context.ready · 面试材料已固定",
+            "3 · model.started · 正在分析回答",
+            "4 · output.finalizing · 取证已结束，正在生成本轮结果",
+            "5 · model.started · 正在分析回答",
+            "6 · output.validating · 正在校验本轮结果",
+            "7 · turn.committed · 本轮结果已保存",
+            "{\"stepNo\":1,\"decisionType\":\"PROPOSE\",\"tool\":null,\"observation\":\"VALIDATED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":null}",
+            "{\"stepNo\":2,\"decisionType\":\"STOP\",\"tool\":null,\"observation\":\"SUCCEEDED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":\"COMPLETED\"}",
+            "工具实际执行 0 次，缓存命中 0 次"
+          ],
+          "status": "SUCCEEDED",
+          "result": {
+            "gap": "需要进一步核对「工程可靠性」的事实与验证依据",
+            "reason": "演示按路由允许的顺序选择继续补充当前能力的事实。",
+            "followUp": "关于「工程可靠性 · Java 后端工程师」：请用实际基线、指标和测量方法说明结果。",
+            "feedback": "即时反馈：演示反馈：已收到你的回答。请结合「工程可靠性」核对个人行动，补充实际验证依据；此模式不提供真实模型能力判断。",
+            "stopReason": "COMPLETED",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 0,
+                "end": 55,
+                "quote": "按我原来的做法，重投会被 Redis 跳过。我会把去重记录和订单状态更新放进同一数据库事务，提交后才 ACK。"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "SUCCEEDED",
+      "contextSha256": "f9ac232fb664f64e8158d9e1ed70aa4af0d9a24ef6ad5d0967c95298eb5858f0"
+    },
+    {
+      "id": "B",
+      "sessionId": "1f7d936b-762b-4b6b-a3c1-1ea893837c80",
+      "turns": [
+        {
+          "runId": "59deb97d-0c49-4334-8f48-424e828eda88",
+          "answer": "以消息 ID 建唯一键，去重记录和订单更新在同一事务里，提交成功后才 ACK。数据库失败就回滚，让消息重投。",
+          "question": "订单服务收到重复消息时，你怎么处理？",
+          "trace": [
+            "1 · run.accepted · 请求已受理",
+            "2 · context.ready · 面试材料已固定",
+            "3 · model.started · 正在分析回答",
+            "4 · output.finalizing · 取证已结束，正在生成本轮结果",
+            "5 · model.started · 正在分析回答",
+            "6 · output.validating · 正在校验本轮结果",
+            "7 · turn.committed · 本轮结果已保存",
+            "{\"stepNo\":1,\"decisionType\":\"PROPOSE\",\"tool\":null,\"observation\":\"VALIDATED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":null}",
+            "{\"stepNo\":2,\"decisionType\":\"STOP\",\"tool\":null,\"observation\":\"SUCCEEDED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":\"COMPLETED\"}",
+            "工具实际执行 0 次，缓存命中 0 次"
+          ],
+          "status": "SUCCEEDED",
+          "result": {
+            "gap": "需要进一步核对「工程可靠性」的事实与验证依据",
+            "reason": "演示按路由允许的顺序选择继续补充当前能力的事实。",
+            "followUp": "关于「工程可靠性 · Java 后端工程师」：请提供能核对个人行动与判断依据的具体细节。",
+            "feedback": "即时反馈：演示反馈：已收到你的回答。请结合「工程可靠性」核对个人行动，补充实际验证依据；此模式不提供真实模型能力判断。",
+            "stopReason": "COMPLETED",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 0,
+                "end": 54,
+                "quote": "以消息 ID 建唯一键，去重记录和订单更新在同一事务里，提交成功后才 ACK。数据库失败就回滚，让消息重投。"
+              }
+            ]
+          }
+        },
+        {
+          "runId": "e38f0acf-0301-41b9-93de-f8eb18c168a3",
+          "answer": "我会在提交后、ACK 前中断消费者并重新投递，断言同一消息只有一条消费记录，订单状态变更日志也只有一条。",
+          "question": "关于「工程可靠性 · Java 后端工程师」：请提供能核对个人行动与判断依据的具体细节。",
+          "trace": [
+            "1 · run.accepted · 请求已受理",
+            "2 · context.ready · 面试材料已固定",
+            "3 · model.started · 正在分析回答",
+            "4 · output.finalizing · 取证已结束，正在生成本轮结果",
+            "5 · model.started · 正在分析回答",
+            "6 · output.validating · 正在校验本轮结果",
+            "7 · turn.committed · 本轮结果已保存",
+            "{\"stepNo\":1,\"decisionType\":\"PROPOSE\",\"tool\":null,\"observation\":\"VALIDATED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":null}",
+            "{\"stepNo\":2,\"decisionType\":\"STOP\",\"tool\":null,\"observation\":\"SUCCEEDED\",\"newEvidence\":0,\"cacheHit\":false,\"stopReason\":\"COMPLETED\"}",
+            "工具实际执行 0 次，缓存命中 0 次"
+          ],
+          "status": "SUCCEEDED",
+          "result": {
+            "gap": "需要进一步核对「工程可靠性」的事实与验证依据",
+            "reason": "演示按路由允许的顺序选择继续补充当前能力的事实。",
+            "followUp": "关于「工程可靠性 · Java 后端工程师」：请用实际基线、指标和测量方法说明结果。",
+            "feedback": "即时反馈：演示反馈：已收到你的回答。请结合「工程可靠性」核对个人行动，补充实际验证依据；此模式不提供真实模型能力判断。",
+            "stopReason": "COMPLETED",
+            "citations": [
+              {
+                "sourceId": "answer",
+                "start": 0,
+                "end": 52,
+                "quote": "我会在提交后、ACK 前中断消费者并重新投递，断言同一消息只有一条消费记录，订单状态变更日志也只有一条。"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "SUCCEEDED",
+      "contextSha256": "f9ac232fb664f64e8158d9e1ed70aa4af0d9a24ef6ad5d0967c95298eb5858f0"
+    }
+  ],
+  "contextSha256": "f9ac232fb664f64e8158d9e1ed70aa4af0d9a24ef6ad5d0967c95298eb5858f0"
+}

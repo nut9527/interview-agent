@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
+import { createServer } from 'node:net';
 import { referenceServer } from '../services/mcp-reference/server.mjs';
 import { liveStack } from './live-stack.mjs';
 
-// Java MCP 客户端通过 HTTP 查询 Node 资料服务，使用 Mock 模型和临时 MySQL 完成验收。
-const server = referenceServer().listen(0, '127.0.0.1');
+// 独立端口确保探测的是本次验收后端的公共接口。
+const reservation = createServer().listen(0, '127.0.0.1');
+await once(reservation, 'listening');
+const port = reservation.address().port;
+const server = referenceServer('http://127.0.0.1:' + port + '/internal/public-rag/search').listen(0, '127.0.0.1');
 await once(server, 'listening');
+await new Promise(done => reservation.close(done));
 let stack;
 try {
   stack = await liveStack(false, { environment: {
     ...process.env, AGENT_MCP_REFERENCE_ENABLED: 'true',
     AGENT_MCP_REFERENCE_URL: 'http://127.0.0.1:' + server.address().port + '/mcp',
+    AGENT_PUBLIC_RAG_ENABLED: 'true', AGENT_PUBLIC_RAG_PORT: String(port),
     RUN_DISPATCH_MODE: 'database', KNOWLEDGE_DISPATCH_MODE: 'local',
     QUESTION_CACHE_ENABLED: 'false', REDIS_RATE_LIMIT_ENABLED: 'false', AGENT_VECTOR_ENABLED: 'false',
   } });

@@ -60,6 +60,15 @@ function summary(quality, rows) {
     latency: latency(rows) };
 }
 
+// Repeating the checkout path for every backend JAR can exceed the Windows process command-line limit.
+async function classpathArg(name, classpath) {
+  assert.doesNotMatch(classpath, /[\r\n]/, 'Expected a single-line JDK classpath');
+  const path = join(runDir, name + '.args');
+  const quoted = classpath.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
+  await writeFile(path, '-cp\n"' + quoted + '"\n', { flag: 'wx' });
+  return '@' + path;
+}
+
 try {
   const corpus = await loadCorpus();
   const corpusSummary = validateCorpus(corpus);
@@ -105,10 +114,12 @@ public class ReferenceCorpusStats {
 `);
   const backendClasspath = [join(backendBuild, 'test-classes'), join(backendBuild, 'classes'),
     (await readFile(backendClasspathFile, 'utf8')).trim()].join(delimiter);
+  const backendArg = await classpathArg('backend', backendClasspath);
+  const statsArg = await classpathArg('stats', runDir + delimiter + backendClasspath);
   await stage('Compile corpus statistics helper', findExecutable('javac'), ['-encoding', 'UTF-8',
-    '-cp', backendClasspath, '-d', runDir, statsSource]);
+    backendArg, '-d', runDir, statsSource]);
   await stage('Count production chunks', findExecutable('java'), ['-XX:-UsePerfData',
-    '-Djava.io.tmpdir=' + runDir, '-cp', runDir + delimiter + backendClasspath,
+    '-Djava.io.tmpdir=' + runDir, statsArg,
     'cn.edu.whu.zhizhida.knowledge.ReferenceCorpusStats', statsPath]);
   const chunkStats = JSON.parse(await readFile(statsPath, 'utf8'));
 
@@ -135,7 +146,7 @@ public class ReferenceCorpusStats {
     const baseline = 'backend/src/test/resources/rag-corpus/baseline/KnowledgeText.java';
     chunking = {};
     for (const [variant, source] of [['old', baseline], ['new', 'backend/src/main/java/cn/edu/whu/zhizhida/knowledge/domain/KnowledgeText.java']]) {
-      await stage('Compile ' + variant + ' chunking', findExecutable('javac'), ['-encoding', 'UTF-8', '-cp', backendClasspath,
+      await stage('Compile ' + variant + ' chunking', findExecutable('javac'), ['-encoding', 'UTF-8', backendArg,
         '-d', join(backendBuild, 'classes'), join(root, source)]);
       const reportPath = join(runDir, variant + '-chunking.json');
       await stage('Evaluate ' + variant + ' chunking', maven, ['-o', '-B', '-ntp',

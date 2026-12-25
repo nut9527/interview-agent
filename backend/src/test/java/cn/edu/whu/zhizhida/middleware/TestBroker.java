@@ -1,9 +1,9 @@
 package cn.edu.whu.zhizhida.middleware;
 
+import cn.edu.whu.zhizhida.messaging.RocketTransport.Delivery;
 import java.time.Duration;
 import java.util.List;
-import java.util.Map;
-
+import java.util.concurrent.ConcurrentHashMap;
 import org.apache.rocketmq.client.apis.ClientConfiguration;
 import org.apache.rocketmq.client.apis.ClientException;
 import org.apache.rocketmq.client.apis.ClientServiceProvider;
@@ -11,8 +11,6 @@ import org.apache.rocketmq.client.apis.consumer.FilterExpression;
 import org.apache.rocketmq.client.apis.consumer.SimpleConsumer;
 import org.apache.rocketmq.client.apis.message.MessageView;
 import org.springframework.test.context.DynamicPropertyRegistry;
-
-import cn.edu.whu.zhizhida.messaging.RocketTransport.Delivery;
 
 final class TestBroker {
     static final ClientServiceProvider SDK = ClientServiceProvider.loadService();
@@ -48,16 +46,15 @@ final class TestBroker {
     }
 
     static SimpleConsumer open() throws ClientException {
+        // RocketMQ 的 unsubscribe 会原地修改订阅表，每个测试客户端使用独立的可变副本。
+        var subscriptions = new ConcurrentHashMap<String, FilterExpression>();
+        subscriptions.put(name("run-ready"), FilterExpression.SUB_ALL);
+        subscriptions.put(name("run-delay"), FilterExpression.SUB_ALL);
         return SDK.newSimpleConsumerBuilder()
                 .setClientConfiguration(config())
                 .setConsumerGroup(name("run-workers"))
                 .setAwaitDuration(Duration.ofSeconds(5))
-                .setSubscriptionExpressions(
-                        Map.of(
-                                name("run-ready"),
-                                FilterExpression.SUB_ALL,
-                                name("run-delay"),
-                                FilterExpression.SUB_ALL))
+                .setSubscriptionExpressions(subscriptions)
                 .build();
     }
 
@@ -65,8 +62,7 @@ final class TestBroker {
         long until = System.nanoTime() + Duration.ofSeconds(55).toNanos();
         while (System.nanoTime() < until) {
             var messages = client.receive(1, Duration.ofSeconds(12));
-            if (messages.isEmpty())
-                continue;
+            if (messages.isEmpty()) continue;
             var message = messages.getFirst();
             org.assertj.core.api.Assertions.assertThat(message.getTopic()).isEqualTo(name(topic));
             return message;
@@ -85,6 +81,5 @@ final class TestBroker {
                 bytes);
     }
 
-    private TestBroker() {
-    }
+    private TestBroker() {}
 }

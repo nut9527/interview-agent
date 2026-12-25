@@ -1,0 +1,35 @@
+{
+  "build": "candidate",
+  "slots": 5,
+  "limit": 150,
+  "version": "candidate",
+  "mode": "pairs",
+  "first": 1,
+  "last": 5,
+  "batch": "candidate-pairs-1-5-1",
+  "selected": [
+    "sale-pass",
+    "rag-key",
+    "mq-bytes",
+    "job-watch",
+    "payment"
+  ],
+  "artifact": "d6d7acd047d99751130cdf24d3676fc94848e17fa4e13b8d1efcb4f71ba09104",
+  "model": "deepseek-flash",
+  "fixture": "8697e6b5a58c267646a5e913737b87a137e580b05d0f51ef0f4467f7189aa17c",
+  "at": "2026-12-24T18:07:20.793Z",
+  "layout": "prefix",
+  "formal": false,
+  "waves": [
+    [
+      "sale-pass",
+      "rag-key",
+      "mq-bytes",
+      "job-watch",
+      "payment"
+    ]
+  ],
+  "tokenGuard": 725000,
+  "thinking": "disabled",
+  "runner": "a4cdde0ff8907873ba38710dd99e929c509125dea115b932b0aab8227010eb9b"
+}

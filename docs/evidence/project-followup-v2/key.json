@@ -1,0 +1,97 @@
+{
+  "assignments": {
+    "0ad4d651-dc47-4909-962a-441227715018": {
+      "id": "sale-quota",
+      "arm": "TOOL_BEFORE"
+    },
+    "7cad4e5b-b673-4954-b09e-2b3431a59b62": {
+      "id": "sale-quota",
+      "arm": "FIXED"
+    },
+    "af17ddd5-8278-4abb-b89a-1201d23a445f": {
+      "id": "sale-quota",
+      "arm": "TOOL"
+    },
+    "b6dff945-f876-4339-8c95-82b3130be72b": {
+      "id": "rag-permission",
+      "arm": "TOOL_BEFORE"
+    },
+    "b5ede744-69bd-418c-b69d-0fd4c04c0f19": {
+      "id": "rag-permission",
+      "arm": "FIXED"
+    },
+    "4dcfcb4c-70f9-4fc1-be07-62ef3fbe3313": {
+      "id": "rag-permission",
+      "arm": "TOOL"
+    },
+    "968fcafd-4fc7-4117-8aff-bd2c137ea83a": {
+      "id": "mq-offset",
+      "arm": "TOOL_BEFORE"
+    },
+    "a9cb708e-9f28-4801-8f0e-fe8fa9afc656": {
+      "id": "mq-offset",
+      "arm": "FIXED"
+    },
+    "c20d8259-9a3b-4021-8759-70197054cc4f": {
+      "id": "mq-offset",
+      "arm": "TOOL"
+    },
+    "1dd0dc34-86d7-40bc-8b25-1d1079919124": {
+      "id": "job-join",
+      "arm": "TOOL_BEFORE"
+    },
+    "6865f6a5-d6cb-4b86-9916-c58a4af65bd7": {
+      "id": "job-join",
+      "arm": "FIXED"
+    },
+    "828bdc4a-d97f-4d99-97cc-362fe55104ae": {
+      "id": "job-join",
+      "arm": "TOOL"
+    },
+    "9db8cef2-eed6-44e4-820e-cc41cc52003d": {
+      "id": "rag-table",
+      "arm": "TOOL_BEFORE"
+    },
+    "6f4654f4-3f7e-48e5-bfb8-ebf01700f033": {
+      "id": "rag-table",
+      "arm": "FIXED"
+    },
+    "02209a81-6fd8-45a5-b67a-b83a626cdcf3": {
+      "id": "rag-table",
+      "arm": "TOOL"
+    },
+    "38766480-46a9-4741-b278-6d7632cd2eba": {
+      "id": "sale-cache",
+      "arm": "TOOL_BEFORE"
+    },
+    "eaea9b4b-6114-4369-8ca2-e8aacf317e0f": {
+      "id": "sale-cache",
+      "arm": "FIXED"
+    },
+    "a941a561-d26d-4c09-99e4-8f93acecd399": {
+      "id": "mq-format",
+      "arm": "TOOL_BEFORE"
+    },
+    "1017761f-808b-4744-8474-66131c8878a1": {
+      "id": "mq-format",
+      "arm": "FIXED"
+    },
+    "92cecb78-a45c-4b18-9043-e513151b6b9c": {
+      "id": "mq-format",
+      "arm": "TOOL"
+    },
+    "29f94b25-f401-46ac-be91-2f5794f16c6c": {
+      "id": "job-lease",
+      "arm": "TOOL_BEFORE"
+    },
+    "bb87cac0-14aa-45cf-8cb9-9cc739a8ad14": {
+      "id": "job-lease",
+      "arm": "FIXED"
+    },
+    "11fd9bff-02d6-43de-8964-f6ab2a47e7d8": {
+      "id": "job-lease",
+      "arm": "TOOL"
+    }
+  },
+  "sha256": "b3b0016c09d08d338d1052b232fb4b326f3aec47bb4b478cad7a88e8e403e04b"
+}

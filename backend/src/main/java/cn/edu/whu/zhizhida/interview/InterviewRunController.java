@@ -7,6 +7,7 @@ import cn.edu.whu.zhizhida.interview.api.InterviewRun.InterviewRunTrace;
 import cn.edu.whu.zhizhida.interview.execution.InterviewRunEvents;
 import cn.edu.whu.zhizhida.interview.execution.InterviewRunService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,15 +21,14 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
-import java.util.List;
-
 @RestController
 public class InterviewRunController {
     private final InterviewRunService runs;
     private final InterviewRunEvents events;
     private final TrainingTaskRunService tasks;
 
-    public InterviewRunController(InterviewRunService runs, InterviewRunEvents events, TrainingTaskRunService tasks) {
+    public InterviewRunController(
+            InterviewRunService runs, InterviewRunEvents events, TrainingTaskRunService tasks) {
         this.runs = runs;
         this.events = events;
         this.tasks = tasks;
@@ -36,8 +36,8 @@ public class InterviewRunController {
 
     @PostMapping("/api/interviews/training-tasks/{id}/start-commands")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public ApiResponse<InterviewRun> taskCommand(@PathVariable String id,
-            @Valid @RequestBody InterviewRun.TaskStart command) {
+    public ApiResponse<InterviewRun> taskCommand(
+            @PathVariable String id, @Valid @RequestBody InterviewRun.TaskStart command) {
         return ApiResponse.ok(tasks.start(id, command));
     }
 
@@ -49,8 +49,8 @@ public class InterviewRunController {
 
     @PostMapping("/api/interviews/sessions/{id}/answer-commands")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public ApiResponse<InterviewRun> answerCommand(@PathVariable String id,
-            @Valid @RequestBody InterviewRun.Answer request) {
+    public ApiResponse<InterviewRun> answerCommand(
+            @PathVariable String id, @Valid @RequestBody InterviewRun.Answer request) {
         return ApiResponse.ok(runs.answer(id, request));
     }
 
@@ -69,13 +69,20 @@ public class InterviewRunController {
         return ApiResponse.ok(runs.forSession(id));
     }
 
+    @GetMapping("/api/interviews/sessions/{id}/shadow-reviews")
+    public ApiResponse<List<cn.edu.whu.zhizhida.interview.api.ShadowReview>> shadowReviews(
+            @PathVariable String id) {
+        return ApiResponse.ok(runs.shadowReviews(id));
+    }
+
     @GetMapping("/api/interview-runs")
     public ApiResponse<List<InterviewRun>> activeRuns() {
         return ApiResponse.ok(runs.active());
     }
 
     @GetMapping("/api/interview-runs/by-command")
-    public ApiResponse<InterviewRun> runByCommand(@RequestParam String operation, @RequestParam String requestId) {
+    public ApiResponse<InterviewRun> runByCommand(
+            @RequestParam String operation, @RequestParam String requestId) {
         return ApiResponse.ok(runs.byCommand(operation, requestId));
     }
 
@@ -84,8 +91,12 @@ public class InterviewRunController {
         return ApiResponse.ok(runs.cancel(id));
     }
 
-    @GetMapping(value = "/api/interview-runs/{id}/events", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public ResponseEntity<SseEmitter> runEvents(@PathVariable String id, @RequestParam(defaultValue = "0") long afterSeq,
+    @GetMapping(
+            value = "/api/interview-runs/{id}/events",
+            produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public ResponseEntity<SseEmitter> runEvents(
+            @PathVariable String id,
+            @RequestParam(defaultValue = "0") long afterSeq,
             @RequestHeader(value = "Last-Event-ID", required = false) Long lastId) {
         if (afterSeq < 0 || lastId != null && lastId < 0) {
             throw new UserInputException("无效事件游标");

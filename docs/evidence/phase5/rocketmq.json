@@ -1,0 +1,51 @@
+{
+  "modelProvider": "mock",
+  "paidCalls": 0,
+  "command": "node scripts/verify-run-retry-live.mjs --phase4",
+  "startedAt": "2026-12-25T14:46:51+08:00",
+  "reportSavedAt": "2026-12-25T14:55:18+08:00",
+  "inputsSha256LF": {
+    "scripts/verify-run-retry-live.mjs": "f5e009670e23907682ba929641569648fd9286e2d33147c2b5880cb851f38cd9",
+    "scripts/rocketmq-test-cluster.mjs": "6c33be2a5a8b41dd44d87322de2fb5738a3bbe2c9c7b880b47a86ad483ace00b",
+    "scripts/fixtures/rocketmq/ProxySmoke.java": "f61c8e5d49201dcbc5153677520ec1564b4ed358d58ec1a92adc1f007e7a6c8d",
+    "backend/src/test/java/cn/edu/whu/zhizhida/middleware/MiddlewareApplicationIT.java": "1ff51b58c3d4746ba1091290ce0219f43f5f60275effd13110cb447df3401db7",
+    "backend/src/test/java/cn/edu/whu/zhizhida/middleware/RocketDiagnosticsIT.java": "1a863e2efdd286ba13cf249f623c586981c9a77be2690e1eee8dcaec9106d20d",
+    "backend/src/test/java/cn/edu/whu/zhizhida/middleware/RunObservation.java": "6f62740f8269424636fc3905fd3d8111a7ce4fb3b49c5673afc4ab71758ee628"
+  },
+  "images": {
+    "mysql:8.4": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "redis:7.4.2": "sha256:fbdbaea47b9ae4ecc2082ecdb4e1cea81e32176ffb1dcf643d422ad07427e5d9",
+    "apache/rocketmq:5.3.2": "sha256:4a80ff5cd4b0a3d3ef6dc338ce2028a85bd995648cb3aa5c3e753746d2dbc587"
+  },
+  "brokerSettings": {
+    "flushDiskType": "SYNC_FLUSH",
+    "timerWheelEnable": "true",
+    "sendMessageThreadPoolNums": "4",
+    "pullMessageThreadPoolNums": "8",
+    "ackMessageThreadPoolNums": "4",
+    "jvm": "-Xms256m -Xmx512m -Xmn128m -XX:MaxDirectMemorySize=512m"
+  },
+  "containerClient": {
+    "endpoint": "mqproxy:8081",
+    "sdkVersion": "5.2.2",
+    "repeatedInitialization": true,
+    "normalAck": true,
+    "delayedAck": true
+  },
+  "previousResourcesInScope": false,
+  "applicationRecoverySchedulerEnabled": false,
+  "allPassed": true,
+  "cleanupChecks": 4,
+  "summary": {
+    "tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "runStatus": {
+      "SUCCEEDED": 8,
+      "ACCEPTED": 2,
+      "CANCELLED": 1,
+      "EXPIRED": 1
+    },
+    "businessCommits": 8
+  }
+}

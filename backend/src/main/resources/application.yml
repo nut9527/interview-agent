@@ -155,6 +155,14 @@ ai:
 
 # 检索参数；标准 Compose 提供 BGE 与 pgvector，源码模式由 enable-rag 配置。
 agent:
+  global-library:
+    enabled: ${AGENT_GLOBAL_LIBRARY_ENABLED:false}
+    root: ${AGENT_GLOBAL_LIBRARY_ROOT:../date}
+    control: ${AGENT_GLOBAL_LIBRARY_CONTROL:../.runtime/global-library}
+  public-rag:
+    enabled: ${AGENT_PUBLIC_RAG_ENABLED:false}
+    bind-host: ${AGENT_PUBLIC_RAG_BIND_HOST:127.0.0.1}
+    port: ${AGENT_PUBLIC_RAG_PORT:18094}
   retrieval:
     rrf-k: ${AGENT_RETRIEVAL_RRF_K:60}
     lexical-top-n: ${AGENT_RETRIEVAL_LEXICAL_TOP_N:30}
@@ -177,6 +185,13 @@ agent:
 
 # 面试任务的循环策略与规划器开关。
 interview:
+  material-analysis:
+    enabled: ${INTERVIEW_MATERIAL_ANALYSIS_ENABLED:false}
+  follow-up-goals:
+    enabled: ${INTERVIEW_FOLLOW_UP_GOALS_ENABLED:false}
+  shadow-review:
+    enabled: ${INTERVIEW_SHADOW_REVIEW_ENABLED:false}
+    control-percent: ${INTERVIEW_SHADOW_REVIEW_CONTROL_PERCENT:10}
   prompts:
     # 留空使用内置模板；外部完整模板包在启动时加载，修改后需重启。
     directory: ${INTERVIEW_PROMPT_DIRECTORY:}
@@ -194,8 +209,11 @@ interview:
       queue-seconds: ${INTERVIEW_RUNS_QUEUE_SECONDS:10}
     loop-policy: ${INTERVIEW_RUNS_LOOP_POLICY:A1}
     decision-protocol: ${INTERVIEW_RUNS_DECISION_PROTOCOL:phased-v2}
+    claim-binding-enabled: ${INTERVIEW_RUNS_CLAIM_BINDING_ENABLED:true}
   agent:
     adaptive-routing-enabled: ${INTERVIEW_ADAPTIVE_ROUTING_ENABLED:true}
+    # 仅对新建的六轮项目深挖教学会话保留三项能力，专项训练沿用独立计划。
+    project-deep-dive-enabled: ${INTERVIEW_PROJECT_DEEP_DIVE_ENABLED:false}
 
 learning:
   # 新命令使用练习工具时，发布开关与用户偏好必须同时允许。
@@ -253,6 +271,9 @@ app:
     enabled: ${RUN_RECOVERY_ENABLED:true}
 
 knowledge:
+  material-analysis:
+    enabled: ${KNOWLEDGE_MATERIAL_ANALYSIS_ENABLED:false}
+    worker-enabled: ${KNOWLEDGE_MATERIAL_ANALYSIS_WORKER_ENABLED:true}
   dispatch:
     mode: ${KNOWLEDGE_DISPATCH_MODE:local}
   import:

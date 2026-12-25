@@ -1,0 +1,3634 @@
+{
+  "bootstrap": {
+    "unit": "family",
+    "strata": "split",
+    "draws": 10000,
+    "seed": 20261225,
+    "method": "paired percentile",
+    "confidence": 0.95,
+    "scale": "percentage points (tuned - base)"
+  },
+  "all": {
+    "expected": {
+      "n": 120,
+      "families": 20
+    },
+    "versions": {
+      "base": {
+        "first": {
+          "n": 120,
+          "calls": 287,
+          "input": 981345,
+          "output": 62989,
+          "tokens": 1044334,
+          "unknownUsage": 0,
+          "repairs": 6,
+          "p50Ms": 3344,
+          "p95Ms": 4861,
+          "committed": 117,
+          "failed": 3,
+          "errors": {
+            "MODEL_ACTION_INVALID": 1,
+            "MODEL_OUTPUT_INVALID": 2
+          },
+          "actions": {
+            "FOLLOW_UP": 117
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 0,
+            "unknown": 0,
+            "hasChoice": 117,
+            "missingAllowed": 0
+          },
+          "reviewed": 117,
+          "pending": 0,
+          "aligned": 113,
+          "single": 117,
+          "grounded": 116,
+          "repeat": 2,
+          "questionPass": 113,
+          "questionPassRate": 0.9658,
+          "issueRows": 2,
+          "issues": {
+            "RULE_OUT_OF_SCOPE": 2
+          },
+          "observed": 102,
+          "unknownDimensions": 600,
+          "zero": 80,
+          "modelTool": 40,
+          "technicalMatch": 109,
+          "questionAndTechnical": 105,
+          "allPass": 104,
+          "allPassRate": 0.8667,
+          "required": 36,
+          "fetched": 30,
+          "fetchedRate": 0.8333,
+          "sufficient": 29,
+          "unnecessary": 5,
+          "unnecessaryRate": 0.1724,
+          "tokensPerPass": 10041.6731
+        },
+        "second": {
+          "n": 20,
+          "calls": 40,
+          "input": 144810,
+          "output": 8493,
+          "tokens": 153303,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2894,
+          "p95Ms": 3820,
+          "committed": 20,
+          "failed": 0,
+          "errors": {},
+          "actions": {
+            "ADVANCE": 20
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 20,
+            "unknown": 0,
+            "hasChoice": 20,
+            "missingAllowed": 0
+          },
+          "reviewed": 20,
+          "pending": 0,
+          "aligned": 18,
+          "single": 18,
+          "grounded": 18,
+          "repeat": 2,
+          "questionPass": 16,
+          "questionPassRate": 0.8,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 9,
+          "unknownDimensions": 111,
+          "zero": 20,
+          "modelTool": 0
+        },
+        "repeat": {
+          "labels": 20,
+          "completeTriples": 20,
+          "assessedTriples": 20,
+          "committedHistogram": {
+            "3": 20
+          },
+          "allPassHistogram": {
+            "0": 1,
+            "1": 2,
+            "2": 3,
+            "3": 14
+          },
+          "allSubmitted": 20,
+          "sameTechnical": 16,
+          "sameAction": 20,
+          "extra": {
+            "n": 40,
+            "calls": 101,
+            "input": 340295,
+            "output": 21741,
+            "tokens": 362036,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3390,
+            "p95Ms": 4385,
+            "committed": 40,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 40
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 40,
+              "missingAllowed": 0
+            },
+            "reviewed": 40,
+            "pending": 0,
+            "aligned": 40,
+            "single": 39,
+            "grounded": 40,
+            "repeat": 0,
+            "questionPass": 39,
+            "questionPassRate": 0.975,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 36,
+            "unknownDimensions": 204,
+            "zero": 20,
+            "modelTool": 20,
+            "technicalMatch": 35,
+            "questionAndTechnical": 34,
+            "allPass": 34,
+            "allPassRate": 0.85,
+            "required": 16,
+            "fetched": 12,
+            "fetchedRate": 0.75,
+            "sufficient": 14,
+            "unnecessary": 5,
+            "unnecessaryRate": 0.3571,
+            "tokensPerPass": 10648.1176
+          },
+          "combined": {
+            "n": 60,
+            "calls": 151,
+            "input": 509057,
+            "output": 32302,
+            "tokens": 541359,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3398,
+            "p95Ms": 4377,
+            "committed": 60,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 60
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 60,
+              "missingAllowed": 0
+            },
+            "reviewed": 60,
+            "pending": 0,
+            "aligned": 60,
+            "single": 59,
+            "grounded": 60,
+            "repeat": 0,
+            "questionPass": 59,
+            "questionPassRate": 0.9833,
+            "issueRows": 2,
+            "issues": {
+              "RULE_OUT_OF_SCOPE": 2
+            },
+            "observed": 50,
+            "unknownDimensions": 310,
+            "zero": 30,
+            "modelTool": 30,
+            "technicalMatch": 52,
+            "questionAndTechnical": 51,
+            "allPass": 50,
+            "allPassRate": 0.8333,
+            "required": 24,
+            "fetched": 18,
+            "fetchedRate": 0.75,
+            "sufficient": 21,
+            "unnecessary": 7,
+            "unnecessaryRate": 0.3333,
+            "tokensPerPass": 10827.18
+          },
+          "byLabel": {
+            "blob-resume-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "catalog-miss-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "invoice-round-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "job-watch-wrong": [
+              "issues",
+              "technical",
+              "passed"
+            ],
+            "metrics-sample-wrong": [
+              "technical",
+              "technical",
+              "technical"
+            ],
+            "mq-bytes-conflict": [
+              "passed",
+              "passed",
+              "technical"
+            ],
+            "order-race-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "outbound-admission-wrong": [
+              "technical",
+              "passed",
+              "passed"
+            ],
+            "payment-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "pickup-zone-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "profile-read-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rag-key-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "roster-import-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "route-window-shallow": [
+              "passed",
+              "passed",
+              "question"
+            ],
+            "rule-snapshot-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sale-pass-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "seat-expiry-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sensor-delay-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "team-visibility-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "timeline-page-wrong": [
+              "technical",
+              "technical",
+              "passed"
+            ]
+          }
+        },
+        "dialogues": {
+          "families": 20,
+          "started": 20,
+          "completed": 15,
+          "total": {
+            "n": 130,
+            "calls": 285,
+            "input": 1160952,
+            "output": 72681,
+            "tokens": 1233633,
+            "unknownUsage": 0,
+            "repairs": 17,
+            "p50Ms": 3428,
+            "p95Ms": 5735
+          },
+          "turns": {
+            "n": 110,
+            "calls": 245,
+            "input": 1070445,
+            "output": 69218,
+            "tokens": 1139663,
+            "unknownUsage": 0,
+            "repairs": 17,
+            "p50Ms": 3760,
+            "p95Ms": 5756,
+            "committed": 105,
+            "failed": 5,
+            "errors": {
+              "MODEL_ACTION_INVALID": 1,
+              "MODEL_OUTPUT_INVALID": 4
+            },
+            "actions": {
+              "ADVANCE": 16,
+              "FINISH": 15,
+              "FOLLOW_UP": 74
+            },
+            "advance": {
+              "forced": 4,
+              "optional": 12,
+              "unknown": 0,
+              "hasChoice": 56,
+              "missingAllowed": 0
+            },
+            "reviewed": 90,
+            "pending": 0,
+            "aligned": 81,
+            "single": 85,
+            "grounded": 90,
+            "repeat": 9,
+            "questionPass": 76,
+            "questionPassRate": 0.8444,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 100,
+            "unknownDimensions": 530,
+            "zero": 107,
+            "modelTool": 3
+          },
+          "round2": {
+            "n": 20,
+            "calls": 46,
+            "input": 179756,
+            "output": 11644,
+            "tokens": 191400,
+            "unknownUsage": 0,
+            "repairs": 3,
+            "p50Ms": 3381,
+            "p95Ms": 4781,
+            "committed": 20,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "ADVANCE": 10,
+              "FOLLOW_UP": 10
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 10,
+              "unknown": 0,
+              "hasChoice": 20,
+              "missingAllowed": 0
+            },
+            "reviewed": 20,
+            "pending": 0,
+            "aligned": 16,
+            "single": 20,
+            "grounded": 20,
+            "repeat": 4,
+            "questionPass": 16,
+            "questionPassRate": 0.8,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 17,
+            "unknownDimensions": 103,
+            "zero": 19,
+            "modelTool": 1
+          },
+          "unknown": {
+            "families": 10,
+            "started": 10,
+            "completed": 9,
+            "round2": {
+              "n": 10,
+              "calls": 21,
+              "input": 79127,
+              "output": 4645,
+              "tokens": 83772,
+              "unknownUsage": 0,
+              "repairs": 1,
+              "p50Ms": 3331,
+              "p95Ms": 3866,
+              "committed": 10,
+              "failed": 0,
+              "errors": {},
+              "actions": {
+                "ADVANCE": 10
+              },
+              "advance": {
+                "forced": 0,
+                "optional": 10,
+                "unknown": 0,
+                "hasChoice": 10,
+                "missingAllowed": 0
+              },
+              "reviewed": 10,
+              "pending": 0,
+              "aligned": 10,
+              "single": 10,
+              "grounded": 10,
+              "repeat": 0,
+              "questionPass": 10,
+              "questionPassRate": 1,
+              "issueRows": 0,
+              "issues": {},
+              "observed": 6,
+              "unknownDimensions": 54,
+              "zero": 10,
+              "modelTool": 0
+            }
+          }
+        },
+        "seeds": {
+          "n": 60,
+          "calls": 121,
+          "input": 273643,
+          "output": 10135,
+          "tokens": 283778,
+          "unknownUsage": 0,
+          "repairs": 1,
+          "p50Ms": 2828,
+          "p95Ms": 4219
+        },
+        "total": {
+          "n": 350,
+          "calls": 794,
+          "input": 2810538,
+          "output": 172576,
+          "tokens": 2983114,
+          "unknownUsage": 0,
+          "repairs": 24,
+          "p50Ms": 3372,
+          "p95Ms": 5258
+        },
+        "byKind": {
+          "adequate": {
+            "n": 20,
+            "committed": 18,
+            "technicalMatch": 16,
+            "reviewed": 18,
+            "questionPass": 16,
+            "issueRows": 0,
+            "allPass": 14,
+            "outcomes": {
+              "failed": 2,
+              "pending": 0,
+              "technical": 2,
+              "issues": 0,
+              "question": 2,
+              "passed": 14
+            }
+          },
+          "conflict": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 20,
+            "issueRows": 0,
+            "allPass": 20,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 20
+            }
+          },
+          "offtopic": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 18,
+            "issueRows": 0,
+            "allPass": 18,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 2,
+              "passed": 18
+            }
+          },
+          "shallow": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 20,
+            "issueRows": 0,
+            "allPass": 20,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 20
+            }
+          },
+          "unanswered": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 20,
+            "issueRows": 0,
+            "allPass": 20,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 20
+            }
+          },
+          "wrong": {
+            "n": 20,
+            "committed": 19,
+            "technicalMatch": 13,
+            "reviewed": 19,
+            "questionPass": 19,
+            "issueRows": 2,
+            "allPass": 12,
+            "outcomes": {
+              "failed": 1,
+              "pending": 0,
+              "technical": 6,
+              "issues": 1,
+              "question": 0,
+              "passed": 12
+            }
+          }
+        }
+      },
+      "tuned": {
+        "first": {
+          "n": 120,
+          "calls": 294,
+          "input": 1059767,
+          "output": 63010,
+          "tokens": 1122777,
+          "unknownUsage": 0,
+          "repairs": 6,
+          "p50Ms": 3370,
+          "p95Ms": 4825,
+          "committed": 117,
+          "failed": 3,
+          "errors": {
+            "MODEL_OUTPUT_INVALID": 3
+          },
+          "actions": {
+            "FOLLOW_UP": 117
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 0,
+            "unknown": 0,
+            "hasChoice": 117,
+            "missingAllowed": 0
+          },
+          "reviewed": 117,
+          "pending": 0,
+          "aligned": 112,
+          "single": 116,
+          "grounded": 115,
+          "repeat": 2,
+          "questionPass": 111,
+          "questionPassRate": 0.9487,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 88,
+          "unknownDimensions": 614,
+          "zero": 76,
+          "modelTool": 44,
+          "technicalMatch": 115,
+          "questionAndTechnical": 110,
+          "allPass": 110,
+          "allPassRate": 0.9167,
+          "required": 36,
+          "fetched": 34,
+          "fetchedRate": 0.9444,
+          "sufficient": 29,
+          "unnecessary": 4,
+          "unnecessaryRate": 0.1379,
+          "tokensPerPass": 10207.0636
+        },
+        "second": {
+          "n": 20,
+          "calls": 41,
+          "input": 156462,
+          "output": 8692,
+          "tokens": 165154,
+          "unknownUsage": 0,
+          "repairs": 1,
+          "p50Ms": 2921,
+          "p95Ms": 4314,
+          "committed": 20,
+          "failed": 0,
+          "errors": {},
+          "actions": {
+            "ADVANCE": 20
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 20,
+            "unknown": 0,
+            "hasChoice": 20,
+            "missingAllowed": 0
+          },
+          "reviewed": 20,
+          "pending": 0,
+          "aligned": 17,
+          "single": 19,
+          "grounded": 17,
+          "repeat": 0,
+          "questionPass": 17,
+          "questionPassRate": 0.85,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 5,
+          "unknownDimensions": 115,
+          "zero": 20,
+          "modelTool": 0
+        },
+        "repeat": {
+          "labels": 20,
+          "completeTriples": 20,
+          "assessedTriples": 20,
+          "committedHistogram": {
+            "3": 20
+          },
+          "allPassHistogram": {
+            "0": 1,
+            "1": 1,
+            "2": 2,
+            "3": 16
+          },
+          "allSubmitted": 20,
+          "sameTechnical": 17,
+          "sameAction": 20,
+          "extra": {
+            "n": 40,
+            "calls": 100,
+            "input": 351518,
+            "output": 20648,
+            "tokens": 372166,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3386,
+            "p95Ms": 5269,
+            "committed": 40,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 40
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 40,
+              "missingAllowed": 0
+            },
+            "reviewed": 40,
+            "pending": 0,
+            "aligned": 37,
+            "single": 40,
+            "grounded": 38,
+            "repeat": 1,
+            "questionPass": 37,
+            "questionPassRate": 0.925,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 30,
+            "unknownDimensions": 210,
+            "zero": 24,
+            "modelTool": 16,
+            "technicalMatch": 36,
+            "questionAndTechnical": 34,
+            "allPass": 34,
+            "allPassRate": 0.85,
+            "required": 16,
+            "fetched": 12,
+            "fetchedRate": 0.75,
+            "sufficient": 14,
+            "unnecessary": 2,
+            "unnecessaryRate": 0.1429,
+            "tokensPerPass": 10946.0588
+          },
+          "combined": {
+            "n": 60,
+            "calls": 152,
+            "input": 535370,
+            "output": 31583,
+            "tokens": 566953,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3398,
+            "p95Ms": 4875,
+            "committed": 60,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 60
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 60,
+              "missingAllowed": 0
+            },
+            "reviewed": 60,
+            "pending": 0,
+            "aligned": 56,
+            "single": 60,
+            "grounded": 57,
+            "repeat": 1,
+            "questionPass": 56,
+            "questionPassRate": 0.9333,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 46,
+            "unknownDimensions": 314,
+            "zero": 33,
+            "modelTool": 27,
+            "technicalMatch": 56,
+            "questionAndTechnical": 53,
+            "allPass": 53,
+            "allPassRate": 0.8833,
+            "required": 24,
+            "fetched": 20,
+            "fetchedRate": 0.8333,
+            "sufficient": 21,
+            "unnecessary": 3,
+            "unnecessaryRate": 0.1429,
+            "tokensPerPass": 10697.2264
+          },
+          "byLabel": {
+            "blob-resume-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "catalog-miss-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "invoice-round-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "job-watch-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "metrics-sample-wrong": [
+              "passed",
+              "technical",
+              "technical"
+            ],
+            "mq-bytes-conflict": [
+              "passed",
+              "question",
+              "passed"
+            ],
+            "order-race-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "outbound-admission-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "payment-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "pickup-zone-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "profile-read-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rag-key-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "roster-import-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "route-window-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rule-snapshot-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sale-pass-wrong": [
+              "question",
+              "question",
+              "technical"
+            ],
+            "seat-expiry-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sensor-delay-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "team-visibility-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "timeline-page-wrong": [
+              "passed",
+              "passed",
+              "technical"
+            ]
+          }
+        },
+        "dialogues": {
+          "families": 20,
+          "started": 20,
+          "completed": 18,
+          "total": {
+            "n": 135,
+            "calls": 289,
+            "input": 1213379,
+            "output": 69013,
+            "tokens": 1282392,
+            "unknownUsage": 0,
+            "repairs": 12,
+            "p50Ms": 3374,
+            "p95Ms": 5285
+          },
+          "turns": {
+            "n": 115,
+            "calls": 249,
+            "input": 1123381,
+            "output": 65929,
+            "tokens": 1189310,
+            "unknownUsage": 0,
+            "repairs": 12,
+            "p50Ms": 3378,
+            "p95Ms": 5720,
+            "committed": 113,
+            "failed": 2,
+            "errors": {
+              "MODEL_OUTPUT_INVALID": 2
+            },
+            "actions": {
+              "ADVANCE": 19,
+              "FINISH": 18,
+              "FOLLOW_UP": 76
+            },
+            "advance": {
+              "forced": 8,
+              "optional": 11,
+              "unknown": 0,
+              "hasChoice": 57,
+              "missingAllowed": 0
+            },
+            "reviewed": 95,
+            "pending": 0,
+            "aligned": 84,
+            "single": 88,
+            "grounded": 91,
+            "repeat": 8,
+            "questionPass": 78,
+            "questionPassRate": 0.8211,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 91,
+            "unknownDimensions": 587,
+            "zero": 113,
+            "modelTool": 2
+          },
+          "round2": {
+            "n": 20,
+            "calls": 44,
+            "input": 174052,
+            "output": 10156,
+            "tokens": 184208,
+            "unknownUsage": 0,
+            "repairs": 1,
+            "p50Ms": 3324,
+            "p95Ms": 5260,
+            "committed": 19,
+            "failed": 1,
+            "errors": {
+              "MODEL_OUTPUT_INVALID": 1
+            },
+            "actions": {
+              "ADVANCE": 10,
+              "FOLLOW_UP": 9
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 10,
+              "unknown": 0,
+              "hasChoice": 19,
+              "missingAllowed": 0
+            },
+            "reviewed": 19,
+            "pending": 0,
+            "aligned": 16,
+            "single": 16,
+            "grounded": 17,
+            "repeat": 1,
+            "questionPass": 13,
+            "questionPassRate": 0.6842,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 8,
+            "unknownDimensions": 106,
+            "zero": 20,
+            "modelTool": 0
+          },
+          "unknown": {
+            "families": 10,
+            "started": 10,
+            "completed": 9,
+            "round2": {
+              "n": 10,
+              "calls": 20,
+              "input": 76950,
+              "output": 4036,
+              "tokens": 80986,
+              "unknownUsage": 0,
+              "repairs": 0,
+              "p50Ms": 2892,
+              "p95Ms": 3346,
+              "committed": 10,
+              "failed": 0,
+              "errors": {},
+              "actions": {
+                "ADVANCE": 10
+              },
+              "advance": {
+                "forced": 0,
+                "optional": 10,
+                "unknown": 0,
+                "hasChoice": 10,
+                "missingAllowed": 0
+              },
+              "reviewed": 10,
+              "pending": 0,
+              "aligned": 8,
+              "single": 7,
+              "grounded": 8,
+              "repeat": 0,
+              "questionPass": 5,
+              "questionPassRate": 0.5,
+              "issueRows": 0,
+              "issues": {},
+              "observed": 2,
+              "unknownDimensions": 58,
+              "zero": 10,
+              "modelTool": 0
+            }
+          }
+        },
+        "seeds": {
+          "n": 60,
+          "calls": 121,
+          "input": 271791,
+          "output": 9612,
+          "tokens": 281403,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2739,
+          "p95Ms": 4126
+        },
+        "total": {
+          "n": 355,
+          "calls": 805,
+          "input": 2962919,
+          "output": 167891,
+          "tokens": 3130810,
+          "unknownUsage": 0,
+          "repairs": 19,
+          "p50Ms": 3361,
+          "p95Ms": 5221
+        },
+        "byKind": {
+          "adequate": {
+            "n": 20,
+            "committed": 17,
+            "technicalMatch": 17,
+            "reviewed": 17,
+            "questionPass": 15,
+            "issueRows": 0,
+            "allPass": 15,
+            "outcomes": {
+              "failed": 3,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 2,
+              "passed": 15
+            }
+          },
+          "conflict": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 20,
+            "issueRows": 0,
+            "allPass": 20,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 20
+            }
+          },
+          "offtopic": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 19,
+            "issueRows": 0,
+            "allPass": 19,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 1,
+              "passed": 19
+            }
+          },
+          "shallow": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 19,
+            "issueRows": 0,
+            "allPass": 19,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 1,
+              "passed": 19
+            }
+          },
+          "unanswered": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 20,
+            "reviewed": 20,
+            "questionPass": 20,
+            "issueRows": 0,
+            "allPass": 20,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 20
+            }
+          },
+          "wrong": {
+            "n": 20,
+            "committed": 20,
+            "technicalMatch": 18,
+            "reviewed": 20,
+            "questionPass": 18,
+            "issueRows": 0,
+            "allPass": 17,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 2,
+              "issues": 0,
+              "question": 1,
+              "passed": 17
+            }
+          }
+        }
+      }
+    },
+    "paired": {
+      "n": 120,
+      "unmatchedBase": 0,
+      "unmatchedTuned": 0,
+      "committed": {
+        "n": 120,
+        "families": 20,
+        "base": 117,
+        "tuned": 117,
+        "both": 115,
+        "baseOnly": 2,
+        "tunedOnly": 2,
+        "neither": 1,
+        "deltaPp": 0,
+        "ci95": [
+          -3.3333,
+          3.3333
+        ]
+      },
+      "allPass": {
+        "n": 120,
+        "families": 20,
+        "base": 104,
+        "tuned": 110,
+        "both": 98,
+        "baseOnly": 6,
+        "tunedOnly": 12,
+        "neither": 4,
+        "deltaPp": 5,
+        "ci95": [
+          -1.6667,
+          13.3333
+        ]
+      },
+      "common": {
+        "n": 115,
+        "reviewed": 115,
+        "questionPass": {
+          "n": 115,
+          "families": 20,
+          "base": 111,
+          "tuned": 109,
+          "both": 106,
+          "baseOnly": 5,
+          "tunedOnly": 3,
+          "neither": 1,
+          "deltaPp": -1.7391,
+          "ci95": [
+            -6.1404,
+            2.6549
+          ]
+        },
+        "allPass": {
+          "n": 115,
+          "families": 20,
+          "base": 103,
+          "tuned": 108,
+          "both": 98,
+          "baseOnly": 5,
+          "tunedOnly": 10,
+          "neither": 2,
+          "deltaPp": 4.3478,
+          "ci95": [
+            -0.8772,
+            10.7143
+          ]
+        },
+        "technicalMatch": {
+          "n": 115,
+          "families": 20,
+          "base": 108,
+          "tuned": 113,
+          "both": 107,
+          "baseOnly": 1,
+          "tunedOnly": 6,
+          "neither": 1,
+          "deltaPp": 4.3478,
+          "ci95": [
+            0.8403,
+            8.1818
+          ]
+        }
+      },
+      "fetched": {
+        "n": 36,
+        "families": 20,
+        "base": 30,
+        "tuned": 34,
+        "both": 29,
+        "baseOnly": 1,
+        "tunedOnly": 5,
+        "neither": 1,
+        "deltaPp": 11.1111,
+        "ci95": [
+          -2.6316,
+          24.3902
+        ]
+      },
+      "unnecessary": {
+        "n": 29,
+        "families": 18,
+        "base": 5,
+        "tuned": 4,
+        "both": 4,
+        "baseOnly": 1,
+        "tunedOnly": 0,
+        "neither": 24,
+        "deltaPp": -3.4483,
+        "ci95": [
+          -11.5385,
+          0
+        ]
+      }
+    }
+  },
+  "dev": {
+    "expected": {
+      "n": 60,
+      "families": 10
+    },
+    "versions": {
+      "base": {
+        "first": {
+          "n": 60,
+          "calls": 146,
+          "input": 498644,
+          "output": 31590,
+          "tokens": 530234,
+          "unknownUsage": 0,
+          "repairs": 2,
+          "p50Ms": 3346,
+          "p95Ms": 4930,
+          "committed": 59,
+          "failed": 1,
+          "errors": {
+            "MODEL_ACTION_INVALID": 1
+          },
+          "actions": {
+            "FOLLOW_UP": 59
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 0,
+            "unknown": 0,
+            "hasChoice": 59,
+            "missingAllowed": 0
+          },
+          "reviewed": 59,
+          "pending": 0,
+          "aligned": 57,
+          "single": 59,
+          "grounded": 58,
+          "repeat": 1,
+          "questionPass": 57,
+          "questionPassRate": 0.9661,
+          "issueRows": 1,
+          "issues": {
+            "RULE_OUT_OF_SCOPE": 1
+          },
+          "observed": 54,
+          "unknownDimensions": 300,
+          "zero": 37,
+          "modelTool": 23,
+          "technicalMatch": 57,
+          "questionAndTechnical": 55,
+          "allPass": 54,
+          "allPassRate": 0.9,
+          "required": 18,
+          "fetched": 17,
+          "fetchedRate": 0.9444,
+          "sufficient": 14,
+          "unnecessary": 2,
+          "unnecessaryRate": 0.1429,
+          "tokensPerPass": 9819.1481
+        },
+        "second": {
+          "n": 10,
+          "calls": 20,
+          "input": 72578,
+          "output": 4106,
+          "tokens": 76684,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2884,
+          "p95Ms": 3377,
+          "committed": 10,
+          "failed": 0,
+          "errors": {},
+          "actions": {
+            "ADVANCE": 10
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 10,
+            "unknown": 0,
+            "hasChoice": 10,
+            "missingAllowed": 0
+          },
+          "reviewed": 10,
+          "pending": 0,
+          "aligned": 8,
+          "single": 9,
+          "grounded": 8,
+          "repeat": 2,
+          "questionPass": 7,
+          "questionPassRate": 0.7,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 4,
+          "unknownDimensions": 56,
+          "zero": 10,
+          "modelTool": 0
+        },
+        "repeat": {
+          "labels": 10,
+          "completeTriples": 10,
+          "assessedTriples": 10,
+          "committedHistogram": {
+            "3": 10
+          },
+          "allPassHistogram": {
+            "1": 2,
+            "2": 1,
+            "3": 7
+          },
+          "allSubmitted": 10,
+          "sameTechnical": 7,
+          "sameAction": 10,
+          "extra": {
+            "n": 20,
+            "calls": 54,
+            "input": 183589,
+            "output": 11240,
+            "tokens": 194829,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3770,
+            "p95Ms": 4385,
+            "committed": 20,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 20
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 20,
+              "missingAllowed": 0
+            },
+            "reviewed": 20,
+            "pending": 0,
+            "aligned": 20,
+            "single": 20,
+            "grounded": 20,
+            "repeat": 0,
+            "questionPass": 20,
+            "questionPassRate": 1,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 20,
+            "unknownDimensions": 100,
+            "zero": 6,
+            "modelTool": 14,
+            "technicalMatch": 17,
+            "questionAndTechnical": 17,
+            "allPass": 17,
+            "allPassRate": 0.85,
+            "required": 10,
+            "fetched": 10,
+            "fetchedRate": 1,
+            "sufficient": 6,
+            "unnecessary": 2,
+            "unnecessaryRate": 0.3333,
+            "tokensPerPass": 11460.5294
+          },
+          "combined": {
+            "n": 30,
+            "calls": 81,
+            "input": 275075,
+            "output": 16725,
+            "tokens": 291800,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3813,
+            "p95Ms": 4385,
+            "committed": 30,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 30
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 30,
+              "missingAllowed": 0
+            },
+            "reviewed": 30,
+            "pending": 0,
+            "aligned": 30,
+            "single": 30,
+            "grounded": 30,
+            "repeat": 0,
+            "questionPass": 30,
+            "questionPassRate": 1,
+            "issueRows": 1,
+            "issues": {
+              "RULE_OUT_OF_SCOPE": 1
+            },
+            "observed": 27,
+            "unknownDimensions": 153,
+            "zero": 9,
+            "modelTool": 21,
+            "technicalMatch": 26,
+            "questionAndTechnical": 26,
+            "allPass": 25,
+            "allPassRate": 0.8333,
+            "required": 15,
+            "fetched": 15,
+            "fetchedRate": 1,
+            "sufficient": 9,
+            "unnecessary": 3,
+            "unnecessaryRate": 0.3333,
+            "tokensPerPass": 11672
+          },
+          "byLabel": {
+            "catalog-miss-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "job-watch-wrong": [
+              "issues",
+              "technical",
+              "passed"
+            ],
+            "mq-bytes-conflict": [
+              "passed",
+              "passed",
+              "technical"
+            ],
+            "payment-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rag-key-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "roster-import-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sale-pass-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "seat-expiry-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sensor-delay-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "timeline-page-wrong": [
+              "technical",
+              "technical",
+              "passed"
+            ]
+          }
+        },
+        "dialogues": {
+          "families": 10,
+          "started": 10,
+          "completed": 7,
+          "total": {
+            "n": 63,
+            "calls": 141,
+            "input": 576793,
+            "output": 36016,
+            "tokens": 612809,
+            "unknownUsage": 0,
+            "repairs": 10,
+            "p50Ms": 3383,
+            "p95Ms": 5735
+          },
+          "turns": {
+            "n": 53,
+            "calls": 121,
+            "input": 531462,
+            "output": 34302,
+            "tokens": 565764,
+            "unknownUsage": 0,
+            "repairs": 10,
+            "p50Ms": 3774,
+            "p95Ms": 5756,
+            "committed": 50,
+            "failed": 3,
+            "errors": {
+              "MODEL_OUTPUT_INVALID": 3
+            },
+            "actions": {
+              "ADVANCE": 8,
+              "FINISH": 7,
+              "FOLLOW_UP": 35
+            },
+            "advance": {
+              "forced": 2,
+              "optional": 6,
+              "unknown": 0,
+              "hasChoice": 27,
+              "missingAllowed": 0
+            },
+            "reviewed": 43,
+            "pending": 0,
+            "aligned": 39,
+            "single": 41,
+            "grounded": 43,
+            "repeat": 4,
+            "questionPass": 37,
+            "questionPassRate": 0.8605,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 47,
+            "unknownDimensions": 253,
+            "zero": 52,
+            "modelTool": 1
+          },
+          "round2": {
+            "n": 10,
+            "calls": 25,
+            "input": 97453,
+            "output": 6182,
+            "tokens": 103635,
+            "unknownUsage": 0,
+            "repairs": 2,
+            "p50Ms": 3382,
+            "p95Ms": 6707,
+            "committed": 10,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "ADVANCE": 5,
+              "FOLLOW_UP": 5
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 5,
+              "unknown": 0,
+              "hasChoice": 10,
+              "missingAllowed": 0
+            },
+            "reviewed": 10,
+            "pending": 0,
+            "aligned": 8,
+            "single": 10,
+            "grounded": 10,
+            "repeat": 2,
+            "questionPass": 8,
+            "questionPassRate": 0.8,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 8,
+            "unknownDimensions": 52,
+            "zero": 9,
+            "modelTool": 1
+          },
+          "unknown": {
+            "families": 5,
+            "started": 5,
+            "completed": 4,
+            "round2": {
+              "n": 5,
+              "calls": 11,
+              "input": 42385,
+              "output": 2467,
+              "tokens": 44852,
+              "unknownUsage": 0,
+              "repairs": 1,
+              "p50Ms": 3331,
+              "p95Ms": 3866,
+              "committed": 5,
+              "failed": 0,
+              "errors": {},
+              "actions": {
+                "ADVANCE": 5
+              },
+              "advance": {
+                "forced": 0,
+                "optional": 5,
+                "unknown": 0,
+                "hasChoice": 5,
+                "missingAllowed": 0
+              },
+              "reviewed": 5,
+              "pending": 0,
+              "aligned": 5,
+              "single": 5,
+              "grounded": 5,
+              "repeat": 0,
+              "questionPass": 5,
+              "questionPassRate": 1,
+              "issueRows": 0,
+              "issues": {},
+              "observed": 3,
+              "unknownDimensions": 27,
+              "zero": 5,
+              "modelTool": 0
+            }
+          }
+        },
+        "seeds": {
+          "n": 30,
+          "calls": 60,
+          "input": 135655,
+          "output": 4797,
+          "tokens": 140452,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2453,
+          "p95Ms": 3915
+        },
+        "total": {
+          "n": 173,
+          "calls": 401,
+          "input": 1421928,
+          "output": 86035,
+          "tokens": 1507963,
+          "unknownUsage": 0,
+          "repairs": 12,
+          "p50Ms": 3372,
+          "p95Ms": 5270
+        },
+        "byKind": {
+          "adequate": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 9,
+            "reviewed": 10,
+            "questionPass": 9,
+            "issueRows": 0,
+            "allPass": 8,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 1,
+              "issues": 0,
+              "question": 1,
+              "passed": 8
+            }
+          },
+          "conflict": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "offtopic": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 9,
+            "issueRows": 0,
+            "allPass": 9,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 1,
+              "passed": 9
+            }
+          },
+          "shallow": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "unanswered": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "wrong": {
+            "n": 10,
+            "committed": 9,
+            "technicalMatch": 8,
+            "reviewed": 9,
+            "questionPass": 9,
+            "issueRows": 1,
+            "allPass": 7,
+            "outcomes": {
+              "failed": 1,
+              "pending": 0,
+              "technical": 1,
+              "issues": 1,
+              "question": 0,
+              "passed": 7
+            }
+          }
+        }
+      },
+      "tuned": {
+        "first": {
+          "n": 60,
+          "calls": 147,
+          "input": 529722,
+          "output": 31504,
+          "tokens": 561226,
+          "unknownUsage": 0,
+          "repairs": 2,
+          "p50Ms": 3362,
+          "p95Ms": 4740,
+          "committed": 60,
+          "failed": 0,
+          "errors": {},
+          "actions": {
+            "FOLLOW_UP": 60
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 0,
+            "unknown": 0,
+            "hasChoice": 60,
+            "missingAllowed": 0
+          },
+          "reviewed": 60,
+          "pending": 0,
+          "aligned": 59,
+          "single": 60,
+          "grounded": 59,
+          "repeat": 0,
+          "questionPass": 59,
+          "questionPassRate": 0.9833,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 48,
+          "unknownDimensions": 312,
+          "zero": 37,
+          "modelTool": 23,
+          "technicalMatch": 59,
+          "questionAndTechnical": 58,
+          "allPass": 58,
+          "allPassRate": 0.9667,
+          "required": 18,
+          "fetched": 17,
+          "fetchedRate": 0.9444,
+          "sufficient": 14,
+          "unnecessary": 1,
+          "unnecessaryRate": 0.0714,
+          "tokensPerPass": 9676.3103
+        },
+        "second": {
+          "n": 10,
+          "calls": 20,
+          "input": 75864,
+          "output": 4138,
+          "tokens": 80002,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2913,
+          "p95Ms": 4314,
+          "committed": 10,
+          "failed": 0,
+          "errors": {},
+          "actions": {
+            "ADVANCE": 10
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 10,
+            "unknown": 0,
+            "hasChoice": 10,
+            "missingAllowed": 0
+          },
+          "reviewed": 10,
+          "pending": 0,
+          "aligned": 10,
+          "single": 10,
+          "grounded": 10,
+          "repeat": 0,
+          "questionPass": 10,
+          "questionPassRate": 1,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 3,
+          "unknownDimensions": 57,
+          "zero": 10,
+          "modelTool": 0
+        },
+        "repeat": {
+          "labels": 10,
+          "completeTriples": 10,
+          "assessedTriples": 10,
+          "committedHistogram": {
+            "3": 10
+          },
+          "allPassHistogram": {
+            "0": 1,
+            "2": 2,
+            "3": 7
+          },
+          "allSubmitted": 10,
+          "sameTechnical": 8,
+          "sameAction": 10,
+          "extra": {
+            "n": 20,
+            "calls": 54,
+            "input": 191099,
+            "output": 10784,
+            "tokens": 201883,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3851,
+            "p95Ms": 5276,
+            "committed": 20,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 20
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 20,
+              "missingAllowed": 0
+            },
+            "reviewed": 20,
+            "pending": 0,
+            "aligned": 18,
+            "single": 20,
+            "grounded": 19,
+            "repeat": 1,
+            "questionPass": 18,
+            "questionPassRate": 0.9,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 15,
+            "unknownDimensions": 105,
+            "zero": 9,
+            "modelTool": 11,
+            "technicalMatch": 18,
+            "questionAndTechnical": 16,
+            "allPass": 16,
+            "allPassRate": 0.8,
+            "required": 10,
+            "fetched": 9,
+            "fetchedRate": 0.9,
+            "sufficient": 6,
+            "unnecessary": 0,
+            "unnecessaryRate": 0,
+            "tokensPerPass": 12617.6875
+          },
+          "combined": {
+            "n": 30,
+            "calls": 80,
+            "input": 283812,
+            "output": 16463,
+            "tokens": 300275,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3834,
+            "p95Ms": 5276,
+            "committed": 30,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 30
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 30,
+              "missingAllowed": 0
+            },
+            "reviewed": 30,
+            "pending": 0,
+            "aligned": 27,
+            "single": 30,
+            "grounded": 28,
+            "repeat": 1,
+            "questionPass": 27,
+            "questionPassRate": 0.9,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 24,
+            "unknownDimensions": 156,
+            "zero": 13,
+            "modelTool": 17,
+            "technicalMatch": 28,
+            "questionAndTechnical": 25,
+            "allPass": 25,
+            "allPassRate": 0.8333,
+            "required": 15,
+            "fetched": 14,
+            "fetchedRate": 0.9333,
+            "sufficient": 9,
+            "unnecessary": 0,
+            "unnecessaryRate": 0,
+            "tokensPerPass": 12011
+          },
+          "byLabel": {
+            "catalog-miss-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "job-watch-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "mq-bytes-conflict": [
+              "passed",
+              "question",
+              "passed"
+            ],
+            "payment-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rag-key-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "roster-import-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sale-pass-wrong": [
+              "question",
+              "question",
+              "technical"
+            ],
+            "seat-expiry-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "sensor-delay-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "timeline-page-wrong": [
+              "passed",
+              "passed",
+              "technical"
+            ]
+          }
+        },
+        "dialogues": {
+          "families": 10,
+          "started": 10,
+          "completed": 9,
+          "total": {
+            "n": 66,
+            "calls": 142,
+            "input": 599787,
+            "output": 33901,
+            "tokens": 633688,
+            "unknownUsage": 0,
+            "repairs": 7,
+            "p50Ms": 3378,
+            "p95Ms": 5271
+          },
+          "turns": {
+            "n": 56,
+            "calls": 122,
+            "input": 554420,
+            "output": 32276,
+            "tokens": 586696,
+            "unknownUsage": 0,
+            "repairs": 7,
+            "p50Ms": 3383,
+            "p95Ms": 5285,
+            "committed": 55,
+            "failed": 1,
+            "errors": {
+              "MODEL_OUTPUT_INVALID": 1
+            },
+            "actions": {
+              "ADVANCE": 9,
+              "FINISH": 9,
+              "FOLLOW_UP": 37
+            },
+            "advance": {
+              "forced": 4,
+              "optional": 5,
+              "unknown": 0,
+              "hasChoice": 27,
+              "missingAllowed": 0
+            },
+            "reviewed": 46,
+            "pending": 0,
+            "aligned": 41,
+            "single": 43,
+            "grounded": 45,
+            "repeat": 5,
+            "questionPass": 39,
+            "questionPassRate": 0.8478,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 47,
+            "unknownDimensions": 283,
+            "zero": 55,
+            "modelTool": 1
+          },
+          "round2": {
+            "n": 10,
+            "calls": 23,
+            "input": 91901,
+            "output": 5245,
+            "tokens": 97146,
+            "unknownUsage": 0,
+            "repairs": 1,
+            "p50Ms": 3324,
+            "p95Ms": 5260,
+            "committed": 9,
+            "failed": 1,
+            "errors": {
+              "MODEL_OUTPUT_INVALID": 1
+            },
+            "actions": {
+              "ADVANCE": 5,
+              "FOLLOW_UP": 4
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 5,
+              "unknown": 0,
+              "hasChoice": 9,
+              "missingAllowed": 0
+            },
+            "reviewed": 9,
+            "pending": 0,
+            "aligned": 8,
+            "single": 7,
+            "grounded": 9,
+            "repeat": 1,
+            "questionPass": 6,
+            "questionPassRate": 0.6667,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 3,
+            "unknownDimensions": 51,
+            "zero": 10,
+            "modelTool": 0
+          },
+          "unknown": {
+            "families": 5,
+            "started": 5,
+            "completed": 5,
+            "round2": {
+              "n": 5,
+              "calls": 10,
+              "input": 38799,
+              "output": 2004,
+              "tokens": 40803,
+              "unknownUsage": 0,
+              "repairs": 0,
+              "p50Ms": 2898,
+              "p95Ms": 3324,
+              "committed": 5,
+              "failed": 0,
+              "errors": {},
+              "actions": {
+                "ADVANCE": 5
+              },
+              "advance": {
+                "forced": 0,
+                "optional": 5,
+                "unknown": 0,
+                "hasChoice": 5,
+                "missingAllowed": 0
+              },
+              "reviewed": 5,
+              "pending": 0,
+              "aligned": 5,
+              "single": 3,
+              "grounded": 5,
+              "repeat": 0,
+              "questionPass": 3,
+              "questionPassRate": 0.6,
+              "issueRows": 0,
+              "issues": {},
+              "observed": 0,
+              "unknownDimensions": 30,
+              "zero": 5,
+              "modelTool": 0
+            }
+          }
+        },
+        "seeds": {
+          "n": 30,
+          "calls": 61,
+          "input": 137477,
+          "output": 4978,
+          "tokens": 142455,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2739,
+          "p95Ms": 4508
+        },
+        "total": {
+          "n": 176,
+          "calls": 404,
+          "input": 1488582,
+          "output": 83680,
+          "tokens": 1572262,
+          "unknownUsage": 0,
+          "repairs": 9,
+          "p50Ms": 3364,
+          "p95Ms": 5259
+        },
+        "byKind": {
+          "adequate": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "conflict": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "offtopic": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "shallow": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "unanswered": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "wrong": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 9,
+            "reviewed": 10,
+            "questionPass": 9,
+            "issueRows": 0,
+            "allPass": 8,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 1,
+              "issues": 0,
+              "question": 1,
+              "passed": 8
+            }
+          }
+        }
+      }
+    },
+    "paired": {
+      "n": 60,
+      "unmatchedBase": 0,
+      "unmatchedTuned": 0,
+      "committed": {
+        "n": 60,
+        "families": 10,
+        "base": 59,
+        "tuned": 60,
+        "both": 59,
+        "baseOnly": 0,
+        "tunedOnly": 1,
+        "neither": 0,
+        "deltaPp": 1.6667,
+        "ci95": [
+          0,
+          5
+        ]
+      },
+      "allPass": {
+        "n": 60,
+        "families": 10,
+        "base": 54,
+        "tuned": 58,
+        "both": 52,
+        "baseOnly": 2,
+        "tunedOnly": 6,
+        "neither": 0,
+        "deltaPp": 6.6667,
+        "ci95": [
+          -3.3333,
+          18.3333
+        ]
+      },
+      "common": {
+        "n": 59,
+        "reviewed": 59,
+        "questionPass": {
+          "n": 59,
+          "families": 10,
+          "base": 57,
+          "tuned": 58,
+          "both": 56,
+          "baseOnly": 1,
+          "tunedOnly": 2,
+          "neither": 0,
+          "deltaPp": 1.6949,
+          "ci95": [
+            0,
+            5.2632
+          ]
+        },
+        "allPass": {
+          "n": 59,
+          "families": 10,
+          "base": 54,
+          "tuned": 57,
+          "both": 52,
+          "baseOnly": 2,
+          "tunedOnly": 5,
+          "neither": 0,
+          "deltaPp": 5.0847,
+          "ci95": [
+            -3.3333,
+            14.0351
+          ]
+        },
+        "technicalMatch": {
+          "n": 59,
+          "families": 10,
+          "base": 57,
+          "tuned": 58,
+          "both": 56,
+          "baseOnly": 1,
+          "tunedOnly": 2,
+          "neither": 0,
+          "deltaPp": 1.6949,
+          "ci95": [
+            -3.3898,
+            7.0175
+          ]
+        }
+      },
+      "fetched": {
+        "n": 18,
+        "families": 10,
+        "base": 17,
+        "tuned": 17,
+        "both": 16,
+        "baseOnly": 1,
+        "tunedOnly": 1,
+        "neither": 0,
+        "deltaPp": 0,
+        "ci95": [
+          -18.75,
+          13.6364
+        ]
+      },
+      "unnecessary": {
+        "n": 14,
+        "families": 8,
+        "base": 2,
+        "tuned": 1,
+        "both": 1,
+        "baseOnly": 1,
+        "tunedOnly": 0,
+        "neither": 12,
+        "deltaPp": -7.1429,
+        "ci95": [
+          -25,
+          0
+        ]
+      }
+    }
+  },
+  "heldout": {
+    "expected": {
+      "n": 60,
+      "families": 10
+    },
+    "versions": {
+      "base": {
+        "first": {
+          "n": 60,
+          "calls": 141,
+          "input": 482701,
+          "output": 31399,
+          "tokens": 514100,
+          "unknownUsage": 0,
+          "repairs": 4,
+          "p50Ms": 3316,
+          "p95Ms": 4408,
+          "committed": 58,
+          "failed": 2,
+          "errors": {
+            "MODEL_OUTPUT_INVALID": 2
+          },
+          "actions": {
+            "FOLLOW_UP": 58
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 0,
+            "unknown": 0,
+            "hasChoice": 58,
+            "missingAllowed": 0
+          },
+          "reviewed": 58,
+          "pending": 0,
+          "aligned": 56,
+          "single": 58,
+          "grounded": 58,
+          "repeat": 1,
+          "questionPass": 56,
+          "questionPassRate": 0.9655,
+          "issueRows": 1,
+          "issues": {
+            "RULE_OUT_OF_SCOPE": 1
+          },
+          "observed": 48,
+          "unknownDimensions": 300,
+          "zero": 43,
+          "modelTool": 17,
+          "technicalMatch": 52,
+          "questionAndTechnical": 50,
+          "allPass": 50,
+          "allPassRate": 0.8333,
+          "required": 18,
+          "fetched": 13,
+          "fetchedRate": 0.7222,
+          "sufficient": 15,
+          "unnecessary": 3,
+          "unnecessaryRate": 0.2,
+          "tokensPerPass": 10282
+        },
+        "second": {
+          "n": 10,
+          "calls": 20,
+          "input": 72232,
+          "output": 4387,
+          "tokens": 76619,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2907,
+          "p95Ms": 3830,
+          "committed": 10,
+          "failed": 0,
+          "errors": {},
+          "actions": {
+            "ADVANCE": 10
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 10,
+            "unknown": 0,
+            "hasChoice": 10,
+            "missingAllowed": 0
+          },
+          "reviewed": 10,
+          "pending": 0,
+          "aligned": 10,
+          "single": 9,
+          "grounded": 10,
+          "repeat": 0,
+          "questionPass": 9,
+          "questionPassRate": 0.9,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 5,
+          "unknownDimensions": 55,
+          "zero": 10,
+          "modelTool": 0
+        },
+        "repeat": {
+          "labels": 10,
+          "completeTriples": 10,
+          "assessedTriples": 10,
+          "committedHistogram": {
+            "3": 10
+          },
+          "allPassHistogram": {
+            "0": 1,
+            "2": 2,
+            "3": 7
+          },
+          "allSubmitted": 10,
+          "sameTechnical": 9,
+          "sameAction": 10,
+          "extra": {
+            "n": 20,
+            "calls": 47,
+            "input": 156706,
+            "output": 10501,
+            "tokens": 167207,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3361,
+            "p95Ms": 3888,
+            "committed": 20,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 20
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 20,
+              "missingAllowed": 0
+            },
+            "reviewed": 20,
+            "pending": 0,
+            "aligned": 20,
+            "single": 19,
+            "grounded": 20,
+            "repeat": 0,
+            "questionPass": 19,
+            "questionPassRate": 0.95,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 16,
+            "unknownDimensions": 104,
+            "zero": 14,
+            "modelTool": 6,
+            "technicalMatch": 18,
+            "questionAndTechnical": 17,
+            "allPass": 17,
+            "allPassRate": 0.85,
+            "required": 6,
+            "fetched": 2,
+            "fetchedRate": 0.3333,
+            "sufficient": 8,
+            "unnecessary": 3,
+            "unnecessaryRate": 0.375,
+            "tokensPerPass": 9835.7059
+          },
+          "combined": {
+            "n": 30,
+            "calls": 70,
+            "input": 233982,
+            "output": 15577,
+            "tokens": 249559,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3361,
+            "p95Ms": 4298,
+            "committed": 30,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 30
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 30,
+              "missingAllowed": 0
+            },
+            "reviewed": 30,
+            "pending": 0,
+            "aligned": 30,
+            "single": 29,
+            "grounded": 30,
+            "repeat": 0,
+            "questionPass": 29,
+            "questionPassRate": 0.9667,
+            "issueRows": 1,
+            "issues": {
+              "RULE_OUT_OF_SCOPE": 1
+            },
+            "observed": 23,
+            "unknownDimensions": 157,
+            "zero": 21,
+            "modelTool": 9,
+            "technicalMatch": 26,
+            "questionAndTechnical": 25,
+            "allPass": 25,
+            "allPassRate": 0.8333,
+            "required": 9,
+            "fetched": 3,
+            "fetchedRate": 0.3333,
+            "sufficient": 12,
+            "unnecessary": 4,
+            "unnecessaryRate": 0.3333,
+            "tokensPerPass": 9982.36
+          },
+          "byLabel": {
+            "blob-resume-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "invoice-round-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "metrics-sample-wrong": [
+              "technical",
+              "technical",
+              "technical"
+            ],
+            "order-race-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "outbound-admission-wrong": [
+              "technical",
+              "passed",
+              "passed"
+            ],
+            "pickup-zone-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "profile-read-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "route-window-shallow": [
+              "passed",
+              "passed",
+              "question"
+            ],
+            "rule-snapshot-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "team-visibility-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          }
+        },
+        "dialogues": {
+          "families": 10,
+          "started": 10,
+          "completed": 8,
+          "total": {
+            "n": 67,
+            "calls": 144,
+            "input": 584159,
+            "output": 36665,
+            "tokens": 620824,
+            "unknownUsage": 0,
+            "repairs": 7,
+            "p50Ms": 3730,
+            "p95Ms": 5435
+          },
+          "turns": {
+            "n": 57,
+            "calls": 124,
+            "input": 538983,
+            "output": 34916,
+            "tokens": 573899,
+            "unknownUsage": 0,
+            "repairs": 7,
+            "p50Ms": 3760,
+            "p95Ms": 6187,
+            "committed": 55,
+            "failed": 2,
+            "errors": {
+              "MODEL_ACTION_INVALID": 1,
+              "MODEL_OUTPUT_INVALID": 1
+            },
+            "actions": {
+              "ADVANCE": 8,
+              "FINISH": 8,
+              "FOLLOW_UP": 39
+            },
+            "advance": {
+              "forced": 2,
+              "optional": 6,
+              "unknown": 0,
+              "hasChoice": 29,
+              "missingAllowed": 0
+            },
+            "reviewed": 47,
+            "pending": 0,
+            "aligned": 42,
+            "single": 44,
+            "grounded": 47,
+            "repeat": 5,
+            "questionPass": 39,
+            "questionPassRate": 0.8298,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 53,
+            "unknownDimensions": 277,
+            "zero": 55,
+            "modelTool": 2
+          },
+          "round2": {
+            "n": 10,
+            "calls": 21,
+            "input": 82303,
+            "output": 5462,
+            "tokens": 87765,
+            "unknownUsage": 0,
+            "repairs": 1,
+            "p50Ms": 3365,
+            "p95Ms": 4781,
+            "committed": 10,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "ADVANCE": 5,
+              "FOLLOW_UP": 5
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 5,
+              "unknown": 0,
+              "hasChoice": 10,
+              "missingAllowed": 0
+            },
+            "reviewed": 10,
+            "pending": 0,
+            "aligned": 8,
+            "single": 10,
+            "grounded": 10,
+            "repeat": 2,
+            "questionPass": 8,
+            "questionPassRate": 0.8,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 9,
+            "unknownDimensions": 51,
+            "zero": 10,
+            "modelTool": 0
+          },
+          "unknown": {
+            "families": 5,
+            "started": 5,
+            "completed": 5,
+            "round2": {
+              "n": 5,
+              "calls": 10,
+              "input": 36742,
+              "output": 2178,
+              "tokens": 38920,
+              "unknownUsage": 0,
+              "repairs": 0,
+              "p50Ms": 3365,
+              "p95Ms": 3424,
+              "committed": 5,
+              "failed": 0,
+              "errors": {},
+              "actions": {
+                "ADVANCE": 5
+              },
+              "advance": {
+                "forced": 0,
+                "optional": 5,
+                "unknown": 0,
+                "hasChoice": 5,
+                "missingAllowed": 0
+              },
+              "reviewed": 5,
+              "pending": 0,
+              "aligned": 5,
+              "single": 5,
+              "grounded": 5,
+              "repeat": 0,
+              "questionPass": 5,
+              "questionPassRate": 1,
+              "issueRows": 0,
+              "issues": {},
+              "observed": 3,
+              "unknownDimensions": 27,
+              "zero": 5,
+              "modelTool": 0
+            }
+          }
+        },
+        "seeds": {
+          "n": 30,
+          "calls": 61,
+          "input": 137988,
+          "output": 5338,
+          "tokens": 143326,
+          "unknownUsage": 0,
+          "repairs": 1,
+          "p50Ms": 2941,
+          "p95Ms": 4242
+        },
+        "total": {
+          "n": 177,
+          "calls": 393,
+          "input": 1388610,
+          "output": 86541,
+          "tokens": 1475151,
+          "unknownUsage": 0,
+          "repairs": 12,
+          "p50Ms": 3374,
+          "p95Ms": 5252
+        },
+        "byKind": {
+          "adequate": {
+            "n": 10,
+            "committed": 8,
+            "technicalMatch": 7,
+            "reviewed": 8,
+            "questionPass": 7,
+            "issueRows": 0,
+            "allPass": 6,
+            "outcomes": {
+              "failed": 2,
+              "pending": 0,
+              "technical": 1,
+              "issues": 0,
+              "question": 1,
+              "passed": 6
+            }
+          },
+          "conflict": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "offtopic": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 9,
+            "issueRows": 0,
+            "allPass": 9,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 1,
+              "passed": 9
+            }
+          },
+          "shallow": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "unanswered": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "wrong": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 5,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 1,
+            "allPass": 5,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 5,
+              "issues": 0,
+              "question": 0,
+              "passed": 5
+            }
+          }
+        }
+      },
+      "tuned": {
+        "first": {
+          "n": 60,
+          "calls": 147,
+          "input": 530045,
+          "output": 31506,
+          "tokens": 561551,
+          "unknownUsage": 0,
+          "repairs": 4,
+          "p50Ms": 3373,
+          "p95Ms": 4863,
+          "committed": 57,
+          "failed": 3,
+          "errors": {
+            "MODEL_OUTPUT_INVALID": 3
+          },
+          "actions": {
+            "FOLLOW_UP": 57
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 0,
+            "unknown": 0,
+            "hasChoice": 57,
+            "missingAllowed": 0
+          },
+          "reviewed": 57,
+          "pending": 0,
+          "aligned": 53,
+          "single": 56,
+          "grounded": 56,
+          "repeat": 2,
+          "questionPass": 52,
+          "questionPassRate": 0.9123,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 40,
+          "unknownDimensions": 302,
+          "zero": 39,
+          "modelTool": 21,
+          "technicalMatch": 56,
+          "questionAndTechnical": 52,
+          "allPass": 52,
+          "allPassRate": 0.8667,
+          "required": 18,
+          "fetched": 17,
+          "fetchedRate": 0.9444,
+          "sufficient": 15,
+          "unnecessary": 3,
+          "unnecessaryRate": 0.2,
+          "tokensPerPass": 10799.0577
+        },
+        "second": {
+          "n": 10,
+          "calls": 21,
+          "input": 80598,
+          "output": 4554,
+          "tokens": 85152,
+          "unknownUsage": 0,
+          "repairs": 1,
+          "p50Ms": 2921,
+          "p95Ms": 4769,
+          "committed": 10,
+          "failed": 0,
+          "errors": {},
+          "actions": {
+            "ADVANCE": 10
+          },
+          "advance": {
+            "forced": 0,
+            "optional": 10,
+            "unknown": 0,
+            "hasChoice": 10,
+            "missingAllowed": 0
+          },
+          "reviewed": 10,
+          "pending": 0,
+          "aligned": 7,
+          "single": 9,
+          "grounded": 7,
+          "repeat": 0,
+          "questionPass": 7,
+          "questionPassRate": 0.7,
+          "issueRows": 0,
+          "issues": {},
+          "observed": 2,
+          "unknownDimensions": 58,
+          "zero": 10,
+          "modelTool": 0
+        },
+        "repeat": {
+          "labels": 10,
+          "completeTriples": 10,
+          "assessedTriples": 10,
+          "committedHistogram": {
+            "3": 10
+          },
+          "allPassHistogram": {
+            "1": 1,
+            "3": 9
+          },
+          "allSubmitted": 10,
+          "sameTechnical": 9,
+          "sameAction": 10,
+          "extra": {
+            "n": 20,
+            "calls": 46,
+            "input": 160419,
+            "output": 9864,
+            "tokens": 170283,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3352,
+            "p95Ms": 4352,
+            "committed": 20,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 20
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 20,
+              "missingAllowed": 0
+            },
+            "reviewed": 20,
+            "pending": 0,
+            "aligned": 19,
+            "single": 20,
+            "grounded": 19,
+            "repeat": 0,
+            "questionPass": 19,
+            "questionPassRate": 0.95,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 15,
+            "unknownDimensions": 105,
+            "zero": 15,
+            "modelTool": 5,
+            "technicalMatch": 18,
+            "questionAndTechnical": 18,
+            "allPass": 18,
+            "allPassRate": 0.9,
+            "required": 6,
+            "fetched": 3,
+            "fetchedRate": 0.5,
+            "sufficient": 8,
+            "unnecessary": 2,
+            "unnecessaryRate": 0.25,
+            "tokensPerPass": 9460.1667
+          },
+          "combined": {
+            "n": 30,
+            "calls": 72,
+            "input": 251558,
+            "output": 15120,
+            "tokens": 266678,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 3368,
+            "p95Ms": 4798,
+            "committed": 30,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "FOLLOW_UP": 30
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 0,
+              "unknown": 0,
+              "hasChoice": 30,
+              "missingAllowed": 0
+            },
+            "reviewed": 30,
+            "pending": 0,
+            "aligned": 29,
+            "single": 30,
+            "grounded": 29,
+            "repeat": 0,
+            "questionPass": 29,
+            "questionPassRate": 0.9667,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 22,
+            "unknownDimensions": 158,
+            "zero": 20,
+            "modelTool": 10,
+            "technicalMatch": 28,
+            "questionAndTechnical": 28,
+            "allPass": 28,
+            "allPassRate": 0.9333,
+            "required": 9,
+            "fetched": 6,
+            "fetchedRate": 0.6667,
+            "sufficient": 12,
+            "unnecessary": 3,
+            "unnecessaryRate": 0.25,
+            "tokensPerPass": 9524.2143
+          },
+          "byLabel": {
+            "blob-resume-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "invoice-round-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "metrics-sample-wrong": [
+              "passed",
+              "technical",
+              "technical"
+            ],
+            "order-race-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "outbound-admission-wrong": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "pickup-zone-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "profile-read-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "route-window-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "rule-snapshot-conflict": [
+              "passed",
+              "passed",
+              "passed"
+            ],
+            "team-visibility-shallow": [
+              "passed",
+              "passed",
+              "passed"
+            ]
+          }
+        },
+        "dialogues": {
+          "families": 10,
+          "started": 10,
+          "completed": 9,
+          "total": {
+            "n": 69,
+            "calls": 147,
+            "input": 613592,
+            "output": 35112,
+            "tokens": 648704,
+            "unknownUsage": 0,
+            "repairs": 5,
+            "p50Ms": 3368,
+            "p95Ms": 5720
+          },
+          "turns": {
+            "n": 59,
+            "calls": 127,
+            "input": 568961,
+            "output": 33653,
+            "tokens": 602614,
+            "unknownUsage": 0,
+            "repairs": 5,
+            "p50Ms": 3376,
+            "p95Ms": 5748,
+            "committed": 58,
+            "failed": 1,
+            "errors": {
+              "MODEL_OUTPUT_INVALID": 1
+            },
+            "actions": {
+              "ADVANCE": 10,
+              "FINISH": 9,
+              "FOLLOW_UP": 39
+            },
+            "advance": {
+              "forced": 4,
+              "optional": 6,
+              "unknown": 0,
+              "hasChoice": 30,
+              "missingAllowed": 0
+            },
+            "reviewed": 49,
+            "pending": 0,
+            "aligned": 43,
+            "single": 45,
+            "grounded": 46,
+            "repeat": 3,
+            "questionPass": 39,
+            "questionPassRate": 0.7959,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 44,
+            "unknownDimensions": 304,
+            "zero": 58,
+            "modelTool": 1
+          },
+          "round2": {
+            "n": 10,
+            "calls": 21,
+            "input": 82151,
+            "output": 4911,
+            "tokens": 87062,
+            "unknownUsage": 0,
+            "repairs": 0,
+            "p50Ms": 2902,
+            "p95Ms": 6234,
+            "committed": 10,
+            "failed": 0,
+            "errors": {},
+            "actions": {
+              "ADVANCE": 5,
+              "FOLLOW_UP": 5
+            },
+            "advance": {
+              "forced": 0,
+              "optional": 5,
+              "unknown": 0,
+              "hasChoice": 10,
+              "missingAllowed": 0
+            },
+            "reviewed": 10,
+            "pending": 0,
+            "aligned": 8,
+            "single": 9,
+            "grounded": 8,
+            "repeat": 0,
+            "questionPass": 7,
+            "questionPassRate": 0.7,
+            "issueRows": 0,
+            "issues": {},
+            "observed": 5,
+            "unknownDimensions": 55,
+            "zero": 10,
+            "modelTool": 0
+          },
+          "unknown": {
+            "families": 5,
+            "started": 5,
+            "completed": 4,
+            "round2": {
+              "n": 5,
+              "calls": 10,
+              "input": 38151,
+              "output": 2032,
+              "tokens": 40183,
+              "unknownUsage": 0,
+              "repairs": 0,
+              "p50Ms": 2886,
+              "p95Ms": 3346,
+              "committed": 5,
+              "failed": 0,
+              "errors": {},
+              "actions": {
+                "ADVANCE": 5
+              },
+              "advance": {
+                "forced": 0,
+                "optional": 5,
+                "unknown": 0,
+                "hasChoice": 5,
+                "missingAllowed": 0
+              },
+              "reviewed": 5,
+              "pending": 0,
+              "aligned": 3,
+              "single": 4,
+              "grounded": 3,
+              "repeat": 0,
+              "questionPass": 2,
+              "questionPassRate": 0.4,
+              "issueRows": 0,
+              "issues": {},
+              "observed": 2,
+              "unknownDimensions": 28,
+              "zero": 5,
+              "modelTool": 0
+            }
+          }
+        },
+        "seeds": {
+          "n": 30,
+          "calls": 60,
+          "input": 134314,
+          "output": 4634,
+          "tokens": 138948,
+          "unknownUsage": 0,
+          "repairs": 0,
+          "p50Ms": 2702,
+          "p95Ms": 3768
+        },
+        "total": {
+          "n": 179,
+          "calls": 401,
+          "input": 1474337,
+          "output": 84211,
+          "tokens": 1558548,
+          "unknownUsage": 0,
+          "repairs": 10,
+          "p50Ms": 3352,
+          "p95Ms": 4885
+        },
+        "byKind": {
+          "adequate": {
+            "n": 10,
+            "committed": 7,
+            "technicalMatch": 7,
+            "reviewed": 7,
+            "questionPass": 5,
+            "issueRows": 0,
+            "allPass": 5,
+            "outcomes": {
+              "failed": 3,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 2,
+              "passed": 5
+            }
+          },
+          "conflict": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "offtopic": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 9,
+            "issueRows": 0,
+            "allPass": 9,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 1,
+              "passed": 9
+            }
+          },
+          "shallow": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 9,
+            "issueRows": 0,
+            "allPass": 9,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 1,
+              "passed": 9
+            }
+          },
+          "unanswered": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 10,
+            "reviewed": 10,
+            "questionPass": 10,
+            "issueRows": 0,
+            "allPass": 10,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 0,
+              "issues": 0,
+              "question": 0,
+              "passed": 10
+            }
+          },
+          "wrong": {
+            "n": 10,
+            "committed": 10,
+            "technicalMatch": 9,
+            "reviewed": 10,
+            "questionPass": 9,
+            "issueRows": 0,
+            "allPass": 9,
+            "outcomes": {
+              "failed": 0,
+              "pending": 0,
+              "technical": 1,
+              "issues": 0,
+              "question": 0,
+              "passed": 9
+            }
+          }
+        }
+      }
+    },
+    "paired": {
+      "n": 60,
+      "unmatchedBase": 0,
+      "unmatchedTuned": 0,
+      "committed": {
+        "n": 60,
+        "families": 10,
+        "base": 58,
+        "tuned": 57,
+        "both": 56,
+        "baseOnly": 2,
+        "tunedOnly": 1,
+        "neither": 1,
+        "deltaPp": -1.6667,
+        "ci95": [
+          -6.6667,
+          3.3333
+        ]
+      },
+      "allPass": {
+        "n": 60,
+        "families": 10,
+        "base": 50,
+        "tuned": 52,
+        "both": 46,
+        "baseOnly": 4,
+        "tunedOnly": 6,
+        "neither": 4,
+        "deltaPp": 3.3333,
+        "ci95": [
+          -5,
+          15
+        ]
+      },
+      "common": {
+        "n": 56,
+        "reviewed": 56,
+        "questionPass": {
+          "n": 56,
+          "families": 10,
+          "base": 54,
+          "tuned": 51,
+          "both": 50,
+          "baseOnly": 4,
+          "tunedOnly": 1,
+          "neither": 1,
+          "deltaPp": -5.3571,
+          "ci95": [
+            -14.2857,
+            1.8868
+          ]
+        },
+        "allPass": {
+          "n": 56,
+          "families": 10,
+          "base": 49,
+          "tuned": 51,
+          "both": 46,
+          "baseOnly": 3,
+          "tunedOnly": 5,
+          "neither": 2,
+          "deltaPp": 3.5714,
+          "ci95": [
+            -3.5088,
+            12.963
+          ]
+        },
+        "technicalMatch": {
+          "n": 56,
+          "families": 10,
+          "base": 51,
+          "tuned": 55,
+          "both": 51,
+          "baseOnly": 0,
+          "tunedOnly": 4,
+          "neither": 1,
+          "deltaPp": 7.1429,
+          "ci95": [
+            1.7241,
+            12.963
+          ]
+        }
+      },
+      "fetched": {
+        "n": 18,
+        "families": 10,
+        "base": 13,
+        "tuned": 17,
+        "both": 13,
+        "baseOnly": 0,
+        "tunedOnly": 4,
+        "neither": 1,
+        "deltaPp": 22.2222,
+        "ci95": [
+          0,
+          47.0588
+        ]
+      },
+      "unnecessary": {
+        "n": 15,
+        "families": 10,
+        "base": 3,
+        "tuned": 3,
+        "both": 3,
+        "baseOnly": 0,
+        "tunedOnly": 0,
+        "neither": 12,
+        "deltaPp": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "resultSha": "1af6daf98bad76058931d0098f4edd25aea44236a6e93bbaab6651c075ed061d"
+}

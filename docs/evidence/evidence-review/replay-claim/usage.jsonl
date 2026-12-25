@@ -1,0 +1,2 @@
+{"kind":"RESERVED","requestId":"replay-fa682255b8824b2366f73c621b17ee4c","model":"deepseek-flash","requestBytes":2092,"maxOutputTokens":1600,"requestSha256":"d9ccf8f49b6fb8dbe61fdda5dd2712555deb4f6330ee0d423d34a2d0b2177fbe"}
+{"kind":"REPORTED","requestId":"replay-fa682255b8824b2366f73c621b17ee4c","httpStatus":200,"durationMs":1314,"promptTokens":450,"completionTokens":76,"totalTokens":526}

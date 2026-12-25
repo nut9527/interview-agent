@@ -1,0 +1,110 @@
+[
+  {
+    "blindId": "6b5167a1-05e6-4526-b66e-4bbed68d21c8",
+    "id": "r05",
+    "arm": "off",
+    "binding": "04eda3ff6a35fed4ef26c3acdffe212225445fd4a3a926f0de3c8d239fbd85c2"
+  },
+  {
+    "blindId": "74882983-8371-43a8-87b5-e14ce539100d",
+    "id": "r05",
+    "arm": "on",
+    "binding": "4e89ef6e3bcd1e60e26ad9b8b5a93b80f25b5568c06bbe6e30f2b74d62822a2c"
+  },
+  {
+    "blindId": "ca3c1651-fe2e-4eff-be04-664bac323d68",
+    "id": "r06",
+    "arm": "off",
+    "binding": "c26969dd1003a91c5ffe9329c4617c306b725338ad2d7fea075b5ac4c65fc991"
+  },
+  {
+    "blindId": "2aeb545b-cfb1-4c4f-8a06-7a867fc9d569",
+    "id": "r07",
+    "arm": "off",
+    "binding": "2bbbe2a3fd454227a08ac6cb8898b4bdbbdad442b5645465469cb511503562e5"
+  },
+  {
+    "blindId": "fba891bc-0bd5-4f9a-9b95-7f54bfb2eb03",
+    "id": "r07",
+    "arm": "on",
+    "binding": "774a449d475ac76f478addcbe5ba2442f05a13d069ebca1857e16625dc0d8480"
+  },
+  {
+    "blindId": "0c6daf40-573d-4338-92ab-2e5b1c7df0b4",
+    "id": "r08",
+    "arm": "off",
+    "binding": "97fde4046e3da7937a1a85ac3baf49b4bff2c3390fce4a63537e6b6d5a360941"
+  },
+  {
+    "blindId": "8696744c-8be5-4ed2-9e5c-b32a4f8b786d",
+    "id": "r08",
+    "arm": "on",
+    "binding": "d8e879e9a22e4b0c64f9da4ee7725aced5f4164373c10066e4d8f530a89630f9"
+  },
+  {
+    "blindId": "8f8f7a3c-9512-45ff-95be-820d75ab2936",
+    "id": "r09",
+    "arm": "off",
+    "binding": "af55c2852ec6bcc295cf4771ee92cf0ea3cb3fa8683ca7d0d84e732c8a8f2311"
+  },
+  {
+    "blindId": "ad83bbed-0a1b-4e48-bff8-c9b7a7a7d5c0",
+    "id": "r09",
+    "arm": "on",
+    "binding": "edb14f2c13976f3a14cf49be5b6973eb0e018dd5171a0b628ec088bc2f188a18"
+  },
+  {
+    "blindId": "9572c548-4d37-4822-888e-fede679ab048",
+    "id": "r10",
+    "arm": "off",
+    "binding": "acea146476b1a7e712918ba1d188354ab4009b98be62eb1f589c75abe1dd0352"
+  },
+  {
+    "blindId": "a9d12000-3e88-43fb-8805-2ee81d13e7b5",
+    "id": "r10",
+    "arm": "on",
+    "binding": "410aa707602e7908ef059bfd99356cd06c6e26d18cec8ff46d9e238448f172b3"
+  },
+  {
+    "blindId": "681c7bcb-1fb9-4c4a-a0cb-22dec032f573",
+    "id": "r11",
+    "arm": "off",
+    "binding": "40b299e4625df7343f3530cf93c8141c5b5b72a306bb0c39ee57bc42aea2c8cb"
+  },
+  {
+    "blindId": "0ad53df9-bc36-4ac3-a9df-5598f761ce2b",
+    "id": "r11",
+    "arm": "on",
+    "binding": "c02cfb65fb7da2daaf03d4efa1764926916fad0e68e35169552af1b08cd6dd68"
+  },
+  {
+    "blindId": "2b604aa5-1ebb-41d0-a79d-f2c0c01338e2",
+    "id": "r12",
+    "arm": "off",
+    "binding": "7a7f95eb74038fd9f850763b85db7c80401d069a537abbb42d7b92e4fa9762dd"
+  },
+  {
+    "blindId": "11d4f212-700c-447e-880a-4676e993f81e",
+    "id": "r12",
+    "arm": "on",
+    "binding": "d713ed05690cd6a0d0e42b3be857fd7a7d6d943c9eb67e4d26a299ee7b906b89"
+  },
+  {
+    "blindId": "d2ef161c-d49c-43d5-a753-5271aae615cc",
+    "id": "r13",
+    "arm": "off",
+    "binding": "4276e88ab0350a450aaf3bc0744d47ac2cac5b85410662cb00f840affc77d21d"
+  },
+  {
+    "blindId": "0547fc53-2fb8-4e36-9b60-28deda01f018",
+    "id": "r13",
+    "arm": "on",
+    "binding": "15d62eae9e04dcc46dc41a4ebecb007f747980b88c1ae75db5f0b924f179a691"
+  },
+  {
+    "blindId": "31a16dc1-3dd4-4d99-88af-5d88132500fe",
+    "id": "r14",
+    "arm": "off",
+    "binding": "b30b5ddbb6e8cf0dad40619434dbf625c78cc5e5c54b9ea5158a5639a3192532"
+  }
+]

@@ -1,9 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { assertOwnedContainer, createArguments, provisionSql, POSTGRES } from './rag-postgres.mjs';
 
 const path = 'D:\\Dev\\Project\\2026-se\\.runtime\\rag\\postgres';
 const owner = 'test-project';
+test('global pgvector provisioning is additive and limited to its own tables', async () => {
+  const sql = await readFile(new URL('../services/embedding/global-vectors.sql', import.meta.url), 'utf8');
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.global_knowledge_manifests/);
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS public\.global_knowledge_vectors/);
+  assert.match(sql, /REFERENCES public\.global_knowledge_manifests\(generation\) ON DELETE CASCADE/);
+  assert.match(sql, /published BOOLEAN NOT NULL DEFAULT false/);
+  assert.match(sql, /actual IS DISTINCT FROM 'vector\(512\)'/);
+  assert.doesNotMatch(sql, /public\.knowledge_vectors|GRANT CREATE|DROP TABLE|TRUNCATE|ALTER ROLE/i);
+});
+
 function owned() {
   return { labels: { 'zhizhida.rag.project': owner }, image: POSTGRES.image,
     mounts: [{ Type: 'bind', Source: path, Destination: '/var/lib/postgresql/data', RW: true }],

@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "environment": {
+    "database": "mysql:8.4",
+    "serverVersion": "8.4.13",
+    "transactionIsolation": "REPEATABLE-READ",
+    "storage": "tmpfs",
+    "binaryLogging": "off, only within disposable test MySQL",
+    "java": "21.0.12",
+    "maven": "3.9.16",
+    "failsafe": "3.5.6",
+    "model": "mock",
+    "broker": "none",
+    "databaseScope": "Both builds ran sequentially against one disposable Docker instance on a random loopback port per database configuration."
+  },
+  "testClass": "InterviewRecoveryIT",
+  "testFileSha256": "7577ab12ab862dab1d80f53d1df7acb92eacd900c981ff8025160857ee6f80b7",
+  "faultInjection": "Real MySQL transactions and row locks with test-controlled lease timestamps. Queue expiry injected by updating queue_deadline immediately after the admission check. Broker acknowledgments were simulated. Run events from these four regression tests include fixture setup.",
+  "scope": "Two separate offline Maven builds with the identical recovery test source. The baseline restored the four listed pre-fix files in a temporary copy. The same named four test methods were used for the before vs after comparison. A separate split-load test source changed between copies but was not selected. Only the four named regression methods were selected for the baseline. The fixed build ran DurableRuns and ConcurrentCommit in full.",
+  "observations": [
+    {
+      "method": "fenceRejectsAnOldReadViewAfterCancellation",
+      "before": "Checkpoint returned without throwing after a concurrent cancellation against a repeatable-read snapshot.",
+      "after": "RUN_FENCED. Status stayed CANCELLED, no checkpoint was written, and the last event was run.cancelled."
+    },
+    {
+      "method": "heartbeatCannotRestoreALeaseThatExpiredWhileWaitingForRowLock",
+      "before": "A heartbeat blocked on a row lock renewed a lease which had expired during the wait.",
+      "after": "Heartbeat returned false. A new claim advanced lease_epoch by one."
+    },
+    {
+      "method": "claimRechecksQueueDeadlineAfterAdmissionWait",
+      "before": "Admission returned a claim after the queue deadline passed.",
+      "after": "RUN_QUEUE_TIMEOUT, EXPIRED, zero model attempts, first_started_at NULL and final event run.expired."
+    },
+    {
+      "method": "expiredPublisherCannotSettleBeforeTakeoverOrDuplicateTheAnswer",
+      "before": "An expired publisher wrote PUBLISHED while settling an acknowledgment after a row-lock wait.",
+      "after": "The old receipt and retry left SENDING intact. The successor acquired the same message with a different token and attempt count 2. The answer succeeded with one user turn and one turn.committed event."
+    }
+  ],
+  "initialRun": {
+    "binaryLogging": "on",
+    "before": {
+      "tests": 4,
+      "failures": 4
+    },
+    "after": {
+      "tests": 32,
+      "passed": 31,
+      "errors": 1,
+      "method": "databaseCommitFailureRollsBackSessionRunAndFinalEventTogether",
+      "reason": "CREATE TRIGGER requires additional privileges under default binary logging. Recreated only this disposable DB with --skip-log-bin and reran both builds."
+    }
+  },
+  "results": [
+    {
+      "variant": "before",
+      "testCount": 4,
+      "passed": 0,
+      "failed": 4,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "RunLease.java": "e1b1d847596e824ac4416871c8a1f93b3c5329b35ff557fa883de788c056d1ef",
+        "RunDispatchOutbox.java": "f8adf1c0b12a51932091caea4f081a55074d637e8b04c1ac1f3189139c76ec90",
+        "RunDispatchPublisher.java": "1da8900182bea3fac91314dbc1a25fc9bae74eff9fc73fac3c16341640b3ea5e",
+        "RunDispatchPublisherTest.java": "888c33206a0c0a9391f77df21b9c0c3db8baa991ec6424c68fb9687d7dfeef51"
+      },
+      "cases": [
+        {
+          "suite": "ConcurrentCommit",
+          "method": "claimRechecksQueueDeadlineAfterAdmissionWait",
+          "status": "failed",
+          "seconds": 1.517,
+          "runEvents": [
+            "runId=47defc8a-b417-4c5d-aa5f-459d896c284c epoch=1 phase=CONTEXT event=run.claimed"
+          ]
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "heartbeatCannotRestoreALeaseThatExpiredWhileWaitingForRowLock",
+          "status": "failed",
+          "seconds": 0.948,
+          "runEvents": [
+            "runId=30597214-7385-4a07-8fb6-221c98e1cb8d epoch=1 phase=CONTEXT event=run.claimed"
+          ]
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "expiredPublisherCannotSettleBeforeTakeoverOrDuplicateTheAnswer",
+          "status": "failed",
+          "seconds": 1.628,
+          "runEvents": [
+            "runId=f38e2261-74c5-419a-91be-8ca5d0d1873f epoch=1 phase=CONTEXT event=run.claimed",
+            "runId=f38e2261-74c5-419a-91be-8ca5d0d1873f epoch=1 phase=COMMIT event=run.finished status=SUCCEEDED code=null elapsedMs=756 queueMs=123",
+            "runId=7683c558-cfc9-4ab5-9ad4-53c6a59d8ed1 epoch=1 phase=CONTEXT event=run.claimed"
+          ]
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "fenceRejectsAnOldReadViewAfterCancellation",
+          "status": "failed",
+          "seconds": 0.391,
+          "runEvents": [
+            "runId=b21e2cc6-635f-46bc-ba6b-e64cd3931ba7 epoch=1 phase=CONTEXT event=run.claimed",
+            "runId=b21e2cc6-635f-46bc-ba6b-e64cd3931ba7 epoch=1 phase=CONTEXT event=run.finished status=CANCELLED code=null elapsedMs=65 queueMs=37"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "after",
+      "testCount": 32,
+      "passed": 32,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "files": {
+        "RunLease.java": "dc7aceee929b6bc759214d15b7ef8d3f58c4feb7d87a9685b8af621a203bbdce",
+        "RunDispatchOutbox.java": "2a64c362a1b0ef1b6182789c1819f0382fa90f4ee1683a19792eae3b0b31221d",
+        "RunDispatchPublisher.java": "b62262fc0f41a333ff747d707d134e4e094169c7e3ca3755efb072c6843ccf7c",
+        "RunDispatchPublisherTest.java": "d1c65f16e52b298c1194e2e778ed3413281697620689974f797bde41a8910f3b"
+      },
+      "cases": [
+        {
+          "suite": "ConcurrentCommit",
+          "method": "rolledBackSessionInsertRetriesWithoutAnotherModelAttemptOrDuplicateEvent",
+          "status": "passed",
+          "seconds": 1.82
+        },
+        {
+          "suite": "ConcurrentCommit",
+          "method": "concurrentOpeningsCommitWithoutLockingMissingSessionGaps",
+          "status": "passed",
+          "seconds": 0.749
+        },
+        {
+          "suite": "ConcurrentCommit",
+          "method": "claimRechecksQueueDeadlineAfterAdmissionWait",
+          "status": "passed",
+          "seconds": 0.289,
+          "runEvents": [
+            "runId=7c726338-32ed-4118-8178-1b3e820c0ce9 epoch=0 phase=CONTEXT event=run.finished status=EXPIRED code=RUN_QUEUE_TIMEOUT elapsedMs=37 queueMs=null"
+          ]
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "retryCannotExtendDeadlineOrExceedAttemptLimit",
+          "status": "passed",
+          "seconds": 0.593
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "retentionErasesPrivateEvidenceButPreservesTerminalIdempotency",
+          "status": "passed",
+          "seconds": 1.041
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "recoveryKeepsUnknownAttemptAndFencesEveryOldWrite",
+          "status": "passed",
+          "seconds": 0.36
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "startReplayFreezesInputsAndChargesOnce",
+          "status": "passed",
+          "seconds": 0.362
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "queueExpiryReleasesAnswerMutexWithoutAdvancingTurnOrRefundingAcceptedOperation",
+          "status": "passed",
+          "seconds": 0.506
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "recoveryExpiresQueuedWorkWithoutModelCallsAndRespectsActiveLeases",
+          "status": "passed",
+          "seconds": 0.336
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "databaseCommitFailureRollsBackSessionRunAndFinalEventTogether",
+          "status": "passed",
+          "seconds": 0.77
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "publishLeaseReservesRemainingQueueTimeOnlyBeforeFirstExecution",
+          "status": "passed",
+          "seconds": 0.245
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "retryReleaseRollsBackAtomicallyAndFencesDuplicateSettlement",
+          "status": "passed",
+          "seconds": 0.28
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "heartbeatCannotRestoreALeaseThatExpiredWhileWaitingForRowLock",
+          "status": "passed",
+          "seconds": 0.509,
+          "runEvents": [
+            "runId=ea87c15c-3871-4e9b-9a0c-3a2d45f615d6 epoch=1 phase=CONTEXT event=run.claimed",
+            "runId=ea87c15c-3871-4e9b-9a0c-3a2d45f615d6 epoch=2 phase=CONTEXT event=run.claimed",
+            "runId=ea87c15c-3871-4e9b-9a0c-3a2d45f615d6 epoch=2 phase=CONTEXT event=run.finished status=CANCELLED code=null elapsedMs=316 queueMs=21"
+          ]
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "answerRunBlocksOtherCommandsAndCommitsOnce",
+          "status": "passed",
+          "seconds": 0.83
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "publisherLeaseFencesLateCallbacksAndRecoveryKeepsBudget",
+          "status": "passed",
+          "seconds": 0.382
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "expiredRetryIsReapedEvenBeforeItsEligibilityOrReminderTime",
+          "status": "passed",
+          "seconds": 0.311
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "foreignIdentityAndDeletedSessionCannotRecoverEvidence",
+          "status": "passed",
+          "seconds": 0.788
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "cancelWinsAndTerminalKeyNeverRestarts",
+          "status": "passed",
+          "seconds": 0.532
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "outboxIsAtomicWithAcceptanceAndCommandReplay",
+          "status": "passed",
+          "seconds": 0.284
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "expiredRunReleasesTurnAndDoesNotCallModel",
+          "status": "passed",
+          "seconds": 0.248
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "terminalMetricsOnlyCountCommittedTransitionOnce",
+          "status": "passed",
+          "seconds": 0.281
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "realHttpSseHeartbeatCancellationAndCursorReplayUseOnlyPublicEvents",
+          "status": "passed",
+          "seconds": 17.726
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "retryRemindersWaitUntilDueAndConcurrentClaimsHaveOneWinner",
+          "status": "passed",
+          "seconds": 0.327
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "expiredPublisherCannotSettleBeforeTakeoverOrDuplicateTheAnswer",
+          "status": "passed",
+          "seconds": 1.288,
+          "runEvents": [
+            "runId=38260c2f-63dc-4a83-9436-7540d9ea94d1 epoch=1 phase=CONTEXT event=run.claimed",
+            "runId=38260c2f-63dc-4a83-9436-7540d9ea94d1 epoch=1 phase=COMMIT event=run.finished status=SUCCEEDED code=null elapsedMs=316 queueMs=58",
+            "runId=7625f2e6-d7b1-4858-a1e9-4bb6b89c1a39 epoch=1 phase=CONTEXT event=run.claimed",
+            "runId=7625f2e6-d7b1-4858-a1e9-4bb6b89c1a39 epoch=1 phase=COMMIT event=run.finished status=SUCCEEDED code=null elapsedMs=635 queueMs=48"
+          ]
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "fenceRejectsAnOldReadViewAfterCancellation",
+          "status": "passed",
+          "seconds": 0.299,
+          "runEvents": [
+            "runId=6f11e98c-145a-426a-997d-6e488f2369ba epoch=1 phase=CONTEXT event=run.claimed",
+            "runId=6f11e98c-145a-426a-997d-6e488f2369ba epoch=1 phase=CONTEXT event=run.finished status=CANCELLED code=null elapsedMs=50 queueMs=28"
+          ]
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "repairAndAttemptBudgetSurviveRecovery",
+          "status": "passed",
+          "seconds": 0.365
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "phasedRetryPreservesRepairTimeAndRejectsUnreservedOrPermanentFailure",
+          "status": "passed",
+          "seconds": 0.313
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "sharedToolAndRepairBudgetsRejectBeforeAnyExternalAttempt",
+          "status": "passed",
+          "seconds": 0.438
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "deferredAnswerKeepsSessionMutexAndProductQuotaUntilCancelled",
+          "status": "passed",
+          "seconds": 0.464
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "concurrentSameKeyProducesOneCommand",
+          "status": "passed",
+          "seconds": 0.222
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "trainingTaskUsesOneDurableStartAndCancelledKeyDoesNotRestartIt",
+          "status": "passed",
+          "seconds": 1.673
+        },
+        {
+          "suite": "DurableRuns",
+          "method": "subscriptionLimitsDoNotStartWorkAndReleaseAfterCancellation",
+          "status": "passed",
+          "seconds": 3.64
+        }
+      ]
+    }
+  ]
+}

@@ -2,3 +2,12 @@ node_modules
 dist
 .git
 pnpm-workspace.yaml
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks

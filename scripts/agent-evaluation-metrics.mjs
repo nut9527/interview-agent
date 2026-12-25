@@ -1,8 +1,25 @@
+import { readFile } from 'node:fs/promises';
+
 // v2: 缺少账本字段时报告未知，不能把预算预占、缓存和实际执行混为一类。
 const terminal = new Set(['SUCCEEDED', 'FAILED', 'CANCELLED', 'EXPIRED', 'SUPERSEDED']);
 const ratio = (numerator, denominator) => ({ numerator, denominator, value: denominator ? numerator / denominator : null });
 const completeSum = (rows, field) => rows.every(r => Number.isSafeInteger(r[field]) && r[field] >= 0)
   ? rows.reduce((n, r) => n + r[field], 0) : null;
+
+export async function readKernelEvaluation(directory) {
+  const ledger = JSON.parse(await readFile(new URL('kernel-model-budget.json', directory), 'utf8'));
+  const rows = [];
+  for (const { state, policy, report } of ledger.experiments) {
+    if (state === 'PRE_MODEL_FAILURE') continue;
+    const text = await readFile(new URL(report, directory), 'utf8');
+    for (const line of text.trim().split('\n').filter(Boolean)) {
+      rows.push({ ...JSON.parse(line), policy, report });
+    }
+  }
+  // 按策略与提示词版本共同分组，保留原始台账顺序供盲评编号使用。
+  const byPolicyAndPrompt = Map.groupBy(rows, row => `${row.policy}/${row.config.prompt}`);
+  return { ledger, rows, byPolicyAndPrompt };
+}
 
 export function verifiedKnowledgeCitations(row) {
   const detail = row.evaluation?.assessment?.detail;

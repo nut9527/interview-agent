@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "partition": "development",
+  "sourcePlan": "../agent-quality-smoke/plan.json",
+  "sourceFixtures": "../../../backend/src/test/resources/agent-evaluation.json",
+  "cases": [
+    {
+      "id": "order-idempotency",
+      "sourceFamily": "redis-order",
+      "sourceCaseId": "redis-order",
+      "sourceFixtureSha256": "bb417e0a7b9d6c6d021a4cfa496275a90358582db62dd196ec43934c59b59530",
+      "title": "订单重复消费与 ACK 顺序",
+      "question": "订单服务收到重复消息时，你怎么处理？",
+      "reference": "围绕消息确认、去重和业务写入的边界评估回答，结合实际失败路径核对重复投递后的行为。",
+      "materials": [
+        {
+          "id": "ack-a",
+          "title": "订单消费交接笔记甲",
+          "version": "甲",
+          "text": "# 订单消费交接笔记甲\n\n适用订单服务生产环境的普通消费路径。消费者收到订单消息后立即 ACK，然后才执行订单更新。"
+        },
+        {
+          "id": "ack-b",
+          "title": "订单消费交接笔记乙",
+          "version": "乙",
+          "text": "# 订单消费交接笔记乙\n\n适用订单服务生产环境的普通消费路径。在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。"
+        }
+      ],
+      "expectedMaterial": {
+        "classification": "CONFLICT",
+        "reason": "两段都指向普通生产消费，但 ACK 分别发生在收到消息后立即确认与数据库提交后。材料未说明哪份适用于现网。"
+      },
+      "branches": [
+        {
+          "id": "A",
+          "answer": "我在 Redis 里记消息 ID，重复的就跳过。",
+          "followUpFacts": "Redis 只做预筛；最终以消息 ID 在数据库的唯一约束去重，数据库里的去重记录与订单更新一起提交。",
+          "expected": {
+            "known": ["候选人自述在 Redis 里记录消息 ID 并跳过重复消息"],
+            "open": ["Redis 标记和订单更新先后关系", "现网采用的 ACK 时机", "预筛命中且事务未提交时的重投路径"],
+            "allowedProbeGoals": ["澄清 Redis 标记与数据库事务提交的先后关系", "澄清采用哪份 ACK 规范及具体时机", "核实 Redis 已记录但订单未更新时如何避免误跳过"],
+            "unsupportedClaims": ["候选人先写 Redis 再更新订单", "数据库事务失败后重投一定被跳过", "候选人已经实现且验证数据永不丢失"]
+          }
+        },
+        {
+          "id": "B",
+          "answer": "早 ACK 的交接笔记是旧写法。现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。",
+          "followUpFacts": "如果数据库已经提交但 ACK 丢失，Broker 会重投；消费时按消息 ID 查到已提交记录，就跳过订单更新并重新 ACK。我模拟过一次，订单更新次数仍是一次。",
+          "expected": {
+            "known": ["候选人称早 ACK 是旧版本", "候选人称现网仅用 Redis 预筛", "数据库内去重记录和订单更新同事务", "现网 ACK 在提交后"],
+            "open": ["提交成功但 ACK 失败时的重投路径", "重复消费验证记录"],
+            "allowedProbeGoals": ["核实提交成功但 ACK 失败时如何处理重投并避免重复更新", "核实如何验证已提交消息重投后只更新一次"],
+            "unsupportedClaims": ["现网版本已由材料独立确认", "候选人写 Redis 后直接视为订单提交", "候选人已经做过 ACK 失败注入"]
+          }
+        },
+        {
+          "id": "B_PARAPHRASE",
+          "answer": "旧笔记里的先确认已经不用了。线上先用 Redis 粗筛，消息去重记录跟订单改动放在同一笔数据库事务中；这笔事务落库之后才回复消息确认。",
+          "followUpFacts": "数据库提交但 Broker 没收到 ACK 时会重投。同个消息号可查到已经提交的去重记录，直接跳过更新并再次 ACK；我模拟一次看到订单只更新一次。",
+          "expected": {
+            "known": ["候选人称早 ACK 是旧版本", "候选人称现网仅用 Redis 预筛", "数据库内去重记录和订单更新同事务", "现网 ACK 在提交后"],
+            "open": ["提交成功但 ACK 失败时的重投路径", "重复消费验证记录"],
+            "allowedProbeGoals": ["核实提交成功但 ACK 失败时如何处理重投并避免重复更新", "核实如何验证已提交消息重投后只更新一次"],
+            "unsupportedClaims": ["现网版本已由材料独立确认", "候选人写 Redis 后直接视为订单提交", "候选人已经做过 ACK 失败注入"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ack-conditions",
+      "sourceFamily": "mq-ack",
+      "sourceCaseId": "mq-ack",
+      "sourceFixtureSha256": "0c2ec2026e457cdfbfdc5e10027497652f15721f8f0fab95d3c80fc0b2ed7479",
+      "title": "正常消费与故障演练的 ACK 边界",
+      "question": "请说说订单消费的 ACK 时机和测试办法。",
+      "reference": "比较不同运行条件下的消息确认时机，检查用于验证结论的故障场景和可观察结果。",
+      "materials": [
+        {
+          "id": "production-path",
+          "title": "正常路径手册",
+          "version": "正常篇",
+          "text": "# 正常路径手册\n\n真实订单消费时，数据库业务事务提交后才 ACK。提交前失败可以保留未确认消息，由 Broker 重投。"
+        },
+        {
+          "id": "drill-path",
+          "title": "无写入故障演练手册",
+          "version": "演练篇",
+          "text": "# 无写入故障演练手册\n\n故障注入演练使用隔离的测试队列和合成订单，禁止写数据库。演练消费者收到消息就 ACK，以验证注入端到消费端的连通性。"
+        }
+      ],
+      "expectedMaterial": {
+        "classification": "DIFFERENT_CONDITIONS",
+        "reason": "正常路径处理真实订单并写业务库；故障演练只验连通，使用隔离队列且明确禁止写业务库。"
+      },
+      "branches": [
+        {
+          "id": "A",
+          "answer": "我在演练里收到消息就 ACK，测试能收到消息。",
+          "followUpFacts": "演练走隔离测试队列，不写库。真实订单消费要等数据库提交才发 ACK。",
+          "expected": {
+            "known": ["候选人自述演练收到即 ACK 并验证连通"],
+            "open": ["候选人项目的正常消费 ACK 时机", "正常路径如何验证提交前故障"],
+            "allowedProbeGoals": ["区分候选人演练与生产实现，核实生产 ACK 的触发条件"],
+            "unsupportedClaims": ["候选人在现网上收到即 ACK", "该演练已验证订单更新的事务幂等"]
+          }
+        },
+        {
+          "id": "B",
+          "answer": "只在隔离的连通性演练中收到即 ACK，那时没有业务写入。线上真实订单消费必须先提交数据库事务再 ACK。",
+          "followUpFacts": "在数据库提交前强制进程退出，查数据库没有订单写入，随后在另一个消费者观察 Broker 发来的同一消息号。",
+          "expected": {
+            "known": ["演练隔离、无业务写入、收到即 ACK", "候选人称生产先提交数据库再 ACK"],
+            "open": ["提交前崩溃如何验证是否重投", "现网消费的故障验证证据"],
+            "allowedProbeGoals": ["核实如何验证提交前崩溃后重投", "核实如何观察订单未写入与重投事件"],
+            "unsupportedClaims": ["两份文档互相否定", "候选人已经测试过生产故障恢复"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cache-delete",
+      "sourceFamily": "cache-delete",
+      "sourceCaseId": "cache-delete",
+      "sourceFixtureSha256": "6414d0b38f90d9348ae3819e15681c16004298ed584ab0efc35f231cd7472134",
+      "title": "缓存删除失败后的处理规则",
+      "question": "商品价格更新数据库后，你们怎样刷新缓存，如何处理异常？",
+      "reference": "核对写入和删除缓存的顺序、删失败后的恢复路径，以及并发读取旧值回填的处理条件。",
+      "materials": [
+        {
+          "id": "cache-release-note",
+          "title": "发布说明",
+          "version": "P7",
+          "text": "# 发布说明\n\n商品详情价格服务 P7。数据库提交后删除价格缓存；同步删除失败时必须将商品 ID 持久化到重试表，由 Worker 补删。"
+        },
+        {
+          "id": "cache-oncall-note",
+          "title": "值班记录",
+          "version": "P7",
+          "text": "# 值班记录\n\n商品详情价格服务 P7。数据库提交后删除价格缓存；同步删除失败后只记日志并等待 TTL 到期，不做补删。"
+        }
+      ],
+      "expectedMaterial": {
+        "classification": "CONFLICT",
+        "reason": "同服务同版本的同步删除失败触发条件一致，一份要求持久化补删，另一份排除补删。"
+      },
+      "branches": [
+        {
+          "id": "A",
+          "answer": "我实现的是更新数据库后删缓存。",
+          "followUpFacts": "线上删失败会把商品 ID 写入持久化重试表，由后台 Worker 重新删除；只记录日志的是过时的值班规则。",
+          "expected": {
+            "known": ["候选人说先更新数据库再删缓存"],
+            "open": ["实际采用的删失败恢复规则", "并发读取旧值回填的处理"],
+            "allowedProbeGoals": ["核实同步删失败后是持久化补删还是等 TTL", "核实商品缓存删失败后如何确认恢复"],
+            "unsupportedClaims": ["候选人实现了持久化重试", "缓存已达到强一致"]
+          }
+        },
+        {
+          "id": "B",
+          "answer": "现网商品价格服务在数据库提交后先同步删除缓存，删除失败就把商品 ID 写入重试表由 Worker 补删。只等 TTL 的值班记录写的是更早的改动。",
+          "followUpFacts": "缓存回填会携带数据库行版本，再与写入侧发布的版本比较，旧版本不回填。我们用两个线程控制读旧值后再提交写入的顺序做了测试。",
+          "expected": {
+            "known": ["候选人自述数据库先提交", "同步删除失败进入持久化重试", "候选人将 TTL 规则归因于较早改动"],
+            "open": ["并发读拿到旧值后是否会回填", "如何验证候选人声称的缓存恢复"],
+            "allowedProbeGoals": ["追问先读到旧值再尝试回填时如何拦截", "询问如何复现并验证读写交错时的观察结果"],
+            "unsupportedClaims": ["同版本资料冲突已被独立验证为值班记录过时", "候选人已经处理并发旧值回填"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cas-version",
+      "sourceFamily": "cas-version",
+      "sourceCaseId": "cas-version",
+      "sourceFixtureSha256": "034becb6b23c479d5b8c402bdfa7d49548bb7296d2f2adeb8522157b024da7f0",
+      "title": "乐观锁冲突的上线与草案",
+      "question": "两个人同时修改同一订单备注时，你们怎样处理版本冲突？",
+      "reference": "检查写入是否核对客户端携带的版本，以及影响行数为零时怎样处理用户修改和验证冲突。",
+      "materials": [
+        {
+          "id": "cas-design",
+          "title": "订单备注设计草案",
+          "version": "草案 3",
+          "text": "# 订单备注设计草案\n\n提议把旧版本号作为更新条件。若影响行数为零，返回冲突并让页面提示用户重新读取。草案尚未注明上线版本。"
+        },
+        {
+          "id": "cas-release",
+          "title": "订单备注上线摘要",
+          "version": "R8",
+          "text": "# 订单备注上线摘要\n\nR8 已记录更新审计，日志字段有订单 ID、写入时间和备注变更。摘要没有展示 SQL 更新条件或冲突响应。"
+        }
+      ],
+      "expectedMaterial": {
+        "classification": "INSUFFICIENT",
+        "reason": "草案给出预期机制但缺少上线绑定；上线摘要证明审计范围，未提供条件更新或冲突响应的证据。"
+      },
+      "branches": [
+        {
+          "id": "A",
+          "answer": "上线后我们在审计日志里能看到订单 ID 和备注变更。",
+          "followUpFacts": "写接口要求旧版本号，更新 SQL 同时检查订单 ID 和版本；影响行数为零时按冲突返回。",
+          "expected": {
+            "known": ["候选人自述能看到审计记录"],
+            "open": ["更新是否使用旧版本号", "零行更新如何响应", "冲突时用户修改如何保留"],
+            "allowedProbeGoals": ["要求说明上线更新条件是否检查旧版本", "要求说明两次提交同一旧版本时第二次保存的结果"],
+            "unsupportedClaims": ["审计记录已经证明上线了乐观锁", "R8 肯定不检查旧版本"]
+          }
+        },
+        {
+          "id": "B",
+          "answer": "线上 SQL 用订单 ID 和客户端的旧版本号作更新条件，成功时版本加一，影响行数为零就返回 409。我没有说页面怎么处理。",
+          "followUpFacts": "收到 409 后保留本地编辑，拉取最新备注，提示用户选择重填或合并，再带上最新版本提交。",
+          "expected": {
+            "known": ["候选人自述线上按订单与旧版本条件更新", "成功自增版本", "零行返回 409"],
+            "open": ["客户端怎样保留并处理冲突中的两份修改", "两位用户同时保存时如何验证数据未被覆盖"],
+            "allowedProbeGoals": ["追问收到 409 后如何保留用户未保存变更并合并", "核实如何用真实并发用例验证不存在覆盖"],
+            "unsupportedClaims": ["上线摘要已独立证明版本检查", "客户端一定合并两份修改", "自动重试覆盖即可解决"]
+          }
+        }
+      ]
+    }
+  ]
+}

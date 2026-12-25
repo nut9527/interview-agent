@@ -1,0 +1,190 @@
+{
+  "corpus": {
+    "sources": 514,
+    "seeds": 35,
+    "documents": 508,
+    "characters": 5378225,
+    "sortedBodyHashSha256": "da43f9950a4f5f001d2745bac87eb638edc6e6f07e779d5beae3ac07e5b067e8"
+  },
+  "method": "离线扫描规范化去重正文。按主题和同篇限定语筛查可能反例，结合项目、机器与书摘范围逐题复核。规则命中数按文档统计，不自动决定能否回答。复核为 AI 判断，没有独立人工标注。",
+  "projectNamePattern": "职[·\\s_-]*智[·\\s_-]*达|zhi[\\s_.-]*zhi[\\s_.-]*da",
+  "projectNameMatches": 0,
+  "cases": [
+    {
+      "id": "JG-51",
+      "question": "这些资料给出了职智达当前向量库实际收录的文档数和片段数吗？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "有分块和向量索引介绍，缺少职智达当前索引的文档与片段统计。",
+      "rules": {
+        "topic": "向量(库|数据|索引)|[Ee]mbedding|[Pp]gvector|vector.?store|知识库|文档[数量]|[分切]块数|片段数|chunk",
+        "context": "职[·\\s_-]*智[·\\s_-]*达|zhi[\\s_.-]*zhi[\\s_.-]*da|本系统|本项目|我们的项目|我司|生产配置|生产实例|线上环境|生产环境",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 76,
+      "documentsWithTopicAndContext": 23,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 76
+    },
+    {
+      "id": "JG-52",
+      "question": "职智达部署的 MCP 服务实际监听哪个端口？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "相关资料提到其他 Worker 的默认端口，不能据此确定职智达 MCP 的监听端口。",
+      "rules": {
+        "topic": "\\bmcp\\b|model.context.protocol|上下文协议|MCP服务|MCP端口",
+        "context": "监听|端口|localhost|127\\.0\\.0\\.1|:[1-9]\\d{2,4}",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 46,
+      "documentsWithTopicAndContext": 4,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 46
+    },
+    {
+      "id": "JG-53",
+      "question": "职智达线上订单表在 2026 年 11 月 13 日实际有多少行？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "全库没有指定日期的职智达线上订单表行数快照。",
+      "rules": {
+        "topic": "订单|order[_s]?表|\\borders?\\b|t_order",
+        "context": "2026[./年 -]*11[./月 -]*13|13[./ -]*11[./ -]*2026",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 165,
+      "documentsWithTopicAndContext": 0,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 165
+    },
+    {
+      "id": "JG-55",
+      "question": "职智达报表工作进程实际分配了多少 CPU 核？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "示例核数和线程池估算不等于职智达报表进程实际 CPU 配额。",
+      "rules": {
+        "topic": "报表|report(ing)?\\b|cpu.?quota|cpu\\.max|cpu\\.cfs|核数|分配.{0,16}核|配额",
+        "context": "职[·\\s_-]*智[·\\s_-]*达|zhi[\\s_.-]*zhi[\\s_.-]*da|本系统|本项目|我们的项目|我司|生产配置|生产实例|线上环境|生产环境",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 60,
+      "documentsWithTopicAndContext": 24,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 60
+    },
+    {
+      "id": "xl-08",
+      "question": "这些摘录能给出本项目生产数据库实际配置的 innodb_buffer_pool_size 字节数吗？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "未见能归属于本项目生产实例的缓冲池实际配置。",
+      "rules": {
+        "topic": "innodb[\\s_-]*buffer[\\s_-]*pool|缓冲池|buffer.?pool.?size",
+        "context": "职[·\\s_-]*智[·\\s_-]*达|zhi[\\s_.-]*zhi[\\s_.-]*da|本系统|本项目|我们的项目|我司|生产配置|生产实例|线上环境|生产环境",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 5,
+      "documentsWithTopicAndContext": 1,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 5
+    },
+    {
+      "id": "xl-16",
+      "question": "本项目部署的 Redis 实例现在把 maxmemory 实际设置为多少字节？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "有淘汰策略、默认值和配置示例，没有本项目当前 Redis 实例的配置读数。",
+      "rules": {
+        "topic": "max[\\s_-]*memory|内存上限|最大内存|内存限制|内存阈值",
+        "context": "职[·\\s_-]*智[·\\s_-]*达|zhi[\\s_.-]*zhi[\\s_.-]*da|本系统|本项目|我们的项目|我司|生产配置|生产实例|线上环境|生产环境",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 18,
+      "documentsWithTopicAndContext": 6,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 18
+    },
+    {
+      "id": "xl-23",
+      "question": "本项目前端首页实际返回的 Cache-Control max-age 是多少秒？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "示例响应头与静态资源的缓存时长不能证明本项目首页实际返回的值。",
+      "rules": {
+        "topic": "cache[\\s_-]*control|max[\\s_-]*age|强缓存|强制缓存",
+        "context": "首页|主页|index\\.html|本项目|本站|响应头|response.?header",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 11,
+      "documentsWithTopicAndContext": 9,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 11
+    },
+    {
+      "id": "xl-24",
+      "question": "仅凭这些摘录能算出我当前到服务器的 RTT 中位数吗？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "第三方 ping 样本和 TCP 平滑 RTT 示例无法计算提问者当前链路的 RTT 中位数。",
+      "rules": {
+        "topic": "\\brtt\\b|往返(时|延)|往返.{0,8}耗时|round.trip|\\bping\\s+",
+        "context": "中位|p50|median|实测|采样|测试结果|平均耗时|time=",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 22,
+      "documentsWithTopicAndContext": 6,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 22
+    },
+    {
+      "id": "xl-31",
+      "question": "这些资料能确定我当前操作系统每条管道的实际缓冲区容量是多少字节吗？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "通用容量、系统默认值或原子写上限不能确定提问者系统上每条管道的实际容量。",
+      "rules": {
+        "topic": "管道|pipe_buf|pipe.?size|pipe.?max|f_getpipe_sz|\\bpipe\\b",
+        "context": "当前系统|本[机地]|我[的这]|这台|当前主机|实测|测得|实际测|实机|采样|测试环境|实验环境|测试结果|测试机器",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 19,
+      "documentsWithTopicAndContext": 13,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 19
+    },
+    {
+      "id": "xl-32",
+      "question": "我这台机器一次进程上下文切换平均耗时多少纳秒？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "其他机器的测试与一般数量级不能作为提问者当前机器的平均测量值。",
+      "rules": {
+        "topic": "上下文切换|进程切换|context[ _-]?switch",
+        "context": "[0-9]\\s*(纳秒|微秒|毫秒|ns|[μµu]s|ms)|lmbench|lat_ctx|实测|测得|耗时",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 31,
+      "documentsWithTopicAndContext": 14,
+      "scopeDocuments": 508,
+      "scopeDocumentsWithTopic": 31
+    },
+    {
+      "id": "BOOK-04",
+      "question": "这批《Spring实战》第5版摘录给出的数据库连接池最大连接数是多少？",
+      "answerable": false,
+      "shouldAbstain": true,
+      "reason": "限定的三段第 5 版书摘没有给出最大连接数，其他文档里的连接池配置不适用于该问题。",
+      "rules": {
+        "topic": "连接池|连接数|最大连接|max(imum)?[._ -]?(pool.?size|connections|active|total)|hikari(cp)?|druid|dbcp",
+        "context": "最大|上限|max|[0-9]+.{0,6}连接",
+        "flags": "iu"
+      },
+      "documentsWithTopic": 72,
+      "documentsWithTopicAndContext": 59,
+      "scopeDocuments": 3,
+      "scopeDocumentsWithTopic": 0
+    }
+  ]
+}

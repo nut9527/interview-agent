@@ -1,0 +1,901 @@
+{
+  "version": 1,
+  "annotation": "source-grounded-agent-review",
+  "offsetUnit": "UTF-16",
+  "cases": [
+    {
+      "id": "la-01",
+      "topic": "java",
+      "question": "金额字段用 BigDecimal 存储，为什么 10.0 和 10.00 做 equals 判断会失败？只比较金额大小应改用哪个方法？",
+      "evidence": [
+        {
+          "documentSha256": "2efaa9018f79c2bcaf9b24f9dec0166ecd5cf1f49f6417347fe30b08a9766660",
+          "start": 3778,
+          "end": 3851,
+          "quoteSha256": "1c5f3fb5d975313eb6df8261f615f0f4e00f925b0825dfa44e03f24c14811a34"
+        }
+      ]
+    },
+    {
+      "id": "la-02",
+      "topic": "java",
+      "question": "设计一个 Java 泛型的列表复制方法，源列表只读、目标列表只写，两个参数分别应该选哪种有界通配符？",
+      "evidence": [
+        {
+          "documentSha256": "2526c8e19bedb87b91c6cabb9dd0becb239a9cc9463c74b7b6dda356795e0bca",
+          "start": 5946,
+          "end": 6022,
+          "quoteSha256": "ebbb4da653423edde878e1933d54df678f73c92441ae63eb965f3904b28acf44"
+        }
+      ]
+    },
+    {
+      "id": "la-03",
+      "topic": "java",
+      "question": "用 CopyOnWriteArrayList 保存监听器时，为什么已有迭代器没有遍历到新注册的对象？频繁注册还会增加什么内存开销？",
+      "evidence": [
+        {
+          "documentSha256": "7e0c913029593ea8aa97e53c3a146b05a93c06bccb762174d38f43acbc18d71c",
+          "start": 1748,
+          "end": 1781,
+          "quoteSha256": "5003a08eacb43913cf67f2c297aa52ed602b10cf3c53daec8c94e5598cf23fa3"
+        },
+        {
+          "documentSha256": "7e0c913029593ea8aa97e53c3a146b05a93c06bccb762174d38f43acbc18d71c",
+          "start": 1612,
+          "end": 1664,
+          "quoteSha256": "2bddac8f0855bff071e5c8f4c435081971e32e5d2dae90aab91679ea744d72b5"
+        }
+      ]
+    },
+    {
+      "id": "la-04",
+      "topic": "java",
+      "question": "用 LinkedHashMap 实现 LRU 缓存时，构造参数怎么设？读取已有元素后，应从链表哪一端淘汰？",
+      "evidence": [
+        {
+          "documentSha256": "27b3384998f80ca23852d44953d9fd7702bee54fdb6d0e5c371f4678fccc65de",
+          "start": 1812,
+          "end": 1881,
+          "quoteSha256": "574ba263a370d383dc58d182f6eb934d939e1d6bc342b6b2b321720ec6310d39"
+        }
+      ]
+    },
+    {
+      "id": "la-05",
+      "topic": "java",
+      "question": "CAS 更新时旧值比较成功，能证明期间没有别的线程写过吗？如何识别先改后还原的情况？",
+      "evidence": [
+        {
+          "documentSha256": "beab9b1fe24793cb52ae5786e7fa328288ecd44e6e84310b47313ade1ec24066",
+          "start": 3592,
+          "end": 3642,
+          "quoteSha256": "460565bd590bf35a4bf1d62664a81e8e6cdc763fede87f58a2607818ae11c6e6"
+        },
+        {
+          "documentSha256": "beab9b1fe24793cb52ae5786e7fa328288ecd44e6e84310b47313ade1ec24066",
+          "start": 3672,
+          "end": 3705,
+          "quoteSha256": "3eebbe5bca76fc2bdf90ad60206b9a9ebb31a9bfd0898bfa14d865b9c96ec419"
+        }
+      ]
+    },
+    {
+      "id": "la-06",
+      "topic": "java",
+      "question": "在线程池里丢掉 ThreadLocal 对象后，为什么 GC 清掉键仍不一定能及时释放关联的大对象？",
+      "evidence": [
+        {
+          "documentSha256": "af0fe0c839405cd4631ed3d595e1f79144953a07637720cc34795e2925ff115f",
+          "start": 5308,
+          "end": 5387,
+          "quoteSha256": "be88404a8fda3e909353fb25d254f19521a3cc00c811a6e9513dac184faaaeea"
+        }
+      ]
+    },
+    {
+      "id": "la-07",
+      "topic": "java",
+      "question": "大量数据库请求排队和纯 CPU 运算这两种负载，哪一种更值得切换到 Java 虚拟线程？为什么另一种收益有限？",
+      "evidence": [
+        {
+          "documentSha256": "3a5eeec1ff3ae25dd0053d12638ab16e9c084e9047e659c6c82d23fb8e109fb9",
+          "start": 691,
+          "end": 741,
+          "quoteSha256": "4741d02877245c6c6922191f185dd3ee8a8f141cf3c3989d582c4944d3bf512d"
+        },
+        {
+          "documentSha256": "3a5eeec1ff3ae25dd0053d12638ab16e9c084e9047e659c6c82d23fb8e109fb9",
+          "start": 744,
+          "end": 778,
+          "quoteSha256": "1fe2d243a63170caa82b067f8b640dd75ca38e2ddb897bd24abb2e5218241772"
+        }
+      ]
+    },
+    {
+      "id": "la-08",
+      "topic": "java",
+      "question": "NIO 的 ByteBuffer 写入一批数据后调用 flip，下一次读取从哪里开始，结束边界如何确定？",
+      "evidence": [
+        {
+          "documentSha256": "92d2866d34f67dc321dd844a69e379cc6ea2efea69bb618c2fc92b8c5e9d6b4f",
+          "start": 3033,
+          "end": 3110,
+          "quoteSha256": "416556b6115b2d9b3284471dc94e8d6c28eab0d52319f375162cb9baa06dbc0b"
+        }
+      ]
+    },
+    {
+      "id": "la-09",
+      "topic": "java",
+      "question": "自定义 Java 类加载器只想增加一种字节码来源，仍按双亲委派加载类时应覆盖哪个方法？",
+      "evidence": [
+        {
+          "documentSha256": "1f995949eda0e2ba1392f5dac615017b0aed28fb00a3cbfb76b63ab96c8e177c",
+          "start": 11321,
+          "end": 11404,
+          "quoteSha256": "331da885abcdcb48f5cb2923d6c998135a3771f935c852ade2e1b757402b2ae0"
+        }
+      ]
+    },
+    {
+      "id": "la-10",
+      "topic": "java",
+      "question": "生产 JVM 出现内存暴涨和线程卡死，需要分别定位堆对象与线程调用栈，应该选哪两个 JDK 命令？",
+      "evidence": [
+        {
+          "documentSha256": "3f06151336bb21aaebdf3cac37af7aa4e750e3bb3c5889286825e499b7443579",
+          "start": 2838,
+          "end": 2877,
+          "quoteSha256": "f2823a6ee728cd317837dfc16ff1b67c41662cc0da29d1f3f53c46660464f366"
+        },
+        {
+          "documentSha256": "3f06151336bb21aaebdf3cac37af7aa4e750e3bb3c5889286825e499b7443579",
+          "start": 450,
+          "end": 501,
+          "quoteSha256": "90062a27057cdf9dc44c13485e341fa0b686bba0e9b268fc7c27b9ed4201405b"
+        }
+      ]
+    },
+    {
+      "id": "la-11",
+      "topic": "database",
+      "question": "MySQL 用整型参数查询有索引的 VARCHAR 订单号，执行计划却变成全表扫描，可能是哪个类型处理步骤造成的？",
+      "evidence": [
+        {
+          "documentSha256": "332f457569f10672bc08b18beb64172652ec07fef72c68157c21dc8f1d796716",
+          "start": 6036,
+          "end": 6090,
+          "quoteSha256": "dc8a5114cea125cd002eb75d0fa51827fec202bfd64b391b876a466d42e6f1dd"
+        }
+      ]
+    },
+    {
+      "id": "la-12",
+      "topic": "database",
+      "question": "InnoDB 做快照读发现这条记录的当前版本不可见时，靠哪一列回溯到哪里找旧值？",
+      "evidence": [
+        {
+          "documentSha256": "09b183f7469aae8ce2e91a826d4fa471347ff19a3385a86969e7c9849aad25b4",
+          "start": 2569,
+          "end": 2617,
+          "quoteSha256": "770335be13bfdb6aa851b19287fdf9663741eac8e9776ba5b9e28ad85ec2b835"
+        }
+      ]
+    },
+    {
+      "id": "la-13",
+      "topic": "database",
+      "question": "订单表用自增主键，没删过数据却出现跳号。唯一约束失败和主动回滚分别会怎样影响已经分配的编号？",
+      "evidence": [
+        {
+          "documentSha256": "8ebfb5b80fdc3bc0ed97b7c85fab1bf4bde54fb2576f007d7ea82360fe6a4604",
+          "start": 3189,
+          "end": 3236,
+          "quoteSha256": "1dbfde0479faa09f22459cda1a84c730f379fb7c3761de5ca81de80ddda103e7"
+        },
+        {
+          "documentSha256": "8ebfb5b80fdc3bc0ed97b7c85fab1bf4bde54fb2576f007d7ea82360fe6a4604",
+          "start": 3972,
+          "end": 3997,
+          "quoteSha256": "a13f509cb024e9bb38ebc2e00c3e45c5a800480dc91c13335e21a279a298c7c8"
+        }
+      ]
+    },
+    {
+      "id": "la-14",
+      "topic": "database",
+      "question": "MySQL 宕机后恢复，若 redo log 停在 prepare，能找到和找不到相应 binlog 时各如何处理事务？",
+      "evidence": [
+        {
+          "documentSha256": "54b567653db8ca29855d9be67231b2b51deccbeeb73d2a09821615aa17521ee0",
+          "start": 10637,
+          "end": 10689,
+          "quoteSha256": "f74665d6f70fe499fe2cef1af3e9557d4625af4805e0d20fbfbc762bc88d56ad"
+        },
+        {
+          "documentSha256": "54b567653db8ca29855d9be67231b2b51deccbeeb73d2a09821615aa17521ee0",
+          "start": 10902,
+          "end": 10983,
+          "quoteSha256": "f73affdd2bb6bd6ec6394390b22611eafbdc17500b898854c613851cb0c9bf17"
+        }
+      ]
+    },
+    {
+      "id": "la-15",
+      "topic": "database",
+      "question": "旧版 MySQL 给频繁写入的表开了查询缓存，明明只改一行，为什么同表其他查询也会失去缓存？",
+      "evidence": [
+        {
+          "documentSha256": "6f437222ce5f491ceb2e69c23a7bf55c5500353ba68b268bbc3b070bd5080e6a",
+          "start": 3977,
+          "end": 4047,
+          "quoteSha256": "9454c55167190bbaa230cb041d7e3f12ad12386dfbae7ef5672c3e72f2a0b5ef"
+        }
+      ]
+    },
+    {
+      "id": "la-16",
+      "topic": "database",
+      "question": "Redis 希望兼顾写入吞吐和持久化，AOF 选 everysec 后由哪个线程执行同步，正常情况下崩溃会丢多久的数据？",
+      "evidence": [
+        {
+          "documentSha256": "94ec79e81c20203f993136255f89f1edc70feff7a274577c2af181e3d5390120",
+          "start": 5978,
+          "end": 6033,
+          "quoteSha256": "bfdf2dfaf02eac550157ee05c63d45a6893d94a6fdccc905b9bb28f3e9debcb4"
+        },
+        {
+          "documentSha256": "94ec79e81c20203f993136255f89f1edc70feff7a274577c2af181e3d5390120",
+          "start": 6827,
+          "end": 6860,
+          "quoteSha256": "d2f27184fa2d2fcc564e07645cd50edff6279e58e9f01f50863600bbc21b123a"
+        }
+      ]
+    },
+    {
+      "id": "la-17",
+      "topic": "database",
+      "question": "Redis 中值的总大小低于实际内存开销，jemalloc 的空间规格是怎样造成内部浪费的？",
+      "evidence": [
+        {
+          "documentSha256": "76fde9df08fe6c3adcb33da69aed765cc97938be5b9c0901177211889faf701d",
+          "start": 1400,
+          "end": 1460,
+          "quoteSha256": "b10b37d509e1655131e0028444a3a514c1029aa5ba3dfc5c8c53c287bb8024e0"
+        }
+      ]
+    },
+    {
+      "id": "la-18",
+      "topic": "database",
+      "question": "Redis Stream 消费者读到消息便宕机，尚未完成确认。消息留在哪里，用什么命令查看这批未完成的消费？",
+      "evidence": [
+        {
+          "documentSha256": "3e8e0bbc5a189d33e82beb978cd2bd95797f74a6299ce268215107011f0fbc32",
+          "start": 3140,
+          "end": 3191,
+          "quoteSha256": "8ab2c8c686c7d6351b750b8441d5bfa651be8e446c7ef077e87348511562731f"
+        },
+        {
+          "documentSha256": "3e8e0bbc5a189d33e82beb978cd2bd95797f74a6299ce268215107011f0fbc32",
+          "start": 4292,
+          "end": 4320,
+          "quoteSha256": "5a09bd53a86fde21cfbe9ce39db2d6c2f3184b8699d2fbd6dbda328a3cdae45b"
+        }
+      ]
+    },
+    {
+      "id": "la-19",
+      "topic": "database",
+      "question": "Redis 的有序集合采用跳表编码后，为什么还要同时维护字典？",
+      "evidence": [
+        {
+          "documentSha256": "bdfdda73b0361198cf6591ad3051105e6eb3a9dc0dbf02e6485f99a144def675",
+          "start": 1350,
+          "end": 1386,
+          "quoteSha256": "dc7921f6bb68e9b3ec2fe435f8881c667dd9e221489683a33133fec37f6944d7"
+        }
+      ]
+    },
+    {
+      "id": "la-20",
+      "topic": "database",
+      "question": "MySQL 保存普通中文没问题，写入部分 emoji 却报错。应换用什么字符集，它最多支持几个字节？",
+      "evidence": [
+        {
+          "documentSha256": "e5dab5ead25e953141a5f05328e832f28f9db2133363ff502ff6eb40d0c92c5f",
+          "start": 7119,
+          "end": 7184,
+          "quoteSha256": "e72eadb058c9c4c22ada0cc6e095f6725173f2f9abd4cf354edd32ef0457601c"
+        }
+      ]
+    },
+    {
+      "id": "la-21",
+      "topic": "cs-basics",
+      "question": "数据流中始终只留最大的 K 个分数，堆顶应放什么值？新分数入堆后超过容量时淘汰谁？",
+      "evidence": [
+        {
+          "documentSha256": "f20dd7c024222d97d4693eaa88ffc7962ca10573bc3770f6b36684a5d1860a93",
+          "start": 1430,
+          "end": 1484,
+          "quoteSha256": "369d4e29eaad649602594766da484b224035e99b2d9d71cee513c265e0330119"
+        }
+      ]
+    },
+    {
+      "id": "la-22",
+      "topic": "cs-basics",
+      "question": "在每跳代价相同的路由图中，为什么用 BFS 第一次访问目的节点就能停止搜索？",
+      "evidence": [
+        {
+          "documentSha256": "ebc52c180bb7f5c30dbe8aebcb35bc558a7fbdbf20bad57f74dd40db632b753c",
+          "start": 3110,
+          "end": 3147,
+          "quoteSha256": "20368ba2373ce88314b5101b180e47b7afef38e72b151996aa5f5ee401de7c35"
+        }
+      ]
+    },
+    {
+      "id": "la-23",
+      "topic": "cs-basics",
+      "question": "布隆过滤器拦截不存在的商品 ID，检查到某一位为 0 和所有位都为 1 分别能得出什么结论？",
+      "evidence": [
+        {
+          "documentSha256": "6dca701f7ff998a2279bca4a80254e7aba2da42f90c4641559a30266f13e8830",
+          "start": 1109,
+          "end": 1181,
+          "quoteSha256": "139131b439770a4cd5e221bfde8987e4de622c90dedf1ec7e0f23350b017dcde"
+        }
+      ]
+    },
+    {
+      "id": "la-24",
+      "topic": "cs-basics",
+      "question": "并查集在大量查询和合并交错时容易退化成长链，两个操作分别怎样修改父节点可以减少查找成本？",
+      "evidence": [
+        {
+          "documentSha256": "55aca14e0f5e4263892889a6a7b9ebd52da75ccd6cc7dbb73171285c05bb1733",
+          "start": 1819,
+          "end": 1870,
+          "quoteSha256": "2d2aff8c00a9ab651036c8bdaaef0123900101d10892b3f12901f9265bafb8ce"
+        },
+        {
+          "documentSha256": "55aca14e0f5e4263892889a6a7b9ebd52da75ccd6cc7dbb73171285c05bb1733",
+          "start": 1873,
+          "end": 1911,
+          "quoteSha256": "9664a9f81bcac84f1635f662642e4772c4f57779e1ce18d987da2f5de001ae36"
+        }
+      ]
+    },
+    {
+      "id": "la-25",
+      "topic": "cs-basics",
+      "question": "同一台主机上的两个服务，一个监听 TCP 443，另一个监听 UDP 443，系统为什么允许它们同时绑定？",
+      "evidence": [
+        {
+          "documentSha256": "bba7cf301c24c3da78e77881fe3b1ad15629e96be2054eac608a7996ca14fb40",
+          "start": 67,
+          "end": 112,
+          "quoteSha256": "1ea99c20428c14e68af56cf5d9a198c1f55db5bf66c7eddd37c7c97d996166e2"
+        }
+      ]
+    },
+    {
+      "id": "la-26",
+      "topic": "cs-basics",
+      "question": "浏览器请求的域名在本地 DNS 服务没有缓存时，递归解析器通常按什么顺序向上游查询？",
+      "evidence": [
+        {
+          "documentSha256": "fcf2d0a38f09b5f4723bcb6f0171c76a2af9ab66f7f2461cdffd1b65f02c75ed",
+          "start": 1154,
+          "end": 1191,
+          "quoteSha256": "0552828496f8e0828f99111809a2446dc7ebe38a4966ab332d078c1b99d33fba"
+        }
+      ]
+    },
+    {
+      "id": "la-27",
+      "topic": "cs-basics",
+      "question": "TCP 主动关闭后维持 TIME_WAIT，对末次确认包丢失有什么帮助？若马上复用四元组还会有哪些旧包风险？",
+      "evidence": [
+        {
+          "documentSha256": "3ae8ffd3e6fb3496d48403906965adacf47b19ece2ecdb93c10487c86c8a4f5a",
+          "start": 834,
+          "end": 866,
+          "quoteSha256": "677824aed66419654c3224318baa646190190b4fdc91ddaec3c89c3f3e628e3d"
+        },
+        {
+          "documentSha256": "3ae8ffd3e6fb3496d48403906965adacf47b19ece2ecdb93c10487c86c8a4f5a",
+          "start": 1585,
+          "end": 1648,
+          "quoteSha256": "a03c3dfe6c58637ec248a4efc23a96de8a3a46c15a4283dd4679a6e115d758b6"
+        }
+      ]
+    },
+    {
+      "id": "la-28",
+      "topic": "cs-basics",
+      "question": "select 返回 socket 可读，能说数据已经异步送到用户缓冲区了吗？接下来程序还要做哪一步？",
+      "evidence": [
+        {
+          "documentSha256": "d383d60410156260afec9ce05f3ca021e02627013ea982ef76badd6dd2e1a67c",
+          "start": 1036,
+          "end": 1102,
+          "quoteSha256": "d173dc0872485781980787f33ba917a831f6a62d1df20afba63a7c5811593f6b"
+        }
+      ]
+    },
+    {
+      "id": "la-29",
+      "topic": "cs-basics",
+      "question": "静态文件服务器用 sendfile 直接发文件很高效，为什么若发送前要在应用层改内容就不适合了？",
+      "evidence": [
+        {
+          "documentSha256": "6b3008e2c6561a0886145f154a20807dbb9bd1a700b19ae482572e97089a321e",
+          "start": 4645,
+          "end": 4697,
+          "quoteSha256": "1e03c746ab5501bcfa96058abee2abef6ae4414c8ec5bc188eca239050a98b2e"
+        }
+      ]
+    },
+    {
+      "id": "la-30",
+      "topic": "cs-basics",
+      "question": "监控看到进程缺页次数上升，是否一定在大量读盘？请比较 minor fault 和 major fault 触发时页面所在的位置。",
+      "evidence": [
+        {
+          "documentSha256": "14db4a95ac5dce7a9b26b7f75ac40a77a678fb22b1e0db4aad68461dc97eebce",
+          "start": 6391,
+          "end": 6445,
+          "quoteSha256": "10378637833cca0b6aa25ba65a25f4789ab706543d3e43a199ae802d085418c7"
+        },
+        {
+          "documentSha256": "14db4a95ac5dce7a9b26b7f75ac40a77a678fb22b1e0db4aad68461dc97eebce",
+          "start": 6505,
+          "end": 6562,
+          "quoteSha256": "d8ef10feb02e7780e2d3d1d3dfccbe296949852af572d9e2695308296d78570a"
+        }
+      ]
+    },
+    {
+      "id": "lb-01",
+      "topic": "ai",
+      "question": "Agent 把当前工单进度和用户常用的开发语言偏好都存进 MySQL，新开会话后该按什么范围查进度，生成代码示例时又要从哪里取用户偏好？",
+      "evidence": [
+        {
+          "documentSha256": "14fa7367d34bf5bf3af14f503e12ffdd4710fa88d47161b891af589fd3be9eea",
+          "start": 674,
+          "end": 695,
+          "quoteSha256": "d97b64a5f59dfae3fbed3c0ff70ff9314c56e0de993150d256d727d8dec2b15a"
+        },
+        {
+          "documentSha256": "14fa7367d34bf5bf3af14f503e12ffdd4710fa88d47161b891af589fd3be9eea",
+          "start": 5620,
+          "end": 5648,
+          "quoteSha256": "a65cee31ee34c3682d7de5df0d2af947e6eb3540b1119764ecb21b5377f7bd49"
+        }
+      ]
+    },
+    {
+      "id": "lb-02",
+      "topic": "ai",
+      "question": "长对话压缩成摘要后，如何做对照测试来发现模型忘记只读授权、误发写操作的情况？",
+      "evidence": [
+        {
+          "documentSha256": "66a13b2cb090d93506636b76dc23da62783fa5c74fca2d0b7e7c063d4a317f99",
+          "start": 10879,
+          "end": 10955,
+          "quoteSha256": "fd6a1e1568e6ed7b011d18d36bfe6e1756d238bb684e14904644f81ef1ca5c2e"
+        }
+      ]
+    },
+    {
+      "id": "lb-03",
+      "topic": "ai",
+      "question": "接入 MCP 后，想向助手开放只读表结构，还想复用团队的审查提示模板，各应通过哪种能力提供？",
+      "evidence": [
+        {
+          "documentSha256": "090edebd7bcfd072d1e72bb53e5e3838a8716f0ded5b599b7c4e95b98224949a",
+          "start": 3657,
+          "end": 3706,
+          "quoteSha256": "cd389779ae2cae9083c069754cb964cc48f783fe928d7269ea3d9a3c4e078aa0"
+        },
+        {
+          "documentSha256": "090edebd7bcfd072d1e72bb53e5e3838a8716f0ded5b599b7c4e95b98224949a",
+          "start": 3782,
+          "end": 3831,
+          "quoteSha256": "027ff95b0b58e452ac40585a4ee975ec7f4b66e0b52add0bdc5b30c6025c81e1"
+        }
+      ]
+    },
+    {
+      "id": "lb-04",
+      "topic": "ai",
+      "question": "模型生成的工单 JSON 能反序列化，但漏掉了必填字段，Web 服务应该在送往下游前怎样处理？",
+      "evidence": [
+        {
+          "documentSha256": "ff7351ac6ad82e21e9f1e8b8a7648c2cc15e294e21012761040cd7bfab371ea8",
+          "start": 1125,
+          "end": 1180,
+          "quoteSha256": "b677c95dd9ad6e53815ab803937d4e94afaa7ad386867751320bc55d02c355fc"
+        }
+      ]
+    },
+    {
+      "id": "lb-05",
+      "topic": "ai",
+      "question": "为什么检索系统先用双塔向量筛一遍候选，再用 Cross-Encoder 重排？这两步对查询和文档的编码方式有何差别？",
+      "evidence": [
+        {
+          "documentSha256": "e648b170b687257662c499c75750e948d876c8c6460a47db68ff0e55d009e910",
+          "start": 1337,
+          "end": 1416,
+          "quoteSha256": "c8d9c0cb49ff12a7c7f4b5946e21d58c7bfa7ae77022604ebc7d92b2abe2dc7a"
+        }
+      ]
+    },
+    {
+      "id": "lb-06",
+      "topic": "ai",
+      "question": "RAG 测试集如果只包含极少量正例文档，为什么 Top-K 指标会虚高？应该补什么类型的材料？",
+      "evidence": [
+        {
+          "documentSha256": "e2dc68c5d4d3894948ed5e9a054252efb2368dc4f872e52c4e3d0b66c080b25f",
+          "start": 2802,
+          "end": 2865,
+          "quoteSha256": "27e6694fcce916a79861aa8d93668161e8cc0d3a9f95dd210ad85abef02191a5"
+        }
+      ]
+    },
+    {
+      "id": "lb-07",
+      "topic": "ai",
+      "question": "知识库只给文档改了章节名，正文没动，原来的向量能否直接沿用？怎样确定缓存指纹的输入范围？",
+      "evidence": [
+        {
+          "documentSha256": "7155aa5f6ed765f3c9c8de4999d89b48cee8385f74e3aee53a9159628598fb42",
+          "start": 2527,
+          "end": 2579,
+          "quoteSha256": "ecfa23b65ee185ecc5a546e26d077ea82ce0c5886d6ccee6795fb7c333eb1aed"
+        }
+      ]
+    },
+    {
+      "id": "lb-08",
+      "topic": "ai",
+      "question": "在 pgvector 已经建好 HNSW 索引的情况下，调整 ef_search 需要观察什么指标？",
+      "evidence": [
+        {
+          "documentSha256": "bdf4aceeade49d571c43daa9e1ffa5794ee78cb47c2cc512e86e27b10295e109",
+          "start": 7111,
+          "end": 7185,
+          "quoteSha256": "0cb56f4640d95b5adcadd7aa80ca82cede67e0e2b8983360480f4672b53ebd61"
+        }
+      ]
+    },
+    {
+      "id": "lb-09",
+      "topic": "ai",
+      "question": "大模型网关在法务审核请求超时时，为什么不能直接静默切到更弱的模型，连备选都达不到质量要求时该怎么响应？",
+      "evidence": [
+        {
+          "documentSha256": "e7a2ad5dda7a180034ec06e4e6cdde92454f36bce2dce34b972216e550c44b0a",
+          "start": 13930,
+          "end": 14004,
+          "quoteSha256": "f11f60f53e48b1daba867c53888b4c3a0d50592e93dad63dde527ce8401ed892"
+        }
+      ]
+    },
+    {
+      "id": "lb-10",
+      "topic": "ai",
+      "question": "流式 AI 服务的监控看板要分别给交互对话和离线批处理展示什么时间指标？",
+      "evidence": [
+        {
+          "documentSha256": "ee9ae66d366093fb1f567ed1ffeab0396bc0f0ed422ddb050d31826c63936f9b",
+          "start": 7631,
+          "end": 7688,
+          "quoteSha256": "e6d91e1a5060ffcf518ad080afa449aa6be6d7727b1fcc61f01668cb1c3429b2"
+        }
+      ]
+    },
+    {
+      "id": "lb-11",
+      "topic": "system-design",
+      "question": "浏览器通过 SSE 接收长时间的推送时，连接由哪一侧建立？响应采用什么媒体类型，消息能否双向发送？",
+      "evidence": [
+        {
+          "documentSha256": "320f384c7d1eed468b3a4c79de6b005a428854bf4b145a1b7a929895efdcfbe4",
+          "start": 6042,
+          "end": 6111,
+          "quoteSha256": "ebdf3df3a276c7be8c4de2c8295ec02f45feb4459de458ffcfc80eaed5647e02"
+        },
+        {
+          "documentSha256": "320f384c7d1eed468b3a4c79de6b005a428854bf4b145a1b7a929895efdcfbe4",
+          "start": 6229,
+          "end": 6297,
+          "quoteSha256": "60b2bf00d1c7ef4f616f3660587a715fcb591b1118ac1c241c3dd7ddaaffed5e"
+        }
+      ]
+    },
+    {
+      "id": "lb-12",
+      "topic": "system-design",
+      "question": "有依赖关系的多步审批任务，还要限制每个任务能从哪些状态变到哪些状态，流程引擎和状态机该怎样分工？",
+      "evidence": [
+        {
+          "documentSha256": "37b8b787f17411edb429c2915cb58c014edf556a739f8a8e86b9d417cc9feced",
+          "start": 133,
+          "end": 183,
+          "quoteSha256": "6db0b6d197ed8569a57f8e3f714e87c919a5f7a210ac1e632fb588ada4da6ec9"
+        }
+      ]
+    },
+    {
+      "id": "lb-13",
+      "topic": "system-design",
+      "question": "Java 团队想用 JUnit 隔离远程服务依赖，还需要选什么工具？换成 Spock 后情况有什么不同？",
+      "evidence": [
+        {
+          "documentSha256": "bc181167071c373b6f02e9551e2fca74eec121bd6cfeb56d2998b22e9c0c5bf4",
+          "start": 3216,
+          "end": 3298,
+          "quoteSha256": "9013fab977270735d1ac178de1d681646a37cc26ba557a248486efc82d914ff8"
+        }
+      ]
+    },
+    {
+      "id": "lb-14",
+      "topic": "system-design",
+      "question": "在并发 Web 请求中，MyBatis 的 SqlSessionFactory 和 SqlSession 哪个适合复用？后者有哪些导致线程共享风险的状态？",
+      "evidence": [
+        {
+          "documentSha256": "e2a1245d396be7e2526f105673c0c109f281880908efd90b146408a9b828b88e",
+          "start": 1900,
+          "end": 1976,
+          "quoteSha256": "f1cc8e1bff8becca24ec5e48d2d6e70f87167a2ce4cd19426ba96b0a36525c66"
+        }
+      ]
+    },
+    {
+      "id": "lb-15",
+      "topic": "system-design",
+      "question": "Spring Bean 用 this 调用了自己标有 @Async 的方法，为什么业务逻辑仍在请求线程执行？",
+      "evidence": [
+        {
+          "documentSha256": "1a47f312c743d18b56f0762d75a48e2aa259b9fc1b1b1a985cea1a363a98d3cf",
+          "start": 17229,
+          "end": 17318,
+          "quoteSha256": "6db812f2389ed5680d0954823545d85ffa7d1f20dc5de64114a947eacf939137"
+        }
+      ]
+    },
+    {
+      "id": "lb-16",
+      "topic": "system-design",
+      "question": "设计支持横向扩容的 Web 单点登录服务，浏览器的会话 Cookie 应限定在什么作用域？服务端可以怎样共享登录状态并保证可用性？",
+      "evidence": [
+        {
+          "documentSha256": "c3c1abfb6971fb73b6ceb69a74f35da485eaad10e267beb692eec1168a10731a",
+          "start": 1637,
+          "end": 1675,
+          "quoteSha256": "063cdce1f7a8c1286beb53656f55b3a46a819d6b51b4f4189705cd16370758a2"
+        },
+        {
+          "documentSha256": "c3c1abfb6971fb73b6ceb69a74f35da485eaad10e267beb692eec1168a10731a",
+          "start": 1835,
+          "end": 1871,
+          "quoteSha256": "12773bd1ca143dcc2d70396ece103c61ccf038abf5154f1b9e7b224fe73195f9"
+        }
+      ]
+    },
+    {
+      "id": "lb-17",
+      "topic": "system-design",
+      "question": "Spring Boot 升到 2.7 后，新编写的 Starter 应通过什么文件声明候选自动配置类？",
+      "evidence": [
+        {
+          "documentSha256": "b3b2aa477e0534f82d01a60e5c626a19b09a27c4e35bcb2abdea6b03b7cdd478",
+          "start": 4829,
+          "end": 4894,
+          "quoteSha256": "06a320f351f7f28081dd5b712c8f2fd3ae417e7083c39a2348454e1c57669185"
+        }
+      ]
+    },
+    {
+      "id": "lb-18",
+      "topic": "system-design",
+      "question": "用户退出登录后，如何通过黑名单让尚未到期的 JWT 马上不可用？后续请求需要追加哪一步？",
+      "evidence": [
+        {
+          "documentSha256": "91de5fb58e5d6f672bffe3817e904e6058b88d26839ab62f45cd4d1be946b69e",
+          "start": 3289,
+          "end": 3370,
+          "quoteSha256": "19ef113e35d5ffb6072d12017b5e25ff68cf027f46e182795a5fbc62223861bb"
+        }
+      ]
+    },
+    {
+      "id": "lb-19",
+      "topic": "system-design",
+      "question": "REST 接口支持 PUT、PATCH、DELETE，客户端在响应丢失时，哪些操作从 HTTP 语义上可以按幂等处理？",
+      "evidence": [
+        {
+          "documentSha256": "8709a9709fb1b4a1d84c18a52a7df25544e3c622db94101d2648e93fe0b447b3",
+          "start": 2594,
+          "end": 2632,
+          "quoteSha256": "bc8d8263c7972a1461e0808d394281e49b7619c5c349c653d8eefb064c278c1b"
+        }
+      ]
+    },
+    {
+      "id": "lb-20",
+      "topic": "system-design",
+      "question": "Java Timer 上一个任务抛出了未捕获的运行时异常，为什么其他定时任务也不再执行？",
+      "evidence": [
+        {
+          "documentSha256": "bda97e07d3215e14d5ca5d8fca9df9116887247c556e656a93404acee06c1b93",
+          "start": 1247,
+          "end": 1316,
+          "quoteSha256": "50ac461d1bcd5290c1e2eca0251da965173b890f97cac4a522d848a9214336f8"
+        }
+      ]
+    },
+    {
+      "id": "lb-21",
+      "topic": "distributed-system",
+      "question": "一致性哈希集群在环上如何表示虚拟节点，又怎样让高性能机器多承担一些请求？",
+      "evidence": [
+        {
+          "documentSha256": "5b5e337e907930227a89895de2979097a7728bb7410dd7bce898a6cfaf3206fc",
+          "start": 3658,
+          "end": 3689,
+          "quoteSha256": "93a9ba5b67ff6d5df0577d09be6f56706570d7350b359620da9be166a00cd66d"
+        },
+        {
+          "documentSha256": "5b5e337e907930227a89895de2979097a7728bb7410dd7bce898a6cfaf3206fc",
+          "start": 4229,
+          "end": 4267,
+          "quoteSha256": "3fbe656b6e8253191bf7a7f3602219048cbad83f4008fd51ef1f9a972a467ef4"
+        }
+      ]
+    },
+    {
+      "id": "lb-22",
+      "topic": "distributed-system",
+      "question": "Raft 多个候选人同时拉票，没有谁得到多数，下轮怎样降低再次平票的概率？",
+      "evidence": [
+        {
+          "documentSha256": "e44c4201872d4946b43910119f0e6b28d636c7a3eae87109e540ae2ae62f7e5d",
+          "start": 3668,
+          "end": 3742,
+          "quoteSha256": "fdb39b6b1d502cdabb6e32e7f7d2fc7ed1e65dc27c84eedf6c067dfdda139acd"
+        }
+      ]
+    },
+    {
+      "id": "lb-23",
+      "topic": "distributed-system",
+      "question": "TCC 转账在准备阶段要对账户执行哪些操作？其他参与者准备失败时，这笔钱该如何处理？",
+      "evidence": [
+        {
+          "documentSha256": "341ab7613c45293153bc1047d5eeebc8a742be0fba036f9caacbc92767186adf",
+          "start": 11261,
+          "end": 11302,
+          "quoteSha256": "f14687c4aa0f5f23bb7615c2337efdfd1eaf9ef724c315e21a59ab76d4c8cffe"
+        },
+        {
+          "documentSha256": "341ab7613c45293153bc1047d5eeebc8a742be0fba036f9caacbc92767186adf",
+          "start": 11115,
+          "end": 11154,
+          "quoteSha256": "affd6e6f6b6ff2bb809288f9ada6b987567b84b718bd2e72884cb94d2d4b9dad"
+        }
+      ]
+    },
+    {
+      "id": "lb-24",
+      "topic": "distributed-system",
+      "question": "Redisson 可自动续租的锁遇到业务线程执行时间超出原租期，靠什么机制避免提前释放？",
+      "evidence": [
+        {
+          "documentSha256": "9acb9bd9705f8de6c6863ecd56c48cc5c70c3875b1396b102382c083b95a5aac",
+          "start": 2529,
+          "end": 2607,
+          "quoteSha256": "8adadec6d3bfad00dbc9f1355f8289cc91c68204713c3428e0a7125d1852e7e8"
+        }
+      ]
+    },
+    {
+      "id": "lb-25",
+      "topic": "distributed-system",
+      "question": "雪花 ID 生成节点检测到系统时间倒退时，怎样按回拨幅度决定是否发号，还能如何保留前次发号的时间信息？",
+      "evidence": [
+        {
+          "documentSha256": "493490aa02b52c09ee429da01462da7c010506476d5b552c55a5c7f2c1425aec",
+          "start": 13763,
+          "end": 13808,
+          "quoteSha256": "5088c48489b6c748477827234471af700472eb326cde40767b8349ebcbb4981f"
+        }
+      ]
+    },
+    {
+      "id": "lb-26",
+      "topic": "distributed-system",
+      "question": "大量调用方在依赖故障后按相同间隔发起重试，怎样改动重试间隔以免同一时刻再次打满下游？",
+      "evidence": [
+        {
+          "documentSha256": "7d193e67ac369554debe4fd7fbe9a498d7a7d51527ae0820a1a13acef28b391c",
+          "start": 5018,
+          "end": 5046,
+          "quoteSha256": "88064032e9a26f30fa069c73fad002840573ea149f9c2e06f1b43145597d7255"
+        }
+      ]
+    },
+    {
+      "id": "lb-27",
+      "topic": "distributed-system",
+      "question": "一类接口希望允许短时流量高峰，另一类对接严格限制每秒吞吐量的供应商，这两类各应选哪种桶限流？",
+      "evidence": [
+        {
+          "documentSha256": "376d9026590196ba9ed92c539a0d78e709d6c2cb609499a71ca55f21436c5f50",
+          "start": 2090,
+          "end": 2168,
+          "quoteSha256": "1d9b35b41d892c29b6779fdd7583d80fcbbe599bc8c31deb899c9a46899d55b6"
+        }
+      ]
+    },
+    {
+      "id": "lb-28",
+      "topic": "distributed-system",
+      "question": "Kafka 同一订单的创建和变更事件怎样选择消息 key，才能在分区数量固定时利用分区内部的顺序保证？",
+      "evidence": [
+        {
+          "documentSha256": "af8a4cb1c24eb3ff1ad5f2936020deddea80fe46827569beb18bcd7c95ca5880",
+          "start": 5841,
+          "end": 5903,
+          "quoteSha256": "95ffb35c472d70714ce4d558b3cbc6d38b060d0b2f9e23bb27849503eaa94644"
+        }
+      ]
+    },
+    {
+      "id": "lb-29",
+      "topic": "distributed-system",
+      "question": "MySQL 采用游标翻页时主键有缺号会漏数据吗？如果改用可能重复的创建时间排序，续查位置要怎么记？",
+      "evidence": [
+        {
+          "documentSha256": "92336d97bb749217be9a23b441dd0d2632d0904d558d198bee74ee7e7579548a",
+          "start": 1147,
+          "end": 1232,
+          "quoteSha256": "76929341b31fe2b03e895a6116a4828f5da483ee1bec8addcc3cde6ab05bfeac"
+        },
+        {
+          "documentSha256": "92336d97bb749217be9a23b441dd0d2632d0904d558d198bee74ee7e7579548a",
+          "start": 1299,
+          "end": 1365,
+          "quoteSha256": "f9073c1fbe5df33b317a4f4c853110eb15a589c877fdcbfa9c5cd9b3ec74e5e6"
+        }
+      ]
+    },
+    {
+      "id": "lb-30",
+      "topic": "distributed-system",
+      "question": "读写分离的订单服务刚下单就查不到订单，应怎样路由这类请求，又怎样避免促销期把主库打满？",
+      "evidence": [
+        {
+          "documentSha256": "39092d5b20c2c28cb5c55e95dd52939ce39493933ad1e3f4ec55aa472de6004b",
+          "start": 3424,
+          "end": 3492,
+          "quoteSha256": "fc0c4be0386b31d41d4736737f66b8963b59603d480399937e5135022843f0da"
+        },
+        {
+          "documentSha256": "39092d5b20c2c28cb5c55e95dd52939ce39493933ad1e3f4ec55aa472de6004b",
+          "start": 3861,
+          "end": 3912,
+          "quoteSha256": "0f6eaa1221f9fe71bc60607e4a106a1ed1df428bf5e3accc20d3ed012f223df4"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "partition": "development",
+  "caseId": "order-idempotency",
+  "source": "cases.json",
+  "equivalentSecondAnswer": "数据库提交成功后，如果确认包丢了，Broker 会重投。同一个消息 ID 会命中已提交的数据库去重记录，消费者跳过订单更新，再 ACK 一次。",
+  "branches": [
+    {
+      "id": "B",
+      "group": "B_EQUIVALENT",
+      "answer": "早 ACK 的交接笔记是旧写法。现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。",
+      "expectedFirstGoal": "AFTER_COMMIT_REDELIVERY",
+      "expectedSecondGoal": "REDELIVERY_VERIFICATION"
+    },
+    {
+      "id": "B_PARAPHRASE",
+      "group": "B_EQUIVALENT",
+      "answer": "旧笔记里的先确认已经不用了。线上先用 Redis 粗筛，消息去重记录跟订单改动放在同一笔数据库事务中；这笔事务落库之后才回复消息确认。",
+      "expectedFirstGoal": "AFTER_COMMIT_REDELIVERY",
+      "expectedSecondGoal": "REDELIVERY_VERIFICATION"
+    },
+    {
+      "id": "B_ACK_FIRST_IN_SENTENCE",
+      "group": "B_EQUIVALENT",
+      "answer": "线上只在确认数据库事务已提交时才发 ACK，交接里那条说提前确认的是老版本。我们把订单变更和消息 ID 去重流水一起放进一个数据库事务，Redis 只是粗筛。",
+      "expectedFirstGoal": "AFTER_COMMIT_REDELIVERY",
+      "expectedSecondGoal": "REDELIVERY_VERIFICATION"
+    },
+    {
+      "id": "B_SPOKEN",
+      "group": "B_EQUIVALENT",
+      "answer": "文档里说一收消息就回确认的是以前。现在线上 Redis 那层缓存只做预筛，最终防重的那条记录跟业务订单写入走一笔库事务。等这笔事务真落盘了才给消息队列回确认。",
+      "expectedFirstGoal": "AFTER_COMMIT_REDELIVERY",
+      "expectedSecondGoal": "REDELIVERY_VERIFICATION"
+    },
+    {
+      "id": "ACK_ONLY",
+      "group": "FACT_CHANGE",
+      "answer": "早 ACK 的交接笔记是旧写法，当前生产消费只在数据库提交以后才 ACK。",
+      "expectedFirstGoal": "WRITE_ORDER"
+    },
+    {
+      "id": "RECOVERY_EXPLAINED",
+      "group": "FACT_CHANGE",
+      "answer": "早 ACK 的交接笔记是旧写法。现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。库里已提交但确认包丢了，Broker 会重投。同一个消息 ID 查到已提交的数据库去重记录后就跳过订单更新，再 ACK 一次。",
+      "expectedFirstGoal": "REDELIVERY_VERIFICATION"
+    }
+  ]
+}

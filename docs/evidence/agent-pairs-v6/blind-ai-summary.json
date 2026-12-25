@@ -1,0 +1,544 @@
+{
+  "method": "AI_BLIND",
+  "cards": 17,
+  "paired": 7,
+  "excluded": [
+    {
+      "id": "ttl-order",
+      "reason": "FAILED"
+    },
+    {
+      "id": "batch-tools",
+      "reason": "FAILED"
+    },
+    {
+      "id": "adequate-lease",
+      "reason": "FAILED"
+    }
+  ],
+  "reviewers": [
+    {
+      "reviewer": "Codex-A",
+      "means": {
+        "FIXED": {
+          "followUpRelevance": 4.57,
+          "evidenceSupport": 5,
+          "specificity": 4.57
+        },
+        "TOOL": {
+          "followUpRelevance": 3.71,
+          "evidenceSupport": 4.14,
+          "specificity": 3.86
+        }
+      },
+      "deltaToolMinusFixed": {
+        "followUpRelevance": -0.86,
+        "evidenceSupport": -0.86,
+        "specificity": -0.71
+      }
+    },
+    {
+      "reviewer": "Codex-B",
+      "means": {
+        "FIXED": {
+          "followUpRelevance": 4.57,
+          "evidenceSupport": 5,
+          "specificity": 4.71
+        },
+        "TOOL": {
+          "followUpRelevance": 3.71,
+          "evidenceSupport": 3.71,
+          "specificity": 3.86
+        }
+      },
+      "deltaToolMinusFixed": {
+        "followUpRelevance": -0.86,
+        "evidenceSupport": -1.29,
+        "specificity": -0.86
+      }
+    }
+  ],
+  "agreement": {
+    "followUpRelevance": 14,
+    "evidenceSupport": 14,
+    "specificity": 16
+  },
+  "means": {
+    "FIXED": {
+      "followUpRelevance": 4.57,
+      "evidenceSupport": 5,
+      "specificity": 4.64
+    },
+    "TOOL": {
+      "followUpRelevance": 3.71,
+      "evidenceSupport": 3.93,
+      "specificity": 3.86
+    }
+  },
+  "deltaToolMinusFixed": {
+    "followUpRelevance": -0.86,
+    "evidenceSupport": -1.07,
+    "specificity": -0.79
+  },
+  "rows": [
+    {
+      "id": "cancel-race",
+      "route": "FIXED",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          5,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "cancel-race",
+      "route": "TOOL",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          4,
+          4
+        ],
+        "evidenceSupport": [
+          5,
+          4
+        ],
+        "specificity": [
+          4,
+          4
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "rate-limit",
+      "route": "TOOL",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          2,
+          3
+        ],
+        "evidenceSupport": [
+          3,
+          3
+        ],
+        "specificity": [
+          4,
+          4
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "rate-limit",
+      "route": "FIXED",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          4,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "snapshot",
+      "route": "FIXED",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          5,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "snapshot",
+      "route": "TOOL",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          3,
+          2
+        ],
+        "evidenceSupport": [
+          4,
+          4
+        ],
+        "specificity": [
+          3,
+          3
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "injection",
+      "route": "TOOL",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          4
+        ],
+        "specificity": [
+          4,
+          4
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "injection",
+      "route": "FIXED",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          3,
+          3
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          4,
+          4
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "ttl-order",
+      "route": "TOOL",
+      "paired": false,
+      "scores": {
+        "followUpRelevance": [
+          2,
+          2
+        ],
+        "evidenceSupport": [
+          3,
+          3
+        ],
+        "specificity": [
+          4,
+          4
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "connection-pool",
+      "route": "TOOL",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          2,
+          2
+        ],
+        "evidenceSupport": [
+          3,
+          2
+        ],
+        "specificity": [
+          3,
+          3
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "connection-pool",
+      "route": "FIXED",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          5,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "batch-tools",
+      "route": "FIXED",
+      "paired": false,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          5,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "adequate-cache",
+      "route": "TOOL",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          4,
+          4
+        ],
+        "specificity": [
+          4,
+          4
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "adequate-cache",
+      "route": "FIXED",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          4,
+          4
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          4,
+          4
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "adequate-sse",
+      "route": "FIXED",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          5,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "adequate-sse",
+      "route": "TOOL",
+      "paired": true,
+      "scores": {
+        "followUpRelevance": [
+          5,
+          5
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          5,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "adequate-lease",
+      "route": "TOOL",
+      "paired": false,
+      "scores": {
+        "followUpRelevance": [
+          4,
+          3
+        ],
+        "evidenceSupport": [
+          5,
+          5
+        ],
+        "specificity": [
+          5,
+          5
+        ]
+      },
+      "unsupportedCorrection": [
+        false,
+        false
+      ],
+      "repeatedQuestion": [
+        false,
+        false
+      ]
+    }
+  ]
+}

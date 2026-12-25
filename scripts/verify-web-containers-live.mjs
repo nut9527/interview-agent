@@ -80,9 +80,31 @@ try {
   check('mcp.initialize', initialize.result?.protocolVersion === '2025-06-18');
   const tools = await rpc(2, 'tools/list');
   check('mcp.tools', tools.result?.tools?.some(tool => tool.name === 'reference_search'));
-  const search = await rpc(3, 'tools/call', { name: 'reference_search', arguments: { query: 'Redis TTL', topK: 3 } });
-  const references = JSON.parse(search.result.content[0].text);
-  check('mcp.reference-search', Array.isArray(references) && references.length > 0, { hits: references.length });
+  const request = { name: 'reference_search', arguments: { query: 'Redis TTL', topK: 3 } };
+  check('mcp.upstream-unavailable', (await rpc(3, 'tools/call', request)).result?.isError === true);
+  // 独立镜像检查只测 MCP 转发。完整 BGE 与 Redis TTL 检索见 verify-public-rag-docker.mjs。
+  await command(['exec', '--detach', mcp.name, 'node', '--input-type=module', '-e', `
+    import { createServer } from 'node:http';
+    createServer(async (req, res) => {
+      let text = '';
+      for await (const piece of req) text += piece;
+      if (req.method !== 'POST' || req.url !== '/internal/public-rag/search'
+          || text !== JSON.stringify({ query: 'Redis TTL', topK: 3 })) return res.writeHead(400).end();
+      res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify({
+        mode: 'bm25f', references: [{ title: 'Redis EXPIRE', url: 'https://redis.io/docs/latest/commands/expire/', summary: 'TTL fixture' }],
+      }));
+    }).listen(18094, '127.0.0.1');
+  `]);
+  let result;
+  for (let id = 4; id < 24; id++) {
+    result = (await rpc(id, 'tools/call', request)).result;
+    if (!result?.isError) break;
+    await new Promise(done => setTimeout(done, 100));
+  }
+  const references = result && !result.isError ? JSON.parse(result.content[0].text) : [];
+  check('mcp.reference-search', result?._meta?.mode === 'bm25f' && references.length === 1
+    && references[0].url === 'https://redis.io/docs/latest/commands/expire/' && references[0].summary === 'TTL fixture',
+    { hits: references.length, upstream: 'container-local fixture' });
   check('mcp.non-root', await command(['exec', mcp.name, 'id', '-u']) !== '0');
   // 此 smoke 验证静态镜像及 SPA 路由；容器内固定解析 backend，避免接触已有后端。
   const frontend = await start('frontend', report.frontendImage.tag, 80, ['--add-host', 'backend:127.0.0.1']);
@@ -98,7 +120,7 @@ try {
   check('frontend.security-headers', response.headers.get('x-content-type-options') === 'nosniff'
     && response.headers.get('content-security-policy')?.includes("default-src 'self'"));
   report.passed = true;
-  report.scope = 'Real Docker builds and HTTP checks; frontend static assets/SPA only, no backend API integration.';
+  report.scope = 'Docker HTTP checks cover static assets, SPA routing and MCP forwarding to a container-local test fixture. No backend API integration.';
 } catch (error) {
   report.passed = false;
   report.error = error.message;

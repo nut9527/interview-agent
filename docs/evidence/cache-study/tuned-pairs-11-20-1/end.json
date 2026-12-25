@@ -1,0 +1,25 @@
+{
+  "ended": "2026-12-24T17:51:17.891Z",
+  "elapsedMs": 90226,
+  "completed": 77,
+  "failures": [
+    {
+      "label": "metrics-sample-adequate",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "order-race-wrong",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "team-visibility-unanswered",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 665545,
+  "requests": 187,
+  "unknown": 0
+}

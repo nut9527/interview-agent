@@ -2,3 +2,15 @@ target
 .git
 .idea
 *.log
+.env
+.env.*
+**/.env
+**/.env.*
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.jks

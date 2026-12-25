@@ -1,0 +1,9 @@
+{
+  "commands": 9,
+  "failures": [
+    {
+      "label": "radio-resume-adequate",
+      "error": "MODEL_HTTP_502"
+    }
+  ]
+}

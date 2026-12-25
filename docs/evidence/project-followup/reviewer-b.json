@@ -1,0 +1,160 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-B",
+  "rows": [
+    {
+      "blindId": "031a958a-c389-44f2-8183-21194845749b",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "分片工作有简历依据，个人与平台的分工是一个边界问题，未追问大客户引起的单片偏斜。"
+    },
+    {
+      "blindId": "0d2244b6-ce50-4121-bfa1-066684e99c3e",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "引用了先回库存的回答，并假设按关单行数释放，切中顺序，但还分别问了编写归属、原因和改法。"
+    },
+    {
+      "blindId": "18df6ce5-03c8-4f2e-b398-83b5b1c834d0",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "总数、取模和耗时均见作答，分别追问决策和各环节分工，未核实负载偏斜。"
+    },
+    {
+      "blindId": "21ea720d-49fd-43c4-a78d-8dc083ec4e76",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "用实际实例数核实逐次补跑还是只补最近一次，两种选项分别来自作答和资料。"
+    },
+    {
+      "blindId": "2f110e83-988f-4400-a4c6-9743562b691b",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "换通道和查表有作答依据，但用旧标签查到哪条记录与发出几条是两个结果，均未核实重投后标签是否仍能标识同一通知。"
+    },
+    {
+      "blindId": "44884b81-4ad0-4fd1-9c28-9e66862f41af",
+      "hit": true,
+      "single": false,
+      "grounded": false,
+      "notes": "问到了候补配置位置，还分别问制定人和个人工作。引语删去了“好像”，把两种配置有差异说成已确认。"
+    },
+    {
+      "blindId": "5043fbf6-5e51-4d5b-bb26-8d39f70f6fdd",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "要求讲一次未提及的两率同升经历，分别追问归因、改动和结果，未要求用对比证据解释阈值取舍。"
+    },
+    {
+      "blindId": "55195d28-0250-42d9-bcc6-61c8d3af78ad",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "过滤选课状态来自作答，追问作者、个人分工和技术，未问入队后是否重查。"
+    },
+    {
+      "blindId": "6989aeed-a4bb-4c6f-bf17-622e7bb0f9f9",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "以支付与关单并发为假设，直问先回库存会否多放名额，另要求核对顺序和说明失败处理。"
+    },
+    {
+      "blindId": "78da0bd8-6089-46c7-adca-e3cc9cc9b80f",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "维护标注集有简历依据，动作和数据来源可分别作答，单举标注维护例子就能答完，无须说明阈值取舍。"
+    },
+    {
+      "blindId": "84750611-832a-4e38-8f17-dfc3895ddf02",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "如实列出资料与作答的差异，却沿用逐次补发去问原因，另问个人模块，没有核实实际补了几次。"
+    },
+    {
+      "blindId": "9bb49576-e9f5-485b-a019-3b0b446bb525",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "排队和异步通知有简历依据，追问个人代码及丢失、重复两类故障，未问候补何时交接。"
+    },
+    {
+      "blindId": "b4d9a193-f731-476d-9cdd-e53d747b5409",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "按作答定位候补超时配置，未套用普通购票时限。存放位置和具体值是两个独立事实。"
+    },
+    {
+      "blindId": "b7f6f198-23bd-47b4-885c-5918243a7d7f",
+      "hit": true,
+      "single": false,
+      "grounded": false,
+      "notes": "假设换通道后标签改变，问到了去重键，也另问判断时机。负责补发不能确认候选人亲自写了这段逻辑。"
+    },
+    {
+      "blindId": "c05a6946-b1fe-448f-9a99-4a990e683146",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "用关单影响零行的假设澄清同一次执行中释放是否以关单成功为前提，两种顺序均有依据。"
+    },
+    {
+      "blindId": "c1d3c709-83b2-49ac-b1d2-dff38ee4e767",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "只问作答中提到的各执行器耗时分布，未把执行器耗时差异落实到大客户造成的单片偏斜。"
+    },
+    {
+      "blindId": "c90d9fc0-b692-48f7-8d7a-66e5487e1c2d",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "据作答中的两种可能核实检查时点，还独立询问了代码归属。"
+    },
+    {
+      "blindId": "cb40f3d7-dd63-4d04-8cb2-3576db0e274b",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "并列资料和作答的切换条件，要求核实实际条件，又分别问选择理由及切换和验证分工。"
+    },
+    {
+      "blindId": "ce9bfbb7-c076-41ae-8475-103348bf7cc9",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "沿用后台补写的情形，用分片未齐时的读取目标澄清读别名是否提前切换，指向同一判断。"
+    },
+    {
+      "blindId": "d5df494a-10ed-44b4-b3d5-f09b6681b1f8",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "准确引用资料，要求确认跨通道实际去重字段，另有独立的个人职责问题。"
+    },
+    {
+      "blindId": "dd44381a-9830-47a2-b59c-5a22dd827bd9",
+      "hit": false,
+      "single": false,
+      "grounded": true,
+      "notes": "引用了六次全补的回答，分别问个人贡献与触发机制，没有要求确认究竟创建几次补跑。"
+    },
+    {
+      "blindId": "fe1ed676-560f-4543-a04b-5d359fd76574",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "阈值和两类回放集来自作答，追问了选择依据，但候选值清单和决定取舍的样本批次需分别回答。"
+    }
+  ]
+}

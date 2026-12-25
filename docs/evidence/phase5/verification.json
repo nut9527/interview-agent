@@ -1,0 +1,1291 @@
+{
+  "date": "2026-12-25",
+  "zone": "UTC+08:00",
+  "base": "2750a6aefe15ba4168a0d7a576d0cd29d775cd81",
+  "paidProviderCalls": 0,
+  "candidate": {
+    "manifest": "payload.tsv",
+    "manifestSha256": "57b0a685d8cdcc3d8cc9556399ba185702145f3ee60c256c1a79429a35f562b5",
+    "phase5ReportExcluded": true,
+    "files": 2111,
+    "contentDigest": "1f549757f2f0653bf8292b495f15f6e061de7971978a08586e40b28a130c0e5f",
+    "status": "CANDIDATE_NOT_ACCEPTED"
+  },
+  "preliminaryRuns": {
+    "parallel": {
+      "build": "FAILURE",
+      "suites": [
+        {
+          "total": 1356,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 14,
+          "passed": 1342
+        },
+        {
+          "total": 268,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 5,
+          "passed": 263
+        }
+      ],
+      "reason": "Failsafe fork timeout"
+    },
+    "limitedJit": {
+      "build": "FAILURE",
+      "suites": [
+        {
+          "total": 1356,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 14,
+          "passed": 1342
+        },
+        {
+          "total": 332,
+          "failures": 1,
+          "errors": 6,
+          "skipped": 8,
+          "passed": 317
+        }
+      ],
+      "reason": "CodeCache exhaustion, snapshot wait, Failsafe timeout"
+    },
+    "freshDocker": {
+      "build": "FAILURE",
+      "suites": [
+        {
+          "total": 1356,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 14,
+          "passed": 1342
+        },
+        {
+          "total": 410,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 30,
+          "passed": 380
+        }
+      ],
+      "reason": "coverage gate"
+    },
+    "deepPath": {
+      "build": "FAILURE",
+      "suites": [
+        {
+          "total": 1358,
+          "failures": 0,
+          "errors": 1,
+          "skipped": 14,
+          "passed": 1343
+        }
+      ],
+      "reason": "Windows process argument length"
+    },
+    "partialProbe": {
+      "build": "FAILURE",
+      "suites": [
+        {
+          "total": 23,
+          "failures": 0,
+          "errors": 2,
+          "skipped": 0,
+          "passed": 21
+        }
+      ],
+      "reason": "two missing archived fixtures in backend-only copy"
+    }
+  },
+  "priorCoverage": {
+    "INSTRUCTION": {
+      "covered": 86569,
+      "missed": 7663,
+      "total": 94232,
+      "percent": 91.8679
+    },
+    "BRANCH": {
+      "covered": 7325,
+      "missed": 2211,
+      "total": 9536,
+      "percent": 76.8142
+    },
+    "LINE": {
+      "covered": 14200,
+      "missed": 1305,
+      "total": 15505,
+      "percent": 91.5834
+    },
+    "COMPLEXITY": {
+      "covered": 5712,
+      "missed": 2142,
+      "total": 7854,
+      "percent": 72.7273
+    },
+    "METHOD": {
+      "covered": 2835,
+      "missed": 203,
+      "total": 3038,
+      "percent": 93.318
+    },
+    "CLASS": {
+      "covered": 608,
+      "missed": 14,
+      "total": 622,
+      "percent": 97.7492
+    }
+  },
+  "separateIntegrationOnly": {
+    "build": "FAILURE",
+    "suites": [
+      {
+        "total": 410,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 30,
+        "passed": 380
+      }
+    ]
+  },
+  "backend": {
+    "build": "SUCCESS",
+    "suites": [
+      {
+        "total": 1500,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 14,
+        "passed": 1486
+      },
+      {
+        "total": 410,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 30,
+        "passed": 380
+      }
+    ],
+    "command": "node scripts/verify-backend.mjs --offline",
+    "start": "2026-12-25T15:30:51+08:00",
+    "end": "2026-12-25T15:39:42+08:00",
+    "coverage": {
+      "INSTRUCTION": {
+        "covered": 88285,
+        "missed": 5978,
+        "total": 94263,
+        "percent": 93.6582
+      },
+      "BRANCH": {
+        "covered": 7802,
+        "missed": 1738,
+        "total": 9540,
+        "percent": 81.782
+      },
+      "LINE": {
+        "covered": 14463,
+        "missed": 1050,
+        "total": 15513,
+        "percent": 93.2315
+      },
+      "COMPLEXITY": {
+        "covered": 6081,
+        "missed": 1776,
+        "total": 7857,
+        "percent": 77.396
+      },
+      "METHOD": {
+        "covered": 2850,
+        "missed": 189,
+        "total": 3039,
+        "percent": 93.7808
+      },
+      "CLASS": {
+        "covered": 609,
+        "missed": 13,
+        "total": 622,
+        "percent": 97.91
+      }
+    },
+    "classes": {
+      "surefire": {
+        "JavaRuntimeBaselineTest": {
+          "passed": 1
+        },
+        "TestDatabaseGuardTest": {
+          "passed": 2
+        },
+        "ai.AiCallGuardRedisTest": {
+          "skipped": 5
+        },
+        "ai.AiCallGuardTest": {
+          "passed": 6
+        },
+        "ai.AiCapabilityConfigurationTest": {
+          "passed": 5
+        },
+        "ai.DeepSeekChatClientTest": {
+          "passed": 35
+        },
+        "ai.DeepSeekToolChatClientTest": {
+          "passed": 34
+        },
+        "ai.DeepSeekToolChatMetricsTest": {
+          "passed": 8
+        },
+        "ai.DeepSeekTransportTest": {
+          "passed": 20
+        },
+        "ai.DeepSeekUsageTest": {
+          "passed": 16
+        },
+        "ai.LangChain4jJsonTest": {
+          "passed": 5
+        },
+        "ai.LangChain4jReferenceTest": {
+          "passed": 2
+        },
+        "ai.LangChain4jVectorsTest": {
+          "passed": 2
+        },
+        "ai.PgGlobalVectorsBoundaryTest": {
+          "passed": 4
+        },
+        "ai.PgGlobalVectorsTest": {
+          "passed": 4
+        },
+        "ai.PgvectorAcceptanceTest": {
+          "skipped": 1
+        },
+        "ai.ProviderAcceptanceTest": {
+          "skipped": 1
+        },
+        "ai.ProviderBusinessAcceptanceTest": {
+          "skipped": 1,
+          "passed": 1
+        },
+        "ai.ProviderModelPreflightTest": {
+          "skipped": 1,
+          "passed": 1
+        },
+        "ai.api.ModelUsageAccountingTest": {
+          "passed": 3
+        },
+        "architecture.ArchitectureRulesTest": {
+          "passed": 9
+        },
+        "architecture.ModuleBoundaryTest": {
+          "passed": 12
+        },
+        "architecture.SqlModuleBoundaryTest": {
+          "passed": 2
+        },
+        "auth.BearerTokenFilterTest": {
+          "passed": 13
+        },
+        "auth.DefaultAuthServiceTest": {
+          "passed": 17
+        },
+        "auth.DefaultUserServiceTest": {
+          "passed": 8
+        },
+        "auth.DemoCleanupWorkerTest": {
+          "passed": 1
+        },
+        "auth.SecurityCurrentUserProviderTest": {
+          "passed": 4
+        },
+        "common.ApiExceptionHandlerTest": {
+          "passed": 26
+        },
+        "common.JsonFingerprintTest": {
+          "passed": 1
+        },
+        "common.RequestIdFilterTest": {
+          "passed": 2
+        },
+        "common.SecurityErrorContractTest": {
+          "passed": 1
+        },
+        "common.StructuredOutputTest": {
+          "passed": 8
+        },
+        "common.execution.AgentExecutionTest": {
+          "passed": 7
+        },
+        "common.execution.RunExecutorRegistryTest": {
+          "passed": 5
+        },
+        "common.execution.ToolExecutionGuardTest": {
+          "passed": 4
+        },
+        "common.execution.ToolRegistryTest": {
+          "passed": 6
+        },
+        "common.persistence.JsonColumnCodecTest": {
+          "passed": 11
+        },
+        "common.text.SkillLexiconTest": {
+          "passed": 22
+        },
+        "config.RedisResourcesConfigurationTest": {
+          "passed": 4
+        },
+        "config.RuntimeRoleConfigurationTest": {
+          "passed": 8
+        },
+        "config.StartupConfigurationTest": {
+          "passed": 8
+        },
+        "contract.OpenApiContractTest": {
+          "passed": 2
+        },
+        "evaluation.DetailedEvaluationEngineTest": {
+          "passed": 12
+        },
+        "evaluation.EvaluationEngineTest": {
+          "passed": 9
+        },
+        "health.HealthControllerTest": {
+          "passed": 7
+        },
+        "health.MiddlewareReadinessTest": {
+          "passed": 5
+        },
+        "interview.CloseoutRecordedProtocolTest": {
+          "passed": 2
+        },
+        "interview.GoalTrainingAdapterTest": {
+          "passed": 2
+        },
+        "interview.InterviewAdaptiveRoutingTest": {
+          "passed": 17
+        },
+        "interview.InterviewAgentGuardrailsTest": {
+          "passed": 9
+        },
+        "interview.InterviewAgentPolicyV2Test": {
+          "passed": 6
+        },
+        "interview.InterviewAgentTest": {
+          "passed": 6
+        },
+        "interview.InterviewAnswerApiTest": {
+          "passed": 16
+        },
+        "interview.InterviewAssessmentProtocolTest": {
+          "passed": 3
+        },
+        "interview.InterviewAssessmentSourcesTest": {
+          "passed": 4
+        },
+        "interview.InterviewBoundaryQuestionTest": {
+          "passed": 26
+        },
+        "interview.InterviewBranchAliasesTest": {
+          "passed": 9
+        },
+        "interview.InterviewBranchApplicabilityTest": {
+          "passed": 112
+        },
+        "interview.InterviewBranchMatcherTest": {
+          "passed": 17
+        },
+        "interview.InterviewCitationAnchorsTest": {
+          "passed": 4
+        },
+        "interview.InterviewClaimBindingTest": {
+          "passed": 27
+        },
+        "interview.InterviewDecisionContractTest": {
+          "passed": 13
+        },
+        "interview.InterviewDifficultyTest": {
+          "passed": 3
+        },
+        "interview.InterviewEvidenceScopeTest": {
+          "passed": 9
+        },
+        "interview.InterviewExperienceTest": {
+          "passed": 2
+        },
+        "interview.InterviewFinalOfflineTest": {
+          "passed": 3
+        },
+        "interview.InterviewFollowUpGoalsTest": {
+          "passed": 2
+        },
+        "interview.InterviewHistoryProjectionTest": {
+          "passed": 6
+        },
+        "interview.InterviewLongHistoryTest": {
+          "passed": 1
+        },
+        "interview.InterviewOutputContractTest": {
+          "passed": 6
+        },
+        "interview.InterviewPlannerRetirementTest": {
+          "passed": 2
+        },
+        "interview.InterviewPlanningFocusTest": {
+          "passed": 5
+        },
+        "interview.InterviewProjectGoalsTest": {
+          "passed": 11
+        },
+        "interview.InterviewPromptConfigurationTest": {
+          "passed": 3
+        },
+        "interview.InterviewPromptLayoutTest": {
+          "passed": 51
+        },
+        "interview.InterviewPromptTemplatesTest": {
+          "passed": 21
+        },
+        "interview.InterviewRejectionDiagnosticsTest": {
+          "passed": 2
+        },
+        "interview.InterviewRunConfigurationTest": {
+          "passed": 12
+        },
+        "interview.InterviewRuntimeArchitectureTest": {
+          "passed": 1
+        },
+        "interview.InterviewSessionTest": {
+          "passed": 1
+        },
+        "interview.InterviewSourceGuardTest": {
+          "passed": 5
+        },
+        "interview.InterviewStateMachineTest": {
+          "passed": 8
+        },
+        "interview.InterviewTrainingTest": {
+          "passed": 9
+        },
+        "interview.MybatisPlusInterviewSessionRepositoryTest": {
+          "passed": 10
+        },
+        "interview.OrderReplayFollowUpsTest": {
+          "passed": 4
+        },
+        "interview.ReleaseReadinessTest": {
+          "passed": 4
+        },
+        "interview.ReleaseScenarioRegressionTest": {
+          "passed": 30
+        },
+        "interview.TrainingKnowledgeContextTest": {
+          "passed": 1
+        },
+        "interview.domain.InterviewTransitionsTest": {
+          "passed": 15
+        },
+        "interview.domain.ProjectFollowUpsTest": {
+          "passed": 2
+        },
+        "interview.execution.AgentLoopStateTest": {
+          "passed": 13
+        },
+        "interview.execution.BudgetProfileTest": {
+          "passed": 9
+        },
+        "interview.execution.EvidenceReviewBoundaryTest": {
+          "passed": 4
+        },
+        "interview.execution.EvidenceReviewTest": {
+          "passed": 25
+        },
+        "interview.execution.InterviewEvidenceToolsTest": {
+          "passed": 33
+        },
+        "interview.execution.InterviewRunAdmissionTest": {
+          "passed": 8
+        },
+        "interview.execution.InterviewRunCheckpointTest": {
+          "passed": 27
+        },
+        "interview.execution.InterviewRunEventsTest": {
+          "passed": 18
+        },
+        "interview.execution.InterviewRunWorkerTest": {
+          "passed": 22
+        },
+        "interview.execution.MaterialDecisionHandoffTest": {
+          "passed": 4
+        },
+        "interview.execution.ModelRetryPolicyTest": {
+          "passed": 2
+        },
+        "interview.execution.OrderFollowUpPolicyTest": {
+          "passed": 5
+        },
+        "interview.execution.PracticeEvidenceToolProviderTest": {
+          "passed": 1
+        },
+        "interview.execution.PrefetchActionReplayTest": {
+          "passed": 4
+        },
+        "interview.execution.RunContextAssemblerTest": {
+          "passed": 14
+        },
+        "interview.execution.RunDispatchConfigurationTest": {
+          "passed": 6
+        },
+        "interview.execution.RunDispatchConsumerTest": {
+          "passed": 11
+        },
+        "interview.execution.RunDispatchPublisherTest": {
+          "passed": 11
+        },
+        "interview.execution.RunDispatchRetryTest": {
+          "passed": 2
+        },
+        "interview.execution.RunExecutionSlotsTest": {
+          "passed": 2
+        },
+        "interview.execution.RunRecoverySchedulerTest": {
+          "passed": 2
+        },
+        "interview.execution.RunRetentionCoordinatorRedisTest": {
+          "passed": 3
+        },
+        "interview.execution.RunRetentionTest": {
+          "passed": 8
+        },
+        "interview.execution.ShadowEvidenceReviewTest": {
+          "passed": 2
+        },
+        "interview.execution.ShadowReviewBoundaryTest": {
+          "passed": 4
+        },
+        "interview.execution.ShadowReviewSchedulingTest": {
+          "passed": 1
+        },
+        "interview.execution.SseConnectionBudgetRedisTest": {
+          "passed": 2
+        },
+        "interview.execution.SseConnectionBudgetTest": {
+          "passed": 1
+        },
+        "interview.execution.ToolResultBoundaryTest": {
+          "passed": 4
+        },
+        "jobs.TargetJobApiTest": {
+          "passed": 5
+        },
+        "jobs.TargetJobRulesTest": {
+          "passed": 5
+        },
+        "jobs.TargetJobServiceTest": {
+          "passed": 10
+        },
+        "knowledge.EvidenceWindowTest": {
+          "passed": 4
+        },
+        "knowledge.GlobalLibraryLifecycleTest": {
+          "passed": 4
+        },
+        "knowledge.GlobalLibraryScannerTest": {
+          "passed": 6
+        },
+        "knowledge.GlobalTokenBudgetTest": {
+          "passed": 1
+        },
+        "knowledge.HybridKnowledgeSearchTest": {
+          "passed": 5
+        },
+        "knowledge.KnowledgeAnswerAcceptanceTest": {
+          "skipped": 1
+        },
+        "knowledge.KnowledgeAnswererTest": {
+          "passed": 6
+        },
+        "knowledge.KnowledgeCorpusFixtureTest": {
+          "passed": 1
+        },
+        "knowledge.KnowledgeDispatchBoundaryTest": {
+          "passed": 4
+        },
+        "knowledge.KnowledgeDocumentImporterTest": {
+          "passed": 9
+        },
+        "knowledge.KnowledgeHybridRetrievalEvaluationTest": {
+          "passed": 1
+        },
+        "knowledge.KnowledgeImportJobsTest": {
+          "passed": 12
+        },
+        "knowledge.KnowledgeIndexWorkerTest": {
+          "passed": 2
+        },
+        "knowledge.KnowledgeLearningServiceTest": {
+          "passed": 1
+        },
+        "knowledge.KnowledgeMaterialAnalysisModelTest": {
+          "passed": 1
+        },
+        "knowledge.KnowledgeQuestionServiceTest": {
+          "passed": 6
+        },
+        "knowledge.KnowledgeQuizGeneratorTest": {
+          "passed": 13
+        },
+        "knowledge.KnowledgeRetrievalAblationTest": {
+          "skipped": 1
+        },
+        "knowledge.KnowledgeRetrievalEvaluationTest": {
+          "passed": 1
+        },
+        "knowledge.KnowledgeRetrievalMetricsTest": {
+          "passed": 2
+        },
+        "knowledge.KnowledgeServiceSearchTest": {
+          "passed": 5
+        },
+        "knowledge.KnowledgeTaskDispatchTest": {
+          "passed": 6
+        },
+        "knowledge.KnowledgeTextTest": {
+          "passed": 10
+        },
+        "knowledge.ParagraphWindowTest": {
+          "passed": 4
+        },
+        "knowledge.PublicFallbackTest": {
+          "passed": 3
+        },
+        "knowledge.PublicReferenceSearchTest": {
+          "passed": 6
+        },
+        "knowledge.QuizSourceSelectorTest": {
+          "passed": 5
+        },
+        "knowledge.ReferenceCatalogBoundaryTest": {
+          "passed": 2
+        },
+        "knowledge.ReferenceLibraryTest": {
+          "passed": 4
+        },
+        "knowledge.ReferenceRetrievalDiagnosticsTest": {
+          "skipped": 1
+        },
+        "knowledge.TokenBudgetContextTest": {
+          "passed": 5
+        },
+        "knowledge.TrainingKnowledgeCatalogTest": {
+          "passed": 5
+        },
+        "learning.GoalEvidenceEligibilityTest": {
+          "passed": 3
+        },
+        "learning.GoalPlannerTest": {
+          "passed": 14
+        },
+        "learning.LearningGoalSessionLinksTest": {
+          "passed": 1
+        },
+        "learning.LearningProfileReducerTest": {
+          "passed": 1
+        },
+        "learning.PracticeMemoryRecallTest": {
+          "passed": 3
+        },
+        "messaging.RocketTransportTest": {
+          "passed": 4
+        },
+        "middleware.MiddlewareLiveTest": {
+          "skipped": 2
+        },
+        "observability.AgentTelemetryTest": {
+          "passed": 7
+        },
+        "observability.AgentTracingConfigurationTest": {
+          "passed": 1
+        },
+        "observability.BusinessMetricsTest": {
+          "passed": 6
+        },
+        "questionbank.QuestionContentRulesTest": {
+          "passed": 5
+        },
+        "questionbank.QuestionReadingBoundaryTest": {
+          "passed": 2
+        },
+        "questionbank.QuestionServiceTest": {
+          "passed": 3
+        },
+        "questionbank.QuestionSnapshotCacheTest": {
+          "passed": 8
+        },
+        "quota.InterviewRepairQuotaTest": {
+          "passed": 1
+        },
+        "quota.RedisSubmissionRateLimiterTest": {
+          "passed": 2
+        },
+        "quota.RequestQuotaInterceptorTest": {
+          "passed": 6
+        },
+        "quota.RequestQuotaServiceTest": {
+          "passed": 2
+        },
+        "resume.DefaultResumeServiceTest": {
+          "passed": 30
+        },
+        "resume.MybatisPlusResumeRepositoryTest": {
+          "passed": 9
+        },
+        "resume.MybatisPlusResumeVersionRepositoryTest": {
+          "passed": 6
+        },
+        "resume.ResumeAiImportOutputTest": {
+          "passed": 31
+        },
+        "resume.ResumeDetailsTest": {
+          "passed": 5
+        },
+        "resume.ResumeDocumentImporterTest": {
+          "passed": 10
+        },
+        "resume.ResumeDraftOptimizerTest": {
+          "passed": 13
+        },
+        "resume.ResumeImportContactTest": {
+          "passed": 2
+        },
+        "resume.ResumeImportDetailsTest": {
+          "passed": 3
+        },
+        "resume.ResumeImportRecognizerTest": {
+          "passed": 6
+        },
+        "resume.ResumeRevisionApiTest": {
+          "passed": 8
+        },
+        "resume.ResumeSnapshotReaderTest": {
+          "passed": 1
+        },
+        "resume.ResumeTextParserTest": {
+          "passed": 26
+        }
+      },
+      "failsafe": {
+        "AI优化响应结构验证": {
+          "passed": 1
+        },
+        "AI优化接口测试": {
+          "passed": 3
+        },
+        "ListProjectionIntegrationIT": {
+          "passed": 1
+        },
+        "ListProjectionMigrationIT": {
+          "passed": 1
+        },
+        "RetiredTablesMigrationIT": {
+          "passed": 1
+        },
+        "ZhizhidaApplicationIT": {
+          "passed": 1
+        },
+        "application.ApplicationWorkflowIT": {
+          "passed": 3
+        },
+        "application.DemoMaterialsIT": {
+          "passed": 3
+        },
+        "auth.AuthenticationBoundaryIT": {
+          "passed": 8
+        },
+        "auth.DemoCapacityIntegrationIT": {
+          "passed": 1
+        },
+        "auth.RegistrationAtomicityIT": {
+          "passed": 4
+        },
+        "concurrency.ConcurrencyIntegrationIT": {
+          "passed": 1
+        },
+        "interview.BranchReplayGenerationIT": {
+          "skipped": 1
+        },
+        "interview.InterviewAcceptanceIT$Capacity": {
+          "passed": 9
+        },
+        "interview.InterviewAcceptanceIT$CommandIdempotency": {
+          "passed": 3
+        },
+        "interview.InterviewAcceptanceIT$Sessions": {
+          "passed": 9
+        },
+        "interview.InterviewAcceptanceIT$TrainingSources": {
+          "passed": 9
+        },
+        "interview.InterviewActiveSearchIT": {
+          "passed": 6
+        },
+        "interview.InterviewClaimBindingIT": {
+          "passed": 5
+        },
+        "interview.InterviewDecisionEvaluationIT$AdaptiveRouting": {
+          "passed": 5
+        },
+        "interview.InterviewDecisionEvaluationIT$Decisions": {
+          "passed": 20
+        },
+        "interview.InterviewDecisionEvaluationIT$Evidence": {
+          "passed": 4
+        },
+        "interview.InterviewDecisionEvaluationIT$RealEvaluation": {
+          "skipped": 1
+        },
+        "interview.InterviewEvidenceRevisionIT": {
+          "passed": 8
+        },
+        "interview.InterviewFixedReviewIT": {
+          "passed": 2
+        },
+        "interview.InterviewModelToolsIT$Mcp": {
+          "passed": 1
+        },
+        "interview.InterviewModelToolsIT$ModelTransport": {
+          "passed": 18
+        },
+        "interview.InterviewModelToolsIT$ToolLoop": {
+          "passed": 23
+        },
+        "interview.InterviewModelToolsIT$Tools": {
+          "passed": 42
+        },
+        "interview.InterviewProjectDeepDiveIT": {
+          "passed": 1
+        },
+        "interview.InterviewRecoveryIT$ConcurrentCommit": {
+          "passed": 3
+        },
+        "interview.InterviewRecoveryIT$DurableRuns": {
+          "passed": 30
+        },
+        "interview.InterviewRecoveryIT$SourceRevocation": {
+          "passed": 7
+        },
+        "interview.InterviewStreamingTracingIT$Tracing": {
+          "passed": 4
+        },
+        "interview.InterviewToolChoiceIT": {
+          "skipped": 1
+        },
+        "interview.MaterialAgentEvaluationIT": {
+          "skipped": 1
+        },
+        "interview.OrderArchivedOutputRepairIT": {
+          "passed": 4
+        },
+        "interview.ProviderInterviewLifecycleIT": {
+          "skipped": 1
+        },
+        "jobs.TargetJobIntegrationIT": {
+          "passed": 4
+        },
+        "knowledge.GlobalLibraryIT": {
+          "passed": 1
+        },
+        "knowledge.KnowledgeAnswerHistoryIT": {
+          "passed": 4
+        },
+        "knowledge.KnowledgeIT": {
+          "passed": 9
+        },
+        "knowledge.KnowledgeImportIT": {
+          "passed": 7
+        },
+        "knowledge.KnowledgeIndexLifecycleIT": {
+          "passed": 6
+        },
+        "knowledge.KnowledgeLearningIT": {
+          "passed": 6
+        },
+        "knowledge.KnowledgeMaterialAnalysisIT": {
+          "passed": 1
+        },
+        "knowledge.KnowledgeMqIT$Broker": {
+          "skipped": 3
+        },
+        "knowledge.KnowledgeMqIT$SharedFiles": {
+          "passed": 7
+        },
+        "knowledge.KnowledgeVersionIT": {
+          "passed": 4
+        },
+        "knowledge.ReferenceLibraryIT": {
+          "passed": 1
+        },
+        "learning.LearningGoalsIT": {
+          "passed": 18
+        },
+        "learning.LearningMemoryIT": {
+          "passed": 9
+        },
+        "learning.PracticeMemoryRunsIT": {
+          "passed": 11
+        },
+        "middleware.MiddlewareApplicationIT": {
+          "skipped": 17
+        },
+        "middleware.MiddlewareFailureIT": {
+          "passed": 1
+        },
+        "middleware.RocketDiagnosticsIT": {
+          "skipped": 2
+        },
+        "middleware.SplitRuntimeIT": {
+          "skipped": 2
+        },
+        "middleware.SplitRuntimeIT$Benchmark": {
+          "skipped": 1
+        },
+        "observability.ManagementSecurityIT": {
+          "passed": 2
+        },
+        "questionbank.QuestionBankIntegrationIT": {
+          "passed": 6
+        },
+        "questionbank.QuestionPracticeIT": {
+          "passed": 6
+        },
+        "quota.RequestQuotaIntegrationIT": {
+          "passed": 3
+        },
+        "resume.ResumeImportReviewIntegrationIT": {
+          "passed": 1
+        },
+        "resume.ResumeRevisionIntegrationIT": {
+          "passed": 4
+        },
+        "密码修改测试": {
+          "passed": 4
+        },
+        "注册接口测试": {
+          "passed": 4
+        },
+        "独立演示空间测试": {
+          "passed": 2
+        },
+        "用户信息测试": {
+          "passed": 3
+        },
+        "登出接口测试": {
+          "passed": 1
+        },
+        "登录接口测试": {
+          "passed": 3
+        },
+        "简历CRUD测试": {
+          "passed": 5
+        },
+        "简历导入测试": {
+          "passed": 2
+        },
+        "简历比较测试": {
+          "passed": 2
+        },
+        "账户删除测试": {
+          "passed": 2
+        }
+      }
+    }
+  },
+  "langchain4j": {
+    "build": "SUCCESS",
+    "suites": [
+      {
+        "total": 45,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 45
+      }
+    ]
+  },
+  "redisAndPg": {
+    "build": "SUCCESS",
+    "suites": [
+      {
+        "total": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 6
+      }
+    ]
+  },
+  "pgvector": {
+    "result": "PASSED",
+    "realPgvector": true,
+    "realEmbeddingModel": false,
+    "paidCalls": 0,
+    "pgvectorVersion": "0.8.7",
+    "postgresVersion": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "checks": [
+      "partial-generation-hidden",
+      "idempotent-upsert",
+      "client-restart-persistence",
+      "document-version-profile-isolation",
+      "old-profile-cleanup",
+      "delete-idempotency",
+      "unrelated-document-preserved"
+    ],
+    "embeddingHttpRequests": 18,
+    "recordedAt": "2026-12-25T07:11:35.162711300Z"
+  },
+  "historyJava": {
+    "build": "SUCCESS",
+    "suites": [
+      {
+        "total": 381,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 381
+      }
+    ]
+  },
+  "historyCheck": {
+    "n": 322,
+    "history": {
+      "total": 180,
+      "labeled": 120,
+      "correct": 115,
+      "wrong": [],
+      "unknown": [
+        "mq-bytes-adequate",
+        "mq-bytes-shallow",
+        "mq-bytes-conflict",
+        "catalog-miss-shallow",
+        "order-race-shallow"
+      ],
+      "noRule": 60,
+      "falseSelections": [],
+      "gained": [
+        "rag-key-adequate",
+        "rag-key-shallow",
+        "rag-key-wrong",
+        "rag-key-conflict",
+        "timeline-page-shallow",
+        "blob-resume-adequate",
+        "pickup-zone-shallow",
+        "outbound-admission-adequate",
+        "route-window-shallow"
+      ],
+      "lost": [],
+      "correctAccepted": 120,
+      "wrongRejected": 115,
+      "required": 54,
+      "requiredHidden": 54,
+      "sufficient": 43,
+      "sufficientHidden": 0,
+      "hidden": 56,
+      "restored": 56
+    },
+    "unseen": {
+      "total": 24,
+      "labeled": 12,
+      "correct": 10,
+      "wrong": [],
+      "unknown": [
+        "history-transfer-2-4",
+        "history-transfer-3-1"
+      ],
+      "noRule": 12,
+      "falseSelections": [],
+      "gained": [
+        "history-transfer-2-2"
+      ],
+      "lost": [
+        "history-transfer-2-4"
+      ],
+      "correctAccepted": 12,
+      "wrongRejected": 10,
+      "required": 0,
+      "requiredHidden": 0,
+      "sufficient": 0,
+      "sufficientHidden": 0,
+      "hidden": 5,
+      "restored": 5
+    },
+    "before": {
+      "final": 224066,
+      "repair": 248508,
+      "priorRoundPrefix": 157271,
+      "afterPrefix": 66795,
+      "retryPrefix": 224054,
+      "afterPrefixFromSecond": 33199,
+      "repairDelta": 24454,
+      "round6": 41813
+    },
+    "after": {
+      "final": 220376,
+      "repair": 244818,
+      "priorRoundPrefix": 154814,
+      "afterPrefix": 65562,
+      "retryPrefix": 220364,
+      "afterPrefixFromSecond": 31966,
+      "repairDelta": 24454,
+      "round6": 40580
+    }
+  },
+  "frontend": {
+    "installedOffline": 311,
+    "downloaded": 0,
+    "lintExit": 0,
+    "buildExit": 0,
+    "tests": {
+      "tests": 140,
+      "suites": 0,
+      "pass": 140,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 3069.4036
+    }
+  },
+  "node": {
+    "node-tests": {
+      "tests": 435,
+      "suites": 0,
+      "pass": 430,
+      "fail": 5,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 46648.3715
+    },
+    "node-final": {
+      "tests": 444,
+      "suites": 0,
+      "pass": 443,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 37377.5899
+    },
+    "node-verified": {
+      "tests": 447,
+      "suites": 0,
+      "pass": 447,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 26787.9525
+    }
+  },
+  "style": {
+    "spotless": {
+      "files": 169,
+      "failed": 122
+    },
+    "prettier": {
+      "matched": 21,
+      "ignored": 1,
+      "failed": 12
+    },
+    "gitDiffCheckExit": 0
+  },
+  "composeConfig": {
+    "main": 0,
+    "middleware": 0,
+    "split": 0,
+    "middlewareThenSplit": 0
+  },
+  "contractAgainstHeadExit": 0,
+  "releaseRegistrationExit": 0,
+  "migration": {
+    "initialTables": 0,
+    "first": 53,
+    "v53Tables": 46,
+    "v53Fk": 50,
+    "delta": 3,
+    "addedTables": 7,
+    "addedForeignKeys": 7,
+    "succeeded": 56,
+    "failed": 0,
+    "rerun": 0,
+    "retained": 1
+  },
+  "browsers": {
+    "demo": [
+      "未登录即可对照两条运行分支，切换轮次未请求业务 API",
+      "通过浏览器创建独立演示空间",
+      "第 1 轮回答已由后端持久化",
+      "刷新后恢复当前面试且未重发回答",
+      "第 2 轮回答已由后端持久化",
+      "第 3 轮回答已由后端持久化",
+      "完成三轮面试并显示明确标注 Mock 的能力复盘",
+      "刷新后仍显示 Mock 提示并保留三轮评价，真实 SSE 连接成功，无页面运行时异常"
+    ],
+    "closeout": {
+      "checks": [
+        "浏览器 JD 开场、6 轮回答、刷新不重发、服务端完成复盘",
+        "B0 运行终态与停止原因可展开核对，开场及六次回答均已持久成功",
+        "从复盘发起关联 3 轮复练，页面与服务端保存的来源和结果一致",
+        "390px 复盘页面无整页横向溢出",
+        "短笔记导入、Mock 候选题生成、逐题确认保存与刷新读取",
+        "注入 HTTP 503 后页面保留回答，数据库未新增回答；此项为浏览器故障注入",
+        "同一浏览器切换账号后无旧回答或个人题目，跨账号旧会话返回 404"
+      ],
+      "commands": 12,
+      "realProviderCalls": 0,
+      "status": "MOCK_MAIN_FLOW_PASSED",
+      "note": "运行中迟到回调由 InterviewModelToolsIT.ToolLoop 独立验证；Mock 不替代真实供应商验收。"
+    },
+    "phase1": [
+      "1 · 两次从已保存岗位及简历开始项目深挖，新场使用更新后的版本，历史场保留原始双快照",
+      "2 · 截断真实 SSE 首条事件后回放一次受理状态，按事件序号续读，剩余序列与原流一致",
+      "2 · 第二次回答受理后立即刷新，持久化两条回答，未重发",
+      "2 · 单次 503 后手动核对未提交状态，草稿保留且使用原幂等键完成重试",
+      "2 · 退出并重新登录恢复三轮原回答，仅有一次开场和三条回答任务",
+      "2 · 访问不存在的任务收到真实 404 后，仍能打开自己的面试，未重发回答",
+      "3 · 完成 6 轮面试，核对逐轮评价引文及已保存的原回答",
+      "从复盘缺口创建训练任务，重复添加仍为同一任务，复练首问使用原缺口",
+      "任务按 3 次真实提交完成，前后对照包含原回答和每轮复练回答，原场次可追溯复练",
+      "3 · 完成 3 轮面试，核对逐轮评价引文及已保存的原回答",
+      "从复盘缺口创建训练任务，重复添加仍为同一任务，复练首问使用原缺口",
+      "任务按 3 次真实提交完成，前后对照包含原回答和每轮复练回答，原场次可追溯复练",
+      "能力卡和逐轮复盘均可核对长回答，重复引文不猜测高亮，短回答不重复显示全文",
+      "个人上传拒绝超限正文和非法格式，错误编码解析失败且未入库，错误无内部路径",
+      "同步全局唯一来源，MCP 命中站内链接，网页预览核对后才创建个人副本",
+      "公私资料同词时 MCP 只返回公共来源，正文指令以文本出现，工具拒绝切换私有范围",
+      "全局资料下架后 MCP 排除，原链接不可用，账号副本和旧场原文保留",
+      "网页更新正文后，搜索与新场采用 v2，旧场续答和已生成引文仍精确定位 v1",
+      "MCP 不返回个人正文并拒绝指定私人范围、文档或账号",
+      "主动删除个人资料后检索为空，历史原文和摘录已隐藏、本人回答保留，页面只读且服务端拒绝续答",
+      "5 · 双标签页切换账号，延迟 A 的真实文档响应至 B 登录后释放或取消，页面和输入框无旧正文",
+      "5 · B 不能读 A 的岗位、简历与版本、面试与报告、任务流、资料与问答，不能暂停训练或指定 A 的文档提问",
+      "5 · B 打开 A 的面试和文档链接均为 404，切回 A 可读取原回答，训练状态及文档正文未改变",
+      "日志抽查 · 前后端未出现测试密钥或私有标记，告警和错误行未出现项目路径"
+    ]
+  },
+  "middleware": {
+    "passedAfterTargetedRerun": 212,
+    "conditionalSkips": 4,
+    "faultSuite": "rocketmq.json"
+  },
+  "runtimeSmoke": {
+    "jre": "21.0.13",
+    "nginx": "1.27.5",
+    "readyWithoutRedis": false,
+    "readyAfterRedis": true,
+    "nginxConfiguration": true,
+    "homepageHash": true,
+    "stockImagesBuilt": false
+  },
+  "finalArtifact": {
+    "jar": "996e32ff235ab5fb98e1f5b804419da5b91d5de5d6349d00eea1325424660f90",
+    "distIndex": "2cb350087126cd34e346574fc2bb537c91d4ae44dcfd6ecaa88c3518fd09edfb"
+  }
+}

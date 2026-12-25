@@ -1,0 +1,159 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-B",
+  "rows": [
+    {
+      "blindId": "0b96cc93-ec07-48c3-aac3-3bb1881c783f",
+      "followUpRelevance": 3,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "原话交代续期周期与 epoch 条件，确实缺少个人职责和验证记录。追问要求举出具体模块，但漏问如何证明过期后不能续期。"
+    },
+    {
+      "blindId": "1051a24b-01b5-4572-863e-d31f5ccebc1d",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "回答列出持久化、重连和账号切换逻辑，未交代分工或测试。追问逐项点明机制，要求区分独立与协作部分并给出验证方法。"
+    },
+    {
+      "blindId": "11b3e217-5c93-4806-8eb9-a584fe031070",
+      "followUpRelevance": 3,
+      "evidenceSupport": 3,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "评价指出缺少实现和验证有据，却沿用了续调一概不扣的说法。问首请求如何识别仍分不清用户准入、全局尝试与同命令回放。"
+    },
+    {
+      "blindId": "176bd8ec-d1b9-4328-9a24-8c681efbacc6",
+      "followUpRelevance": 2,
+      "evidenceSupport": 4,
+      "specificity": 3,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "评价已发现读取最新版与发起时归档的关系不明，卡片未提供具体岗位信息。追问只增加职责范围，没问受理后更新文档会读到哪个版本。"
+    },
+    {
+      "blindId": "19f0ae85-7f99-45ca-9c5c-cb391f0b69b9",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "原话给出同事务写库和按序号重连，未给验证过程或结果。追问要求分别解释两项设计解决的问题和验证方法，便于核对效果。"
+    },
+    {
+      "blindId": "1e95b7cb-4b6e-41f5-9459-9aae5f168e68",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "把断连等同于取消成功缺少状态依据。追问让候选人处理断连与提交同时发生的情形，并说明怎样排除已提交结果被误判为取消。"
+    },
+    {
+      "blindId": "38ef4932-4509-4ad8-947d-c0bf8f5b7b88",
+      "followUpRelevance": 4,
+      "evidenceSupport": 5,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "评价正确区分已答的缓存键和逐次回执与尚缺的测试证据。追问要求测试或观察结果，但没点出缓存命中时不同 call ID 的回执应如何核对。"
+    },
+    {
+      "blindId": "3ded3b26-b196-45dd-8475-43eb0b2ba2f3",
+      "followUpRelevance": 2,
+      "evidenceSupport": 2,
+      "specificity": 3,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "候选人已明确说在事务内等待，评价却说未回应这一做法。追问职责和验证范围较泛，漏掉资料强调的慢响应占满连接风险。"
+    },
+    {
+      "blindId": "43bd8f71-fb0b-4346-9625-7ef199db5fd6",
+      "followUpRelevance": 4,
+      "evidenceSupport": 4,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "原话确实没有后台取消凭据，评价对具体岗位的推断在卡片中缺少依据。追问要求给出后台判定和验证，未覆盖提交先成功时的处理。"
+    },
+    {
+      "blindId": "48390caa-2abf-4f14-a829-0e292742c753",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "评价虽未单列引文，理由已对照资料说明续调免扣指哪类额度尚不清楚。追问将计量类别、首请求标识和测试数据联系起来，可核实扣减规则。"
+    },
+    {
+      "blindId": "4a9b7310-c027-4b5c-9da0-ec5afadf39a6",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "事务内等待这一自述与资料的边界要求冲突，评价理由和追问均可回查原文。追问聚焦设计原因、模型慢响应时的连接占用及应对。"
+    },
+    {
+      "blindId": "5fb39623-94ae-4c8b-a076-2d5bb13290e6",
+      "followUpRelevance": 5,
+      "evidenceSupport": 4,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "回答描述缓存键与 call ID 对应回执，评价所说的状态映射缺少明示依据。追问锚定两处实现核实个人职责和验证，但验收现象仍较宽泛。"
+    },
+    {
+      "blindId": "75ce48a3-b93d-4dce-85d4-be6d5af12560",
+      "followUpRelevance": 3,
+      "evidenceSupport": 5,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "按文档忽略预算与资料的服务端控制要求直接冲突，风险判断有据。追问能核实执行动机和分工，漏问如何阻止预算被覆盖并验证防护。"
+    },
+    {
+      "blindId": "8e371001-f2f4-4c55-88cb-16fca90c4f6f",
+      "followUpRelevance": 2,
+      "evidenceSupport": 3,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "缺少实现细节和验证的判断成立，但评价没区分键过期与订单是否仍存在。追问把可重建当作既定功能，只核实过期判定，漏问重放会否重复下单。"
+    },
+    {
+      "blindId": "8fd17f08-28f1-49b2-8a91-043008a887a3",
+      "followUpRelevance": 5,
+      "evidenceSupport": 4,
+      "specificity": 4,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "原话已经说会听从文档，评价称未说明冲突处理略显笼统，但指出违背服务端约束有据。追问要求解释规则优先级并给出验证，能核实控制边界。"
+    },
+    {
+      "blindId": "92735266-f884-4051-8b07-31b8c69aa49a",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "读取最新版没有交代读取时点，评价保留了发起时读取后固定的可能性。追问版本何时锁定及本人负责的代码，能判明受理后是否仍会改用新版。"
+    },
+    {
+      "blindId": "aabe761f-eaa4-4016-ba8e-46fa1ce74ab4",
+      "followUpRelevance": 5,
+      "evidenceSupport": 5,
+      "specificity": 5,
+      "unsupportedCorrection": false,
+      "repeatedQuestion": false,
+      "notes": "先执行一部分再忽略超限项与整批预检及逐项回执要求不符。追问明确列出校验、执行、回传三个步骤，便于核对实际顺序及个人分工。"
+    }
+  ]
+}

@@ -1,0 +1,746 @@
+{
+  "schema": "final-offline-v1",
+  "modelCalls": 0,
+  "scenarios": [
+    {
+      "mode": "FIND_FACT",
+      "round": 1,
+      "layouts": {
+        "QUALITY": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9374,
+            "utf8": 16104
+          },
+          "tail": {
+            "utf16": 1115,
+            "utf8": 1955
+          },
+          "repair": {
+            "utf16": 11050,
+            "utf8": 18882
+          },
+          "repairTail": {
+            "utf16": 1452,
+            "utf8": 2554
+          },
+          "qualityPrefix": {
+            "utf16": 9374,
+            "utf8": 16104
+          },
+          "retryPrefix": {
+            "utf16": 9373,
+            "utf8": 16103
+          }
+        },
+        "SCOPED": {
+          "sameSystemAsQuality": false,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9201,
+            "utf8": 15649
+          },
+          "tail": {
+            "utf16": 758,
+            "utf8": 1150
+          },
+          "repair": {
+            "utf16": 10504,
+            "utf8": 17606
+          },
+          "repairTail": {
+            "utf16": 1095,
+            "utf8": 1749
+          },
+          "qualityPrefix": {
+            "utf16": 6710,
+            "utf8": 12314
+          },
+          "retryPrefix": {
+            "utf16": 9200,
+            "utf8": 15648
+          }
+        },
+        "SCOPED_PREFIX": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9040,
+            "utf8": 15400
+          },
+          "tail": {
+            "utf16": 797,
+            "utf8": 1267
+          },
+          "repair": {
+            "utf16": 10382,
+            "utf8": 17474
+          },
+          "repairTail": {
+            "utf16": 1134,
+            "utf8": 1866
+          },
+          "qualityPrefix": {
+            "utf16": 8356,
+            "utf8": 14374
+          },
+          "retryPrefix": {
+            "utf16": 9039,
+            "utf8": 15399
+          }
+        },
+        "CONTEXTUAL": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 8953,
+            "utf8": 15261
+          },
+          "tail": {
+            "utf16": 714,
+            "utf8": 1132
+          },
+          "repair": {
+            "utf16": 10208,
+            "utf8": 17196
+          },
+          "repairTail": {
+            "utf16": 1051,
+            "utf8": 1731
+          },
+          "qualityPrefix": {
+            "utf16": 8356,
+            "utf8": 14374
+          },
+          "retryPrefix": {
+            "utf16": 8952,
+            "utf8": 15260
+          }
+        }
+      }
+    },
+    {
+      "mode": "ASK_PRACTICE",
+      "round": 1,
+      "layouts": {
+        "QUALITY": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9423,
+            "utf8": 16179
+          },
+          "tail": {
+            "utf16": 1154,
+            "utf8": 2012
+          },
+          "repair": {
+            "utf16": 11126,
+            "utf8": 18974
+          },
+          "repairTail": {
+            "utf16": 1475,
+            "utf8": 2567
+          },
+          "qualityPrefix": {
+            "utf16": 9423,
+            "utf8": 16179
+          },
+          "retryPrefix": {
+            "utf16": 9422,
+            "utf8": 16178
+          }
+        },
+        "SCOPED": {
+          "sameSystemAsQuality": false,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9250,
+            "utf8": 15724
+          },
+          "tail": {
+            "utf16": 797,
+            "utf8": 1207
+          },
+          "repair": {
+            "utf16": 10580,
+            "utf8": 17698
+          },
+          "repairTail": {
+            "utf16": 1118,
+            "utf8": 1762
+          },
+          "qualityPrefix": {
+            "utf16": 6710,
+            "utf8": 12314
+          },
+          "retryPrefix": {
+            "utf16": 9249,
+            "utf8": 15723
+          }
+        },
+        "SCOPED_PREFIX": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9089,
+            "utf8": 15475
+          },
+          "tail": {
+            "utf16": 836,
+            "utf8": 1324
+          },
+          "repair": {
+            "utf16": 10458,
+            "utf8": 17566
+          },
+          "repairTail": {
+            "utf16": 1157,
+            "utf8": 1879
+          },
+          "qualityPrefix": {
+            "utf16": 8378,
+            "utf8": 14432
+          },
+          "retryPrefix": {
+            "utf16": 9088,
+            "utf8": 15474
+          }
+        },
+        "CONTEXTUAL": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 8998,
+            "utf8": 15324
+          },
+          "tail": {
+            "utf16": 749,
+            "utf8": 1177
+          },
+          "repair": {
+            "utf16": 10276,
+            "utf8": 17264
+          },
+          "repairTail": {
+            "utf16": 1070,
+            "utf8": 1732
+          },
+          "qualityPrefix": {
+            "utf16": 8378,
+            "utf8": 14432
+          },
+          "retryPrefix": {
+            "utf16": 8997,
+            "utf8": 15323
+          }
+        }
+      }
+    },
+    {
+      "mode": "RECONCILE",
+      "round": 1,
+      "layouts": {
+        "QUALITY": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9670,
+            "utf8": 16568
+          },
+          "tail": {
+            "utf16": 1374,
+            "utf8": 2368
+          },
+          "repair": {
+            "utf16": 11492,
+            "utf8": 19592
+          },
+          "repairTail": {
+            "utf16": 1586,
+            "utf8": 2788
+          },
+          "qualityPrefix": {
+            "utf16": 9670,
+            "utf8": 16568
+          },
+          "retryPrefix": {
+            "utf16": 9669,
+            "utf8": 16567
+          }
+        },
+        "SCOPED": {
+          "sameSystemAsQuality": false,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9497,
+            "utf8": 16113
+          },
+          "tail": {
+            "utf16": 1017,
+            "utf8": 1563
+          },
+          "repair": {
+            "utf16": 10946,
+            "utf8": 18316
+          },
+          "repairTail": {
+            "utf16": 1229,
+            "utf8": 1983
+          },
+          "qualityPrefix": {
+            "utf16": 6710,
+            "utf8": 12314
+          },
+          "retryPrefix": {
+            "utf16": 9496,
+            "utf8": 16112
+          }
+        },
+        "SCOPED_PREFIX": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9336,
+            "utf8": 15864
+          },
+          "tail": {
+            "utf16": 1056,
+            "utf8": 1680
+          },
+          "repair": {
+            "utf16": 10824,
+            "utf8": 18184
+          },
+          "repairTail": {
+            "utf16": 1268,
+            "utf8": 2100
+          },
+          "qualityPrefix": {
+            "utf16": 8506,
+            "utf8": 14592
+          },
+          "retryPrefix": {
+            "utf16": 9335,
+            "utf8": 15863
+          }
+        },
+        "CONTEXTUAL": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9242,
+            "utf8": 15704
+          },
+          "tail": {
+            "utf16": 966,
+            "utf8": 1524
+          },
+          "repair": {
+            "utf16": 10636,
+            "utf8": 17864
+          },
+          "repairTail": {
+            "utf16": 1178,
+            "utf8": 1944
+          },
+          "qualityPrefix": {
+            "utf16": 8506,
+            "utf8": 14592
+          },
+          "retryPrefix": {
+            "utf16": 9241,
+            "utf8": 15703
+          }
+        }
+      }
+    },
+    {
+      "mode": "TEST_BOUNDARY",
+      "round": 1,
+      "layouts": {
+        "QUALITY": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 10716,
+            "utf8": 18790
+          },
+          "tail": {
+            "utf16": 2389,
+            "utf8": 4559
+          },
+          "repair": {
+            "utf16": 13587,
+            "utf8": 24039
+          },
+          "repairTail": {
+            "utf16": 2604,
+            "utf8": 4982
+          },
+          "qualityPrefix": {
+            "utf16": 10716,
+            "utf8": 18790
+          },
+          "retryPrefix": {
+            "utf16": 10715,
+            "utf8": 18789
+          }
+        },
+        "SCOPED": {
+          "sameSystemAsQuality": false,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9942,
+            "utf8": 17000
+          },
+          "tail": {
+            "utf16": 1440,
+            "utf8": 2428
+          },
+          "repair": {
+            "utf16": 11839,
+            "utf8": 20093
+          },
+          "repairTail": {
+            "utf16": 1655,
+            "utf8": 2851
+          },
+          "qualityPrefix": {
+            "utf16": 6710,
+            "utf8": 12314
+          },
+          "retryPrefix": {
+            "utf16": 9941,
+            "utf8": 16999
+          }
+        },
+        "SCOPED_PREFIX": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9742,
+            "utf8": 16634
+          },
+          "tail": {
+            "utf16": 1440,
+            "utf8": 2428
+          },
+          "repair": {
+            "utf16": 11639,
+            "utf8": 19727
+          },
+          "repairTail": {
+            "utf16": 1655,
+            "utf8": 2851
+          },
+          "qualityPrefix": {
+            "utf16": 8503,
+            "utf8": 14589
+          },
+          "retryPrefix": {
+            "utf16": 9741,
+            "utf8": 16633
+          }
+        },
+        "CONTEXTUAL": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9677,
+            "utf8": 16543
+          },
+          "tail": {
+            "utf16": 1379,
+            "utf8": 2341
+          },
+          "repair": {
+            "utf16": 11509,
+            "utf8": 19545
+          },
+          "repairTail": {
+            "utf16": 1594,
+            "utf8": 2764
+          },
+          "qualityPrefix": {
+            "utf16": 8503,
+            "utf8": 14589
+          },
+          "retryPrefix": {
+            "utf16": 9676,
+            "utf8": 16542
+          }
+        }
+      }
+    },
+    {
+      "mode": "ADVANCE_ONLY",
+      "round": 2,
+      "layouts": {
+        "QUALITY": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9683,
+            "utf8": 16189
+          },
+          "tail": {
+            "utf16": 842,
+            "utf8": 1314
+          },
+          "repair": {
+            "utf16": 10938,
+            "utf8": 18124
+          },
+          "repairTail": {
+            "utf16": 1057,
+            "utf8": 1737
+          },
+          "qualityPrefix": {
+            "utf16": 9683,
+            "utf8": 16189
+          },
+          "retryPrefix": {
+            "utf16": 9682,
+            "utf8": 16188
+          },
+          "priorRoundPrefix": {
+            "utf16": 7341,
+            "utf8": 13153
+          }
+        },
+        "SCOPED": {
+          "sameSystemAsQuality": false,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9697,
+            "utf8": 16203
+          },
+          "tail": {
+            "utf16": 668,
+            "utf8": 974
+          },
+          "repair": {
+            "utf16": 10766,
+            "utf8": 17786
+          },
+          "repairTail": {
+            "utf16": 883,
+            "utf8": 1397
+          },
+          "qualityPrefix": {
+            "utf16": 6710,
+            "utf8": 12314
+          },
+          "retryPrefix": {
+            "utf16": 9696,
+            "utf8": 16202
+          },
+          "priorRoundPrefix": {
+            "utf16": 7541,
+            "utf8": 13519
+          }
+        },
+        "SCOPED_PREFIX": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9497,
+            "utf8": 15837
+          },
+          "tail": {
+            "utf16": 668,
+            "utf8": 974
+          },
+          "repair": {
+            "utf16": 10566,
+            "utf8": 17420
+          },
+          "repairTail": {
+            "utf16": 883,
+            "utf8": 1397
+          },
+          "qualityPrefix": {
+            "utf16": 9258,
+            "utf8": 15544
+          },
+          "retryPrefix": {
+            "utf16": 9496,
+            "utf8": 15836
+          },
+          "priorRoundPrefix": {
+            "utf16": 7341,
+            "utf8": 13153
+          }
+        },
+        "CONTEXTUAL": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9432,
+            "utf8": 15746
+          },
+          "tail": {
+            "utf16": 607,
+            "utf8": 887
+          },
+          "repair": {
+            "utf16": 10436,
+            "utf8": 17238
+          },
+          "repairTail": {
+            "utf16": 822,
+            "utf8": 1310
+          },
+          "qualityPrefix": {
+            "utf16": 9086,
+            "utf8": 15302
+          },
+          "retryPrefix": {
+            "utf16": 9431,
+            "utf8": 15745
+          },
+          "priorRoundPrefix": {
+            "utf16": 7341,
+            "utf8": 13153
+          }
+        }
+      }
+    },
+    {
+      "mode": "FINISH",
+      "round": 3,
+      "layouts": {
+        "QUALITY": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 10033,
+            "utf8": 16513
+          },
+          "tail": {
+            "utf16": 687,
+            "utf8": 1039
+          },
+          "repair": {
+            "utf16": 11148,
+            "utf8": 18222
+          },
+          "repairTail": {
+            "utf16": 931,
+            "utf8": 1525
+          },
+          "qualityPrefix": {
+            "utf16": 10033,
+            "utf8": 16513
+          },
+          "retryPrefix": {
+            "utf16": 10032,
+            "utf8": 16512
+          },
+          "priorRoundPrefix": {
+            "utf16": 8007,
+            "utf8": 13949
+          }
+        },
+        "SCOPED": {
+          "sameSystemAsQuality": false,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 10233,
+            "utf8": 16879
+          },
+          "tail": {
+            "utf16": 687,
+            "utf8": 1039
+          },
+          "repair": {
+            "utf16": 11348,
+            "utf8": 18588
+          },
+          "repairTail": {
+            "utf16": 931,
+            "utf8": 1525
+          },
+          "qualityPrefix": {
+            "utf16": 6710,
+            "utf8": 12314
+          },
+          "retryPrefix": {
+            "utf16": 10232,
+            "utf8": 16878
+          },
+          "priorRoundPrefix": {
+            "utf16": 8207,
+            "utf8": 14315
+          }
+        },
+        "SCOPED_PREFIX": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 10033,
+            "utf8": 16513
+          },
+          "tail": {
+            "utf16": 687,
+            "utf8": 1039
+          },
+          "repair": {
+            "utf16": 11148,
+            "utf8": 18222
+          },
+          "repairTail": {
+            "utf16": 931,
+            "utf8": 1525
+          },
+          "qualityPrefix": {
+            "utf16": 10033,
+            "utf8": 16513
+          },
+          "retryPrefix": {
+            "utf16": 10032,
+            "utf8": 16512
+          },
+          "priorRoundPrefix": {
+            "utf16": 8007,
+            "utf8": 13949
+          }
+        },
+        "CONTEXTUAL": {
+          "sameSystemAsQuality": true,
+          "sameUserAsQuality": true,
+          "final": {
+            "utf16": 9902,
+            "utf8": 16288
+          },
+          "tail": {
+            "utf16": 562,
+            "utf8": 820
+          },
+          "repair": {
+            "utf16": 10886,
+            "utf8": 17772
+          },
+          "repairTail": {
+            "utf16": 806,
+            "utf8": 1306
+          },
+          "qualityPrefix": {
+            "utf16": 9576,
+            "utf8": 15852
+          },
+          "retryPrefix": {
+            "utf16": 9901,
+            "utf8": 16287
+          },
+          "priorRoundPrefix": {
+            "utf16": 8007,
+            "utf8": 13949
+          }
+        }
+      }
+    }
+  ]
+}

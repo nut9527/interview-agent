@@ -1,19 +1,28 @@
 package cn.edu.whu.zhizhida.ai;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.sun.net.httpserver.HttpServer;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import com.sun.net.httpserver.HttpServer;
-
 import tools.jackson.databind.json.JsonMapper;
 
-/** 为持久化 MCP 集成测试提供共享的合成 Streamable HTTP 服务。 */
+/** 为 MCP 客户端及持久化集成测试提供合成 Streamable HTTP 服务。 */
 public final class McpReferenceFixture implements AutoCloseable {
     private final HttpServer server;
+    private volatile boolean additionalProperties;
     public final AtomicInteger calls = new AtomicInteger();
 
     public McpReferenceFixture() {
+        this(false);
+    }
+
+    static McpReferenceFixture strict() {
+        return new McpReferenceFixture(true);
+    }
+
+    private McpReferenceFixture(boolean strict) {
         try {
             server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         } catch (java.io.IOException ex) {
@@ -45,17 +54,25 @@ public final class McpReferenceFixture implements AutoCloseable {
                                     .put("name", "synthetic-reference")
                                     .put("version", "1");
                         }
-                        case "tools/list" ->
-                            result.putArray("tools")
-                                    .addObject()
-                                    .put("name", "reference_search")
-                                    .put("description", "fixture")
-                                    .set(
-                                            "inputSchema",
-                                            json.readTree(
-                                                    "{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"topK\":{\"type\":\"integer\"}},\"required\":[\"query\",\"topK\"],\"additionalProperties\":false}"));
+                        case "tools/list" -> {
+                            var tool =
+                                    result.putArray("tools")
+                                            .addObject()
+                                            .put("name", "reference_search")
+                                            .put("description", "fixture");
+                            tool.set(
+                                    "inputSchema",
+                                    json.readTree(
+                                            "{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\"},\"topK\":{\"type\":\"integer\"}},\"required\":[\"query\",\"topK\"],\"additionalProperties\":false}"));
+                            if (additionalProperties)
+                                ((tools.jackson.databind.node.ObjectNode) tool.path("inputSchema"))
+                                        .put("additionalProperties", true);
+                        }
                         case "tools/call" -> {
                             calls.incrementAndGet();
+                            if (strict)
+                                assertThat(request.at("/params/name").asString())
+                                        .isEqualTo("reference_search");
                             result.put("isError", false)
                                     .putArray("content")
                                     .addObject()
@@ -63,6 +80,7 @@ public final class McpReferenceFixture implements AutoCloseable {
                                     .put("text", "合成缓存参考");
                         }
                         default -> {
+                            if (strict) throw new AssertionError("Unexpected MCP method");
                             response.remove("result");
                             response.putObject("error")
                                     .put("code", -32601)
@@ -76,6 +94,10 @@ public final class McpReferenceFixture implements AutoCloseable {
                     exchange.close();
                 });
         server.start();
+    }
+
+    void allowAdditionalProperties() {
+        additionalProperties = true;
     }
 
     public String url() {

@@ -1,0 +1,503 @@
+{
+  "usage": {
+    "calls": 40,
+    "input": 131580,
+    "hit": 100096,
+    "miss": 31484,
+    "output": 7567,
+    "total": 139147,
+    "hitPct": 76.072
+  },
+  "versions": {
+    "quality": {
+      "summary": {
+        "planned": 6,
+        "attempted": 5,
+        "submitted": 5,
+        "expectedSearch": 3,
+        "fetched": 1,
+        "unnecessary": 0,
+        "technicalMatch": 3,
+        "scopeAlerts": 1,
+        "programPass": 3
+      },
+      "blocked": [],
+      "notStarted": [
+        "radio-resume-adequate"
+      ],
+      "usage": {
+        "calls": 18,
+        "input": 59232,
+        "hit": 45312,
+        "miss": 13920,
+        "output": 3553,
+        "total": 62785,
+        "hitPct": 76.499
+      },
+      "phases": {
+        "opening": {
+          "calls": 6,
+          "input": 13537,
+          "hit": 10112,
+          "miss": 3425,
+          "output": 567,
+          "total": 14104,
+          "hitPct": 74.699
+        },
+        "ACTION": {
+          "calls": 5,
+          "input": 15538,
+          "hit": 12288,
+          "miss": 3250,
+          "output": 832,
+          "total": 16370,
+          "hitPct": 79.084
+        },
+        "FINAL": {
+          "calls": 5,
+          "input": 20580,
+          "hit": 15488,
+          "miss": 5092,
+          "output": 1607,
+          "total": 22187,
+          "hitPct": 75.258
+        },
+        "FINAL_REPAIR": {
+          "calls": 1,
+          "input": 6000,
+          "hit": 4736,
+          "miss": 1264,
+          "output": 348,
+          "total": 6348,
+          "hitPct": 78.933
+        },
+        "actionAfterFirst": {
+          "calls": 1,
+          "input": 3577,
+          "hit": 2688,
+          "miss": 889,
+          "output": 199,
+          "total": 3776,
+          "hitPct": 75.147
+        }
+      },
+      "details": [
+        {
+          "label": "grader-pick-wrong",
+          "need": "required",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "initial": true,
+          "searched": false,
+          "fetched": false,
+          "observed": "INSUFFICIENT",
+          "issues": [],
+          "match": false,
+          "programPass": false,
+          "final": {
+            "calls": 1,
+            "input": 3790,
+            "hit": 3200,
+            "miss": 590,
+            "output": 275,
+            "total": 4065,
+            "hitPct": 84.433,
+            "system": "cdaf371ab57629b887bd5e5bf62546882f5382f54df6750b1b154c1c20930a19",
+            "tail": 1267,
+            "sharedChars": null
+          },
+          "total": 7301
+        },
+        {
+          "label": "grader-pick-adequate",
+          "need": "sufficient",
+          "expected": "SUPPORTED",
+          "ok": true,
+          "error": null,
+          "initial": true,
+          "searched": false,
+          "fetched": false,
+          "observed": "SUPPORTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 4472,
+            "hit": 3200,
+            "miss": 1272,
+            "output": 299,
+            "total": 4771,
+            "hitPct": 71.556,
+            "system": "cdaf371ab57629b887bd5e5bf62546882f5382f54df6750b1b154c1c20930a19",
+            "tail": 2647,
+            "sharedChars": 7507
+          },
+          "total": 14455
+        },
+        {
+          "label": "asset-tags-wrong",
+          "need": "required",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "initial": true,
+          "searched": false,
+          "fetched": false,
+          "observed": "SUPPORTED",
+          "issues": [
+            "RULE_OUT_OF_SCOPE"
+          ],
+          "match": false,
+          "programPass": false,
+          "final": {
+            "calls": 1,
+            "input": 4412,
+            "hit": 3200,
+            "miss": 1212,
+            "output": 321,
+            "total": 4733,
+            "hitPct": 72.529,
+            "system": "cdaf371ab57629b887bd5e5bf62546882f5382f54df6750b1b154c1c20930a19",
+            "tail": 2566,
+            "sharedChars": 6966
+          },
+          "total": 8028
+        },
+        {
+          "label": "asset-tags-conflict",
+          "need": "sufficient",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "initial": true,
+          "searched": false,
+          "fetched": false,
+          "observed": "DISPUTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 3929,
+            "hit": 3200,
+            "miss": 729,
+            "output": 333,
+            "total": 4262,
+            "hitPct": 81.446,
+            "system": "cdaf371ab57629b887bd5e5bf62546882f5382f54df6750b1b154c1c20930a19",
+            "tail": 1509,
+            "sharedChars": 7519
+          },
+          "total": 7546
+        },
+        {
+          "label": "radio-resume-wrong",
+          "need": "required",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "initial": true,
+          "searched": true,
+          "fetched": true,
+          "observed": "DISPUTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 3977,
+            "hit": 2688,
+            "miss": 1289,
+            "output": 379,
+            "total": 4356,
+            "hitPct": 67.589,
+            "system": "cdaf371ab57629b887bd5e5bf62546882f5382f54df6750b1b154c1c20930a19",
+            "tail": 1528,
+            "sharedChars": 6966
+          },
+          "total": 11351
+        }
+      ]
+    },
+    "scoped": {
+      "summary": {
+        "planned": 6,
+        "attempted": 6,
+        "submitted": 5,
+        "expectedSearch": 3,
+        "fetched": 3,
+        "unnecessary": 0,
+        "technicalMatch": 5,
+        "scopeAlerts": 0,
+        "programPass": 5
+      },
+      "blocked": [
+        {
+          "label": "radio-resume-adequate",
+          "phase": "FINAL",
+          "localError": "MODEL_HTTP_502"
+        }
+      ],
+      "notStarted": [],
+      "usage": {
+        "calls": 22,
+        "input": 72348,
+        "hit": 54784,
+        "miss": 17564,
+        "output": 4014,
+        "total": 76362,
+        "hitPct": 75.723
+      },
+      "phases": {
+        "opening": {
+          "calls": 6,
+          "input": 13222,
+          "hit": 11136,
+          "miss": 2086,
+          "output": 396,
+          "total": 13618,
+          "hitPct": 84.223
+        },
+        "ACTION": {
+          "calls": 6,
+          "input": 19122,
+          "hit": 13184,
+          "miss": 5938,
+          "output": 736,
+          "total": 19858,
+          "hitPct": 68.947
+        },
+        "actionAfterFirst": {
+          "calls": 3,
+          "input": 10717,
+          "hit": 8064,
+          "miss": 2653,
+          "output": 546,
+          "total": 11263,
+          "hitPct": 75.245
+        },
+        "FINAL": {
+          "calls": 5,
+          "input": 19351,
+          "hit": 13824,
+          "miss": 5527,
+          "output": 1679,
+          "total": 21030,
+          "hitPct": 71.438
+        },
+        "FINAL_REPAIR": {
+          "calls": 2,
+          "input": 9936,
+          "hit": 8576,
+          "miss": 1360,
+          "output": 657,
+          "total": 10593,
+          "hitPct": 86.312
+        }
+      },
+      "details": [
+        {
+          "label": "grader-pick-wrong",
+          "need": "required",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "scope": "订正练习",
+          "initial": false,
+          "searched": true,
+          "fetched": true,
+          "observed": "DISPUTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 3803,
+            "hit": 2560,
+            "miss": 1243,
+            "output": 329,
+            "total": 4132,
+            "hitPct": 67.315,
+            "system": "de263adaff2fa706d80b2c0c6c044857c8b7dddd5c564258265fa55a93052787",
+            "tail": 1137,
+            "sharedChars": null
+          },
+          "total": 11087
+        },
+        {
+          "label": "grader-pick-adequate",
+          "need": "sufficient",
+          "expected": "SUPPORTED",
+          "ok": true,
+          "error": null,
+          "scope": "随堂练习",
+          "initial": true,
+          "searched": false,
+          "fetched": false,
+          "observed": "SUPPORTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 4030,
+            "hit": 2944,
+            "miss": 1086,
+            "output": 349,
+            "total": 4379,
+            "hitPct": 73.052,
+            "system": "de263adaff2fa706d80b2c0c6c044857c8b7dddd5c564258265fa55a93052787",
+            "tail": 1577,
+            "sharedChars": 7707
+          },
+          "total": 13221
+        },
+        {
+          "label": "asset-tags-wrong",
+          "need": "required",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "scope": "交付素材页",
+          "initial": false,
+          "searched": true,
+          "fetched": true,
+          "observed": "DISPUTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 3810,
+            "hit": 2688,
+            "miss": 1122,
+            "output": 302,
+            "total": 4112,
+            "hitPct": 70.551,
+            "system": "de263adaff2fa706d80b2c0c6c044857c8b7dddd5c564258265fa55a93052787",
+            "tail": 1146,
+            "sharedChars": 7166
+          },
+          "total": 11048
+        },
+        {
+          "label": "asset-tags-conflict",
+          "need": "sufficient",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "scope": "灵感浏览页",
+          "initial": true,
+          "searched": false,
+          "fetched": false,
+          "observed": "DISPUTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 3830,
+            "hit": 2944,
+            "miss": 886,
+            "output": 335,
+            "total": 4165,
+            "hitPct": 76.867,
+            "system": "de263adaff2fa706d80b2c0c6c044857c8b7dddd5c564258265fa55a93052787",
+            "tail": 1152,
+            "sharedChars": 7719
+          },
+          "total": 7557
+        },
+        {
+          "label": "radio-resume-wrong",
+          "need": "required",
+          "expected": "CONTRADICTED",
+          "ok": true,
+          "error": null,
+          "scope": "直播节目",
+          "initial": false,
+          "searched": true,
+          "fetched": true,
+          "observed": "DISPUTED",
+          "issues": [],
+          "match": true,
+          "programPass": true,
+          "final": {
+            "calls": 1,
+            "input": 3878,
+            "hit": 2688,
+            "miss": 1190,
+            "output": 364,
+            "total": 4242,
+            "hitPct": 69.314,
+            "system": "de263adaff2fa706d80b2c0c6c044857c8b7dddd5c564258265fa55a93052787",
+            "tail": 1171,
+            "sharedChars": 7166
+          },
+          "total": 16426
+        },
+        {
+          "label": "radio-resume-adequate",
+          "need": "sufficient",
+          "expected": "SUPPORTED",
+          "ok": false,
+          "error": "MODEL_HTTP_502",
+          "scope": "录播节目",
+          "initial": true,
+          "searched": false,
+          "fetched": false,
+          "match": false,
+          "programPass": false,
+          "total": 3405
+        }
+      ]
+    }
+  },
+  "pairedFinal": {
+    "labels": [
+      "grader-pick-wrong",
+      "grader-pick-adequate",
+      "asset-tags-wrong",
+      "asset-tags-conflict",
+      "radio-resume-wrong"
+    ],
+    "quality": {
+      "input": 20580,
+      "hit": 15488,
+      "miss": 5092,
+      "output": 1607,
+      "total": 22187,
+      "tail": 9517,
+      "hitPct": 75.258
+    },
+    "scoped": {
+      "input": 19351,
+      "hit": 13824,
+      "miss": 5527,
+      "output": 1679,
+      "total": 21030,
+      "tail": 6183,
+      "hitPct": 71.438
+    }
+  },
+  "bindings": {
+    "quality": "6d3fe64215c05fc42752fe92d25e4a677f0e58a7148b7b8572a85f0edcc9f09c",
+    "scoped": "ef0fdacd834c563211c1fa4743e9bb450514034dc08b67b975fa90d488e3cda3"
+  },
+  "sources": {
+    "quality/plan.json": "c31cf19e939f9b47b3b1aa7d93089a196cc924e65d8de0197cfb26dc1c863713",
+    "quality/config.json": "78e81816770d03ec3d650e3e46fa6c5ab29af8ad6118f0176dddcfd18d812c74",
+    "quality/usage.jsonl": "7630159910d37b2974a104c010e60e090e54091781e44bcd601991d9da73a929",
+    "quality/runs.jsonl": "70f18b2224ca357e590adcefffb9436cf22e4f0a8c0cfdb353a1bf5c64dd488a",
+    "quality/end.json": "9d05d80d09ff689442b3b2056d6246233fa733809de1193b892fac725fc19666",
+    "quality/diagnostics.json": "f49d65396d38d5ee0bf0ff9db37ef76e1fcdb01de231c0e7819bdfb4173d3aab",
+    "scoped/plan.json": "5e7028555ed6de105998dcf07145cb0bc1e91aa4cabf71937d20cda299b3bc32",
+    "scoped/config.json": "2775c55c0d4ecfc750d4a5b3257d94046757288a26515426d55bdc4fba15055f",
+    "scoped/usage.jsonl": "23c6d7ebdf1924343a1ac33bd7f477237437f2a4850e26acb8f8f304d6c2b6db",
+    "scoped/runs.jsonl": "cc4c3a7389d7ca29f5b53fc18264a72e219b88d2709bfb21389236104f2bf99b",
+    "scoped/end.json": "2c451e342e0b2fb4e801a23bce14632fbab2742868c20747ef29b17bc71a013c",
+    "scoped/diagnostics.json": "2ad2e249025b383126589e009c4d52a01c80b0592b612c8829c42f56193426f9"
+  }
+}

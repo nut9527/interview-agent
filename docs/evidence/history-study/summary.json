@@ -1,0 +1,1187 @@
+{
+  "schema": "history-study-v1",
+  "modelCalls": 0,
+  "sourceHashes": {
+    "InterviewBranchAliases": "20e7c7cb52887f6394417c697bddad1b549d6758e541e1597088d8bceb2ed7e4",
+    "InterviewHistoryProjection": "8fd4a3b2e5ae57ce856e74ebfe228502a8ba26e28c19c5ab0f306257c8b37766",
+    "InterviewPromptBuilder": "c0052078c6d80f3b6cfcd5d9a46e19bb13dc533fe52a5c3c3a7153052c2dfe94",
+    "InterviewClaimBinding": "d1dd202d4367793755f6ed6868ef33cbc1f8820a54d8a531f7dce43c51417ddd",
+    "InterviewEvidenceScope": "d941858dd33fe425c394ddda3ce42408e66993d9b9092c1dbc53ec4a3342d5dd",
+    "InterviewRunModel": "89a949d982ad9a9866397f14e5b3833538a887f9ee13b5cd6d44c955493d6d1e"
+  },
+  "branches": {
+    "n": 322,
+    "probes": 1288,
+    "reversed": 322,
+    "swapped": 322,
+    "inputsSha256": "344b8151075d140212506281a68c58bd2f09943905391eb863908783493ec124",
+    "history": {
+      "before": {
+        "total": 180,
+        "labeled": 120,
+        "correct": 106,
+        "wrong": [],
+        "unknown": [
+          "rag-key-adequate",
+          "rag-key-shallow",
+          "rag-key-wrong",
+          "rag-key-conflict",
+          "mq-bytes-adequate",
+          "mq-bytes-shallow",
+          "mq-bytes-conflict",
+          "catalog-miss-shallow",
+          "timeline-page-shallow",
+          "blob-resume-adequate",
+          "order-race-shallow",
+          "pickup-zone-shallow",
+          "outbound-admission-adequate",
+          "route-window-shallow"
+        ],
+        "noRule": 60,
+        "falseSelections": [],
+        "gained": [],
+        "lost": [],
+        "correctAccepted": 120,
+        "wrongRejected": 106,
+        "required": 54,
+        "requiredHidden": 48,
+        "sufficient": 43,
+        "sufficientHidden": 0,
+        "hidden": 49,
+        "restored": 49
+      },
+      "after": {
+        "total": 180,
+        "labeled": 120,
+        "correct": 115,
+        "wrong": [],
+        "unknown": [
+          "mq-bytes-adequate",
+          "mq-bytes-shallow",
+          "mq-bytes-conflict",
+          "catalog-miss-shallow",
+          "order-race-shallow"
+        ],
+        "noRule": 60,
+        "falseSelections": [],
+        "gained": [
+          "rag-key-adequate",
+          "rag-key-shallow",
+          "rag-key-wrong",
+          "rag-key-conflict",
+          "timeline-page-shallow",
+          "blob-resume-adequate",
+          "pickup-zone-shallow",
+          "outbound-admission-adequate",
+          "route-window-shallow"
+        ],
+        "lost": [],
+        "correctAccepted": 120,
+        "wrongRejected": 115,
+        "required": 54,
+        "requiredHidden": 54,
+        "sufficient": 43,
+        "sufficientHidden": 0,
+        "hidden": 56,
+        "restored": 56
+      }
+    },
+    "remaining14": {
+      "before": {
+        "total": 14,
+        "labeled": 14,
+        "correct": 0,
+        "wrong": [],
+        "unknown": [
+          "rag-key-adequate",
+          "rag-key-shallow",
+          "rag-key-wrong",
+          "rag-key-conflict",
+          "mq-bytes-adequate",
+          "mq-bytes-shallow",
+          "mq-bytes-conflict",
+          "catalog-miss-shallow",
+          "timeline-page-shallow",
+          "blob-resume-adequate",
+          "order-race-shallow",
+          "pickup-zone-shallow",
+          "outbound-admission-adequate",
+          "route-window-shallow"
+        ],
+        "noRule": 0,
+        "falseSelections": [],
+        "gained": [],
+        "lost": [],
+        "correctAccepted": 14,
+        "wrongRejected": 0,
+        "required": 6,
+        "requiredHidden": 0,
+        "sufficient": 2,
+        "sufficientHidden": 0,
+        "hidden": 0,
+        "restored": 0
+      },
+      "after": {
+        "total": 14,
+        "labeled": 14,
+        "correct": 9,
+        "wrong": [],
+        "unknown": [
+          "mq-bytes-adequate",
+          "mq-bytes-shallow",
+          "mq-bytes-conflict",
+          "catalog-miss-shallow",
+          "order-race-shallow"
+        ],
+        "noRule": 0,
+        "falseSelections": [],
+        "gained": [
+          "rag-key-adequate",
+          "rag-key-shallow",
+          "rag-key-wrong",
+          "rag-key-conflict",
+          "timeline-page-shallow",
+          "blob-resume-adequate",
+          "pickup-zone-shallow",
+          "outbound-admission-adequate",
+          "route-window-shallow"
+        ],
+        "lost": [],
+        "correctAccepted": 14,
+        "wrongRejected": 9,
+        "required": 6,
+        "requiredHidden": 6,
+        "sufficient": 2,
+        "sufficientHidden": 0,
+        "hidden": 7,
+        "restored": 7
+      }
+    },
+    "iterations": [
+      {
+        "n": 1,
+        "hash": "c3c9161ecd7846392bcd4eaed44773e57d465cf1d8f3575951bc9d8b84c0752b",
+        "history": 113,
+        "lost": [],
+        "mistakes": [],
+        "controls": [
+          "rag-key-shallow-control-2",
+          "pickup-zone-shallow-control-2",
+          "route-window-shallow-control-1"
+        ]
+      },
+      {
+        "n": 2,
+        "hash": "287b311656d6e06f1bf70c31dc123becc8de99c2d500c64570f4e8435ba679e7",
+        "history": 115,
+        "lost": [],
+        "mistakes": [],
+        "controls": []
+      }
+    ],
+    "byGroup": {
+      "original": {
+        "before": {
+          "total": 120,
+          "labeled": 80,
+          "correct": 66,
+          "wrong": [],
+          "unknown": [
+            "rag-key-adequate",
+            "rag-key-shallow",
+            "rag-key-wrong",
+            "rag-key-conflict",
+            "mq-bytes-adequate",
+            "mq-bytes-shallow",
+            "mq-bytes-conflict",
+            "catalog-miss-shallow",
+            "timeline-page-shallow",
+            "blob-resume-adequate",
+            "order-race-shallow",
+            "pickup-zone-shallow",
+            "outbound-admission-adequate",
+            "route-window-shallow"
+          ],
+          "noRule": 40,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 80,
+          "wrongRejected": 66,
+          "required": 36,
+          "requiredHidden": 30,
+          "sufficient": 29,
+          "sufficientHidden": 0,
+          "hidden": 31,
+          "restored": 31
+        },
+        "after": {
+          "total": 120,
+          "labeled": 80,
+          "correct": 75,
+          "wrong": [],
+          "unknown": [
+            "mq-bytes-adequate",
+            "mq-bytes-shallow",
+            "mq-bytes-conflict",
+            "catalog-miss-shallow",
+            "order-race-shallow"
+          ],
+          "noRule": 40,
+          "falseSelections": [],
+          "gained": [
+            "rag-key-adequate",
+            "rag-key-shallow",
+            "rag-key-wrong",
+            "rag-key-conflict",
+            "timeline-page-shallow",
+            "blob-resume-adequate",
+            "pickup-zone-shallow",
+            "outbound-admission-adequate",
+            "route-window-shallow"
+          ],
+          "lost": [],
+          "correctAccepted": 80,
+          "wrongRejected": 75,
+          "required": 36,
+          "requiredHidden": 36,
+          "sufficient": 29,
+          "sufficientHidden": 0,
+          "hidden": 38,
+          "restored": 38
+        }
+      },
+      "prior": {
+        "before": {
+          "total": 60,
+          "labeled": 40,
+          "correct": 40,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 20,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 40,
+          "wrongRejected": 40,
+          "required": 18,
+          "requiredHidden": 18,
+          "sufficient": 14,
+          "sufficientHidden": 0,
+          "hidden": 18,
+          "restored": 18
+        },
+        "after": {
+          "total": 60,
+          "labeled": 40,
+          "correct": 40,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 20,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 40,
+          "wrongRejected": 40,
+          "required": 18,
+          "requiredHidden": 18,
+          "sufficient": 14,
+          "sufficientHidden": 0,
+          "hidden": 18,
+          "restored": 18
+        }
+      },
+      "transfer": {
+        "before": {
+          "total": 24,
+          "labeled": 16,
+          "correct": 14,
+          "wrong": [],
+          "unknown": [
+            "calendar-edit-adequate",
+            "calendar-edit-shallow"
+          ],
+          "noRule": 8,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 16,
+          "wrongRejected": 14,
+          "required": 7,
+          "requiredHidden": 7,
+          "sufficient": 6,
+          "sufficientHidden": 0,
+          "hidden": 7,
+          "restored": 7
+        },
+        "after": {
+          "total": 24,
+          "labeled": 16,
+          "correct": 14,
+          "wrong": [],
+          "unknown": [
+            "calendar-edit-adequate",
+            "calendar-edit-shallow"
+          ],
+          "noRule": 8,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 16,
+          "wrongRejected": 14,
+          "required": 7,
+          "requiredHidden": 7,
+          "sufficient": 6,
+          "sufficientHidden": 0,
+          "hidden": 7,
+          "restored": 7
+        }
+      },
+      "radio": {
+        "before": {
+          "total": 2,
+          "labeled": 2,
+          "correct": 2,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 2,
+          "wrongRejected": 2,
+          "required": 1,
+          "requiredHidden": 1,
+          "sufficient": 1,
+          "sufficientHidden": 0,
+          "hidden": 1,
+          "restored": 1
+        },
+        "after": {
+          "total": 2,
+          "labeled": 2,
+          "correct": 2,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 2,
+          "wrongRejected": 2,
+          "required": 1,
+          "requiredHidden": 1,
+          "sufficient": 1,
+          "sufficientHidden": 0,
+          "hidden": 1,
+          "restored": 1
+        }
+      },
+      "previousGuard": {
+        "before": {
+          "total": 32,
+          "labeled": 16,
+          "correct": 12,
+          "wrong": [],
+          "unknown": [
+            "branch-1-3",
+            "branch-2-4",
+            "branch-4-3",
+            "branch-5-2"
+          ],
+          "noRule": 16,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 16,
+          "wrongRejected": 12,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 6,
+          "restored": 6
+        },
+        "after": {
+          "total": 32,
+          "labeled": 16,
+          "correct": 12,
+          "wrong": [],
+          "unknown": [
+            "branch-1-3",
+            "branch-2-4",
+            "branch-4-3",
+            "branch-5-2"
+          ],
+          "noRule": 16,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 16,
+          "wrongRejected": 12,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 6,
+          "restored": 6
+        }
+      },
+      "conditions": {
+        "before": {
+          "total": 28,
+          "labeled": 18,
+          "correct": 6,
+          "wrong": [],
+          "unknown": [
+            "rag-key-adequate-control-1",
+            "rag-key-shallow-control-1",
+            "rag-key-wrong-control-1",
+            "rag-key-conflict-control-1",
+            "mq-bytes-adequate-control-1",
+            "mq-bytes-shallow-control-1",
+            "mq-bytes-conflict-control-1",
+            "timeline-page-shallow-control-1",
+            "blob-resume-adequate-control-1",
+            "pickup-zone-shallow-control-1",
+            "outbound-admission-adequate-control-1",
+            "route-window-shallow-control-1"
+          ],
+          "noRule": 10,
+          "falseSelections": [
+            "pickup-zone-shallow-control-2"
+          ],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 18,
+          "wrongRejected": 6,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 3,
+          "restored": 3
+        },
+        "after": {
+          "total": 28,
+          "labeled": 18,
+          "correct": 18,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 10,
+          "falseSelections": [],
+          "gained": [
+            "rag-key-adequate-control-1",
+            "rag-key-shallow-control-1",
+            "rag-key-wrong-control-1",
+            "rag-key-conflict-control-1",
+            "mq-bytes-adequate-control-1",
+            "mq-bytes-shallow-control-1",
+            "mq-bytes-conflict-control-1",
+            "timeline-page-shallow-control-1",
+            "blob-resume-adequate-control-1",
+            "pickup-zone-shallow-control-1",
+            "outbound-admission-adequate-control-1",
+            "route-window-shallow-control-1"
+          ],
+          "lost": [],
+          "correctAccepted": 18,
+          "wrongRejected": 18,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 10,
+          "restored": 10
+        }
+      },
+      "guard": {
+        "before": {
+          "total": 32,
+          "labeled": 16,
+          "correct": 10,
+          "wrong": [],
+          "unknown": [
+            "history-1-2",
+            "history-3-1",
+            "history-3-2",
+            "history-4-2",
+            "history-4-4",
+            "history-7-1"
+          ],
+          "noRule": 16,
+          "falseSelections": [
+            "history-1-4",
+            "history-3-3",
+            "history-5-2",
+            "history-6-4",
+            "history-7-3",
+            "history-8-4"
+          ],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 16,
+          "wrongRejected": 10,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 4,
+          "restored": 4
+        },
+        "after": {
+          "total": 32,
+          "labeled": 16,
+          "correct": 16,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 16,
+          "falseSelections": [],
+          "gained": [
+            "history-1-2",
+            "history-3-1",
+            "history-3-2",
+            "history-4-2",
+            "history-4-4",
+            "history-7-1"
+          ],
+          "lost": [],
+          "correctAccepted": 16,
+          "wrongRejected": 16,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 8,
+          "restored": 8
+        }
+      },
+      "unseen": {
+        "before": {
+          "total": 24,
+          "labeled": 12,
+          "correct": 10,
+          "wrong": [],
+          "unknown": [
+            "history-transfer-2-2",
+            "history-transfer-3-1"
+          ],
+          "noRule": 12,
+          "falseSelections": [
+            "history-transfer-1-2",
+            "history-transfer-4-2"
+          ],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 12,
+          "wrongRejected": 10,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 4,
+          "restored": 4
+        },
+        "after": {
+          "total": 24,
+          "labeled": 12,
+          "correct": 10,
+          "wrong": [],
+          "unknown": [
+            "history-transfer-2-4",
+            "history-transfer-3-1"
+          ],
+          "noRule": 12,
+          "falseSelections": [],
+          "gained": [
+            "history-transfer-2-2"
+          ],
+          "lost": [
+            "history-transfer-2-4"
+          ],
+          "correctAccepted": 12,
+          "wrongRejected": 10,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 5,
+          "restored": 5
+        }
+      }
+    },
+    "guardFirst": {
+      "before": {
+        "total": 32,
+        "labeled": 16,
+        "correct": 10,
+        "wrong": [],
+        "unknown": [
+          "history-1-2",
+          "history-3-1",
+          "history-3-2",
+          "history-4-2",
+          "history-4-4",
+          "history-7-1"
+        ],
+        "noRule": 16,
+        "falseSelections": [
+          "history-1-4",
+          "history-3-3",
+          "history-5-2",
+          "history-6-4",
+          "history-7-3",
+          "history-8-4"
+        ],
+        "gained": [],
+        "lost": [],
+        "correctAccepted": 16,
+        "wrongRejected": 10,
+        "required": 0,
+        "requiredHidden": 0,
+        "sufficient": 0,
+        "sufficientHidden": 0,
+        "hidden": 4,
+        "restored": 4
+      },
+      "after": {
+        "total": 32,
+        "labeled": 16,
+        "correct": 10,
+        "wrong": [],
+        "unknown": [
+          "history-1-2",
+          "history-3-1",
+          "history-3-2",
+          "history-4-2",
+          "history-4-4",
+          "history-7-1"
+        ],
+        "noRule": 16,
+        "falseSelections": [
+          "history-1-4",
+          "history-3-3",
+          "history-5-2",
+          "history-6-4",
+          "history-7-3",
+          "history-8-4"
+        ],
+        "gained": [],
+        "lost": [],
+        "correctAccepted": 16,
+        "wrongRejected": 10,
+        "required": 0,
+        "requiredHidden": 0,
+        "sufficient": 0,
+        "sufficientHidden": 0,
+        "hidden": 4,
+        "restored": 4
+      }
+    },
+    "byKind": {
+      "adequate": {
+        "before": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 26,
+          "wrong": [],
+          "unknown": [
+            "rag-key-adequate",
+            "mq-bytes-adequate",
+            "blob-resume-adequate",
+            "outbound-admission-adequate"
+          ],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 26,
+          "required": 15,
+          "requiredHidden": 12,
+          "sufficient": 15,
+          "sufficientHidden": 0,
+          "hidden": 12,
+          "restored": 12
+        },
+        "after": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 29,
+          "wrong": [],
+          "unknown": [
+            "mq-bytes-adequate"
+          ],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [
+            "rag-key-adequate",
+            "blob-resume-adequate",
+            "outbound-admission-adequate"
+          ],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 29,
+          "required": 15,
+          "requiredHidden": 15,
+          "sufficient": 15,
+          "sufficientHidden": 0,
+          "hidden": 15,
+          "restored": 15
+        }
+      },
+      "shallow": {
+        "before": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 23,
+          "wrong": [],
+          "unknown": [
+            "rag-key-shallow",
+            "mq-bytes-shallow",
+            "catalog-miss-shallow",
+            "timeline-page-shallow",
+            "order-race-shallow",
+            "pickup-zone-shallow",
+            "route-window-shallow"
+          ],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 23,
+          "required": 7,
+          "requiredHidden": 6,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 7,
+          "restored": 7
+        },
+        "after": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 27,
+          "wrong": [],
+          "unknown": [
+            "mq-bytes-shallow",
+            "catalog-miss-shallow",
+            "order-race-shallow"
+          ],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [
+            "rag-key-shallow",
+            "timeline-page-shallow",
+            "pickup-zone-shallow",
+            "route-window-shallow"
+          ],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 27,
+          "required": 7,
+          "requiredHidden": 7,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 9,
+          "restored": 9
+        }
+      },
+      "wrong": {
+        "before": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 29,
+          "wrong": [],
+          "unknown": [
+            "rag-key-wrong"
+          ],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 29,
+          "required": 18,
+          "requiredHidden": 17,
+          "sufficient": 12,
+          "sufficientHidden": 0,
+          "hidden": 17,
+          "restored": 17
+        },
+        "after": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 30,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [
+            "rag-key-wrong"
+          ],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 30,
+          "required": 18,
+          "requiredHidden": 18,
+          "sufficient": 12,
+          "sufficientHidden": 0,
+          "hidden": 18,
+          "restored": 18
+        }
+      },
+      "conflict": {
+        "before": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 28,
+          "wrong": [],
+          "unknown": [
+            "rag-key-conflict",
+            "mq-bytes-conflict"
+          ],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 28,
+          "required": 14,
+          "requiredHidden": 13,
+          "sufficient": 16,
+          "sufficientHidden": 0,
+          "hidden": 13,
+          "restored": 13
+        },
+        "after": {
+          "total": 30,
+          "labeled": 30,
+          "correct": 29,
+          "wrong": [],
+          "unknown": [
+            "mq-bytes-conflict"
+          ],
+          "noRule": 0,
+          "falseSelections": [],
+          "gained": [
+            "rag-key-conflict"
+          ],
+          "lost": [],
+          "correctAccepted": 30,
+          "wrongRejected": 29,
+          "required": 14,
+          "requiredHidden": 14,
+          "sufficient": 16,
+          "sufficientHidden": 0,
+          "hidden": 14,
+          "restored": 14
+        }
+      },
+      "offtopic": {
+        "before": {
+          "total": 30,
+          "labeled": 0,
+          "correct": 0,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 30,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 0,
+          "wrongRejected": 0,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 0,
+          "restored": 0
+        },
+        "after": {
+          "total": 30,
+          "labeled": 0,
+          "correct": 0,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 30,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 0,
+          "wrongRejected": 0,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 0,
+          "restored": 0
+        }
+      },
+      "unanswered": {
+        "before": {
+          "total": 30,
+          "labeled": 0,
+          "correct": 0,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 30,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 0,
+          "wrongRejected": 0,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 0,
+          "restored": 0
+        },
+        "after": {
+          "total": 30,
+          "labeled": 0,
+          "correct": 0,
+          "wrong": [],
+          "unknown": [],
+          "noRule": 30,
+          "falseSelections": [],
+          "gained": [],
+          "lost": [],
+          "correctAccepted": 0,
+          "wrongRejected": 0,
+          "required": 0,
+          "requiredHidden": 0,
+          "sufficient": 0,
+          "sufficientHidden": 0,
+          "hidden": 0,
+          "restored": 0
+        }
+      }
+    }
+  },
+  "sizes": {
+    "compact": {
+      "before": {
+        "utf8": {
+          "final": 109435,
+          "repair": 121656,
+          "priorRoundPrefix": 76837,
+          "afterPrefix": 32598,
+          "retryPrefix": 109429,
+          "afterPrefixFromSecond": 15866,
+          "repairDelta": 12227,
+          "round6": 20107
+        },
+        "utf16": {
+          "final": 65881,
+          "repair": 73658,
+          "priorRoundPrefix": 44401,
+          "afterPrefix": 21480,
+          "retryPrefix": 65875,
+          "afterPrefixFromSecond": 11740,
+          "repairDelta": 7783,
+          "round6": 12381
+        },
+        "history": {
+          "digest": {
+            "entries": 15,
+            "utf8": 3688
+          },
+          "planningHistory": {
+            "entries": 15,
+            "utf8": 3277
+          },
+          "routingDecisions": {
+            "entries": 15,
+            "utf8": 2142
+          }
+        }
+      },
+      "after": {
+        "utf8": {
+          "final": 106900,
+          "repair": 119121,
+          "priorRoundPrefix": 75150,
+          "afterPrefix": 31750,
+          "retryPrefix": 106894,
+          "afterPrefixFromSecond": 15018,
+          "repairDelta": 12227,
+          "round6": 19259
+        },
+        "utf16": {
+          "final": 64366,
+          "repair": 72143,
+          "priorRoundPrefix": 43392,
+          "afterPrefix": 20974,
+          "retryPrefix": 64360,
+          "afterPrefixFromSecond": 11234,
+          "repairDelta": 7783,
+          "round6": 11875
+        },
+        "history": {
+          "digest": {
+            "entries": 15,
+            "utf8": 2308
+          },
+          "planningHistory": {
+            "entries": 15,
+            "utf8": 2812
+          },
+          "routingDecisions": {
+            "entries": 15,
+            "utf8": 1632
+          }
+        }
+      }
+    },
+    "detailed": {
+      "before": {
+        "utf8": {
+          "final": 114631,
+          "repair": 126852,
+          "priorRoundPrefix": 80434,
+          "afterPrefix": 34197,
+          "retryPrefix": 114625,
+          "afterPrefixFromSecond": 17333,
+          "repairDelta": 12227,
+          "round6": 21706
+        },
+        "utf16": {
+          "final": 67625,
+          "repair": 75402,
+          "priorRoundPrefix": 45608,
+          "afterPrefix": 22017,
+          "retryPrefix": 67619,
+          "afterPrefixFromSecond": 12233,
+          "repairDelta": 7783,
+          "round6": 12918
+        },
+        "history": {
+          "digest": {
+            "entries": 15,
+            "utf8": 3688
+          },
+          "planningHistory": {
+            "entries": 15,
+            "utf8": 3277
+          },
+          "routingDecisions": {
+            "entries": 15,
+            "utf8": 2142
+          }
+        }
+      },
+      "after": {
+        "utf8": {
+          "final": 113476,
+          "repair": 125697,
+          "priorRoundPrefix": 79664,
+          "afterPrefix": 33812,
+          "retryPrefix": 113470,
+          "afterPrefixFromSecond": 16948,
+          "repairDelta": 12227,
+          "round6": 21321
+        },
+        "utf16": {
+          "final": 66470,
+          "repair": 74247,
+          "priorRoundPrefix": 44838,
+          "afterPrefix": 21632,
+          "retryPrefix": 66464,
+          "afterPrefixFromSecond": 11848,
+          "repairDelta": 7783,
+          "round6": 12533
+        },
+        "history": {
+          "digest": {
+            "entries": 15,
+            "utf8": 3688
+          },
+          "planningHistory": {
+            "entries": 15,
+            "utf8": 2812
+          },
+          "routingDecisions": {
+            "entries": 15,
+            "utf8": 1632
+          }
+        }
+      }
+    },
+    "combined": {
+      "before": {
+        "utf8": {
+          "final": 224066,
+          "repair": 248508,
+          "priorRoundPrefix": 157271,
+          "afterPrefix": 66795,
+          "retryPrefix": 224054,
+          "afterPrefixFromSecond": 33199,
+          "repairDelta": 24454,
+          "round6": 41813
+        },
+        "utf16": {
+          "final": 133506,
+          "repair": 149060,
+          "priorRoundPrefix": 90009,
+          "afterPrefix": 43497,
+          "retryPrefix": 133494,
+          "afterPrefixFromSecond": 23973,
+          "repairDelta": 15566,
+          "round6": 25299
+        },
+        "history": {
+          "digest": {
+            "entries": 30,
+            "utf8": 7376
+          },
+          "planningHistory": {
+            "entries": 30,
+            "utf8": 6554
+          },
+          "routingDecisions": {
+            "entries": 30,
+            "utf8": 4284
+          }
+        }
+      },
+      "after": {
+        "utf8": {
+          "final": 220376,
+          "repair": 244818,
+          "priorRoundPrefix": 154814,
+          "afterPrefix": 65562,
+          "retryPrefix": 220364,
+          "afterPrefixFromSecond": 31966,
+          "repairDelta": 24454,
+          "round6": 40580
+        },
+        "utf16": {
+          "final": 130836,
+          "repair": 146390,
+          "priorRoundPrefix": 88230,
+          "afterPrefix": 42606,
+          "retryPrefix": 130824,
+          "afterPrefixFromSecond": 23082,
+          "repairDelta": 15566,
+          "round6": 24408
+        },
+        "history": {
+          "digest": {
+            "entries": 30,
+            "utf8": 5996
+          },
+          "planningHistory": {
+            "entries": 30,
+            "utf8": 5624
+          },
+          "routingDecisions": {
+            "entries": 30,
+            "utf8": 3264
+          }
+        }
+      }
+    }
+  }
+}

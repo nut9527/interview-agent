@@ -35,10 +35,15 @@ class Upstream implements AutoCloseable {
                         assertThat(body.path("stream").asBoolean()).isFalse();
                         String system = body.at("/messages/0/content").asString();
                         boolean resume = system.contains("你是简历编辑");
-                        boolean finalPhase = system.contains("当前处于 FINAL 阶段");
+                        boolean finalPhase = system.contains("\"phase\":\"FINAL\"");
+                        if (!resume
+                                && failOnce.compareAndSet(finalPhase ? "FINAL" : "ACTION", null)) {
+                            exchange.sendResponseHeaders(504, -1);
+                            return;
+                        }
                         exchange.getResponseHeaders().set("Content-Type", "application/json");
                         exchange.sendResponseHeaders(200, 0);
-                        if (finalPhase) {
+                        if (finalPhase || (holdAction && !resume)) {
                             workerCalls.countDown();
                             if (!gate.await(20, TimeUnit.SECONDS))
                                 throw new IOException(
@@ -60,9 +65,11 @@ class Upstream implements AutoCloseable {
                                         "content",
                                         resume
                                                 ? "{\"changes\":[{\"index\":0,\"text\":\"负责缓存项目。\"}]}"
-                                                : finalPhase
-                                                        ? "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"result\":{\"question\":\"请说明个人职责？\",\"questionCompetencyId\":\"experience\"}}"
-                                                        : "{\"version\":\"phased-v2\",\"phase\":\"ACTION\",\"action\":\"COMPLETE\",\"reason\":\"已有资料\"}");
+                                                : invalidOutput
+                                                        ? "{}"
+                                                        : finalPhase
+                                                                ? "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"result\":{\"question\":\"请说明个人职责？\",\"questionCompetencyId\":\"experience\"}}"
+                                                                : "{\"version\":\"phased-v2\",\"phase\":\"ACTION\",\"action\":\"COMPLETE\",\"reason\":\"已有资料\"}");
                         exchange.getResponseBody()
                                 .write(response.toString().getBytes(StandardCharsets.UTF_8));
                     } catch (InterruptedException ex) {
@@ -78,6 +85,11 @@ class Upstream implements AutoCloseable {
     String url() {
         return "http://127.0.0.1:" + server.getAddress().getPort();
     }
+
+    final java.util.concurrent.atomic.AtomicReference<String> failOnce =
+            new java.util.concurrent.atomic.AtomicReference<>();
+    volatile boolean invalidOutput;
+    volatile boolean holdAction;
 
     void reset() {
         assertThat(active.get()).isZero();

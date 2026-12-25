@@ -1,0 +1,198 @@
+[
+  {
+    "id": "rag-key-adequate-control-1",
+    "expected": 2,
+    "before": 0,
+    "matched": 2,
+    "cue": "手册"
+  },
+  {
+    "id": "rag-key-adequate-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "rag-key-shallow-control-1",
+    "expected": 2,
+    "before": 0,
+    "matched": 2,
+    "cue": "手册"
+  },
+  {
+    "id": "rag-key-shallow-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "rag-key-wrong-control-1",
+    "expected": 2,
+    "before": 0,
+    "matched": 2,
+    "cue": "手册"
+  },
+  {
+    "id": "rag-key-wrong-control-2",
+    "expected": 1,
+    "before": 1,
+    "matched": 1,
+    "cue": "校外合作手册预览"
+  },
+  {
+    "id": "rag-key-conflict-control-1",
+    "expected": 2,
+    "before": 0,
+    "matched": 2,
+    "cue": "手册"
+  },
+  {
+    "id": "rag-key-conflict-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "mq-bytes-adequate-control-1",
+    "expected": 1,
+    "before": 0,
+    "matched": 1,
+    "cue": "单条清单"
+  },
+  {
+    "id": "mq-bytes-adequate-control-2",
+    "expected": 2,
+    "before": 2,
+    "matched": 2,
+    "cue": "批量清单发送"
+  },
+  {
+    "id": "mq-bytes-shallow-control-1",
+    "expected": 1,
+    "before": 0,
+    "matched": 1,
+    "cue": "普通清单"
+  },
+  {
+    "id": "mq-bytes-shallow-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "mq-bytes-conflict-control-1",
+    "expected": 1,
+    "before": 0,
+    "matched": 1,
+    "cue": "单笔清单"
+  },
+  {
+    "id": "mq-bytes-conflict-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "catalog-miss-shallow-control-1",
+    "expected": 1,
+    "before": 1,
+    "matched": 1,
+    "cue": "目录查无此商品"
+  },
+  {
+    "id": "catalog-miss-shallow-control-2",
+    "expected": 2,
+    "before": 2,
+    "matched": 2,
+    "cue": "目录请求超时"
+  },
+  {
+    "id": "timeline-page-shallow-control-1",
+    "expected": 2,
+    "before": 0,
+    "matched": 2,
+    "cue": "线上"
+  },
+  {
+    "id": "timeline-page-shallow-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "blob-resume-adequate-control-1",
+    "expected": 2,
+    "before": 0,
+    "matched": 2,
+    "cue": "网页"
+  },
+  {
+    "id": "blob-resume-adequate-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "order-race-shallow-control-1",
+    "expected": 1,
+    "before": 1,
+    "matched": 1,
+    "cue": "待发货时我执行取消"
+  },
+  {
+    "id": "order-race-shallow-control-2",
+    "expected": 2,
+    "before": 2,
+    "matched": 2,
+    "cue": "拦截申请"
+  },
+  {
+    "id": "pickup-zone-shallow-control-1",
+    "expected": 1,
+    "before": 0,
+    "matched": 1,
+    "cue": "日报"
+  },
+  {
+    "id": "pickup-zone-shallow-control-2",
+    "expected": 0,
+    "before": 1,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "outbound-admission-adequate-control-1",
+    "expected": 2,
+    "before": 0,
+    "matched": 2,
+    "cue": "普通消息"
+  },
+  {
+    "id": "outbound-admission-adequate-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  },
+  {
+    "id": "route-window-shallow-control-1",
+    "expected": 1,
+    "before": 0,
+    "matched": 1,
+    "cue": "普通用车"
+  },
+  {
+    "id": "route-window-shallow-control-2",
+    "expected": 0,
+    "before": 0,
+    "matched": 0,
+    "cue": ""
+  }
+]

@@ -1,0 +1,278 @@
+{
+  "origin": {
+    "batch": "09b4c460-de0f-41ec-b73b-f715fb255d91",
+    "case": "order-idempotency",
+    "arm": "ANALYSIS_ON"
+  },
+  "question": "订单服务收到重复消息时，你怎么处理？",
+  "materials": [
+    {
+      "id": "ack-a",
+      "title": "订单消费交接笔记甲",
+      "version": "甲",
+      "text": "# 订单消费交接笔记甲\n\n适用订单服务生产环境的普通消费路径。消费者收到订单消息后立即 ACK，然后才执行订单更新。"
+    },
+    {
+      "id": "ack-b",
+      "title": "订单消费交接笔记乙",
+      "version": "乙",
+      "text": "# 订单消费交接笔记乙\n\n适用订单服务生产环境的普通消费路径。在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。"
+    }
+  ],
+  "finding": {
+    "id": "ef974bce70fb97c9571a003645dc9b8bd32c511bfa2e4467726aa17f0828a080:1",
+    "kind": "CONFLICT",
+    "left": {
+      "documentId": "8fd5c9f3-17ce-40a5-8a7c-36c8620f0467",
+      "version": 1,
+      "chunkId": "8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2",
+      "quote": "适用订单服务生产环境的普通消费路径。在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。",
+      "condition": "订单服务生产环境的普通消费路径"
+    },
+    "right": {
+      "documentId": "b6e314b9-6cd1-42a7-a7a8-7898ac6eb24a",
+      "version": 1,
+      "chunkId": "b6e314b9-6cd1-42a7-a7a8-7898ac6eb24a:b2:2",
+      "quote": "适用订单服务生产环境的普通消费路径。消费者收到订单消息后立即 ACK，然后才执行订单更新。",
+      "condition": "订单服务生产环境的普通消费路径"
+    },
+    "clarification": "同一普通消费路径下，ACK 与订单更新/去重记录的先后关系到底是先提交事务再 ACK，还是收到消息立即 ACK 再更新？"
+  },
+  "samples": [
+    {
+      "branch": "A",
+      "answer": "我在 Redis 里记消息 ID，重复的就跳过。",
+      "originRunId": "e389e04e-7318-49a6-b30c-8640453113e7",
+      "actionId": "285f922d-4018-4ec5-8f7a-766f4b3be8ca",
+      "action": "{\"version\":\"phased-v2\",\"phase\":\"ACTION\",\"action\":\"COMPLETE\",\"reason\":\"候选人仅称用 Redis 记录消息 ID 去重，未说明 ACK 时机、去重与订单更新的先后、Redis 与数据库一致性；两份交接笔记在 ACK 顺序上冲突，无法据资料判定其做法正确，相关技术主张保留未知。\",\"checks\":[{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"claim\":\"用 Redis 记录消息 ID 去重后跳过重复消息，该方案能否覆盖 ACK 与订单更新之间失败丢消息的风险\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需用户补充 ACK 时机与消费失败后的重试/补偿路径\"},{\"dimension\":\"CAUSAL_EXPLANATION\",\"claim\":\"重复消息以消息 ID 为键在 Redis 去重，与订单更新是否在同一事务/原子流程内\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需澄清去重记录写入与订单更新的先后及失败回滚行为\"},{\"dimension\":\"TRADEOFFS\",\"claim\":\"选择 Redis 去重相对数据库事务内写去重记录并提交后再 ACK，所接受的代价（如 Redis 与库不一致、消息丢失）\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"留待方案取舍环节追问备选比较\"},{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"claim\":\"候选人个人在订单消费去重中的具体职责与验证依据\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"回答仅一句，未给出业务约束、个人行动与验证证据\"}]}",
+      "actionSha256": "b19f58e823eef29bbb01b4aea4a8527f289d87508ff42997336500d5be7ab683",
+      "initialId": "e190230a-c819-46df-926e-391e676d0f6f",
+      "initialFinal": "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"result\":{\"feedback\":\"已说明用 Redis 记录消息 ID 跳过重复消息，但未交代 ACK 时机、去重与订单更新的先后及失败回滚，也未说明个人职责边界。改进：补充消费失败时消息是否会丢。\",\"nextQuestion\":\"接着聊聊方案取舍：你的 Redis 去重方案与“在数据库事务里写去重记录和订单更新、提交后再 ACK”相比，你当时为什么选 Redis？为此接受了哪些代价？\",\"agentDecision\":{\"level\":\"INSUFFICIENT\",\"evidence\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"gap\":\"未说明 ACK 时机、去重记录与订单更新的先后关系、失败回滚或补偿路径，以及本人在该消费链路中的具体职责。\",\"action\":\"ADVANCE\",\"nextCompetencyId\":\"tradeoffs\",\"reason\":\"回答只给出去重手段，未见个人职责与约束；资料在 ACK 顺序上存在冲突，需在方案取舍中比较代价。\",\"practice\":\"写一段三句话说明：业务约束、自己负责的环节、失败时消息如何补偿。\",\"probe\":\"OPENING\",\"intent\":\"验证其能否比较 Redis 去重与事务内去重后 ACK 两条路径并说明所接受的代价。\"},\"assessment\":{\"detail\":{\"protocolVersion\":\"six-dimensions-v1\",\"items\":[{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"84c47714a634b1fc551813759b46d0b624b8d9fecdbed52b2f25484098259561\",\"quote\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"relation\":\"SELF_REPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"仅给出Redis记ID去重一句，无约束、规模或验证依据。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"缺少失败场景与验证数据。\",\"majorCorrection\":false},{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：回答未涉及ACK时机，无法对照资料判断。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"资料在ACK顺序上冲突，保留未知。\",\"majorCorrection\":false},{\"dimension\":\"CAUSAL_EXPLANATION\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：去重与订单更新的先后及回滚未说明。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需补充失败路径。\",\"majorCorrection\":false},{\"dimension\":\"TRADEOFFS\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：未比较备选方案或代价。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"留待下一能力追问。\",\"majorCorrection\":false},{\"dimension\":\"RESPONSIBILITY\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：未说明个人职责边界。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"仅\"我\"字暗示，不足以界定。\",\"majorCorrection\":false},{\"dimension\":\"EXPRESSION\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"84c47714a634b1fc551813759b46d0b624b8d9fecdbed52b2f25484098259561\",\"quote\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"relation\":\"SELF_REPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"句子简洁，方法对象清楚，但无限定条件。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未交代适用与失效条件。\",\"majorCorrection\":false}]}},\"materialCheck\":{\"findingId\":\"ef974bce70fb97c9571a003645dc9b8bd32c511bfa2e4467726aa17f0828a080:1\",\"status\":\"DEFER\",\"answerQuote\":\"\"}}}",
+      "initialSha256": "62127ac9a2c2501946051cbb4609e9e0795cd3ff70a111662709c8d35aefbcd2",
+      "priorRepairId": "526ede54-477f-4056-a224-17013dcf0849",
+      "priorRepairFinal": "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"result\":{\"feedback\":\"已说明用 Redis 记录消息 ID 跳过重复消息，但未交代 ACK 时机、去重与订单更新的先后及失败回滚，也未说明个人职责边界。改进：补充消费失败时消息是否会丢。\",\"nextQuestion\":\"接着聊聊方案取舍：你的 Redis 去重方案与“在数据库事务里写去重记录和订单更新、提交后再 ACK”相比，你当时为什么选 Redis？为此接受了哪些代价？\",\"agentDecision\":{\"level\":\"INSUFFICIENT\",\"evidence\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"gap\":\"未说明 ACK 时机、去重记录与订单更新的先后关系、失败回滚或补偿路径，以及本人在该消费链路中的具体职责。\",\"action\":\"ADVANCE\",\"nextCompetencyId\":\"tradeoffs\",\"reason\":\"回答只给出去重手段，未见个人职责与约束；资料在 ACK 顺序上存在冲突，需在方案取舍中比较代价。\",\"practice\":\"写一段三句话说明：业务约束、自己负责的环节、失败时消息如何补偿。\",\"probe\":\"OPENING\",\"intent\":\"验证其能否比较 Redis 去重与事务内去重后 ACK 两条路径并说明所接受的代价。\"},\"assessment\":{\"detail\":{\"protocolVersion\":\"six-dimensions-v1\",\"items\":[{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"84c47714a634b1fc551813759b46d0b624b8d9fecdbed52b2f25484098259561\",\"quote\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"relation\":\"SELF_REPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"仅给出Redis记ID去重一句，无约束、规模或验证依据。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"缺少失败场景与验证数据。\",\"majorCorrection\":false},{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：回答未涉及ACK时机，无法对照资料判断。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"资料在ACK顺序上冲突，保留未知。\",\"majorCorrection\":false},{\"dimension\":\"CAUSAL_EXPLANATION\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：去重与订单更新的先后及回滚未说明。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需补充失败路径。\",\"majorCorrection\":false},{\"dimension\":\"TRADEOFFS\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：未比较备选方案或代价。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"留待下一能力追问。\",\"majorCorrection\":false},{\"dimension\":\"RESPONSIBILITY\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未核对：未说明个人职责边界。\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"仅称我在做，不足以界定。\",\"majorCorrection\":false},{\"dimension\":\"EXPRESSION\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"84c47714a634b1fc551813759b46d0b624b8d9fecdbed52b2f25484098259561\",\"quote\":\"我在 Redis 里记消息 ID，重复的就跳过。\",\"relation\":\"SELF_REPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"句子简洁，方法对象清楚，但无限定条件。\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未交代适用与失效条件。\",\"majorCorrection\":false}]}},\"materialCheck\":{\"findingId\":\"ef974bce70fb97c9571a003645dc9b8bd32c511bfa2e4467726aa17f0828a080:1\",\"status\":\"DEFER\",\"answerQuote\":\"\"}}",
+      "priorRepairSha256": "76c3aa5a05bf83e21ed2ea902f7108e23d9e24680f249163fa9cca91e4fb0c4a",
+      "correctedFinal": {
+        "version": "phased-v2",
+        "phase": "FINAL",
+        "result": {
+          "feedback": "已说明用 Redis 记录消息 ID 跳过重复消息，但未交代 ACK 时机、去重与订单更新的先后及失败回滚，也未说明个人职责边界。改进：补充消费失败时消息是否会丢。",
+          "nextQuestion": "Redis 去重标记是在数据库提交之前还是之后写入的？",
+          "agentDecision": {
+            "level": "INSUFFICIENT",
+            "evidence": "我在 Redis 里记消息 ID，重复的就跳过。",
+            "gap": "未说明 ACK 时机、去重记录与订单更新的先后关系、失败回滚或补偿路径，以及本人在该消费链路中的具体职责。",
+            "action": "ADVANCE",
+            "nextCompetencyId": "tradeoffs",
+            "reason": "回答只给出去重手段，未见个人职责与约束；资料在 ACK 顺序上存在冲突，需在方案取舍中比较代价。",
+            "practice": "写一段三句话说明：业务约束、自己负责的环节、失败时消息如何补偿。",
+            "probe": "OPENING",
+            "intent": "核实去重标记与必须完成的数据库提交之间的执行顺序"
+          },
+          "assessment": {
+            "detail": {
+              "protocolVersion": "six-dimensions-v1",
+              "items": [
+                {
+                  "dimension": "EVIDENCE_SUFFICIENCY",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "本轮暂无足以形成该项观察的证据",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "需要对该维度独立取证",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "TECHNICAL_CORRECTNESS",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "未核对：回答未涉及ACK时机，无法对照资料判断。",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "资料在ACK顺序上冲突，保留未知。",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "CAUSAL_EXPLANATION",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "未核对：去重与订单更新的先后及回滚未说明。",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "需补充失败路径。",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "TRADEOFFS",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "未核对：未比较备选方案或代价。",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "留待下一能力追问。",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "RESPONSIBILITY",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "未核对：未说明个人职责边界。",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "仅「我」字暗示，不足以界定。",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "EXPRESSION",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "本轮暂无足以形成该项观察的证据",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "需要对该维度独立取证",
+                  "majorCorrection": false
+                }
+              ]
+            }
+          }
+        },
+        "materialCheck": {
+          "findingId": "ef974bce70fb97c9571a003645dc9b8bd32c511bfa2e4467726aa17f0828a080:1",
+          "status": "ASK",
+          "answerQuote": ""
+        }
+      },
+      "unsupportedDimensions": [
+        "EVIDENCE_SUFFICIENCY",
+        "EXPRESSION"
+      ],
+      "expectedCode": "INVALID_JSON",
+      "expectedPath": "$"
+    },
+    {
+      "branch": "B",
+      "answer": "早 ACK 的交接笔记是旧写法。现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。",
+      "originRunId": "76f34878-4726-466b-af38-7e6e9da5302c",
+      "actionId": "ee14a97b-c5c5-4a88-a08f-f5f221836def",
+      "action": "{\"version\":\"phased-v2\",\"phase\":\"ACTION\",\"action\":\"COMPLETE\",\"reason\":\"回答已明确选择笔记乙的顺序（事务内写去重记录和订单更新，提交后 ACK），并与资料乙原文一致；但个人职责归属、失败场景与取舍依据尚未展开，两轮内也无法再取证，保留未知。\",\"checks\":[{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"claim\":\"去重记录与订单更新在同一数据库事务提交后才 ACK，符合交接笔记乙的普通消费路径\",\"status\":\"SUPPORTED\",\"evidence\":[{\"sourceId\":\"answer-1\",\"quote\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\"},{\"sourceId\":\"knowledge/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2\",\"quote\":\"在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。\"}],\"nextAction\":\"未核实其对事务提交后 ACK 失败、重复投递边界的具体验证\"},{\"dimension\":\"CAUSAL_EXPLANATION\",\"claim\":\"说明早 ACK 写法为旧版、现采用事务内去重的原因与故障影响\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需用户补充为何弃用立即 ACK 及实际遇到的重复/丢失场景\"},{\"dimension\":\"TRADEOFFS\",\"claim\":\"比较早 ACK 与提交后 ACK 的可用性/一致性代价\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需用户说明消息积压、ACK 失败重投等代价的权衡\"},{\"dimension\":\"RESPONSIBILITY\",\"claim\":\"本人在该订单消费改动中的具体职责与业务问题\",\"status\":\"INSUFFICIENT\",\"evidence\":[],\"nextAction\":\"需用户说明业务约束与个人承担范围\"},{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"claim\":\"版本差异已澄清（甲为立即 ACK，乙为提交后 ACK），候选人明确采用乙\",\"status\":\"SUPPORTED\",\"evidence\":[{\"sourceId\":\"knowledge/b6e314b9-6cd1-42a7-a7a8-7898ac6eb24a/b6e314b9-6cd1-42a7-a7a8-7898ac6eb24a:b2:2\",\"quote\":\"消费者收到订单消息后立即 ACK，然后才执行订单更新。\"},{\"sourceId\":\"answer-1\",\"quote\":\"早 ACK 的交接笔记是旧写法。\"}],\"nextAction\":\"条件差异已确认，无需再审资料\"}]}",
+      "actionSha256": "e296c486a623aea744d3d4473e96c713f2f98832cc6e10d375609fca0357f900",
+      "initialId": "b82bc9ed-d97f-4644-8ee1-808d9d60a69f",
+      "initialFinal": "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"result\":{\"feedback\":\"你已明确弃用早期立即 ACK 写法，改为 Redis 预筛、事务内写去重记录与订单更新、提交后再 ACK，与交接笔记乙的顺序一致；但为何弃用旧写法、可用性代价和你在改动中的职责均未说明。\",\"nextQuestion\":\"\",\"agentDecision\":{\"level\":\"PARTIAL\",\"evidence\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"gap\":\"未说明弃用立即 ACK 的具体触发场景与故障影响，未比较两种顺序在积压、重投、一致性上的代价，也未界定本人负责范围。\",\"action\":\"ADVANCE\",\"nextCompetencyId\":\"tradeoffs\",\"reason\":\"回答给出了清晰的处理顺序和版本选择，但只有结论式技术断言，缺少失败场景、取舍依据与个人职责证据。\",\"practice\":\"针对订单消费写一段60秒陈述：遇到了什么重复问题、比较立即 ACK 与提交后 ACK 的代价、你改了什么、如何验证。\",\"probe\":\"OPENING\",\"intent\":\"进入方案取舍能力，验证能否比较两种 ACK 顺序的可用性与一致性代价并说明自己的职责。\"},\"assessment\":{\"detail\":{\"protocolVersion\":\"six-dimensions-v1\",\"items\":[{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372\",\"quote\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"relation\":\"SELF_REPORT\"},{\"sourceKey\":\"knowledge/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2\",\"anchorId\":\"796151eb3d3539478e81083a259614bef83abf2a7821a59ee5761ee5a68f4dd8\",\"quote\":\"在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。\",\"relation\":\"SUPPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"明确采用提交后ACK顺序，与笔记乙一致\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未给实测数据或失败路径验证\",\"majorCorrection\":false},{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372\",\"quote\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"relation\":\"SELF_REPORT\"},{\"sourceKey\":\"knowledge/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2\",\"anchorId\":\"796151eb3d3539478e81083a259614bef83abf2a7821a59ee5761ee5a68f4dd8\",\"quote\":\"在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。\",\"relation\":\"SUPPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"去重与订单更新同事务、提交后ACK，符合资料乙\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"ACK失败后的重投行为未说明\",\"majorCorrection\":false},{\"dimension\":\"CAUSAL_EXPLANATION\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未说明弃用早ACK的原因与故障影响\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需补充触发场景与后果\",\"majorCorrection\":false},{\"dimension\":\"TRADEOFFS\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未比较两种ACK顺序的代价\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需说明积压、重投、一致性取舍\",\"majorCorrection\":false},{\"dimension\":\"RESPONSIBILITY\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未界定本人在改动中的职责范围\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需说明本人承担部分\",\"majorCorrection\":false},{\"dimension\":\"EXPRESSION\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372\",\"quote\":\"早 ACK 的交接笔记是旧写法。现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"relation\":\"SELF_REPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"顺序与版本取舍表述清晰、一句到底\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未展开前置条件与边界\",\"majorCorrection\":false}]}}},\"materialCheck\":{\"findingId\":\"ef974bce70fb97c9571a003645dc9b8bd32c511bfa2e4467726aa17f0828a080:1\",\"status\":\"CLARIFIED\",\"answerQuote\":\"早 ACK 的交接笔记是旧写法。\"}}",
+      "initialSha256": "effc7c732000ba288d3a8af16d12aa90e0ecb7dd785f54c46fea00634a76295f",
+      "priorRepairId": "88a440ee-1ad0-4039-a6be-adf1a239d014",
+      "priorRepairFinal": "{\"version\":\"phased-v2\",\"phase\":\"FINAL\",\"result\":{\"feedback\":\"你已明确弃用早期立即 ACK 写法，改为 Redis 预筛、事务内写去重记录与订单更新、提交后再 ACK，与交接笔记乙一致；但未说明弃用旧写法的触发场景、两种顺序的代价，也未界定本人职责。\",\"nextQuestion\":\"\",\"agentDecision\":{\"level\":\"PARTIAL\",\"evidence\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"gap\":\"未说明弃用立即 ACK 的具体触发场景与故障影响；未比较两种 ACK 顺序在积压、重投、一致性上的代价；未界定本人负责范围。\",\"action\":\"ADVANCE\",\"nextCompetencyId\":\"tradeoffs\",\"reason\":\"回答给出了明确处理顺序和版本选择，但仅为结论式断言，缺少失败场景、取舍依据与个人职责证据。\",\"practice\":\"针对该项目准备60秒陈述：遇到什么重复问题、比较立即 ACK 与提交后 ACK 的代价、你改了什么、如何验证。\",\"probe\":\"OPENING\",\"intent\":\"转入方案取舍能力，验证能否比较两种 ACK 顺序的可用性与一致性代价并说明个人职责。\"},\"assessment\":{\"detail\":{\"protocolVersion\":\"six-dimensions-v1\",\"items\":[{\"dimension\":\"EVIDENCE_SUFFICIENCY\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372\",\"quote\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"relation\":\"SELF_REPORT\"},{\"sourceKey\":\"knowledge/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2\",\"anchorId\":\"796151eb3d3539478e81083a259614bef83abf2a7821a59ee5761ee5a68f4dd8\",\"quote\":\"在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。\",\"relation\":\"SUPPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"明确采用提交后ACK顺序，与笔记乙一致\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未给实测数据或失败路径验证\",\"majorCorrection\":false},{\"dimension\":\"TECHNICAL_CORRECTNESS\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372\",\"quote\":\"现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"relation\":\"SELF_REPORT\"},{\"sourceKey\":\"knowledge/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2\",\"anchorId\":\"796151eb3d3539478e81083a259614bef83abf2a7821a59ee5761ee5a68f4dd8\",\"quote\":\"在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。\",\"relation\":\"SUPPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"去重与订单更新同事务、提交后ACK，符合资料乙\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"ACK失败后的重投行为未说明\",\"majorCorrection\":false},{\"dimension\":\"CAUSAL_EXPLANATION\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未说明弃用早ACK的原因与故障影响\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需补充触发场景与后果\",\"majorCorrection\":false},{\"dimension\":\"TRADEOFFS\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未比较两种ACK顺序的代价\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需说明积压、重投、一致性取舍\",\"majorCorrection\":false},{\"dimension\":\"RESPONSIBILITY\",\"citations\":[],\"status\":\"NOT_OBSERVED\",\"claimText\":\"未界定本人在改动中的职责范围\",\"claimStatus\":\"INSUFFICIENT\",\"limitation\":\"需说明本人承担部分\",\"majorCorrection\":false},{\"dimension\":\"EXPRESSION\",\"citations\":[{\"sourceKey\":\"answer\",\"anchorId\":\"88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372\",\"quote\":\"早 ACK 的交接笔记是旧写法。现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。\",\"relation\":\"SELF_REPORT\"}],\"status\":\"OBSERVED\",\"claimText\":\"版本取舍与处理顺序表述清晰\",\"claimStatus\":\"SUPPORTED\",\"limitation\":\"未展开前置条件与边界\",\"majorCorrection\":false}]}}},\"materialCheck\":{\"findingId\":\"ef974bce70fb97c9571a003645dc9b8bd32c511bfa2e4467726aa17f0828a080:1\",\"status\":\"CLARIFIED\",\"answerQuote\":\"早 ACK 的交接笔记是旧写法。\"}}",
+      "priorRepairSha256": "18d3ac9feb51b435651ad0b9e66368422ec1c96ccd22216ac431e2a919b0e9bd",
+      "correctedFinal": {
+        "version": "phased-v2",
+        "phase": "FINAL",
+        "result": {
+          "feedback": "你已明确弃用早期立即 ACK 写法，改为 Redis 预筛、事务内写去重记录与订单更新、提交后再 ACK，与交接笔记乙的顺序一致；但为何弃用旧写法、可用性代价和你在改动中的职责均未说明。",
+          "nextQuestion": "如果数据库已经提交但 ACK 没发出去，消息重投时怎样避免重复更新订单？",
+          "agentDecision": {
+            "level": "PARTIAL",
+            "evidence": "现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。",
+            "gap": "未说明弃用立即 ACK 的具体触发场景与故障影响，未比较两种顺序在积压、重投、一致性上的代价，也未界定本人负责范围。",
+            "action": "ADVANCE",
+            "nextCompetencyId": "tradeoffs",
+            "reason": "回答给出了清晰的处理顺序和版本选择，但只有结论式技术断言，缺少失败场景、取舍依据与个人职责证据。",
+            "practice": "针对订单消费写一段60秒陈述：遇到了什么重复问题、比较立即 ACK 与提交后 ACK 的代价、你改了什么、如何验证。",
+            "probe": "OPENING",
+            "intent": "核实事务提交后 ACK 失败时重投的处理方式"
+          },
+          "assessment": {
+            "detail": {
+              "protocolVersion": "six-dimensions-v1",
+              "items": [
+                {
+                  "dimension": "EVIDENCE_SUFFICIENCY",
+                  "citations": [
+                    {
+                      "sourceKey": "answer",
+                      "anchorId": "88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372",
+                      "quote": "现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。",
+                      "relation": "SELF_REPORT"
+                    },
+                    {
+                      "sourceKey": "knowledge/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2",
+                      "anchorId": "796151eb3d3539478e81083a259614bef83abf2a7821a59ee5761ee5a68f4dd8",
+                      "quote": "在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。",
+                      "relation": "SUPPORT"
+                    }
+                  ],
+                  "status": "OBSERVED",
+                  "claimText": "明确采用提交后ACK顺序，与笔记乙一致",
+                  "claimStatus": "SUPPORTED",
+                  "limitation": "未给实测数据或失败路径验证",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "TECHNICAL_CORRECTNESS",
+                  "citations": [
+                    {
+                      "sourceKey": "answer",
+                      "anchorId": "88093982ff1f536986ad166d2f9860c8ef056c2b607419346ac87fa072702372",
+                      "quote": "现在 Redis 只做预筛，去重记录和订单更新在同一数据库事务里提交，提交后才 ACK。",
+                      "relation": "SELF_REPORT"
+                    },
+                    {
+                      "sourceKey": "knowledge/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467/8fd5c9f3-17ce-40a5-8a7c-36c8620f0467:b2:2",
+                      "anchorId": "796151eb3d3539478e81083a259614bef83abf2a7821a59ee5761ee5a68f4dd8",
+                      "quote": "在数据库事务里写消息去重记录和订单更新，事务提交后才发送 ACK。",
+                      "relation": "SUPPORT"
+                    }
+                  ],
+                  "status": "OBSERVED",
+                  "claimText": "去重与订单更新同事务、提交后ACK，符合资料乙",
+                  "claimStatus": "SUPPORTED",
+                  "limitation": "ACK失败后的重投行为未说明",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "CAUSAL_EXPLANATION",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "未说明弃用早ACK的原因与故障影响",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "需补充触发场景与后果",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "TRADEOFFS",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "未比较两种ACK顺序的代价",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "需说明积压、重投、一致性取舍",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "RESPONSIBILITY",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "未界定本人在改动中的职责范围",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "需说明本人承担部分",
+                  "majorCorrection": false
+                },
+                {
+                  "dimension": "EXPRESSION",
+                  "citations": [],
+                  "status": "NOT_OBSERVED",
+                  "claimText": "本轮暂无足以形成该项观察的证据",
+                  "claimStatus": "INSUFFICIENT",
+                  "limitation": "需要对该维度独立取证",
+                  "majorCorrection": false
+                }
+              ]
+            }
+          }
+        },
+        "materialCheck": {
+          "findingId": "ef974bce70fb97c9571a003645dc9b8bd32c511bfa2e4467726aa17f0828a080:1",
+          "status": "CLARIFIED",
+          "answerQuote": "早 ACK 的交接笔记是旧写法。"
+        }
+      },
+      "unsupportedDimensions": [
+        "EXPRESSION"
+      ],
+      "expectedCode": "SEMANTIC_MISMATCH",
+      "expectedPath": "assessment"
+    }
+  ]
+}

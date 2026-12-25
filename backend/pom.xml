@@ -20,6 +20,8 @@
     <properties>
         <!-- 启动器使用本次运行目录，避免复用 IDE 写入 target/classes 的错误占位字节码。 -->
         <zhizhida.build.directory>${project.basedir}/target</zhizhida.build.directory>
+        <!-- 完整集成套件共用一个 JVM，进程预算与单个测试的超时分开设置。 -->
+        <zhizhida.it.fork.timeout.seconds>600</zhizhida.it.fork.timeout.seconds>
         <mybatis-plus.version>3.5.18</mybatis-plus.version>
         <springdoc.version>3.2.0</springdoc.version>
         <knife4j.version>4.5.0</knife4j.version>
@@ -247,10 +249,11 @@
                     </environmentVariables>
                     <systemPropertyVariables>
                         <spring.config.location>classpath:/application-it.yml</spring.config.location>
+                        <junit.jupiter.execution.timeout.test.method.default>300 s</junit.jupiter.execution.timeout.test.method.default>
                         <java.io.tmpdir>${project.build.directory}</java.io.tmpdir>
                         <junit.jupiter.tempdir.basedir>${project.build.directory}</junit.jupiter.tempdir.basedir>
                     </systemPropertyVariables>
-                    <forkedProcessTimeoutInSeconds>300</forkedProcessTimeoutInSeconds>
+                    <forkedProcessTimeoutInSeconds>${zhizhida.it.fork.timeout.seconds}</forkedProcessTimeoutInSeconds>
                 </configuration>
                 <executions>
                     <execution>

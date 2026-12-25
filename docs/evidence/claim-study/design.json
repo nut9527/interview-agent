@@ -1,0 +1,24 @@
+{
+  "families": 27,
+  "claims": 162,
+  "dev": 48,
+  "heldout": 114,
+  "model": "deepseek-flash",
+  "thinking": "disabled",
+  "response_format": "json_object",
+  "temperature": "PROVIDER_DEFAULT",
+  "design": "8 个开发情境先诊断，冻结改动后在剩余 19 个情境交错比较两版。额外重复首个留出情境两次。每组 6 条命题打乱后再做选择和自由表述，每条选择在 Java 独立观察中绑定 C1。",
+  "primary": "留出集按三分类完全一致计分，输出无效计失败。另报不支持及矛盾检出、误报、用量和最近秩耗时。正向判定若输出失败不视为被检出。",
+  "scope": "合成反事实压力测试。负例比例受配额控制，不估计线上错误率。仅做离线复核，模型没有工具、用户身份、历史会话或标签。",
+  "selection": "你在复核一份面试评价草稿。只从候选句中挑选能由回答与规则共同支持的句子。不得把自述当实际效果，禁止引用其他事实。只输出 JSON 对象，属性 selected 是所选编号的数组，允许为空。每个编号最多选一次。",
+  "rendering": "根据输入的已选评价，作为最终生成步骤逐条写成简洁的面试评价，保留各句事实、主语、条件、时序和证据强度，不得增加事实。只返回 JSON 对象，属性 items 是数组，每项只有 id 和 text，逐一对应原编号。",
+  "topicsSha256": "d34e9abc69a7b2dfeda110c8ee95bc6c5c05349b138e0e63b7e636c4ce7644b0",
+  "repeatFamily": "f09",
+  "parallelism": 5,
+  "limit": {
+    "calls": 440,
+    "tokens": 800000,
+    "unit": "provider input + output",
+    "maxOutput": 1600
+  }
+}

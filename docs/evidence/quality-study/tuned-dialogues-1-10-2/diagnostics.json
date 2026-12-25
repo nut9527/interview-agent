@@ -1,0 +1,1909 @@
+{
+  "batch": "tuned-dialogues-1-10-2",
+  "events": [
+    {
+      "label": "m9-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "f75aed75e9a9265c853689a4df12b64d86a8b68c1561b8852ef2b96ceb229603",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "INVALID_JSON",
+      "fieldPath": "$",
+      "repaired": false,
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m5-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "4e120a0cc5deccc0225f960e6bfd1afe9cf9c7813570212f50661c14a268d751",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "INVALID_JSON",
+      "fieldPath": "$",
+      "repaired": false,
+      "candidatePhase": null
+    },
+    {
+      "label": "m7-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "dd383ea08b08e1c7d7ca110ed96b1eed87373b2026c6763b726cb821095ca05c",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "nextQuestion",
+      "repaired": false,
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m9-main-3",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "6fd27d1eec7cf23a60d0740cfb9528df8a354e810832db6e0cdbaf01da7b79e2",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "INVALID_JSON",
+      "fieldPath": "$",
+      "repaired": true,
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m3-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "65f6b654742ced482eae88932b36dbd7acdf5812f0d31366dadf076556df3aa5",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "INVALID_JSON",
+      "fieldPath": "$",
+      "repaired": false,
+      "candidatePhase": null
+    },
+    {
+      "label": "m3-main-3",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "0ee3b72564eb1bc8a1f652c6ceefd725412932df05d9d3facf86e70c24ef5f67",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "INVALID_JSON",
+      "fieldPath": "$",
+      "repaired": true,
+      "candidatePhase": null
+    },
+    {
+      "label": "m7-main-4",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "1e6525e11297eeaa5ec16bfe27dca90c820acbbea2f869aa4377d32e12110f64",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "INVALID_VALUE",
+      "fieldPath": "version",
+      "repaired": false,
+      "candidatePhase": null,
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m7-main-4",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "e22b4eb38af1109680830073090b41a98045d2d9fe5474d311c5efa174ff1ec6",
+      "phase": "VALIDATE",
+      "code": "MODEL_OUTPUT_INVALID",
+      "reason": "INVALID_VALUE",
+      "fieldPath": "version",
+      "repaired": true,
+      "candidatePhase": null,
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    }
+  ],
+  "actionEvents": [
+    {
+      "label": "m4-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "e25a49c6514b4affab8ec38c3e0182915f56cdff01d57578a76ea55ef1a8648d",
+      "phase": "ACTION_VALIDATE",
+      "code": "MODEL_ACTION_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "checks",
+      "repaired": false,
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m6-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "d831cbe7d1149276f649a3c2c0824d6c36f03be05d44404cca543982dc683fad",
+      "phase": "ACTION_VALIDATE",
+      "code": "MODEL_ACTION_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "checks",
+      "repaired": false,
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "HISTORICAL_ANSWER",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m10-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "affa6a8c32866213bcba021793c346266d47e5ab4a58cbfcba733ee542eca083",
+      "phase": "ACTION_VALIDATE",
+      "code": "MODEL_ACTION_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "checks",
+      "repaired": false,
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        },
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "HISTORICAL_ANSWER",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m4-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "871e3877ab376117b5e8f48b63ac6c66565890c99825802d940507eaf158b483",
+      "phase": "ACTION_VALIDATE",
+      "code": "MODEL_ACTION_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "checks",
+      "repaired": true,
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m10-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "53289840ea111b09e71f91f96a36a8716252191e0f93e273e285a9f5a11023bc",
+      "phase": "ACTION_VALIDATE",
+      "code": "MODEL_ACTION_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "checks",
+      "repaired": true,
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m5-main-4",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "eb87e4f065eaead9884d08fb0b22db07cc42011d4670e01bd6ebaa6acfc008c3",
+      "phase": "ACTION_VALIDATE",
+      "code": "MODEL_ACTION_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "checks",
+      "repaired": false,
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        },
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m5-main-6",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "73a688c90e2fa915aa778ca93ddbbc49ccec06335478d24ca50aabf960ee59bc",
+      "phase": "ACTION_VALIDATE",
+      "code": "MODEL_ACTION_INVALID",
+      "reason": "SEMANTIC_MISMATCH",
+      "fieldPath": "checks",
+      "repaired": false,
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        },
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "label": "sensor-delay-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "b067b44dbf7d9c6af3a39dd0c432152ce7c875da188415a7a99c0ecade8fdfc7",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "rag-key-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "96d9965712d6c2d5987cd620c36d5802911575258e748ea86ae8304c66df5c64",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "roster-import-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "a23774d8e442e4577336f0691b4c0e1ca225ab31712ed278d0f71017f4d6958c",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "catalog-miss-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "7bf302b3188515c004ee8b61bf3b5bcce3e6631d22399e429714eacce0860f3c",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "job-watch-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "4866414087df5f83ba98d6db15ea9e225e4487bf915d8e797f5e10ce6b64590e",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "catalog-miss-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "d1b5accfadf8dd7068d425486dc37377c9d2b09ae176349041da84315176ac82",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "rag-key-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "fe96988f6fbd7610b7588d9af3d93ae726e403244555adbfc6029910f80d562f",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "roster-import-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "94d2669b4da71327f11111a6805f7bb6ed79ef7792305c64ce6b3bcd4d26caa8",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "sensor-delay-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "3e86bc2fdf3d9dc94f63a797ec5b7cbf299d011c1737029133587f6a781bd8f0",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "job-watch-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "79efd2fdf226cb00006f7c077835c06cc37c0d732880a9391c20f637bc613301",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "m8-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "f10a404de7bd492d3729f8f57047c672c1c8c95899f1873310fedb15fcf96569",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m6-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "f4ab2c9f637156dc604765a0af0ef43e0795fde03615a551ab0623ce5157a564",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m4-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "e73722ece12318f6a83d87d70602aad9e2d16dd3961d7af7a18cf1d2d9408a72",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "m2-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "657e66cc7aa2eb17400ccde43cc357b58270195498d8d8aa99eea3dfd77f08f1",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "KNOWLEDGE_EXCERPT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m10-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "adae5fce05e0b1266e6fc1adc0ca0036ca810d1f5a2afcff72e81394dd83d60d",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "KNOWLEDGE_EXCERPT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m8-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "0f864baf15e8b5bdc4b3f7087feaae33990c74e9bbbba6b4e80e906724171417",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m6-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "1389733feff95724216e612cbc9bc826c8d0d7727551e0c7febe0e55a0a69a6f",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m2-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "fc9a97f0416eaba9f04c2395772ca15741b5d183ef7355b79c4a3b23fc361dc9",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m4-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "ceff6b9582c2fbaf8736ae49ab81ef9e4e59625d84724a1304263738b5772440",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m10-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "2ba47ad0999ab66fe78804d7cfee2a5c6e5aacfd4daf94420be3fd61b3076965",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m8-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "692dcd060377569086a2f4cbfdfb9cf5cb8d9c41254227b421e406a0c1343d15",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m4-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "f08de5b8a31574ebe347114ee6ee9a5daab1d53c9e2766d434bbdbf82cdb2b76",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": true
+        }
+      ]
+    },
+    {
+      "label": "m6-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "863878f77d0084cf3f89206087d6a69042640968f376371cd7917f8bde552489",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m2-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "4afe1f885a0d94590e803777a823294f7eca23ecdf584cdf97953a973d969ea9",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m10-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "efe2b3338327f0e1ebac23f05382b267827b973efbaae64666529fa113e7bcd9",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m8-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "074df60588a6e41075e46999a9a2a37963bf7aa4f0009ae85d81c552776c4311",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 2,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m4-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "1511ab303177bfe1859837cc821a548490d59d40f391b707592e395c991079b0",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m2-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "32220db20a0af007bbbd0318c63256b1fdb0a1909c9aeae1a93c7ba765edd632",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m6-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "3017f19dcb0ca539c854bc368783321ab98fb52b4275392fefbfc16292ff6956",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m10-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "3b710847946efdd85ce96a122e102a1d3f65c93b6c238863d6c5192d76f86e17",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m8-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "a5a99d4a4953652ce19868ee2e667540339d19eacf2c498fcf78cbd4b4353198",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m2-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "10032f2ad2145e02694f1af436ef5d09b66c8f70e4b8c197ce2495d1472c6272",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m4-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "e25a49c6514b4affab8ec38c3e0182915f56cdff01d57578a76ea55ef1a8648d",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m6-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "d831cbe7d1149276f649a3c2c0824d6c36f03be05d44404cca543982dc683fad",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "HISTORICAL_ANSWER",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m10-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "affa6a8c32866213bcba021793c346266d47e5ab4a58cbfcba733ee542eca083",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        },
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "HISTORICAL_ANSWER",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m8-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "ec12b897457152122bba244c883d5cf1ba522240cf0809feb72cc8d0969b414e",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m4-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "871e3877ab376117b5e8f48b63ac6c66565890c99825802d940507eaf158b483",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m6-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "3b2874fbca9a615c7dc9375e8a250bb9641dfce6c569b672c18ce360ca1a5300",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m2-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "ed1ecb28408c751f8b75b0e4d99ca1b6ada6fa121f1e6856b57a4e3954217ffb",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m10-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "53289840ea111b09e71f91f96a36a8716252191e0f93e273e285a9f5a11023bc",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m8-main-4",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "1eaea4d619d861066936859c7563080bcb0514b1756ab038455e1b1adc1ae612",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m2-main-4",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "7c806179b72417adfb2e3584510666080b4ea1781dd0739feddfc9e2ef6d8b13",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m6-main-3",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "d36ace9c541bf640db2a307b17770e91bb0e8821d61126ecb9b0572b157c7640",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m8-main-4",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "47d81469c389836ceed875d51ebc22991cc825fcc978684a2311beaa97344dbc",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m2-main-4",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "7221ea352f579c7afe77c1a80023c54eab7add3c8f7cc381f4d0775107de9d42",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m6-main-4",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "a793a24df6205f729eea4470d6c55bf831ab34a123e58f20e9ab6781fb33704e",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "m8-main-5",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "03de847034f2ad5f6eac543410a1952372ff025da6e457a0162355de378b1a3b",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m2-main-5",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "4d49e06ecb156e697b8a248390d654c8b0085a09ea911e2ee7676dff7f888365",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m6-main-4",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "9e2000ca52458e556eb5850f08654f539b4ce09001c82917c151ef5fedef0887",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m2-main-5",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "ebdafda65eec07d016fa46c23c11c421975c7b759c4240e3f78de16c4de06d5c",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m8-main-5",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "5bd04cbdbe900569ddf486ef02b74bb91f4e2e00027ee548dd461d46a753a0cb",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m6-main-5",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "5fe2989f3888be0da6c586feb59d05b1cf9325060437873113941ba8815f3248",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m2-main-6",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "42c2ae5c65be17929cac71ab213903b25ce64ebc0d9b1e4e20794ba35b614074",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m6-main-5",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "c313d4db3f311bd2fc4caefd2f104784d06ba041f898fb020f90090c8ca95c3a",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m8-main-6",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "2ecbde9e2dda9b35189c7449cdb68e3fec5493c59b85d4583a5a76e2c0abb5f4",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m2-main-6",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "4861352daee9d40444c2ed93a4a6643796f8bf9c008f6957c99aa63773db2628",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": 1,
+      "action": null,
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m6-main-6",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "3e29649a8dd7b460fb0ee7e3fc0d12a049d031a8824068dc5705485f970c7ee3",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m8-main-6",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "06562e66a45f0b588bf4d9e3909b13320cef707440a051d07ae70a03458c9042",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": 1,
+      "action": null,
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m6-main-6",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "1db5ff19b8825085f784259273c737f9aa92191c5ecb191b4550c0221b25d3a5",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": 2,
+      "action": null,
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "seat-expiry-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "1bd18ab9dd779b15f0851cdc9c5a02203d1584e57badb8acbb2a0ff77a313de2",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "payment-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "71d0d61b05dc4431ceb2087c4ad9b263a44b86fe6b4b5982d78e8d8ffd794163",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "sale-pass-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "190772a767898947734c644fb862c905b3d4f28cca52a3ba96085831f6c40d34",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "timeline-page-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "e6a2959fb47fe3021608627268c9c564d7974cf91c036de9055a78773ac6903a",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "seat-expiry-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "560577a02ac77e66a0b375b7137dcbf1cd4f8a9eab284e8b60ff1919161c26df",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "payment-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "31b0497933bd39eeeec6607574bf2caefbe2ed1e0c50001c145612be79cfa919",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "sale-pass-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "96060759963d407bf207813acd3b24fc130d67b6f85305837b1843568c4742a6",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "mq-bytes-seed",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "fb97400df8c3a91b38dc89f04acdd30ed54150dc08628ceaa7395ad0fbd879af",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "timeline-page-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "419bed0554040c4995bb967369abfbc26428ad6c8c6fa005442dc81de2a35085",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "m9-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "442bcfec61cec29bcbf2297dc12a7ada69ee60d7861bea17e86bcd159bdb34a9",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m5-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "750aae1a27fc24eb244b2cd2714e071fe1bc55fe7004188666b101f9fa024adf",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "mq-bytes-seed",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "ffa3238f52124e5026c9e07fcc9a60ac054c8415ef447e6d1230424436cc207c",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": null
+    },
+    {
+      "label": "m1-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "fcb529ade33689fddf0cc4aaa9a073428011f5075451b90632261176a8bccbb1",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m7-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "5d8353eaa08391a9de1327e3a0d148f3e8e7f994cc75fadca35f71bbc897e649",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m9-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "8bbb46100d92cd43d8adf09e4e236dc6e2e9abe00dffcf1615490c13b54972c4",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m5-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "ea65134db990d3c2535a6fe93cfa504012a85bb7768a5d3a6202b72b769f949d",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m3-main-1",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "b33f93524af5dbeef74e264caf0d7d43822822aed553191c753234607edc3815",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m1-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "f8f19068ab5031bec66bb45f2f8525fbcaf09fe1e7f0dd22149a3067e78e400d",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m7-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "38ef68e890dd407a805d76f1dc3b08cc9c8374fb43460d299a3fc259b23e5ddb",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m9-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "6fbcd61d2e29a41cb4d38f8c7b559dea932f36f33f7c3a96dd96183c0fef3d82",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "m5-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "1ff29eebc4f94b748ded40aa8d736ace7559c2a13144b3f009af5cccfa45ada5",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "m3-main-1",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "a4421b3db27f5578cbded37e9e35d099549c0040dd044801eb0de2432718ff5b",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m1-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "3b1d795c25f157de6f1ae64828370d0636c5a4c16e1185c96f91f118c44c0f7c",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m7-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "722363e3bc8550c98615a7198e31cfe8532cf35207278b82df7fe55c6257313a",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "m9-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "41fadac541fc867145b25c52df84abf2fff6bab59e06f4c2dc7b7e481e37a1ca",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m5-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "598072bc39c17bf9bcb4169aea9b74f12bc9f4f3107d366b3f998235a9eee0e5",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m3-main-2",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "0aa626d9379f841e8a1d653b6398dfd1c0fccab1d712a40688bb3bed68188846",
+      "candidatePhase": "ACTION",
+      "technicalChecks": []
+    },
+    {
+      "label": "m1-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "1811a86385425809968fdf9908c877d02ca41b640359a31e65bca685b6951db8",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m7-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "d1e57703b373eafa1501584390db6d18028a2f409e17ab214d8da3b444943a5c",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m9-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "250b6f72cc47ba964ba5149b23ca1b1fb2f6e534e34b087ab7d159e2e3c325ad",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m5-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "4842f35802e23ab8018a916b09c1e6eb7ca9b652a41ad9ae377a72626a2fc50c",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m3-main-2",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "2097780530e90b88762a44b09ba50c2c30008f7125d714b1d5ea6194d74d06ea",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 0,
+      "action": "ADVANCE",
+      "emptyEvidence": false,
+      "insufficient": true
+    },
+    {
+      "label": "m7-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "a3acf590d547655a901bec100facb8bac62c42b55c6c5d979f7231525eb382c0",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m1-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "647f66db296e7636296d7ec34c08d8886bdb86b864f02c79ffaa83c5b9b377d0",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m9-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "f75aed75e9a9265c853689a4df12b64d86a8b68c1561b8852ef2b96ceb229603",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m5-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "4e120a0cc5deccc0225f960e6bfd1afe9cf9c7813570212f50661c14a268d751",
+      "candidatePhase": null
+    },
+    {
+      "label": "m7-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "dd383ea08b08e1c7d7ca110ed96b1eed87373b2026c6763b726cb821095ca05c",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m1-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "d1e8f4838492c1e6fc150fc90befd5203af95d073c181c04cbda8e98a1643ff4",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m3-main-3",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "e3d110961cec87c065d34dcf54b42d3b1dd63938d7a1c6c0a1886cddb8ce9c56",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m9-main-3",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "6fd27d1eec7cf23a60d0740cfb9528df8a354e810832db6e0cdbaf01da7b79e2",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m7-main-3",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "a9163ec12d53d3b1d0774f81414a5be1b895d58db3c21683150ba44cb5bbea71",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m5-main-3",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "fe64295447e1ff1f2404905545bbe83d2aeb5e8c407f0412601b1e1d5728b721",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 2,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m1-main-4",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "01211897942faa9eca11c7b336f093c5f3aacf7b4684e0973f4bc36aa051e0cc",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m3-main-3",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "65f6b654742ced482eae88932b36dbd7acdf5812f0d31366dadf076556df3aa5",
+      "candidatePhase": null
+    },
+    {
+      "label": "m7-main-4",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "225468d4ea38df5a2631164cf2eaa3fd5b3c6ba3fab47edbb688be8e80c1d4cd",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m1-main-4",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "d4d26b56e8025093c1a2dca2b22cce1ac705e10222360f35fccd759756b0cee9",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m5-main-4",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "eb87e4f065eaead9884d08fb0b22db07cc42011d4670e01bd6ebaa6acfc008c3",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        },
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m3-main-3",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "0ee3b72564eb1bc8a1f652c6ceefd725412932df05d9d3facf86e70c24ef5f67",
+      "candidatePhase": null
+    },
+    {
+      "label": "m5-main-4",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "c10e50785d3962bca60e624b4841b152595e5955925b52c21e74899c3cecfc5e",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m7-main-4",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "1e6525e11297eeaa5ec16bfe27dca90c820acbbea2f869aa4377d32e12110f64",
+      "candidatePhase": null,
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m1-main-5",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "27243179b6d09decf260b841b3a192db8917bea3e93d934bd5725fde312e324a",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m7-main-4",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "e22b4eb38af1109680830073090b41a98045d2d9fe5474d311c5efa174ff1ec6",
+      "candidatePhase": null,
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m5-main-4",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "018a634100ccc29bc6524cba0f21f5119fc9423ad97cef94827b92c204d9618b",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m1-main-5",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "1ae79b4d4db23e38e596746f164332fbace2a9212c98cfcc73d078394de0d79d",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "object",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m5-main-5",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "a9d9168dec1d11c690c2796d067e7e391fc4cd503f09e9e4681ca8b13fece915",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m1-main-6",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "c3be9632155164a21b1470908b4b5ecaca6c12e591a2beed2453aaa987b2ec8e",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m5-main-5",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "37fb6bbb32b7f1773924d240ec2f5b854e70a00136f18721f7d65c2887cda36e",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "string",
+      "claimIdCount": 1,
+      "action": "FOLLOW_UP",
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m1-main-6",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "e376ac6575f90cd2921c99cc42cbc4c444cd15dc73d93d491edb4ea43e34dffc",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": 1,
+      "action": null,
+      "emptyEvidence": false,
+      "insufficient": false
+    },
+    {
+      "label": "m5-main-6",
+      "ordinal": 1,
+      "attempt": 1,
+      "attemptId": "73a688c90e2fa915aa778ca93ddbbc49ccec06335478d24ca50aabf960ee59bc",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        },
+        {
+          "status": "INSUFFICIENT",
+          "sources": [],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m5-main-6",
+      "ordinal": 1,
+      "attempt": 2,
+      "attemptId": "e2bd80531ad17fec1a00bb6f7a52ee73b16f8eeceba5bdec0de5ef97a0c72904",
+      "candidatePhase": "ACTION",
+      "technicalChecks": [
+        {
+          "status": "SUPPORTED",
+          "sources": [
+            "ANSWER_SELF_REPORT",
+            "KNOWLEDGE_EXCERPT"
+          ],
+          "hasContrast": false,
+          "hasBoundary": false
+        }
+      ]
+    },
+    {
+      "label": "m5-main-6",
+      "ordinal": 1,
+      "attempt": 3,
+      "attemptId": "04f9ceaf28f380b8e94e368303cfc829784269d9765b0f30e4d28772c6e1d2c0",
+      "candidatePhase": "FINAL",
+      "nextQuestionType": "missing",
+      "claimIdCount": 1,
+      "action": null,
+      "emptyEvidence": false,
+      "insufficient": false
+    }
+  ],
+  "answerAcceptRetries": 1,
+  "commitRetries": 2,
+  "localAiGuardRejections": 0,
+  "lockExceptionLines": 2
+}

@@ -29,6 +29,9 @@ class KnowledgeIT extends IntegrationTestBase {
     @org.springframework.test.context.bean.override.mockito.MockitoSpyBean
     cn.edu.whu.zhizhida.interview.InterviewRunModel interviewModel;
 
+    @org.springframework.test.context.bean.override.mockito.MockitoSpyBean
+    KnowledgeRepository documents;
+
     static final String BASE = "/api/knowledge";
     static final String NOTES = "# 缓存笔记\n\n缓存使用随机过期时间，避免同时失效。\n\n## 事务\n\n写入后从主库读取，防止复制延迟带来的旧数据。\n";
 
@@ -84,6 +87,33 @@ class KnowledgeIT extends IntegrationTestBase {
                 "INSERT INTO knowledge_documents(id,user_id,title,source_name,content) VALUES(?,?,?,?,?)",
                 rows);
         return owner;
+    }
+
+    @Test
+    void differentOwnersCanCreateTheirFirstDocumentsConcurrently() throws Exception {
+        String first = user(), second = user();
+        var checked = new CountDownLatch(2);
+        // 两个新账号都完成真实容量查询后再插入，稳定覆盖空索引区间的共享间隙锁冲突。
+        org.mockito.Mockito.doAnswer(
+                        call -> {
+                            Object full = call.callRealMethod();
+                            checked.countDown();
+                            assertThat(checked.await(10, TimeUnit.SECONDS)).isTrue();
+                            return full;
+                        })
+                .when(documents)
+                .atCapacity(org.mockito.ArgumentMatchers.anyLong());
+        try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            var a = pool.submit(() -> create(first));
+            var b = pool.submit(() -> create(second));
+            String firstId = a.get(30, TimeUnit.SECONDS).path("id").asString();
+            String secondId = b.get(30, TimeUnit.SECONDS).path("id").asString();
+            assertThat(firstId).isNotBlank().isNotEqualTo(secondId);
+            assertThat(data(performGet(BASE + "/documents", first)).at("/items/0/id").asString())
+                    .isEqualTo(firstId);
+            assertThat(data(performGet(BASE + "/documents", second)).at("/items/0/id").asString())
+                    .isEqualTo(secondId);
+        }
     }
 
     @Test

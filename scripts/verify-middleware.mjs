@@ -11,8 +11,9 @@ export function verifyMiddleware(args = process.argv.slice(2)) {
     if (args.includes('--benchmark') || args.includes('--knowledge-only')) throw new Error('--split-load must run separately');
     if (process.env.RUN_MIDDLEWARE_TESTS !== 'true' || process.env.RUN_SPLIT_LOAD_TESTS !== 'true')
       throw new Error('Use verify-middleware-live.mjs --split-load with isolated middleware.');
-    return verifyBackend(args.filter(arg => arg !== '--split-load'), [...build,
-      '-Dtest=RuntimeRoleConfigurationTest,AiCallGuardTest', '-Dit.test=SplitRuntimeIT#compareWorkersAndReplayDurableProgressWithCancellation', '-Djacoco.skip=true',
+    return verifyBackend(args.filter(arg => arg !== '--split-load'), [...build, '-Djacoco.skip=true'], [
+      ['-Dtest=RuntimeRoleConfigurationTest,AiCallGuardTest', 'package'],
+      ['-Dit.test=SplitRuntimeIT#compareWorkersAndReplayDurableProgressWithCancellation', 'failsafe:integration-test', 'failsafe:verify'],
     ]);
   }
   if (args.includes('--benchmark')) {
@@ -21,7 +22,7 @@ export function verifyMiddleware(args = process.argv.slice(2)) {
       throw new Error('Benchmark requires RUN_MIDDLEWARE_TESTS=true and RUN_MIDDLEWARE_BENCHMARK=true; use verify-middleware-live.mjs --benchmark.');
     }
     return verifyBackend(args.filter(arg => arg !== '--benchmark'), [...build,
-      '-Dtest=MiddlewareReadinessTest,RunDispatch*Test,InterviewRunWorkerTest,ModuleBoundaryTest', '-Dit.test=SplitRuntimeIT$Benchmark', '-Djacoco.skip=true',
+      '-Dtest=MiddlewareReadinessTest,RunDispatch*Test,InterviewRunWorkerTest,ModuleBoundaryTest,BusinessMetricsTest', '-Dit.test=SplitRuntimeIT$Benchmark', '-Djacoco.skip=true',
     ]);
   }
   if(args.includes('--knowledge-only')) return verifyBackend(args.filter(arg=>arg!=='--knowledge-only'),[...build,

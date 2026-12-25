@@ -12,7 +12,7 @@ if (args.includes('--help')) {
   console.log('Requires local redis:7.4.2 and apache/rocketmq:5.3.2 images, Docker, MySQL binaries and Maven.');
   console.log('Creates isolated temporary containers, runs application tests, then removes containers and their volumes. Images remain.');
   console.log('--benchmark: write measured HTTP/cache/queue/recovery samples to backend/target/middleware-live/<test-prefix>/middleware-benchmark.json.');
-  console.log('--split-load: one API and one/two independent Workers, synthetic JSON upstream, shared concurrency, durable SSE replay and in-flight cancellation; writes backend/target/middleware-live/<test-prefix>/split-runtime-load.json. No paid model calls.');
+  console.log('--split-load: isolated API and Workers, synthetic HTTP upstream, shared concurrency, SSE resume, cancellation, faults and forced termination of a test Worker. Writes split-runtime-load.json and observations.jsonl under backend/target/middleware-live/<test-prefix>. No paid model calls.');
   console.log('Benchmark controls: BENCHMARK_PUBLISHER_INTERVAL_MS (1..500, default 500), BENCHMARK_PUBLISHER_BATCH_SIZE (1..32, default 1), BENCHMARK_PUBLISHER_BATCH_BUDGET_MS (1..1000, default 100).');
 } else {
   const docker = findExecutable('docker');

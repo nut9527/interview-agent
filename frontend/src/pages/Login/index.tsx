@@ -53,26 +53,60 @@ function Login() {
             <p>登录后继续你的面试练习与复盘。</p>
           </header>
           <Form form={form} onFinish={handleSubmit} layout="vertical" size="large" requiredMark={false}>
-            <Form.Item name="username" label="用户名" rules={[
-              { required: true, message: '请输入用户名' },
-              { pattern: /^[a-zA-Z0-9_]{4,24}$/, message: '用户名必须是4-24位字母、数字或下划线' },
-            ]}>
-              <Input prefix={<UserOutlined aria-hidden="true" />} autoComplete="username" placeholder="4–24 位字母、数字或下划线" />
+            <Form.Item
+              name="username"
+              label="用户名"
+              rules={[
+                { required: true, message: '请输入用户名' },
+                { pattern: /^[a-zA-Z0-9_]{4,24}$/, message: '用户名必须是4-24位字母、数字或下划线' },
+              ]}
+            >
+              <Input
+                prefix={<UserOutlined aria-hidden="true" />}
+                autoComplete="username"
+                placeholder="4–24 位字母、数字或下划线"
+              />
             </Form.Item>
-            <Form.Item name="password" label="密码" rules={[
-              { required: true, message: '请输入密码' },
-              { min: 6, max: 64, message: '密码长度6-64位' },
-            ]}>
-              <Input.Password prefix={<LockOutlined aria-hidden="true" />} autoComplete="current-password" placeholder="请输入密码" />
+            <Form.Item
+              name="password"
+              label="密码"
+              rules={[
+                { required: true, message: '请输入密码' },
+                { min: 6, max: 64, message: '密码长度6-64位' },
+              ]}
+            >
+              <Input.Password
+                prefix={<LockOutlined aria-hidden="true" />}
+                autoComplete="current-password"
+                placeholder="请输入密码"
+              />
             </Form.Item>
             <Form.Item>
-              <Button type="primary" htmlType="submit" loading={loading} disabled={demoLoading} className={styles.submit}>登录</Button>
+              <Button
+                type="primary"
+                htmlType="submit"
+                loading={loading}
+                disabled={demoLoading}
+                className={styles.submit}
+              >
+                登录
+              </Button>
             </Form.Item>
           </Form>
-          <p className={styles.switch}>没有账号？<Link to="/register">注册账号</Link></p>
+          <p className={styles.switch}>
+            没有账号？<Link to="/register">注册账号</Link>
+          </p>
           <div className={styles.demo}>
-            <Button icon={<PlayCircleOutlined aria-hidden="true" />} onClick={handleDemoLogin} loading={demoLoading} disabled={loading}>进入独立演示空间</Button>
+            <Button
+              icon={<PlayCircleOutlined aria-hidden="true" />}
+              onClick={handleDemoLogin}
+              loading={demoLoading}
+              disabled={loading}
+            >
+              进入独立演示空间
+            </Button>
             <p className={styles.demoNote}>无需密码，每次进入都会创建限时空间。长期保存材料请注册账号。</p>
+            <Link to="/interview/branch-replay">查看同题分支回放</Link>
           </div>
         </section>
       </div>

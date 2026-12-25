@@ -1,0 +1,30 @@
+{
+  "ended": "2026-12-24T17:53:49.382Z",
+  "elapsedMs": 81225,
+  "completed": 59,
+  "failures": [
+    {
+      "label": "m16-main-2",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m12-main-4",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m11-main-5",
+      "type": "business",
+      "code": "Error"
+    },
+    {
+      "label": "m19-main-6",
+      "type": "business",
+      "code": "Error"
+    }
+  ],
+  "used": 575118,
+  "requests": 139,
+  "unknown": 0
+}

@@ -185,11 +185,14 @@ export async function ensurePostgres() {
   }
   if (!ready) throw new Error('pgvector 未在 60 秒内就绪；保留容器与数据供检查。');
   await sqlThroughStdin(docker, env, provisionSql(credentials.appPassword));
+  // 与 Compose 首次建库和旧卷升级复用同一份幂等脚本。
+  await sqlThroughStdin(docker, env,
+    await readFile(join(PROJECT_ROOT, 'services', 'embedding', 'global-vectors.sql'), 'utf8'));
   const permissions = await command(['exec', '-e', 'PGPASSWORD', POSTGRES.name, 'psql', '-X', '-At', '-v', 'ON_ERROR_STOP=1',
     '-h', '127.0.0.1', '-U', POSTGRES.user, '-d', POSTGRES.database, '-c',
-    "SELECT current_user, has_schema_privilege(current_user,'public','CREATE'), has_table_privilege(current_user,'public.knowledge_vectors','SELECT,INSERT,UPDATE,DELETE')"],
+    "SELECT current_user, has_schema_privilege(current_user,'public','CREATE'), has_table_privilege(current_user,'public.knowledge_vectors','SELECT,INSERT,UPDATE,DELETE'), has_table_privilege(current_user,'public.global_knowledge_manifests','UPDATE'), has_table_privilege(current_user,'public.global_knowledge_vectors','INSERT')"],
   10000, { PGPASSWORD: credentials.appPassword });
-  if (permissions !== `${POSTGRES.user}|f|t`) throw new Error('pgvector 应用用户权限校验失败。');
+  if (permissions !== `${POSTGRES.user}|f|t|t|t`) throw new Error('pgvector 应用用户权限校验失败。');
   return { AGENT_VECTOR_PG_HOST: '127.0.0.1', AGENT_VECTOR_PG_PORT: String(POSTGRES.port),
     AGENT_VECTOR_PG_DATABASE: POSTGRES.database, AGENT_VECTOR_PG_USER: POSTGRES.user,
     AGENT_VECTOR_PG_PASSWORD: credentials.appPassword, AGENT_VECTOR_DIMENSION: String(POSTGRES.dimension) };

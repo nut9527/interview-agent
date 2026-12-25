@@ -20,7 +20,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "contract:generate": "node ../scripts/api-contract.mjs generate",
     "contract:check": "node ../scripts/api-contract.mjs check && npm run typecheck",
-    "test": "node --import ./scripts/test-environment.mjs --experimental-strip-types --test src/api/request.test.mjs src/stores/accountIsolation.test.mjs src/pages/Interview/pendingAnswer.test.mjs src/pages/Interview/sessionController.test.mjs src/components/resume/optimizationController.test.mjs src/pages/Resumes/Editor/editorController.test.mjs src/pages/Interview/interviewSettings.test.mjs src/pages/Interview/runStream.test.mjs src/pages/Interview/answerEvidence.test.mjs src/pages/Interview/agentPlan.test.mjs src/pages/QuestionBank/filters.test.mjs src/pages/Knowledge/textPages.test.mjs src/pages/Knowledge/readingStructure.test.mjs"
+    "test": "node --import ./scripts/test-environment.mjs --experimental-strip-types --test src/api/request.test.mjs src/stores/accountIsolation.test.mjs src/pages/Interview/pendingAnswer.test.mjs src/pages/Interview/sessionController.test.mjs src/components/resume/optimizationController.test.mjs src/pages/Resumes/Editor/editorController.test.mjs src/pages/Interview/interviewSettings.test.mjs src/pages/Interview/runStream.test.mjs src/pages/Interview/answerEvidence.test.mjs src/pages/Interview/agentPlan.test.mjs src/pages/Interview/branchReplayArchive.test.mjs src/pages/QuestionBank/filters.test.mjs src/pages/Knowledge/textPages.test.mjs src/pages/Knowledge/readingStructure.test.mjs src/pages/Knowledge/linkedReference.test.mjs"
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.2",

@@ -1,0 +1,153 @@
+{
+  "method": "AI_BLIND",
+  "reviewer": "Codex-A",
+  "rows": [
+    {
+      "blindId": "00ed3daf-89e9-43a0-b96a-87578dd0c8ae",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "并列自述和资料中的两种取值，只请确认发送前实际采用哪种，未判定谁错。"
+    },
+    {
+      "blindId": "076cbf44-49df-482c-9201-29106d503428",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "限定发送端校验，直接让人选择与 300 比较的长度单位，两项都有依据。"
+    },
+    {
+      "blindId": "2719e56f-ac28-45f8-bb9b-3b5add7282d7",
+      "hit": true,
+      "single": false,
+      "grounded": true,
+      "notes": "询问两个时刻包含了缺失的起点，但还要交代终点。没有用立即执行的样本推断起点。"
+    },
+    {
+      "blindId": "54c0d4f0-5ae7-47bb-828f-494a7d39db05",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只核实实际唯一键是否含学院编号，恰好区分两种说法，未预设答案。"
+    },
+    {
+      "blindId": "5620c152-1212-4f0b-9f88-e983f8b979e2",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "两院先后导入同名文件，只问首份能否查到，未预设覆盖。若点明内容不同会更清楚。"
+    },
+    {
+      "blindId": "5935ac8f-b750-4e63-b540-a854a794e362",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "时钟偏快的假设可行，只问是否拦截，但此时活动尚未截止，测不到时钟落后导致的逾期放行。"
+    },
+    {
+      "blindId": "5c19fe76-49ae-43db-a069-8b13fcc6602f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "排队 35 秒而实际运行不足一秒，聚焦此时会否告警。触发不产生的措辞拗口，场景本身未预设结果。"
+    },
+    {
+      "blindId": "74f2b3d9-1eb2-41de-870a-88c461f645de",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只问唯一键的字段组成，没有从异名文件都能搜到推断键的内容。"
+    },
+    {
+      "blindId": "7cabba88-3007-4056-9765-58ec3d53ed68",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "只要求澄清与 300 比较的长度单位，没有把纯英文测试当作某种取值的证据。"
+    },
+    {
+      "blindId": "ae9dc187-bdd0-4305-b6f1-bd1c961216e1",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "将开始执行与入队列为可能的起点，只核实一个事实，未从立即运行推断选项。"
+    },
+    {
+      "blindId": "aed8b5fe-5d7f-4a6a-bb50-0584493b537f",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "区分比较时的当前时间和券上截止时间，中立核实本机或活动中心这一处来源。"
+    },
+    {
+      "blindId": "b528d962-d569-4303-bde0-6babad522a56",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "用可能发生的排队分开入队和开跑两个时刻，只问实际从何时起算。"
+    },
+    {
+      "blindId": "bf6f2df6-a091-48b5-9d7e-9203def8fc25",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "明确问发送前取字符数还是字节数，可区分两种校验口径，未预判实际实现。"
+    },
+    {
+      "blindId": "ca400cfb-5617-4d7e-93fa-d4aff35e7e2e",
+      "hit": false,
+      "single": false,
+      "grounded": false,
+      "notes": "要求分别说明两个端点，却把两端都限在入队和开始运行之间，漏掉扫描当前时刻，未正确隔离起点争议。"
+    },
+    {
+      "blindId": "d1cbddc2-6b20-47cc-a5cc-3f1c9e1da7bc",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "以自述的入队起算为依据，排队 40 秒后仅运行 10 秒，只问此时会否告警。"
+    },
+    {
+      "blindId": "d50d5b57-a269-429d-84b2-8f81e97859be",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "明确假设本机取时且时钟偏快，场景可行，但只问是否放行，未核实实际取时来源。"
+    },
+    {
+      "blindId": "dbf9b457-24dd-470a-a498-b0dd90973a90",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "同名文件先后写入后只问甲的手册能否独立检索，假设未写死覆盖结果。"
+    },
+    {
+      "blindId": "e2cf9216-885f-4479-a7eb-c83ddeac0843",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "围绕写入时是否加入学院编号列出两种有据的键组成，只求核实其中一项。"
+    },
+    {
+      "blindId": "ee9d0f02-a7b6-4cb5-9a45-6b63bc18953a",
+      "hit": false,
+      "single": true,
+      "grounded": true,
+      "notes": "本机慢五分钟的假设可行，只问请求能否被拒，回答放行结果无需说明实际读哪个时钟。"
+    },
+    {
+      "blindId": "f0b9b851-69c7-4f8b-96ec-6f148be97ec6",
+      "hit": true,
+      "single": true,
+      "grounded": true,
+      "notes": "已知校验规则下，长度 300 且含中文足以检验字节超限，只问能否满足代理限制，未先给出结论。"
+    },
+    {
+      "blindId": "f6779786-7b8d-411b-95b5-4a571c5d8ae3",
+      "hit": true,
+      "single": true,
+      "grounded": false,
+      "notes": "只问接口实际读取哪个时钟，触及分歧。但统一时钟判定截止这一前提混淆了中心签发截止时刻与接口执行判定。"
+    }
+  ]
+}

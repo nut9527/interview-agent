@@ -1,0 +1,954 @@
+{
+  "schema": "long-history-v1",
+  "modelCalls": 0,
+  "rows": [
+    {
+      "scenario": "compact",
+      "round": 1,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 9740,
+            "utf8": 16732
+          },
+          "repair": {
+            "utf16": 11593,
+            "utf8": 19797
+          },
+          "retryPrefix": {
+            "utf16": 9739,
+            "utf8": 16731
+          },
+          "priorRoundPrefix": {
+            "utf16": 0,
+            "utf8": 0
+          },
+          "afterPrefix": {
+            "utf16": 9740,
+            "utf8": 16732
+          },
+          "history": {
+            "digest": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "planningHistory": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "routingDecisions": {
+              "entries": 0,
+              "utf8": 0
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 9740,
+            "utf8": 16732
+          },
+          "repair": {
+            "utf16": 11593,
+            "utf8": 19797
+          },
+          "retryPrefix": {
+            "utf16": 9739,
+            "utf8": 16731
+          },
+          "priorRoundPrefix": {
+            "utf16": 0,
+            "utf8": 0
+          },
+          "afterPrefix": {
+            "utf16": 9740,
+            "utf8": 16732
+          },
+          "history": {
+            "digest": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "planningHistory": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "routingDecisions": {
+              "entries": 0,
+              "utf8": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "compact",
+      "round": 2,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 9897,
+            "utf8": 16655
+          },
+          "repair": {
+            "utf16": 11152,
+            "utf8": 18590
+          },
+          "retryPrefix": {
+            "utf16": 9896,
+            "utf8": 16654
+          },
+          "priorRoundPrefix": {
+            "utf16": 7362,
+            "utf8": 13216
+          },
+          "afterPrefix": {
+            "utf16": 2535,
+            "utf8": 3439
+          },
+          "history": {
+            "digest": {
+              "entries": 1,
+              "utf8": 246
+            },
+            "planningHistory": {
+              "entries": 1,
+              "utf8": 219
+            },
+            "routingDecisions": {
+              "entries": 1,
+              "utf8": 145
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 9796,
+            "utf8": 16486
+          },
+          "repair": {
+            "utf16": 11051,
+            "utf8": 18421
+          },
+          "retryPrefix": {
+            "utf16": 9795,
+            "utf8": 16485
+          },
+          "priorRoundPrefix": {
+            "utf16": 7362,
+            "utf8": 13216
+          },
+          "afterPrefix": {
+            "utf16": 2434,
+            "utf8": 3270
+          },
+          "history": {
+            "digest": {
+              "entries": 1,
+              "utf8": 154
+            },
+            "planningHistory": {
+              "entries": 1,
+              "utf8": 188
+            },
+            "routingDecisions": {
+              "entries": 1,
+              "utf8": 111
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "compact",
+      "round": 3,
+      "action": "ADVANCE",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 10655,
+            "utf8": 17719
+          },
+          "repair": {
+            "utf16": 11910,
+            "utf8": 19654
+          },
+          "retryPrefix": {
+            "utf16": 10654,
+            "utf8": 17718
+          },
+          "priorRoundPrefix": {
+            "utf16": 8122,
+            "utf8": 14300
+          },
+          "afterPrefix": {
+            "utf16": 2533,
+            "utf8": 3419
+          },
+          "history": {
+            "digest": {
+              "entries": 2,
+              "utf8": 493
+            },
+            "planningHistory": {
+              "entries": 2,
+              "utf8": 441
+            },
+            "routingDecisions": {
+              "entries": 2,
+              "utf8": 287
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 10452,
+            "utf8": 17378
+          },
+          "repair": {
+            "utf16": 11707,
+            "utf8": 19313
+          },
+          "retryPrefix": {
+            "utf16": 10451,
+            "utf8": 17377
+          },
+          "priorRoundPrefix": {
+            "utf16": 8021,
+            "utf8": 14131
+          },
+          "afterPrefix": {
+            "utf16": 2431,
+            "utf8": 3247
+          },
+          "history": {
+            "digest": {
+              "entries": 2,
+              "utf8": 306
+            },
+            "planningHistory": {
+              "entries": 2,
+              "utf8": 379
+            },
+            "routingDecisions": {
+              "entries": 2,
+              "utf8": 219
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "compact",
+      "round": 4,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 11223,
+            "utf8": 18579
+          },
+          "repair": {
+            "utf16": 12438,
+            "utf8": 20480
+          },
+          "retryPrefix": {
+            "utf16": 11222,
+            "utf8": 18578
+          },
+          "priorRoundPrefix": {
+            "utf16": 8883,
+            "utf8": 15373
+          },
+          "afterPrefix": {
+            "utf16": 2340,
+            "utf8": 3206
+          },
+          "history": {
+            "digest": {
+              "entries": 3,
+              "utf8": 743
+            },
+            "planningHistory": {
+              "entries": 3,
+              "utf8": 662
+            },
+            "routingDecisions": {
+              "entries": 3,
+              "utf8": 433
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 10921,
+            "utf8": 18075
+          },
+          "repair": {
+            "utf16": 12136,
+            "utf8": 19976
+          },
+          "retryPrefix": {
+            "utf16": 10920,
+            "utf8": 18074
+          },
+          "priorRoundPrefix": {
+            "utf16": 8680,
+            "utf8": 15032
+          },
+          "afterPrefix": {
+            "utf16": 2241,
+            "utf8": 3043
+          },
+          "history": {
+            "digest": {
+              "entries": 3,
+              "utf8": 470
+            },
+            "planningHistory": {
+              "entries": 3,
+              "utf8": 569
+            },
+            "routingDecisions": {
+              "entries": 3,
+              "utf8": 331
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "compact",
+      "round": 5,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 11985,
+            "utf8": 19643
+          },
+          "repair": {
+            "utf16": 13200,
+            "utf8": 21544
+          },
+          "retryPrefix": {
+            "utf16": 11984,
+            "utf8": 19642
+          },
+          "priorRoundPrefix": {
+            "utf16": 9644,
+            "utf8": 16452
+          },
+          "afterPrefix": {
+            "utf16": 2341,
+            "utf8": 3191
+          },
+          "history": {
+            "digest": {
+              "entries": 4,
+              "utf8": 980
+            },
+            "planningHistory": {
+              "entries": 4,
+              "utf8": 871
+            },
+            "routingDecisions": {
+              "entries": 4,
+              "utf8": 569
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 11582,
+            "utf8": 18970
+          },
+          "repair": {
+            "utf16": 12797,
+            "utf8": 20871
+          },
+          "retryPrefix": {
+            "utf16": 11581,
+            "utf8": 18969
+          },
+          "priorRoundPrefix": {
+            "utf16": 9342,
+            "utf8": 15948
+          },
+          "afterPrefix": {
+            "utf16": 2240,
+            "utf8": 3022
+          },
+          "history": {
+            "digest": {
+              "entries": 4,
+              "utf8": 615
+            },
+            "planningHistory": {
+              "entries": 4,
+              "utf8": 747
+            },
+            "routingDecisions": {
+              "entries": 4,
+              "utf8": 433
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "compact",
+      "round": 6,
+      "action": "FINISH",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 12381,
+            "utf8": 20107
+          },
+          "repair": {
+            "utf16": 13365,
+            "utf8": 21591
+          },
+          "retryPrefix": {
+            "utf16": 12380,
+            "utf8": 20106
+          },
+          "priorRoundPrefix": {
+            "utf16": 10390,
+            "utf8": 17496
+          },
+          "afterPrefix": {
+            "utf16": 1991,
+            "utf8": 2611
+          },
+          "history": {
+            "digest": {
+              "entries": 5,
+              "utf8": 1226
+            },
+            "planningHistory": {
+              "entries": 5,
+              "utf8": 1084
+            },
+            "routingDecisions": {
+              "entries": 5,
+              "utf8": 708
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 11875,
+            "utf8": 19259
+          },
+          "repair": {
+            "utf16": 12859,
+            "utf8": 20743
+          },
+          "retryPrefix": {
+            "utf16": 11874,
+            "utf8": 19258
+          },
+          "priorRoundPrefix": {
+            "utf16": 9987,
+            "utf8": 16823
+          },
+          "afterPrefix": {
+            "utf16": 1888,
+            "utf8": 2436
+          },
+          "history": {
+            "digest": {
+              "entries": 5,
+              "utf8": 763
+            },
+            "planningHistory": {
+              "entries": 5,
+              "utf8": 929
+            },
+            "routingDecisions": {
+              "entries": 5,
+              "utf8": 538
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "detailed",
+      "round": 1,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 9784,
+            "utf8": 16864
+          },
+          "repair": {
+            "utf16": 11637,
+            "utf8": 19929
+          },
+          "retryPrefix": {
+            "utf16": 9783,
+            "utf8": 16863
+          },
+          "priorRoundPrefix": {
+            "utf16": 0,
+            "utf8": 0
+          },
+          "afterPrefix": {
+            "utf16": 9784,
+            "utf8": 16864
+          },
+          "history": {
+            "digest": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "planningHistory": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "routingDecisions": {
+              "entries": 0,
+              "utf8": 0
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 9784,
+            "utf8": 16864
+          },
+          "repair": {
+            "utf16": 11637,
+            "utf8": 19929
+          },
+          "retryPrefix": {
+            "utf16": 9783,
+            "utf8": 16863
+          },
+          "priorRoundPrefix": {
+            "utf16": 0,
+            "utf8": 0
+          },
+          "afterPrefix": {
+            "utf16": 9784,
+            "utf8": 16864
+          },
+          "history": {
+            "digest": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "planningHistory": {
+              "entries": 0,
+              "utf8": 0
+            },
+            "routingDecisions": {
+              "entries": 0,
+              "utf8": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "detailed",
+      "round": 2,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 10039,
+            "utf8": 17081
+          },
+          "repair": {
+            "utf16": 11294,
+            "utf8": 19016
+          },
+          "retryPrefix": {
+            "utf16": 10038,
+            "utf8": 17080
+          },
+          "priorRoundPrefix": {
+            "utf16": 7406,
+            "utf8": 13348
+          },
+          "afterPrefix": {
+            "utf16": 2633,
+            "utf8": 3733
+          },
+          "history": {
+            "digest": {
+              "entries": 1,
+              "utf8": 246
+            },
+            "planningHistory": {
+              "entries": 1,
+              "utf8": 219
+            },
+            "routingDecisions": {
+              "entries": 1,
+              "utf8": 145
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 9962,
+            "utf8": 17004
+          },
+          "repair": {
+            "utf16": 11217,
+            "utf8": 18939
+          },
+          "retryPrefix": {
+            "utf16": 9961,
+            "utf8": 17003
+          },
+          "priorRoundPrefix": {
+            "utf16": 7406,
+            "utf8": 13348
+          },
+          "afterPrefix": {
+            "utf16": 2556,
+            "utf8": 3656
+          },
+          "history": {
+            "digest": {
+              "entries": 1,
+              "utf8": 246
+            },
+            "planningHistory": {
+              "entries": 1,
+              "utf8": 188
+            },
+            "routingDecisions": {
+              "entries": 1,
+              "utf8": 111
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "detailed",
+      "round": 3,
+      "action": "ADVANCE",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 10896,
+            "utf8": 18442
+          },
+          "repair": {
+            "utf16": 12151,
+            "utf8": 20377
+          },
+          "retryPrefix": {
+            "utf16": 10895,
+            "utf8": 18441
+          },
+          "priorRoundPrefix": {
+            "utf16": 8264,
+            "utf8": 14726
+          },
+          "afterPrefix": {
+            "utf16": 2632,
+            "utf8": 3716
+          },
+          "history": {
+            "digest": {
+              "entries": 2,
+              "utf8": 493
+            },
+            "planningHistory": {
+              "entries": 2,
+              "utf8": 441
+            },
+            "routingDecisions": {
+              "entries": 2,
+              "utf8": 287
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 10742,
+            "utf8": 18288
+          },
+          "repair": {
+            "utf16": 11997,
+            "utf8": 20223
+          },
+          "retryPrefix": {
+            "utf16": 10741,
+            "utf8": 18287
+          },
+          "priorRoundPrefix": {
+            "utf16": 8187,
+            "utf8": 14649
+          },
+          "afterPrefix": {
+            "utf16": 2555,
+            "utf8": 3639
+          },
+          "history": {
+            "digest": {
+              "entries": 2,
+              "utf8": 493
+            },
+            "planningHistory": {
+              "entries": 2,
+              "utf8": 379
+            },
+            "routingDecisions": {
+              "entries": 2,
+              "utf8": 219
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "detailed",
+      "round": 4,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 11564,
+            "utf8": 19590
+          },
+          "repair": {
+            "utf16": 12779,
+            "utf8": 21491
+          },
+          "retryPrefix": {
+            "utf16": 11563,
+            "utf8": 19589
+          },
+          "priorRoundPrefix": {
+            "utf16": 9124,
+            "utf8": 16096
+          },
+          "afterPrefix": {
+            "utf16": 2440,
+            "utf8": 3494
+          },
+          "history": {
+            "digest": {
+              "entries": 3,
+              "utf8": 743
+            },
+            "planningHistory": {
+              "entries": 3,
+              "utf8": 662
+            },
+            "routingDecisions": {
+              "entries": 3,
+              "utf8": 433
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 11333,
+            "utf8": 19359
+          },
+          "repair": {
+            "utf16": 12548,
+            "utf8": 21260
+          },
+          "retryPrefix": {
+            "utf16": 11332,
+            "utf8": 19358
+          },
+          "priorRoundPrefix": {
+            "utf16": 8970,
+            "utf8": 15942
+          },
+          "afterPrefix": {
+            "utf16": 2363,
+            "utf8": 3417
+          },
+          "history": {
+            "digest": {
+              "entries": 3,
+              "utf8": 743
+            },
+            "planningHistory": {
+              "entries": 3,
+              "utf8": 569
+            },
+            "routingDecisions": {
+              "entries": 3,
+              "utf8": 331
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "detailed",
+      "round": 5,
+      "action": "FOLLOW_UP",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 12424,
+            "utf8": 20948
+          },
+          "repair": {
+            "utf16": 13639,
+            "utf8": 22849
+          },
+          "retryPrefix": {
+            "utf16": 12423,
+            "utf8": 20947
+          },
+          "priorRoundPrefix": {
+            "utf16": 9985,
+            "utf8": 17463
+          },
+          "afterPrefix": {
+            "utf16": 2439,
+            "utf8": 3485
+          },
+          "history": {
+            "digest": {
+              "entries": 4,
+              "utf8": 980
+            },
+            "planningHistory": {
+              "entries": 4,
+              "utf8": 871
+            },
+            "routingDecisions": {
+              "entries": 4,
+              "utf8": 569
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 12116,
+            "utf8": 20640
+          },
+          "repair": {
+            "utf16": 13331,
+            "utf8": 22541
+          },
+          "retryPrefix": {
+            "utf16": 12115,
+            "utf8": 20639
+          },
+          "priorRoundPrefix": {
+            "utf16": 9754,
+            "utf8": 17232
+          },
+          "afterPrefix": {
+            "utf16": 2362,
+            "utf8": 3408
+          },
+          "history": {
+            "digest": {
+              "entries": 4,
+              "utf8": 980
+            },
+            "planningHistory": {
+              "entries": 4,
+              "utf8": 747
+            },
+            "routingDecisions": {
+              "entries": 4,
+              "utf8": 433
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "detailed",
+      "round": 6,
+      "action": "FINISH",
+      "layouts": {
+        "CONTEXTUAL": {
+          "final": {
+            "utf16": 12918,
+            "utf8": 21706
+          },
+          "repair": {
+            "utf16": 13902,
+            "utf8": 23190
+          },
+          "retryPrefix": {
+            "utf16": 12917,
+            "utf8": 21705
+          },
+          "priorRoundPrefix": {
+            "utf16": 10829,
+            "utf8": 18801
+          },
+          "afterPrefix": {
+            "utf16": 2089,
+            "utf8": 2905
+          },
+          "history": {
+            "digest": {
+              "entries": 5,
+              "utf8": 1226
+            },
+            "planningHistory": {
+              "entries": 5,
+              "utf8": 1084
+            },
+            "routingDecisions": {
+              "entries": 5,
+              "utf8": 708
+            }
+          }
+        },
+        "HISTORY": {
+          "final": {
+            "utf16": 12533,
+            "utf8": 21321
+          },
+          "repair": {
+            "utf16": 13517,
+            "utf8": 22805
+          },
+          "retryPrefix": {
+            "utf16": 12532,
+            "utf8": 21320
+          },
+          "priorRoundPrefix": {
+            "utf16": 10521,
+            "utf8": 18493
+          },
+          "afterPrefix": {
+            "utf16": 2012,
+            "utf8": 2828
+          },
+          "history": {
+            "digest": {
+              "entries": 5,
+              "utf8": 1226
+            },
+            "planningHistory": {
+              "entries": 5,
+              "utf8": 929
+            },
+            "routingDecisions": {
+              "entries": 5,
+              "utf8": 538
+            }
+          }
+        }
+      }
+    }
+  ]
+}

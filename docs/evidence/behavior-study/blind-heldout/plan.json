@@ -1,0 +1,18 @@
+{
+  "model": "deepseek-flash",
+  "batches": [
+    "base-pairs-11-20-1",
+    "tuned-pairs-11-20-2",
+    "base-repeat-11-20-1",
+    "tuned-repeat-11-20-2",
+    "base-dialogues-11-20-1",
+    "tuned-dialogues-11-20-2"
+  ],
+  "options": {
+    "batchSize": 4,
+    "maxAttempts": 2,
+    "seed": "zhizhida-ask-1"
+  },
+  "sourceSha": "935e4c503f70b3258a86753dcf58a2bf0db43e8b3a755091554d0a719dbdb1c0",
+  "judgeSha": "4de5a925395ceaedfb4f40da53be98e6b3617fc6af176e7883f29816095af0b1"
+}

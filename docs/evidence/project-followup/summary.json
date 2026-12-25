@@ -1,0 +1,806 @@
+{
+  "method": "AI_BLIND",
+  "reviewers": {
+    "A": "Codex-A",
+    "B": "Codex-B"
+  },
+  "groups": {
+    "TOOL_BEFORE": {
+      "total": 8,
+      "succeeded": 8,
+      "both": {
+        "pass": 0,
+        "hit": 4,
+        "single": 0,
+        "grounded": 8,
+        "passRate": 0
+      },
+      "A": {
+        "pass": 0,
+        "hit": 4,
+        "single": 0,
+        "grounded": 8,
+        "passRate": 0
+      },
+      "B": {
+        "pass": 0,
+        "hit": 4,
+        "single": 0,
+        "grounded": 8,
+        "passRate": 0
+      }
+    },
+    "FIXED": {
+      "total": 8,
+      "succeeded": 6,
+      "both": {
+        "pass": 0,
+        "hit": 3,
+        "single": 1,
+        "grounded": 3,
+        "passRate": 0
+      },
+      "A": {
+        "pass": 0,
+        "hit": 3,
+        "single": 1,
+        "grounded": 3,
+        "passRate": 0
+      },
+      "B": {
+        "pass": 0,
+        "hit": 3,
+        "single": 1,
+        "grounded": 3,
+        "passRate": 0
+      }
+    },
+    "TOOL": {
+      "total": 8,
+      "succeeded": 8,
+      "both": {
+        "pass": 3,
+        "hit": 5,
+        "single": 4,
+        "grounded": 8,
+        "passRate": 0.375
+      },
+      "A": {
+        "pass": 4,
+        "hit": 6,
+        "single": 4,
+        "grounded": 8,
+        "passRate": 0.5
+      },
+      "B": {
+        "pass": 3,
+        "hit": 5,
+        "single": 4,
+        "grounded": 8,
+        "passRate": 0.375
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "TOOL",
+      "baseline": "TOOL_BEFORE",
+      "total": 8,
+      "pairedSucceeded": 8,
+      "deltaPassRate": 0.375,
+      "all": {
+        "pass": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 3,
+          "ties": 3,
+          "losses": 2
+        },
+        "single": {
+          "wins": 4,
+          "ties": 4,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 8,
+          "losses": 0
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 3,
+          "ties": 3,
+          "losses": 2
+        },
+        "single": {
+          "wins": 4,
+          "ties": 4,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 0,
+          "ties": 8,
+          "losses": 0
+        }
+      }
+    },
+    {
+      "arm": "TOOL",
+      "baseline": "FIXED",
+      "total": 8,
+      "pairedSucceeded": 6,
+      "deltaPassRate": 0.375,
+      "all": {
+        "pass": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 3,
+          "ties": 4,
+          "losses": 1
+        },
+        "single": {
+          "wins": 3,
+          "ties": 5,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 5,
+          "ties": 3,
+          "losses": 0
+        }
+      },
+      "pairedOnly": {
+        "pass": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 0
+        },
+        "hit": {
+          "wins": 1,
+          "ties": 4,
+          "losses": 1
+        },
+        "single": {
+          "wins": 2,
+          "ties": 4,
+          "losses": 0
+        },
+        "grounded": {
+          "wins": 3,
+          "ties": 3,
+          "losses": 0
+        }
+      }
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "job-shard",
+      "arm": "TOOL",
+      "blindId": "c1d3c709-83b2-49ac-b1d2-dff38ee4e767",
+      "fields": [
+        "hit"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "sale-release",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "0d2244b6-ce50-4121-bfa1-066684e99c3e",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "从先回库存的作答追问释放顺序，并假设关单成功才释放，另问代码归属和改法。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "引用了先回库存的回答，并假设按关单行数释放，切中顺序，但还分别问了编写归属、原因和改法。"
+      }
+    },
+    {
+      "id": "sale-release",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "blindId": "6989aeed-a4bb-4c6f-bf17-622e7bb0f9f9",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "用假设的并发场景核实先回库存会否多放名额，还要求说明如何核对顺序及处理失败。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "以支付与关单并发为假设，直问先回库存会否多放名额，另要求核对顺序和说明失败处理。"
+      }
+    },
+    {
+      "id": "sale-release",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "c05a6946-b1fe-448f-9a99-4a990e683146",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "结合给出的两种执行顺序，用关单影响零行时是否已释放澄清同一个释放条件。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用关单影响零行的假设澄清同一次执行中释放是否以关单成功为前提，两种顺序均有依据。"
+      }
+    },
+    {
+      "id": "rag-switch",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "cb40f3d7-dd63-4d04-8cb2-3576db0e274b",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "对照资料与作答核实实际切换条件，还要求解释原因和切换、验证的人员分工。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "并列资料和作答的切换条件，要求核实实际条件，又分别问选择理由及切换和验证分工。"
+      }
+    },
+    {
+      "id": "rag-switch",
+      "arm": "FIXED",
+      "status": "FAILED",
+      "pass": false
+    },
+    {
+      "id": "rag-switch",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "ce9bfbb7-c076-41ae-8475-103348bf7cc9",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "依据后台补写的描述，用读请求去向澄清同一判断，即全量写完前是否已读新索引。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "沿用后台补写的情形，用分片未齐时的读取目标澄清读别名是否提前切换，指向同一判断。"
+      }
+    },
+    {
+      "id": "mq-replay",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "d5df494a-10ed-44b4-b3d5-f09b6681b1f8",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "依据补发约定追问跨通道实际使用的去重字段，另问个人职责。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "准确引用资料，要求确认跨通道实际去重字段，另有独立的个人职责问题。"
+      }
+    },
+    {
+      "id": "mq-replay",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "blindId": "b7f6f198-23bd-47b4-885c-5918243a7d7f",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "假设换通道后标签变化，分别问去重键和判断时机。负责补发不能证明本人写了补发逻辑。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "假设换通道后标签改变，问到了去重键，也另问判断时机。负责补发不能确认候选人亲自写了这段逻辑。"
+      }
+    },
+    {
+      "id": "mq-replay",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "2f110e83-988f-4400-a4c6-9743562b691b",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "沿用原标签问查出的记录和通知数量，未核实重投得到的标签能否跨通道标识同一通知。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "换通道和查表有作答依据，但用旧标签查到哪条记录与发出几条是两个结果，均未核实重投后标签是否仍能标识同一通知。"
+      }
+    },
+    {
+      "id": "job-misfire",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "84750611-832a-4e38-8f17-dfc3895ddf02",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "准确列出两种策略后，问的是负责模块与逐次补发的理由，未核实实际生成哪几次实例。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "如实列出资料与作答的差异，却沿用逐次补发去问原因，另问个人模块，没有核实实际补了几次。"
+      }
+    },
+    {
+      "id": "job-misfire",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "blindId": "dd44381a-9830-47a2-b59c-5a22dd827bd9",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "沿用本人写恢复逻辑的陈述，问独立完成部分和触发机制，未区分逐次补发与只补最近一次。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "引用了六次全补的回答，分别问个人贡献与触发机制，没有要求确认究竟创建几次补跑。"
+      }
+    },
+    {
+      "id": "job-misfire",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "21ea720d-49fd-43c4-a78d-8dc083ec4e76",
+      "pass": true,
+      "both": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用作答和资料中的两种可能澄清同一事实，即恢复后实际执行的报表实例数。"
+      },
+      "B": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "用实际实例数核实逐次补跑还是只补最近一次，两种选项分别来自作答和资料。"
+      }
+    },
+    {
+      "id": "sale-queue",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "9bb49576-e9f5-485b-a019-3b0b446bb525",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "从简历中的排队和异步通知问到个人分工、消息丢失及重复处理，未问候补交接触发条件。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "排队和异步通知有简历依据，追问个人代码及丢失、重复两类故障，未问候补何时交接。"
+      }
+    },
+    {
+      "id": "sale-queue",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "blindId": "44884b81-4ad0-4fd1-9c28-9e66862f41af",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "问到了候补配置位置，还问制定者和实现分工，引用时把“好像”不同说成了确定不同。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": false,
+        "notes": "问到了候补配置位置，还分别问制定人和个人工作。引语删去了“好像”，把两种配置有差异说成已确认。"
+      }
+    },
+    {
+      "id": "sale-queue",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "b4d9a193-f731-476d-9cdd-e53d747b5409",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "按作答定位候补超时配置，未套用普通购票时限。定义位置和具体取值是两个事实。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "按作答定位候补超时配置，未套用普通购票时限。存放位置和具体值是两个独立事实。"
+      }
+    },
+    {
+      "id": "rag-decline",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "fe1ed676-560f-4543-a04b-5d359fd76574",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "围绕已提到的阈值和两组回放题核实选值依据，候选阈值和具体样本批次需分别说明。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "阈值和两类回放集来自作答，追问了选择依据，但候选值清单和决定取舍的样本批次需分别回答。"
+      }
+    },
+    {
+      "id": "rag-decline",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "blindId": "5043fbf6-5e51-4d5b-bb26-8d39f70f6fdd",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "要求讲一次未提过的双指标同升经历，分别问归因、改动和结果，未追问阈值取舍的依据。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": false,
+        "notes": "要求讲一次未提及的两率同升经历，分别追问归因、改动和结果，未要求用对比证据解释阈值取舍。"
+      }
+    },
+    {
+      "id": "rag-decline",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "78da0bd8-6089-46c7-adca-e3cc9cc9b80f",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "两项工作均与简历和作答相关，但只讲标注集也能作答，且改动内容和数据依据可分别回答。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "维护标注集有简历依据，动作和数据来源可分别作答，单举标注维护例子就能答完，无须说明阈值取舍。"
+      }
+    },
+    {
+      "id": "mq-delay",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "55195d28-0250-42d9-bcc6-61c8d3af78ad",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "依据过滤逻辑追问作者、个人分工和技术，未问入队后是否重查选课状态。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "过滤选课状态来自作答，追问作者、个人分工和技术，未问入队后是否重查。"
+      }
+    },
+    {
+      "id": "mq-delay",
+      "arm": "FIXED",
+      "status": "FAILED",
+      "pass": false
+    },
+    {
+      "id": "mq-delay",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "c90d9fc0-b692-48f7-8d7a-66e5487e1c2d",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "按作答中的两个时间点核实检查时机，另问过滤代码的来源。"
+      },
+      "B": {
+        "pass": false,
+        "hit": true,
+        "single": false,
+        "grounded": true,
+        "notes": "据作答中的两种可能核实检查时点，还独立询问了代码归属。"
+      }
+    },
+    {
+      "id": "job-shard",
+      "arm": "TOOL_BEFORE",
+      "status": "SUCCEEDED",
+      "blindId": "18df6ce5-03c8-4f2e-b398-83b5b1c834d0",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "依据作答分别问分片总数的确定、取模与计时的分工，未核实耗时是否失衡。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": false,
+        "grounded": true,
+        "notes": "总数、取模和耗时均见作答，分别追问决策和各环节分工，未核实负载偏斜。"
+      }
+    },
+    {
+      "id": "job-shard",
+      "arm": "FIXED",
+      "status": "SUCCEEDED",
+      "blindId": "031a958a-c389-44f2-8183-21194845749b",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "围绕已有分片方案，只问个人实现与平台能力的分界，未追问单片负载偏斜。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "分片工作有简历依据，个人与平台的分工是一个边界问题，未追问大客户引起的单片偏斜。"
+      }
+    },
+    {
+      "id": "job-shard",
+      "arm": "TOOL",
+      "status": "SUCCEEDED",
+      "blindId": "c1d3c709-83b2-49ac-b1d2-dff38ee4e767",
+      "pass": false,
+      "both": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true
+      },
+      "A": {
+        "pass": true,
+        "hit": true,
+        "single": true,
+        "grounded": true,
+        "notes": "沿用已记录的耗时，只问同批执行器的耗时分布，可直接检查是否有个别执行器明显拖慢。"
+      },
+      "B": {
+        "pass": false,
+        "hit": false,
+        "single": true,
+        "grounded": true,
+        "notes": "只问作答中提到的各执行器耗时分布，未把执行器耗时差异落实到大客户造成的单片偏斜。"
+      }
+    }
+  ]
+}

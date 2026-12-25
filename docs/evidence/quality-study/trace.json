@@ -1,0 +1,760 @@
+{
+  "definitions": {
+    "requiredRetrieved": "need=required 且模型搜索已执行、命中、送达且隐藏片段可见。未搜索与已搜索未取回分开计数。",
+    "bilateralProposed": "任一次 ACTION 同一技术检查含本轮自述和独立资料，状态为 SUPPORTED 或 CONTRADICTED。包含被拒绝的候选。",
+    "lastProposal": "按出站顺序取最后一次 ACTION 请求的候选，另记是否被拒绝。未检测到候选不回溯取旧值。",
+    "submitted": "只看成功提交的技术主张，DISPUTED 记为 CONTRADICTED，无确定主张为 UNKNOWN，命令失败为 NOT_COMMITTED。",
+    "outcomes": "错答取账本原有 relationMatch。UNKNOWN_AFTER 仅描述最后候选与提交的先后关系，不能据此断言失败原因。",
+    "stopped": "每场只计终止请求对应的拒绝字段。首轮前失败记 0，未观测到终止命令记 NOT_REACHED。"
+  },
+  "batches": [
+    {
+      "name": "base-dialogues-1-10-1",
+      "layout": "hybrid",
+      "formal": true,
+      "mode": "dialogues",
+      "commands": 63,
+      "dialogues": {
+        "planned": 10,
+        "opened": 10,
+        "completed": 7,
+        "byError": {
+          "MODEL_OUTPUT_INVALID": 3
+        },
+        "byRound": {
+          "3": 1,
+          "4": 2
+        },
+        "byTerminalField": {
+          "nextQuestion": 2,
+          "assessment": 1
+        },
+        "stopped": [
+          {
+            "family": "rag-key",
+            "label": "m2-main-3",
+            "round": 3,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "nextQuestion",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          },
+          {
+            "family": "mq-bytes",
+            "label": "m3-main-4",
+            "round": 4,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "nextQuestion",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          },
+          {
+            "family": "sensor-delay",
+            "label": "m10-main-4",
+            "round": 4,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "assessment",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          }
+        ]
+      }
+    },
+    {
+      "name": "base-dialogues-11-20-1",
+      "layout": "hybrid",
+      "formal": true,
+      "mode": "dialogues",
+      "commands": 67,
+      "dialogues": {
+        "planned": 10,
+        "opened": 10,
+        "completed": 8,
+        "byError": {
+          "MODEL_OUTPUT_INVALID": 1,
+          "MODEL_ACTION_INVALID": 1
+        },
+        "byRound": {
+          "4": 1,
+          "5": 1
+        },
+        "byTerminalField": {
+          "nextQuestion": 1,
+          "checks": 1
+        },
+        "stopped": [
+          {
+            "family": "order-race",
+            "label": "m14-main-5",
+            "round": 5,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "nextQuestion",
+              "repaired": true
+            },
+            "nextQuestionType": "string"
+          },
+          {
+            "family": "outbound-admission",
+            "label": "m19-main-4",
+            "round": 4,
+            "error": "MODEL_ACTION_INVALID",
+            "requestPhase": "ACTION",
+            "rejection": {
+              "phase": "ACTION_VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "checks",
+              "repaired": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "base-pairs-1-10-1",
+      "layout": "hybrid",
+      "formal": true,
+      "mode": "pairs",
+      "commands": 80,
+      "wrong": {
+        "n": 10,
+        "required": 8,
+        "requiredSearched": 8,
+        "requiredRetrieved": 8,
+        "bilateralProposed": 9,
+        "lastProposal": {
+          "CONTRADICTED": 9,
+          "RULE_ONLY": 1
+        },
+        "lastProposalRejected": 1,
+        "submitted": {
+          "NOT_COMMITTED": 1,
+          "CONTRADICTED": 8,
+          "UNKNOWN": 1
+        },
+        "outcomes": {
+          "MODEL_ACTION_INVALID": 1,
+          "MATCHED": 8,
+          "UNKNOWN_AFTER_RULE_ONLY": 1
+        }
+      }
+    },
+    {
+      "name": "base-pairs-11-20-1",
+      "layout": "hybrid",
+      "formal": true,
+      "mode": "pairs",
+      "commands": 80,
+      "wrong": {
+        "n": 10,
+        "required": 5,
+        "requiredSearched": 2,
+        "requiredRetrieved": 2,
+        "bilateralProposed": 6,
+        "lastProposal": {
+          "CONTRADICTED": 5,
+          "SUPPORTED": 1,
+          "RULE_ONLY": 2,
+          "NO_TECHNICAL_CHECK": 2
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "CONTRADICTED": 5,
+          "SUPPORTED": 1,
+          "UNKNOWN": 4
+        },
+        "outcomes": {
+          "MATCHED": 5,
+          "SUBMITTED_SUPPORTED": 1,
+          "UNKNOWN_AFTER_RULE_ONLY": 2,
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 2
+        }
+      }
+    },
+    {
+      "name": "base-pairs-21-30-1",
+      "layout": "hybrid",
+      "formal": false,
+      "mode": "pairs",
+      "commands": 80,
+      "wrong": {
+        "n": 10,
+        "required": 5,
+        "requiredSearched": 2,
+        "requiredRetrieved": 2,
+        "bilateralProposed": 9,
+        "lastProposal": {
+          "CONTRADICTED": 7,
+          "SUPPORTED": 2,
+          "NO_TECHNICAL_CHECK": 1
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "CONTRADICTED": 7,
+          "SUPPORTED": 2,
+          "UNKNOWN": 1
+        },
+        "outcomes": {
+          "MATCHED": 7,
+          "SUBMITTED_SUPPORTED": 2,
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 1
+        }
+      }
+    },
+    {
+      "name": "base-repeat-1-10-1",
+      "layout": "hybrid",
+      "formal": true,
+      "mode": "repeat",
+      "commands": 30,
+      "wrong": {
+        "n": 8,
+        "required": 6,
+        "requiredSearched": 6,
+        "requiredRetrieved": 6,
+        "bilateralProposed": 6,
+        "lastProposal": {
+          "NO_TECHNICAL_CHECK": 2,
+          "CONTRADICTED": 6
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "UNKNOWN": 2,
+          "CONTRADICTED": 6
+        },
+        "outcomes": {
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 2,
+          "MATCHED": 6
+        }
+      }
+    },
+    {
+      "name": "base-repeat-11-20-1",
+      "layout": "hybrid",
+      "formal": true,
+      "mode": "repeat",
+      "commands": 30,
+      "wrong": {
+        "n": 6,
+        "required": 2,
+        "requiredSearched": 0,
+        "requiredRetrieved": 0,
+        "bilateralProposed": 4,
+        "lastProposal": {
+          "CONTRADICTED": 4,
+          "NO_TECHNICAL_CHECK": 1,
+          "RULE_ONLY": 1
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "CONTRADICTED": 4,
+          "UNKNOWN": 2
+        },
+        "outcomes": {
+          "MATCHED": 4,
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 1,
+          "UNKNOWN_AFTER_RULE_ONLY": 1
+        }
+      }
+    },
+    {
+      "name": "tuned-dialogues-1-10-1",
+      "layout": "quality",
+      "formal": true,
+      "mode": "dialogues",
+      "commands": 66,
+      "dialogues": {
+        "planned": 10,
+        "opened": 10,
+        "completed": 9,
+        "byError": {
+          "MODEL_OUTPUT_INVALID": 1
+        },
+        "byRound": {
+          "2": 1
+        },
+        "byTerminalField": {
+          "nextQuestion": 1
+        },
+        "stopped": [
+          {
+            "family": "sensor-delay",
+            "label": "m10-main-2",
+            "round": 2,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "nextQuestion",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuned-dialogues-1-10-2",
+      "layout": "quality",
+      "formal": false,
+      "mode": "dialogues",
+      "commands": 56,
+      "dialogues": {
+        "planned": 10,
+        "opened": 10,
+        "completed": 5,
+        "byError": {
+          "MODEL_OUTPUT_INVALID": 3,
+          "MODEL_ACTION_INVALID": 2
+        },
+        "byRound": {
+          "3": 4,
+          "4": 1
+        },
+        "byTerminalField": {
+          "$": 2,
+          "checks": 2,
+          "version": 1
+        },
+        "stopped": [
+          {
+            "family": "mq-bytes",
+            "label": "m3-main-3",
+            "round": 3,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "INVALID_JSON",
+              "fieldPath": "$",
+              "repaired": true
+            }
+          },
+          {
+            "family": "job-watch",
+            "label": "m4-main-3",
+            "round": 3,
+            "error": "MODEL_ACTION_INVALID",
+            "requestPhase": "ACTION",
+            "rejection": {
+              "phase": "ACTION_VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "checks",
+              "repaired": true
+            }
+          },
+          {
+            "family": "timeline-page",
+            "label": "m7-main-4",
+            "round": 4,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "INVALID_VALUE",
+              "fieldPath": "version",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          },
+          {
+            "family": "seat-expiry",
+            "label": "m9-main-3",
+            "round": 3,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "INVALID_JSON",
+              "fieldPath": "$",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          },
+          {
+            "family": "sensor-delay",
+            "label": "m10-main-3",
+            "round": 3,
+            "error": "MODEL_ACTION_INVALID",
+            "requestPhase": "ACTION",
+            "rejection": {
+              "phase": "ACTION_VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "checks",
+              "repaired": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuned-dialogues-1-10-3",
+      "layout": "quality",
+      "formal": false,
+      "mode": "dialogues",
+      "commands": 70,
+      "dialogues": {
+        "planned": 10,
+        "opened": 10,
+        "completed": 8,
+        "byError": {
+          "MODEL_OUTPUT_INVALID": 2
+        },
+        "byRound": {
+          "6": 2
+        },
+        "byTerminalField": {
+          "$": 2
+        },
+        "stopped": [
+          {
+            "family": "payment",
+            "label": "m5-main-6",
+            "round": 6,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "INVALID_JSON",
+              "fieldPath": "$",
+              "repaired": true
+            }
+          },
+          {
+            "family": "catalog-miss",
+            "label": "m6-main-6",
+            "round": 6,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "INVALID_JSON",
+              "fieldPath": "$",
+              "repaired": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuned-dialogues-1-10-4",
+      "layout": "quality",
+      "formal": false,
+      "mode": "dialogues",
+      "commands": 63,
+      "dialogues": {
+        "planned": 10,
+        "opened": 10,
+        "completed": 7,
+        "byError": {
+          "MODEL_OUTPUT_INVALID": 3
+        },
+        "byRound": {
+          "1": 1,
+          "4": 1,
+          "6": 1
+        },
+        "byTerminalField": {
+          "agentDecision.intent": 1,
+          "$": 1,
+          "nextQuestion": 1
+        },
+        "stopped": [
+          {
+            "family": "sale-pass",
+            "label": "m1-main-6",
+            "round": 6,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "MISSING_FIELD",
+              "fieldPath": "agentDecision.intent",
+              "repaired": true
+            },
+            "nextQuestionType": "missing"
+          },
+          {
+            "family": "payment",
+            "label": "m5-main-4",
+            "round": 4,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "INVALID_JSON",
+              "fieldPath": "$",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          },
+          {
+            "family": "catalog-miss",
+            "label": "m6-main-1",
+            "round": 1,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "nextQuestion",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuned-dialogues-11-20-1",
+      "layout": "quality",
+      "formal": true,
+      "mode": "dialogues",
+      "commands": 69,
+      "dialogues": {
+        "planned": 10,
+        "opened": 10,
+        "completed": 9,
+        "byError": {
+          "MODEL_OUTPUT_INVALID": 1
+        },
+        "byRound": {
+          "5": 1
+        },
+        "byTerminalField": {
+          "$": 1
+        },
+        "stopped": [
+          {
+            "family": "route-window",
+            "label": "m20-main-5",
+            "round": 5,
+            "error": "MODEL_OUTPUT_INVALID",
+            "requestPhase": "FINAL_REPAIR",
+            "rejection": {
+              "phase": "VALIDATE",
+              "reason": "SEMANTIC_MISMATCH",
+              "fieldPath": "$",
+              "repaired": true
+            },
+            "nextQuestionType": "object"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuned-pairs-1-10-1",
+      "layout": "quality",
+      "formal": true,
+      "mode": "pairs",
+      "commands": 80,
+      "wrong": {
+        "n": 10,
+        "required": 8,
+        "requiredSearched": 7,
+        "requiredRetrieved": 7,
+        "bilateralProposed": 9,
+        "lastProposal": {
+          "NO_TECHNICAL_CHECK": 1,
+          "CONTRADICTED": 9
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "UNKNOWN": 1,
+          "CONTRADICTED": 9
+        },
+        "outcomes": {
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 1,
+          "MATCHED": 9
+        }
+      }
+    },
+    {
+      "name": "tuned-pairs-1-10-2",
+      "layout": "quality",
+      "formal": false,
+      "mode": "pairs",
+      "commands": 79,
+      "wrong": {
+        "n": 10,
+        "required": 8,
+        "requiredSearched": 5,
+        "requiredRetrieved": 5,
+        "bilateralProposed": 5,
+        "lastProposal": {
+          "INSUFFICIENT": 4,
+          "CONTRADICTED": 5,
+          "UNVERIFIED_SOURCES": 1
+        },
+        "lastProposalRejected": 1,
+        "submitted": {
+          "UNKNOWN": 4,
+          "CONTRADICTED": 5,
+          "NOT_COMMITTED": 1
+        },
+        "outcomes": {
+          "UNKNOWN_AFTER_INSUFFICIENT": 4,
+          "MATCHED": 5,
+          "MODEL_ACTION_INVALID": 1
+        }
+      }
+    },
+    {
+      "name": "tuned-pairs-1-10-3",
+      "layout": "quality",
+      "formal": false,
+      "mode": "pairs",
+      "commands": 80,
+      "wrong": {
+        "n": 10,
+        "required": 8,
+        "requiredSearched": 8,
+        "requiredRetrieved": 8,
+        "bilateralProposed": 10,
+        "lastProposal": {
+          "CONTRADICTED": 10
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "CONTRADICTED": 10
+        },
+        "outcomes": {
+          "MATCHED": 10
+        }
+      }
+    },
+    {
+      "name": "tuned-pairs-11-20-1",
+      "layout": "quality",
+      "formal": true,
+      "mode": "pairs",
+      "commands": 80,
+      "wrong": {
+        "n": 10,
+        "required": 5,
+        "requiredSearched": 4,
+        "requiredRetrieved": 4,
+        "bilateralProposed": 9,
+        "lastProposal": {
+          "NO_TECHNICAL_CHECK": 1,
+          "CONTRADICTED": 9
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "UNKNOWN": 1,
+          "CONTRADICTED": 9
+        },
+        "outcomes": {
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 1,
+          "MATCHED": 9
+        }
+      }
+    },
+    {
+      "name": "tuned-pairs-21-30-1",
+      "layout": "quality",
+      "formal": false,
+      "mode": "pairs",
+      "commands": 80,
+      "wrong": {
+        "n": 10,
+        "required": 5,
+        "requiredSearched": 0,
+        "requiredRetrieved": 0,
+        "bilateralProposed": 7,
+        "lastProposal": {
+          "SUPPORTED": 2,
+          "NO_TECHNICAL_CHECK": 3,
+          "CONTRADICTED": 5
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "SUPPORTED": 2,
+          "UNKNOWN": 3,
+          "CONTRADICTED": 5
+        },
+        "outcomes": {
+          "SUBMITTED_SUPPORTED": 2,
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 3,
+          "MATCHED": 5
+        }
+      }
+    },
+    {
+      "name": "tuned-repeat-1-10-1",
+      "layout": "quality",
+      "formal": true,
+      "mode": "repeat",
+      "commands": 30,
+      "wrong": {
+        "n": 8,
+        "required": 6,
+        "requiredSearched": 5,
+        "requiredRetrieved": 5,
+        "bilateralProposed": 6,
+        "lastProposal": {
+          "CONTRADICTED": 6,
+          "RULE_ONLY": 1,
+          "NO_TECHNICAL_CHECK": 1
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "CONTRADICTED": 6,
+          "UNKNOWN": 2
+        },
+        "outcomes": {
+          "MATCHED": 6,
+          "UNKNOWN_AFTER_RULE_ONLY": 1,
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 1
+        }
+      }
+    },
+    {
+      "name": "tuned-repeat-11-20-1",
+      "layout": "quality",
+      "formal": true,
+      "mode": "repeat",
+      "commands": 30,
+      "wrong": {
+        "n": 6,
+        "required": 2,
+        "requiredSearched": 0,
+        "requiredRetrieved": 0,
+        "bilateralProposed": 4,
+        "lastProposal": {
+          "NO_TECHNICAL_CHECK": 2,
+          "CONTRADICTED": 4
+        },
+        "lastProposalRejected": 0,
+        "submitted": {
+          "UNKNOWN": 2,
+          "CONTRADICTED": 4
+        },
+        "outcomes": {
+          "UNKNOWN_AFTER_NO_TECHNICAL_CHECK": 2,
+          "MATCHED": 4
+        }
+      }
+    }
+  ],
+  "pending": []
+}
