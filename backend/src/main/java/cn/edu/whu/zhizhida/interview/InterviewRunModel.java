@@ -8,6 +8,7 @@ import cn.edu.whu.zhizhida.interview.api.InterviewAgentState.Action;
 import cn.edu.whu.zhizhida.interview.api.InterviewAgentState.Level;
 import cn.edu.whu.zhizhida.interview.api.InterviewSession;
 import cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot;
+import cn.edu.whu.zhizhida.interview.domain.InterviewAgentPolicy;
 import cn.edu.whu.zhizhida.interview.domain.InterviewTransitions;
 import cn.edu.whu.zhizhida.interview.execution.BudgetProfile;
 import java.time.Duration;
@@ -57,6 +58,10 @@ public class InterviewRunModel {
     @org.springframework.beans.factory.annotation.Value(
             "${interview.runs.claim-binding-enabled:true}")
     private boolean claimBindingEnabled;
+
+    @org.springframework.beans.factory.annotation.Value(
+            "${interview.runs.fact-planning-enabled:false}")
+    private boolean factPlanningEnabled;
 
     @org.springframework.beans.factory.annotation.Value("${interview.runs.prompt-layout:LEGACY}")
     private InterviewPromptBuilder.Layout promptLayout = InterviewPromptBuilder.Layout.LEGACY;
@@ -192,6 +197,22 @@ public class InterviewRunModel {
 
     public boolean tracksProjectGoals(InterviewSession session) {
         return projectDeepDiveEnabled && InterviewProjectGoals.applies(session);
+    }
+
+    public boolean plansFacts(
+            InterviewSession session,
+            InterviewTransitions.PendingAnswer pending,
+            JsonNode state,
+            InterviewClaimBinding binding) {
+        return factPlanningEnabled
+                && "A1".equals(loopPolicy)
+                && binding != null
+                && pending != null
+                && InterviewAgentPolicy.planning(session.agent())
+                && !tracksProjectGoals(session)
+                && !state.has("materialAnalysis")
+                && !state.has("followUpGoals")
+                && !scopedKnowledge(session, binding);
     }
 
     public boolean bindsClaims(
@@ -570,6 +591,15 @@ public class InterviewRunModel {
                 json.valueToTree(
                         cn.edu.whu.zhizhida.interview.execution.RunContextAssembler.manifest()));
         config.put("loopPolicy", loopPolicy);
+        if (factPlanningEnabled && "A1".equals(loopPolicy)) {
+            var facts =
+                    json.createObjectNode()
+                            .put("policy", InterviewFactPlanning.VERSION)
+                            .put("action", InterviewFactPlanning.ACTION)
+                            .put("final", InterviewFactPlanning.FINAL);
+            facts.set("rules", json.valueToTree(InterviewFactPlanning.RULES));
+            config.put("factPlanningSha256", JsonFingerprint.sha(facts));
+        }
         if (followUpGoalsEnabled)
             config.put(
                     "followUpGoalsSha256",
@@ -718,6 +748,17 @@ public class InterviewRunModel {
             String phase,
             InterviewClaimBinding binding) {
         boolean project = binding != null && tracksProjectGoals(s);
+        boolean facts = phase.equals("ACTION") && plansFacts(s, pending, manifest, binding);
+        if (facts) {
+            var previous =
+                    InterviewFactPlanning.priorFacts(
+                            s.agent().evaluations(), s.agent().activeCompetencyId());
+            if (!previous.isEmpty()) {
+                var withFacts = (ObjectNode) manifest.deepCopy();
+                withFacts.set("priorFacts", json.valueToTree(previous));
+                manifest = withFacts;
+            }
+        }
         if (project && phase.equals("ACTION")) {
             var withGoals = (tools.jackson.databind.node.ObjectNode) manifest.deepCopy();
             withGoals.set("projectGoals", InterviewProjectGoals.history(s.agent()));
@@ -788,6 +829,9 @@ public class InterviewRunModel {
                     phase.equals("ACTION")
                             ? InterviewProjectGoals.ACTION
                             : InterviewProjectGoals.FINAL;
+        if (facts) guidance += InterviewFactPlanning.ACTION;
+        if (phase.equals("FINAL") && manifest.has("factPlan"))
+            guidance += InterviewFactPlanning.FINAL;
         system.put("content", guidance);
         return result;
     }
@@ -847,6 +891,7 @@ public class InterviewRunModel {
             InterviewClaimBinding binding) {
         var manifest = json.createObjectNode();
         if (cp.has("practiceMemory")) manifest.put("historyVersion", "selected");
+        if (cp.has("factPlan")) manifest.put("factPlan", true);
         if (cp.has("materialAnalysis"))
             manifest.set("materialAnalysis", cp.path("materialAnalysis"));
         var finalMessages = phaseMessages(s, pending, context, manifest, "FINAL", binding);
@@ -923,6 +968,9 @@ public class InterviewRunModel {
                                                         cp.get("followUpTarget"))
                                                 + (project && !pending.finalRound()
                                                         ? InterviewProjectGoals.PRIORITY
+                                                        : "")
+                                                + (cp.has("factPlan")
+                                                        ? "\nfactPlan=" + cp.path("factPlan")
                                                         : "")));
         cp.put("outputPhase", "FINAL").put("stage", "MODEL");
     }

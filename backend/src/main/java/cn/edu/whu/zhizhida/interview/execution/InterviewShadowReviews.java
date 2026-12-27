@@ -1,7 +1,5 @@
 package cn.edu.whu.zhizhida.interview.execution;
 
-import static cn.edu.whu.zhizhida.interview.EvidenceReviewModel.POLICY;
-
 import cn.edu.whu.zhizhida.common.*;
 import cn.edu.whu.zhizhida.interview.EvidenceReviewModel;
 import cn.edu.whu.zhizhida.interview.InterviewSessionRepository;
@@ -75,7 +73,7 @@ VALUES(?,?,?,?,?,?,?,?,?)
                 row.owner(),
                 row.expectedTurn(),
                 hash(selection),
-                POLICY,
+                model.policyVersion(),
                 model.modelName(),
                 model.configurationHash(),
                 selection.trigger());
@@ -242,7 +240,7 @@ WHERE status='SENDING' AND started_at < TIMESTAMPADD(SECOND,-90,CURRENT_TIMESTAM
                                         sessions.findByIdForUpdate(job.owner(), job.session())
                                                 .orElseThrow(SourceRevokedException::new);
                                 var fixed = authorized(job, session, true);
-                                if (!POLICY.equals(job.policy())
+                                if (!model.policyVersion().equals(job.policy())
                                         || !model.configurationHash().equals(job.config())) {
                                     failPending(job, "CONFIG_CHANGED");
                                     return null;

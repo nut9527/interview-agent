@@ -55,6 +55,186 @@ const deferred = () => {
 };
 const flush = async () => { for (let i = 0; i < 15; i++) await Promise.resolve(); };
 
+test('an unsent multiline draft survives remount only after the same account, session and turn are verified', async () => {
+  const draft = '  我负责写入幂等记录。\n'.repeat(150) + '保留尾部空格  ';
+  let sends = 0;
+  const api = { getSession: async id => session({ sessionId: id }), runs: { answer: async () => { sends++; } } };
+  const first = make(api);
+  await first.open('session-a');
+  first.setDraft(draft);
+  first.dispose();
+  assert.equal(getPendingAnswer(42, 'session-a'), null);
+  assert.equal(localStorage.getItem('interview-run:42'), null);
+  const read = deferred();
+  const second = make({ ...api, getSession: async () => read.promise });
+  second.initialize();
+  await flush();
+  assert.equal(second.getSnapshot().draft, '');
+  read.resolve(session());
+  await flush();
+  assert.equal(second.getSnapshot().draft, draft);
+  assert.equal(second.getSnapshot().ui.draftState, 'restored');
+  const other = createSessionController(43, api, () => {});
+  controllers.push(other);
+  await other.open('session-a');
+  assert.equal(other.getSnapshot().draft, '');
+  const third = make(api);
+  await third.open('session-b');
+  assert.equal(third.getSnapshot().draft, '');
+  third.setDraft('another session');
+  await third.open('session-a');
+  assert.equal(third.getSnapshot().draft, draft);
+  assert.equal(sends, 0);
+});
+
+test('clearing, deleting or leaving an account removes editable drafts and blocks stale writes', async () => {
+  const controller = make();
+  await controller.open('session-a');
+  controller.setDraft('delete by hand');
+  controller.setDraft('');
+  await controller.open('session-a');
+  assert.equal(controller.getSnapshot().draft, '');
+  controller.setDraft('delete session');
+  controller.forgetDeletedSession('session-a');
+  await controller.open('session-a');
+  assert.equal(controller.getSnapshot().draft, '');
+  controller.setDraft('logout');
+  resetAccountScope();
+  controller.setDraft('late edit');
+  assert.equal(values.size, 0);
+  const restored = make();
+  await restored.open('session-a');
+  assert.equal(restored.getSnapshot().draft, '');
+});
+
+test('a changed turn, a finished interview or a revoked source invalidates a draft before display', async () => {
+  for (const change of [{ turnCount: 2 }, { state: 'FINISHED' }, { sourceRevoked: true }]) {
+    let state = session();
+    const controller = make({ getSession: async () => state });
+    await controller.open('session-a');
+    controller.setDraft('old answer');
+    state = session(change);
+    await controller.recover();
+    assert.equal(controller.getSnapshot().draft, '');
+    assert.equal(values.has('interview:draft:42:session-a'), false);
+  }
+});
+
+test('an explicit HTTP rejection restores an editable draft, without reusing the rejected command', async () => {
+  const attempts = [];
+  const api = { runs: { answer: async (_, payload) => {
+    attempts.push(payload);
+    throw new ApiError('invalid answer', { status: 400 });
+  } } };
+  const first = make(api);
+  await first.open('session-a');
+  first.setDraft('needs revision');
+  await first.submit();
+  first.dispose();
+  const second = make(api);
+  await second.open('session-a');
+  assert.equal(second.getSnapshot().draft, 'needs revision');
+  assert.equal(attempts.length, 1);
+  await second.submit();
+  assert.notEqual(attempts[0].requestId, attempts[1].requestId);
+});
+
+test('draft expiry runs from the last edit and malformed entries cannot replace the input', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: 100000 });
+  const controller = make();
+  await controller.open('session-a');
+  controller.setDraft('first');
+  t.mock.timers.tick(599999);
+  controller.setDraft('last');
+  t.mock.timers.tick(1);
+  await controller.open('session-a');
+  assert.equal(controller.getSnapshot().draft, 'last');
+  t.mock.timers.tick(599999);
+  await controller.open('session-a');
+  assert.equal(controller.getSnapshot().draft, '');
+  const key = 'interview:draft:42:session-a';
+  for (const raw of ['{', 'null', '{}', JSON.stringify({ draft: 'x'.repeat(4001), turn: 1, expiresAt: Date.now() + 1000 })]) {
+    values.set(key, raw);
+    await controller.open('session-a');
+    assert.equal(controller.getSnapshot().draft, '');
+    assert.equal(values.has(key), false);
+  }
+});
+
+test('storage failure leaves a usable input, warns about refresh and invalidates the older copy', async (t) => {
+  const controller = make();
+  await controller.open('session-a');
+  controller.setDraft('old answer');
+  t.mock.method(sessionStorage, 'setItem', () => { throw new DOMException('full', 'QuotaExceededError'); });
+  controller.setDraft('final text');
+  assert.equal(controller.getSnapshot().ui.draftState, 'unavailable');
+  assert.equal(controller.getSnapshot().draft, 'final text');
+  assert.equal(values.has('interview:draft:42:session-a'), false);
+  await controller.submit();
+  assert.equal(controller.getSnapshot().server.turnCount, 2);
+  assert.equal(controller.getSnapshot().draft, '');
+  assert.equal(controller.getSnapshot().ui.draftState, undefined);
+});
+
+test('an accepted or pending answer takes precedence over a leftover editing draft', async () => {
+  for (const committed of [false, true]) {
+    const first = make();
+    await first.open('session-a');
+    first.setDraft('unsubmitted');
+    first.dispose();
+    const saved = pending();
+    let sends = 0;
+    const controller = make({
+      getSession: async () => committed ? session({ turns: [{ speaker: 'user', requestId: saved.requestId }] }) : session(),
+      runs: { answer: async () => { sends++; } },
+    });
+    await controller.open('session-a');
+    assert.equal(controller.getSnapshot().draft, committed ? '' : saved.answer);
+    assert.equal(values.has('interview:draft:42:session-a'), false);
+    assert.equal(sends, 0);
+    if (!committed) controller.setDraft('');
+  }
+});
+
+test('editing a reconciled command restores the new draft and never pairs it with the original key', async () => {
+  const saved = pending();
+  const controller = make();
+  await controller.open('session-a');
+  controller.setDraft('revised');
+  assert.equal(getPendingAnswer(42, 'session-a'), null);
+  const attempts = [];
+  const next = make({ completeAnswer: async (_, payload) => { attempts.push(payload); return session({ turnCount: 2 }); } });
+  await next.open('session-a');
+  assert.equal(next.getSnapshot().draft, 'revised');
+  assert.equal(attempts.length, 0);
+  await next.submit();
+  assert.equal(attempts[0].answer, 'revised');
+  assert.notEqual(attempts[0].requestId, saved.requestId);
+});
+
+test('budget stop does not infer a charge or resubmit, preserves text and requires a deliberate new command', async () => {
+  const keys = [];
+  const api = { runs: { answer: async (_, payload) => {
+    keys.push(payload.requestId);
+    return { runId: 'failed', status: 'FAILED', errorCode: 'RUN_BUDGET', sessionId: 'session-a' };
+  } } };
+  const first = make(api);
+  await first.open('session-a');
+  first.setDraft('my answer');
+  await first.submit();
+  assert.match(first.getSnapshot().ui.error, /无法据此确认是否计费.*不会自动重试.*本轮未提交.*草稿已保留/);
+  assert.equal(getPendingAnswer(42, 'session-a'), null);
+  first.dispose();
+  const controller = make(api);
+  await controller.open('session-a');
+  assert.equal(controller.getSnapshot().draft, 'my answer');
+  await controller.recover();
+  assert.equal(keys.length, 1);
+  await controller.submit();
+  assert.equal(keys.length, 2);
+  assert.notEqual(keys[1], keys[0]);
+});
+
 test('corrupt recovery markers are discarded and do not block opening a session', async () => {
   for (const stored of ['', '{', 'null', '[]', '{}', '{"runId":12}', '{"operation":"START"}', '{"runId":"r","sessionId":42}']) {
     localStorage.setItem('interview-run:42', stored);
@@ -268,7 +448,7 @@ test('429 respects Retry-After for manual submit/recovery and keeps the original
   assert.equal(attempts.length, 2); assert.deepEqual(attempts[0], attempts[1]);
 });
 
-test('lease polling preserves the draft and replays once with the original id after expiry', async (t) => {
+test('lease polling preserves the draft and waits for an explicit same-key retry after expiry', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 100000 });
   const answer = pending(); let posts = 0;
   const controller = make({
@@ -280,6 +460,10 @@ test('lease polling preserves the draft and replays once with the original id af
   assert.equal(controller.getSnapshot().ui.phase, 'waiting');
   await controller.submit(); assert.equal(posts, 0);
   t.mock.timers.tick(2500); await flush();
+  assert.equal(posts, 0);
+  assert.equal(controller.getSnapshot().draft, answer.answer);
+  assert.equal(controller.getSnapshot().ui.phase, 'idle');
+  await controller.submit();
   assert.equal(posts, 1); assert.equal(controller.getSnapshot().server.turnCount, 2);
 });
 

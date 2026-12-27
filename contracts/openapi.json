@@ -806,6 +806,25 @@
         },
         "type" : "object"
       },
+      "cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.learning.api.LearningMemory$GoalOptions" : {
+        "properties" : {
+          "code" : {
+            "enum" : [ "INVALID_REQUEST", "VALIDATION_FAILED", "FILE_TOO_LARGE", "AUTH_REQUIRED", "AUTH_INVALID_CREDENTIALS", "FORBIDDEN", "RESOURCE_NOT_FOUND", "METHOD_NOT_ALLOWED", "CONFLICT", "UNSUPPORTED_MEDIA_TYPE", "QUOTA_EXCEEDED", "INTERNAL_ERROR", "NOT_IMPLEMENTED", "UPSTREAM_FAILURE", "SERVICE_UNAVAILABLE", "AI_TIMEOUT", "AI_NETWORK_ERROR", "AI_AUTH_FAILED", "AI_CONFIGURATION_ERROR", "AI_RATE_LIMITED", "AI_INVALID_RESPONSE", "AI_CIRCUIT_OPEN", "RESUME_IMPORT_VALIDATION_FAILED", "AUTH_USERNAME_UNAVAILABLE", "RESUME_REVISION_CONFLICT", "TARGET_JOB_REVISION_CONFLICT", "INTERVIEW_STATE_CONFLICT", "RUN_USER_CAPACITY", "RUN_QUEUE_FULL" ],
+            "nullable" : true,
+            "type" : "string"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.learning.api.LearningMemory$GoalOptions"
+          },
+          "message" : {
+            "type" : "string"
+          },
+          "success" : {
+            "type" : "boolean"
+          }
+        },
+        "type" : "object"
+      },
       "cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.learning.api.LearningMemory$Observation" : {
         "properties" : {
           "code" : {
@@ -2466,6 +2485,9 @@
           "targetJobSnapshot" : {
             "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.jobs.api.TargetJob"
           },
+          "targetRequirementId" : {
+            "type" : "string"
+          },
           "topics" : {
             "items" : {
               "type" : "string"
@@ -2874,6 +2896,11 @@
             "format" : "int64",
             "minimum" : 0,
             "type" : "integer"
+          },
+          "targetRequirementId" : {
+            "maxLength" : 60,
+            "minLength" : 1,
+            "type" : "string"
           },
           "targetRole" : {
             "maxLength" : 160,
@@ -5045,6 +5072,49 @@
           },
           "rubricVersion" : {
             "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.learning.api.LearningMemory$GoalOption" : {
+        "properties" : {
+          "createdAt" : {
+            "format" : "date-time",
+            "type" : "string"
+          },
+          "dimension" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "observation" : {
+            "enum" : [ "OBSERVED", "NOT_OBSERVED", "NOT_APPLICABLE" ],
+            "type" : "string"
+          },
+          "sourceRound" : {
+            "format" : "int32",
+            "type" : "integer"
+          },
+          "sourceSessionId" : {
+            "type" : "string"
+          }
+        },
+        "type" : "object"
+      },
+      "cn.edu.whu.zhizhida.learning.api.LearningMemory$GoalOptions" : {
+        "properties" : {
+          "hasMore" : {
+            "type" : "boolean"
+          },
+          "items" : {
+            "items" : {
+              "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.learning.api.LearningMemory$GoalOption"
+            },
+            "type" : "array"
+          },
+          "preferences" : {
+            "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.learning.api.LearningMemory$Preferences"
           }
         },
         "type" : "object"
@@ -17691,6 +17761,183 @@
         "tags" : [ "learning-memory-controller" ]
       }
     },
+    "/api/learning/observations/goal-options" : {
+      "get" : {
+        "operationId" : "goalObservationOptions",
+        "parameters" : [ {
+          "in" : "query",
+          "name" : "competencyId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.learning.api.LearningMemory$GoalOptions"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "401" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "405" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "415" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "429" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "500" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "501" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "502" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "503" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "504" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
+        "tags" : [ "learning-memory-controller" ]
+      }
+    },
     "/api/learning/observations/{id}/corrections" : {
       "post" : {
         "operationId" : "correct",
@@ -18733,6 +18980,191 @@
           "schema" : {
             "enum" : [ "BEGINNER", "STANDARD", "ADVANCED" ],
             "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "keyword",
+          "required" : false,
+          "schema" : {
+            "maxLength" : 100,
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/cn.edu.whu.zhizhida.common.ApiResponseCn.edu.whu.zhizhida.common.PageResultCn.edu.whu.zhizhida.questionbank.api.Question$Summary"
+                }
+              }
+            },
+            "description" : "OK"
+          },
+          "400" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "401" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "403" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "404" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "405" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "409" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "415" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "429" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "500" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "501" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "502" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "503" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          },
+          "504" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description" : "统一错误响应；code 稳定，message 用于展示"
+          }
+        },
+        "security" : [ {
+          "bearerAuth" : [ ]
+        } ],
+        "tags" : [ "question-controller" ]
+      }
+    },
+    "/api/questions/by-competency/{competencyId}" : {
+      "get" : {
+        "operationId" : "questionsByCompetency",
+        "parameters" : [ {
+          "in" : "path",
+          "name" : "competencyId",
+          "required" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "in" : "query",
+          "name" : "page",
+          "required" : false,
+          "schema" : {
+            "default" : 1,
+            "format" : "int32",
+            "type" : "integer"
+          }
+        }, {
+          "in" : "query",
+          "name" : "size",
+          "required" : false,
+          "schema" : {
+            "default" : 20,
+            "format" : "int32",
+            "type" : "integer"
           }
         }, {
           "in" : "query",

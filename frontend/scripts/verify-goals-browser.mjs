@@ -68,7 +68,7 @@ export async function verifyGoalScenario({ setup, run, report, transport }) {
     await page.goto(origin + '/learning/goals');
     await run({ page, goal, evidence, checks, taskCount: () => tasks.length });
     assert.deepEqual(errors, []);
-    await writeFile(join(evidence, report), JSON.stringify({ transport, checks, errors, realProviderCalls: 0 }, null, 2) + '\n');
+    if (report) await writeFile(join(evidence, report), JSON.stringify({ transport, checks, errors, realProviderCalls: 0 }, null, 2) + '\n');
     console.log(JSON.stringify({ checks, errors }));
   } finally {
     await browser?.close(); server.closeAllConnections(); await new Promise(done => server.close(done));
@@ -85,7 +85,7 @@ export async function verifyGoalScenario({ setup, run, report, transport }) {
 function setupDrafts(goal) {
   let sequence = 0;
   return pathname => {
-    if (pathname === '/api/learning/observations') return { observations: [], preferences: { personalizationEnabled: false, revision: 0 } };
+    if (pathname === '/api/learning/observations/goal-options') return { items: [], hasMore: false, preferences: { personalizationEnabled: false, revision: 0 } };
     if (pathname.endsWith('/plan-commands')) {
       const previous = goal.plans[0];
       goal.plans.unshift({ ...structuredClone(previous), id: 'proposed-plan-' + ++sequence, revision: 1, status: 'PENDING_CONFIRMATION', taskIds: [] });

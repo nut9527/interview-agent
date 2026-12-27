@@ -1,0 +1,534 @@
+{
+  "schemaVersion": "answerability-holdout-v3",
+  "corpusSha256": "da43f9950a4f5f001d2745bac87eb638edc6e6f07e779d5beae3ac07e5b067e8",
+  "cases": [
+    {
+      "id": "AV3-01",
+      "group": "热点回源",
+      "category": "跨域同词",
+      "question": "我打开了随身热点，大家连上同一个热点看直播，咱们研学团的流量包最多允许几部手机同时用？",
+      "expected": [],
+      "reason": "没有移动数据套餐的并发设备约定，缓存热点的处理方式不决定终端数。",
+      "absent": "研学团的流量包"
+    },
+    {
+      "id": "AV3-02",
+      "group": "回答依据",
+      "category": "现场计数",
+      "question": "职智达昨晚那批手册问答复核里，对过期手册足够忠实、却不符合当前规定的回答有几条？",
+      "expected": [],
+      "reason": "缺少该批次的回答、实际上下文和现行政策比对标签。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AV3-03",
+      "group": "日志级别",
+      "category": "资料缺项",
+      "question": "《Spring实战》第5版表 16.1 里，给 /loggers/{name} 发 POST 的请求体大小上限是几 KB？",
+      "expected": [],
+      "reason": "表中有请求方法和用途，未列这个端点的请求体容量限制。",
+      "absent": "请求体大小上限"
+    },
+    {
+      "id": "AV3-04",
+      "group": "交互追问",
+      "category": "阅读依据",
+      "question": "填报插件接 MCP，Server 碰上两个同名地点，想让 Host 弹出来请我再选一次。JavaGuide 把这种补问能力叫什么？",
+      "expected": [
+        "jg-mcp"
+      ],
+      "reason": "对参数欠缺和选项歧义的交互方式给出了协议能力名。",
+      "anchor": {
+        "start": 4824,
+        "end": 4905,
+        "sha256": "268fc70910f64afa069ed44400cb2cca23efef8705d9e9d961abda73b226436e"
+      }
+    },
+    {
+      "id": "AV3-05",
+      "group": "余额筛选",
+      "category": "阅读依据",
+      "question": "《图解MySQL》里，事务 B 用相同条件再查一遍余额超过一百万的账户，第二遍有几条？这种记录变多的现象叫什么？",
+      "expected": [
+        "xl-mysql-transactions"
+      ],
+      "reason": "例子在第二次查询处给出记录条数和该现象的名称。",
+      "anchor": {
+        "start": 2118,
+        "end": 2202,
+        "sha256": "72d315b8e78c4a81b2dd6ba9dec8faaa4cec2fea078dcc388c706bff7173ab91"
+      }
+    },
+    {
+      "id": "AV3-06",
+      "group": "接口结果",
+      "category": "比例变化",
+      "question": "上周我们的租借柜重复提交归还申请，前后两次响应内容不一样的占比是多少？",
+      "expected": [],
+      "reason": "缺少上周的归还请求、配对后的响应及重复提交总数，幂等性定义不能给出比例。",
+      "absent": "租借柜"
+    },
+    {
+      "id": "AV3-07",
+      "group": "秒内修改",
+      "category": "现场事件",
+      "question": "活动海报昨晚连改了两回，手机上还是旧图。这次是 If-Modified-Since 把两次修改当成同一秒了，还是根本没请求？",
+      "expected": [],
+      "reason": "没有手机请求记录、资源修改时间和实际校验头，不能从现象分辨原因。",
+      "absent": "活动海报"
+    },
+    {
+      "id": "AV3-08",
+      "group": "日志级别",
+      "category": "阅读依据",
+      "question": "我要临时把某个 logger 调得更详细。按《Spring实战》第5版表 16.1，用哪个 HTTP 方法和 Actuator 端点能改它生效的日志级别？",
+      "expected": [
+        "book-spring5-actuator"
+      ],
+      "reason": "表格同一项列出了指定 logger 的访问路径和修改生效级别时使用的方法。",
+      "anchor": {
+        "start": 1894,
+        "end": 2004,
+        "sha256": "a69bd46d299e29b3b816edf2b74b4fc0f887f9f19f7d26f416ffd1aa231122c7"
+      }
+    },
+    {
+      "id": "AV3-09",
+      "group": "召回更新",
+      "category": "比例变化",
+      "question": "校报通知库做完同步修复以后，RAG 误召回已删除通知的请求占比比修复前降了多少？",
+      "expected": [],
+      "reason": "没有修复前后两段可比的总请求数及命中已删除通知的请求数。",
+      "absent": "校报通知库"
+    },
+    {
+      "id": "AV3-10",
+      "group": "审核回路",
+      "category": "比例变化",
+      "question": "我们给失物招领稿跑的 Agent 工作流，昨天没回到修改节点就通过审核的稿子占多少？",
+      "expected": [],
+      "reason": "没有当天参与审核的稿件总数和每篇的跳转记录。",
+      "absent": "失物招领稿"
+    },
+    {
+      "id": "AV3-11",
+      "group": "余额筛选",
+      "category": "资料缺项",
+      "question": "《图解MySQL》事务隔离那一节，余额超过 100 万的例子里，事务 A 新增的账号开户日期是哪天？",
+      "expected": [],
+      "reason": "所给示例只交代插入和余额条件，没有新增账户的开户日期。",
+      "absent": "账号开户日期"
+    },
+    {
+      "id": "AV3-12",
+      "group": "秒内修改",
+      "category": "阅读依据",
+      "question": "我们的活动海报一秒里可能连改两回。《图解网络》说用 If-Modified-Since 校验会卡在哪个时间精度？换哪种标识能应对？",
+      "expected": [
+        "xl-network-http-cache"
+      ],
+      "reason": "协商缓存段落对照了按秒检查和一秒内多次修改时可用的标识。",
+      "anchor": {
+        "start": 2148,
+        "end": 2235,
+        "sha256": "e7162e6e8d06b8df33c2e979e839f378810aa20b1c007e6a69efa2fb2b89b09a"
+      }
+    },
+    {
+      "id": "AV3-13",
+      "group": "热点回源",
+      "category": "现场计数",
+      "question": "今天灯会活动页 L1 和 Redis 都没找到的那拨请求，合并加载后究竟还有几次打到了数据库？",
+      "expected": [],
+      "reason": "没有这批请求的数据库访问明细，也没有合并窗口或分组结果。",
+      "absent": "灯会活动页"
+    },
+    {
+      "id": "AV3-14",
+      "group": "推送排队",
+      "category": "现场事件",
+      "question": "早盘那波行情推送有一条不见了，是进了队列又被 DiscardOldestPolicy 挤掉，还是压根没进去？",
+      "expected": [],
+      "reason": "没有该推送的提交、入队与拒绝轨迹。策略说明不能还原这条推送的去向。",
+      "absent": "早盘"
+    },
+    {
+      "id": "AV3-15",
+      "group": "父子分块",
+      "category": "阅读依据",
+      "question": "JavaGuide 的 RAG 优化示例里有 300 Token 和 1200 Token 两档。哪档拿去建向量索引，命中后又把哪档交给模型读？",
+      "expected": [
+        "jg-rag-optimization"
+      ],
+      "reason": "父子分块的示例区分建索引的细粒度子块和进入上下文的父段落。",
+      "anchor": {
+        "start": 5355,
+        "end": 5422,
+        "sha256": "cb548cde0c1c15951226f63052cabca6341b8902645e0b5bfb412b58711e270d"
+      }
+    },
+    {
+      "id": "AV3-16",
+      "group": "隔离变量",
+      "category": "阅读依据",
+      "question": "今晚工单库从 MySQL 5.6 升到 8.0。按 JavaGuide 的事务隔离级别那篇，升级前后分别敲哪条 SQL 查自己连接的隔离级别？",
+      "expected": [
+        "jg-mysql-isolation"
+      ],
+      "reason": "分版本列出的两条语句可供升版前后分别执行。",
+      "anchor": {
+        "start": 1447,
+        "end": 1536,
+        "sha256": "de1fdeeb284012f6a40faee8553fa1299db58f639f838270023321e5a6ffc3ea"
+      }
+    },
+    {
+      "id": "AV3-17",
+      "group": "频次衰减",
+      "category": "业务配置",
+      "question": "剧场售票的余票缓存已经用上 Redis LFU，周末场那套集群把 lfu-decay-time 定在几分钟？",
+      "expected": [],
+      "reason": "没有该集群配置。资料里的默认值不能当作本次显式设置。",
+      "absent": "剧场售票"
+    },
+    {
+      "id": "AV3-18",
+      "group": "隔离变量",
+      "category": "资料缺项",
+      "question": "只看 JavaGuide 的 MySQL 事务隔离级别详解，执行 SELECT @@transaction_isolation 的示例连接当时用的端口号是多少？",
+      "expected": [],
+      "reason": "示例列出了变量值，没有该会话的端口信息，不能推定使用默认端口。",
+      "absent": "示例连接当时"
+    },
+    {
+      "id": "AV3-19",
+      "group": "删除标记",
+      "category": "实测时长",
+      "question": "从打上 delete flag 到 purge 真正清走记录，上午那条门票订单在 InnoDB 里又待了几秒？",
+      "expected": [],
+      "reason": "缺少目标记录被标记和最终清除的两个时间点。",
+      "absent": "门票订单"
+    },
+    {
+      "id": "AV3-20",
+      "group": "交互追问",
+      "category": "业务配置",
+      "question": "我们给外勤填报插件接 MCP 时设的规矩，同一张表最多能发几次 Elicitation 补问？",
+      "expected": [],
+      "reason": "没有该插件每张表的业务限额，协议能力描述没有设定这项限制。",
+      "absent": "外勤填报插件"
+    },
+    {
+      "id": "AV3-21",
+      "group": "审核回路",
+      "category": "现场计数",
+      "question": "我们给失物招领稿跑的 Agent 工作流，昨天有几篇是达到重试上限才跳到 ExitNode 的？",
+      "expected": [],
+      "reason": "缺少这批稿件的计数轨迹与退出原因，工作流示例只能说明条件。",
+      "absent": "失物招领稿"
+    },
+    {
+      "id": "AV3-22",
+      "group": "频次衰减",
+      "category": "当前状态",
+      "question": "剧场售票的余票缓存里，周末晚场这个 Redis 键现在的 LFU 计数器读数是多少？",
+      "expected": [],
+      "reason": "没有指定键的访问序列、衰减过程或当前读数。",
+      "absent": "余票缓存"
+    },
+    {
+      "id": "AV3-23",
+      "group": "推送排队",
+      "category": "跨域同词",
+      "question": "北站今天进站的优先队列里，带婴儿车和预约了无障碍服务的旅客哪一类先过闸？",
+      "expected": [],
+      "reason": "没有车站通行次序公告，程序里的优先队列不规定旅客顺序。",
+      "absent": "婴儿车"
+    },
+    {
+      "id": "AV3-24",
+      "group": "接口结果",
+      "category": "资料缺项",
+      "question": "只看 JavaGuide 的接口幂等性设计那篇，支付回调示例把成功响应的 Content-Type 写成什么了？",
+      "expected": [],
+      "reason": "回调步骤只要求重复回调返回成功，没有指明成功响应的媒体类型。",
+      "absent": "成功响应的 Content-Type"
+    },
+    {
+      "id": "AV3-25",
+      "group": "频次衰减",
+      "category": "阅读依据",
+      "question": "看小林《图解Redis》的内存淘汰部分，lfu-decay-time 按秒还是按分钟填？我把它调大，热度掉得快还是慢？",
+      "expected": [
+        "xl-redis-eviction"
+      ],
+      "reason": "该项说明同时给出时间单位和调大数值对计数衰减的影响。",
+      "anchor": {
+        "start": 4084,
+        "end": 4166,
+        "sha256": "2271783f998c1ba44ef27c0dc0ba0d6e5ec8223d718c8d3c112b11ca0a3ce4f6"
+      }
+    },
+    {
+      "id": "AV3-26",
+      "group": "日志级别",
+      "category": "业务配置",
+      "question": "夜班盘点服务的 Actuator 日志级别临时调高后，运维配置让它过多少分钟自动还原？",
+      "expected": [],
+      "reason": "没有该服务的恢复规则或自动化配置，端点功能不决定恢复时间。",
+      "absent": "夜班盘点服务"
+    },
+    {
+      "id": "AV3-27",
+      "group": "父子分块",
+      "category": "实测时长",
+      "question": "昨晚查港务值班手册那次，从命中子块到取回父段落，额外等了多少毫秒？",
+      "expected": [],
+      "reason": "缺少该请求命中子块和取回父段落的时间点，无法估出本次额外耗时。",
+      "absent": "港务值班手册"
+    },
+    {
+      "id": "AV3-28",
+      "group": "隔离变量",
+      "category": "当前状态",
+      "question": "今晚工单库从 MySQL 5.6 升到 8.0，值班同事手上那条连接现在的隔离级别是什么？",
+      "expected": [],
+      "reason": "版本和默认值不能确定这条连接的会话变量，缺连接查询结果。",
+      "absent": "工单库"
+    },
+    {
+      "id": "AV3-29",
+      "group": "删除标记",
+      "category": "阅读依据",
+      "question": "我删了一行订单。《图解MySQL》的日志篇里说，delete 是立刻把记录抹掉吗？最后谁来收尾？",
+      "expected": [
+        "xl-mysql-logs"
+      ],
+      "reason": "日志篇区分标记删除与负责最终删除的线程。",
+      "anchor": {
+        "start": 1274,
+        "end": 1353,
+        "sha256": "e2d698d3d41d2edd1ab4a9d0046d096e6f836abe82efea7baddbd3a9bead5c34"
+      }
+    },
+    {
+      "id": "AV3-30",
+      "group": "回答依据",
+      "category": "比例变化",
+      "question": "职智达昨晚那批手册问答复核，正确性通过率比忠实度通过率低了几个百分点？",
+      "expected": [],
+      "reason": "没有该批次两项的通过数与各自适用的样本数，也未证实谁高谁低。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AV3-31",
+      "group": "接口结果",
+      "category": "阅读依据",
+      "question": "同一笔提交重试了一回，第二次收到的回复跟第一次不一样。判断接口幂等，究竟看回复一字不差，还是看服务端资源发生的变化？",
+      "expected": [
+        "jg-idempotency"
+      ],
+      "reason": "接口语义一节把服务端预期效果与响应内容是否一致分开。",
+      "anchor": {
+        "start": 194,
+        "end": 278,
+        "sha256": "e48e9aa83911078b482dcb08254d898daab64ff6b1c665d5d5e54e361e21274a"
+      }
+    },
+    {
+      "id": "AV3-32",
+      "group": "交互追问",
+      "category": "现场事件",
+      "question": "刚才填报插件碰上两个同名地点，弹窗是 MCP Server 发的 Elicitation 请求触发的，还是表单自己弹的？",
+      "expected": [],
+      "reason": "缺少这次交互的协议消息和表单事件记录，无法确定弹窗来源。",
+      "absent": "填报插件"
+    },
+    {
+      "id": "AV3-33",
+      "group": "等待调度",
+      "category": "阅读依据",
+      "question": "翻《图解系统》的进程基础，两个进程都在外存，一个还等着事件发生，一个调回内存立刻能跑。这两种挂起状态分别叫什么？",
+      "expected": [
+        "xl-system-process"
+      ],
+      "reason": "两条定义分别给出了等待事件和只需调回内存时的状态名。",
+      "anchor": {
+        "start": 2106,
+        "end": 2168,
+        "sha256": "c43b09fe1503c16a26033b6525ba746e1e3f6ab63f5ae3866f1ed8ca22fa927a"
+      }
+    },
+    {
+      "id": "AV3-34",
+      "group": "回答依据",
+      "category": "阅读依据",
+      "question": "今天做 RAG 评测，模型完全照着一份过期手册答，跟现行规定冲突。按 JavaGuide，正确性和忠实度里哪项仍可能过关？",
+      "expected": [
+        "jg-rag-evaluation"
+      ],
+      "reason": "文中用过期手册解释了符合上下文与符合现行事实的区别。",
+      "anchor": {
+        "start": 4438,
+        "end": 4479,
+        "sha256": "f650dcad6523353c32ac13ceea14798e03b0d38c57fe080eda61b6599c5469d2"
+      }
+    },
+    {
+      "id": "AV3-35",
+      "group": "热点回源",
+      "category": "阅读依据",
+      "question": "今天灯会活动页突然有几百个请求抢着查同一个热点 key，L1 和 Redis 都没找到。允许查数据库的话，怎样避免大家一窝蜂回源？",
+      "expected": [
+        "jg-cache-basics"
+      ],
+      "reason": "缓存缺失处理建议在允许回源时合并对同一键的并发加载。",
+      "anchor": {
+        "start": 7335,
+        "end": 7419,
+        "sha256": "df78af54c86767132e302aee9a1924a822e5a4cfce7ad372f1fb04b98c4d42cf"
+      }
+    },
+    {
+      "id": "AV3-36",
+      "group": "推送排队",
+      "category": "阅读依据",
+      "question": "行情推送的线程池用了 PriorityBlockingQueue，配上 DiscardOldestPolicy 就能保证挤掉等得最久的推送吗？哪种任务反而危险？",
+      "expected": [
+        "jg-thread-summary"
+      ],
+      "reason": "拒绝策略一节解释在优先队列上取走队首的风险。",
+      "anchor": {
+        "start": 8543,
+        "end": 8683,
+        "sha256": "2f733b86ec438139abb3cdb862d29e36db8857be0cb459b32378ac9cdfb26d7b"
+      }
+    },
+    {
+      "id": "AV3-37",
+      "group": "等待调度",
+      "category": "跨域同词",
+      "question": "图书馆说我的借阅证在挂起状态。按分馆的借还流程，挂起期间还能在自助机续借吗？",
+      "expected": [],
+      "reason": "没有该分馆的借阅证使用规则，进程的挂起状态与续借权限无关。",
+      "absent": "借阅证"
+    },
+    {
+      "id": "AV3-38",
+      "group": "排序去向",
+      "category": "实测时长",
+      "question": "昨晚的对账报表那条 MySQL 查询，光是 Using filesort 这步就用了几毫秒？",
+      "expected": [],
+      "reason": "没有该查询分步计时，执行计划的排序方式不包含本次实际耗时。",
+      "absent": "对账报表"
+    },
+    {
+      "id": "AV3-39",
+      "group": "父子分块",
+      "category": "业务配置",
+      "question": "港务值班手册的 RAG 生产库把父子分块设成多大了，父段落也照着示例配成 1200 Token 吗？",
+      "expected": [],
+      "reason": "没有该知识库的切分配置，示例大小不是生产参数。",
+      "absent": "港务值班手册"
+    },
+    {
+      "id": "AV3-40",
+      "group": "排序去向",
+      "category": "现场事件",
+      "question": "昨晚的对账报表在 MySQL 执行计划里冒出 Using filesort。这一趟到底有没有把排序结果写到磁盘上？",
+      "expected": [],
+      "reason": "没有该次执行的排序跟踪或缓冲区与数据量记录，标志本身不能定性。",
+      "absent": "对账报表"
+    },
+    {
+      "id": "AV3-41",
+      "group": "等待调度",
+      "category": "实测时长",
+      "question": "昨天跑到一半被换出内存的那次航拍拼图任务，进程在就绪挂起状态待了多少秒？",
+      "expected": [],
+      "reason": "没有该进程换出、转为就绪挂起和换回的调度轨迹。",
+      "absent": "航拍拼图任务"
+    },
+    {
+      "id": "AV3-42",
+      "group": "召回更新",
+      "category": "跨域同词",
+      "question": "车行更新了召回通知，这次召回范围有没有把我那辆四月出厂的旅行版也加进去？",
+      "expected": [],
+      "reason": "没有该批汽车召回公告、车型或识别范围，信息检索的召回不适用。",
+      "absent": "四月出厂的旅行版"
+    },
+    {
+      "id": "AV3-43",
+      "group": "删除标记",
+      "category": "当前状态",
+      "question": "上午刚删的那条门票订单，现在还打着 delete flag，还是已经被 MySQL 的 purge 线程清掉了？",
+      "expected": [],
+      "reason": "没有目标记录现状或清除进度，无法判断删除是否已完成。",
+      "absent": "门票订单"
+    },
+    {
+      "id": "AV3-44",
+      "group": "召回更新",
+      "category": "阅读依据",
+      "question": "我们在知识库里删了通知，想防止 RAG 又把删掉的内容召回。JavaGuide 把这种残留叫什么，更新时要让哪三处一起跟上？",
+      "expected": [
+        "jg-rag-basis"
+      ],
+      "reason": "多存储一致性一节列举需同步的三处存储，并给出残留内容的称呼。",
+      "anchor": {
+        "start": 9352,
+        "end": 9413,
+        "sha256": "0345306a25558cfbe1757c4c1de00758248cb190e05c6ee98bcd71861aada582"
+      }
+    },
+    {
+      "id": "AV3-45",
+      "group": "秒内修改",
+      "category": "当前状态",
+      "question": "活动海报昨晚改版后，分会场那台平板浏览器目前还存着哪一版海报的 HTTP 缓存副本？",
+      "expected": [],
+      "reason": "没有这台浏览器的缓存条目、响应或重新验证记录。",
+      "absent": "活动海报"
+    },
+    {
+      "id": "AV3-46",
+      "group": "排序去向",
+      "category": "阅读依据",
+      "question": "昨晚的对账报表在 MySQL 执行计划里冒出 Using filesort。只凭这几个字能断言排序写过磁盘吗，内存够用又会怎样？",
+      "expected": [
+        "jg-mysql-explain"
+      ],
+      "reason": "Extra 列的解释区分缓冲区以内排序和借助临时磁盘文件的情况。",
+      "anchor": {
+        "start": 8656,
+        "end": 8824,
+        "sha256": "bf4e1ae4e78b7bc6fce2cbb077a324f241834964513c50c6296996fd7a4993c2"
+      }
+    },
+    {
+      "id": "AV3-47",
+      "group": "审核回路",
+      "category": "阅读依据",
+      "question": "JavaGuide 的 Agent 文章举了个审核没过最多改 3 回的工作流。State 里看哪个计数，碰到什么条件就转去 ExitNode？",
+      "expected": [
+        "jg-agent"
+      ],
+      "reason": "示例给出决定退出的状态字段和阈值表达式。",
+      "anchor": {
+        "start": 11744,
+        "end": 11894,
+        "sha256": "3b7ded0c669be8d11331298572c54861a0dbd256fdc3fe61a97795f4c6e9f8fd"
+      }
+    },
+    {
+      "id": "AV3-48",
+      "group": "余额筛选",
+      "category": "现场计数",
+      "question": "上周资金核对演练，按余额超过一百万筛两遍，第二遍多出记录的事务一共有多少个？",
+      "expected": [],
+      "reason": "未提供此次演练每个事务两次查询的记录数，书中的单个例子不能外推。",
+      "absent": "资金核对演练"
+    }
+  ]
+}

@@ -5,10 +5,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { startBrowserStack } from '../../scripts/browser-stack.mjs';
 import { loadChromium, browserLaunchOptions } from './browser-runtime.mjs';
+import { verifyUnsentDraft } from '../../scripts/phase1-interview.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const args = process.argv.slice(2);
-if (args.some(arg => arg !== '--ci-services')) throw new Error('Usage: verify-demo-browser.mjs [--ci-services]');
+if (args.some(arg => !['--ci-services', '--a1'].includes(arg))) throw new Error('Usage: verify-demo-browser.mjs [--ci-services] [--a1]');
+const a1 = args.includes('--a1');
 const output = join(root, 'outputs', 'browser-e2e');
 await mkdir(output, { recursive: true });
 const reportDirectory = await mkdtemp(join(output, 'run-'));
@@ -20,13 +22,13 @@ const deadline = setTimeout(interrupt, 270000);
 let stack, browser, page, failure;
 const checks = [], errors = [], commands = [], streamStatuses = [];
 const report = { schemaVersion: 'browser-demo-v1', status: 'FAILED', model: 'mock', realProviderCalls: 0,
-  aiQualityAccepted: false, checks, errors };
+  aiQualityAccepted: false, loopPolicy: a1 ? 'A1' : 'B0', dispatch: 'database', checks, errors };
 // Closing the browser interrupts any in-flight locator immediately on timeout/cancellation.
 const abortBrowser = () => { void browser?.close().catch(() => {}); };
 controller.signal.addEventListener('abort', abortBrowser);
 const checkpoint = text => { checks.push(text); console.log('[browser-e2e] ' + text); };
 try {
-  stack = await startBrowserStack({ ciServices: args.includes('--ci-services'), signal: controller.signal });
+  stack = await startBrowserStack({ ciServices: args.includes('--ci-services'), signal: controller.signal, a1 });
   Object.assign(process.env, { TMP: stack.tmp, TEMP: stack.tmp, TMPDIR: stack.tmp });
   const chromium = await loadChromium();
   controller.signal.throwIfAborted();
@@ -87,6 +89,9 @@ try {
   await page.getByLabel('面试回答', { exact: true }).waitFor();
   const id = new URL(page.url()).searchParams.get('sessionId');
   assert.ok(id);
+  await verifyUnsentDraft(page, checkpoint);
+  assert.equal(commands.length, 1);
+  assert.equal((await getSession(id)).turns.filter(t => t.speaker === 'user').length, 0);
   const answer = '我负责订单接口的幂等与库存更新。请求号有唯一约束，库存通过版本号条件更新，冲突时重新读取。数据库提交失败时返回错误，结果未知时先查询请求记录。我测试了重复提交和并发扣减，但尚未验证全部网络故障窗口。';
   for (let round = 1; round <= 3; round++) {
     await page.getByLabel('面试回答', { exact: true }).fill(answer);

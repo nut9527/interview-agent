@@ -5,6 +5,7 @@ import styles from './agent.module.css';
 import { AssessmentDetails } from './AssessmentDetails';
 import { answerEvidence } from './answerEvidence';
 import { orderedAgentPlan } from './agentPlan';
+import { hasGroundedGap, practicePriorities } from './practiceFocus';
 
 const levelLabels = { INSUFFICIENT: '证据不足', PARTIAL: '部分体现', STRONG: '充分体现' };
 const actionLabels = { FOLLOW_UP: '继续追问', ADVANCE: '切换能力点', FINISH: '完成复盘' };
@@ -474,10 +475,8 @@ export function AgentReport({
     })
     .filter((row) => row.total > 0)
     .sort((a, b) => b.insufficient / b.total - a.insufficient / a.total || b.partial / b.total - a.partial / a.total);
-  const priorities = [...assessed].sort((a, b) => {
-    const rank = { INSUFFICIENT: 0, PARTIAL: 1, STRONG: 2 };
-    return rank[a.evaluation!.decision.level] - rank[b.evaluation!.decision.level];
-  });
+  const priorities = practicePriorities(assessed);
+  const first = priorities.find(({ evaluation }) => hasGroundedGap(evaluation, answers));
   return (
     <section id="interview-agent-report" className={styles.report} aria-label="面试能力复盘">
       <div className={styles.reportHeading}>
@@ -495,6 +494,28 @@ export function AgentReport({
       </div>
       {agent.executionMode === 'mock' && (
         <Alert type="info" showIcon message="当前为流程演示，评估不代表真实模型判断。" />
+      )}
+      {first && (
+        <section className={styles.firstPractice} aria-label="优先练习">
+          <div>
+            <small>
+              建议先练 · 第 {first.evaluation.round} 轮 · {levelLabels[first.evaluation.decision.level]}
+            </small>
+            <h3>{first.name}</h3>
+          </div>
+          <Button type="primary" disabled={busy} onClick={() => onRetry(first.evaluation.round)}>
+            {agent.training?.question ? '先练这道题 · 3 轮' : '先练这一项 · 3 轮'}
+          </Button>
+          <blockquote>{first.evaluation.decision.evidence}</blockquote>
+          <p>
+            <strong>还需要说清</strong> {first.evaluation.decision.gap}
+          </p>
+          {first.evaluation.decision.practice && (
+            <p>
+              <strong>下次试试</strong> {first.evaluation.decision.practice}
+            </p>
+          )}
+        </section>
       )}
       <MaterialHistory agent={agent} />
       <div className={styles.reportGrid}>

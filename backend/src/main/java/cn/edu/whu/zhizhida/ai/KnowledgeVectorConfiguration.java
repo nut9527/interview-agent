@@ -80,7 +80,11 @@ public class KnowledgeVectorConfiguration {
             @Value("${agent.vector.pg-password}") String password,
             @Value("${agent.vector.min-score:0.55}") double minScore) {
         var data = postgres(host, port, database, user, password);
-        return globalEmbeddings(url, model, version, dimension, data, minScore);
+        // 客户端超时断开后，PostgreSQL 仍可能一直等锁。只限制全局检索连接，
+        // 不改变索引写入、发布检查或个人库连接的会话参数。
+        var search = postgres(host, port, database, user, password);
+        search.setOptions("-c lock_timeout=500ms");
+        return globalEmbeddings(url, model, version, dimension, data, search, minScore);
     }
 
     /** 正式配置与 Docker 验收使用相同的超时。离线批处理不能拉长在线 MCP 的请求时限。 */
@@ -91,10 +95,21 @@ public class KnowledgeVectorConfiguration {
             int dimension,
             DataSource data,
             double minScore) {
+        return globalEmbeddings(url, model, version, dimension, data, data, minScore);
+    }
+
+    private static GlobalVectorFactory globalEmbeddings(
+            String url,
+            String model,
+            String version,
+            int dimension,
+            DataSource data,
+            DataSource search,
+            double minScore) {
         var query = embedding(url, model, dimension, Duration.ofMillis(1800));
         var index = embedding(url, model, dimension, Duration.ofSeconds(15));
         String profile = model + ":" + version;
-        return () -> new PgGlobalVectors(query, index, data, profile, dimension, minScore);
+        return () -> new PgGlobalVectors(query, index, data, search, profile, dimension, minScore);
     }
 
     @Bean

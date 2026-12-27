@@ -52,6 +52,16 @@ test('browser stack discards developer credentials and configuration while prese
   assert.equal(base.DEEPSEEK_API_KEY, 'must-not-propagate');
 });
 
+test('the short A1 check changes the loop and routing but keeps the isolated Mock stack', () => {
+  const options = { dir: join(PROJECT_ROOT, '.runtime', 'browser-stack-fixture'), password: 'local-only' };
+  assert.equal(browserEnvironment({}, options).INTERVIEW_RUNS_LOOP_POLICY, 'B0');
+  const env = browserEnvironment({ AI_PROVIDER: 'deepseek', INTERVIEW_RUNS_LOOP_POLICY: 'B0' }, { ...options, a1: true });
+  assert.equal(env.AI_PROVIDER, 'mock');
+  assert.equal(env.INTERVIEW_RUNS_LOOP_POLICY, 'A1');
+  assert.equal(env.INTERVIEW_ADAPTIVE_ROUTING_ENABLED, 'true');
+  assert.equal(env.RUN_DISPATCH_MODE, 'database');
+});
+
 test('CI service credentials are fixed and require an explicit CI environment', () => {
   const options = { dir: join(PROJECT_ROOT, '.runtime', 'browser-stack-fixture'), password: 'local-only', ciServices: true };
   assert.throws(() => browserEnvironment({}, options), /requires CI=true/);

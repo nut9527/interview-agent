@@ -8,7 +8,7 @@ function setupCompletion(goal, checks) {
   goal.dimensions = ['CAUSAL_EXPLANATION', 'RESPONSIBILITY'];
   let sequence = 0;
   return (pathname, req) => {
-    if (pathname === '/api/learning/observations') return { observations: [{ id: 'b'.repeat(64), status: 'ACTIVE', executionMode: 'deepseek', competencyId: goal.competencyId, dimension: 'CAUSAL_EXPLANATION', sourceRound: 1, fact: { observation: 'NOT_OBSERVED' } }], preferences: { personalizationEnabled: true, revision: 1 } };
+    if (pathname === '/api/learning/observations/goal-options') return { items: [{ id: 'b'.repeat(64), sourceSessionId: 'synthetic-history', dimension: 'CAUSAL_EXPLANATION', sourceRound: 1, observation: 'NOT_OBSERVED' }], hasMore: false, preferences: { personalizationEnabled: true, revision: 1 } };
     if (pathname.endsWith('/criteria')) {
       const body = req.postDataJSON(); assert.equal(body.confirmed, true); assert.equal(body.expectedRevision, goal.revision);
       goal.revision++; goal.criteriaRevision++; goal.requiredScenarios = body.requiredScenarios; goal.dimensions = body.dimensions;

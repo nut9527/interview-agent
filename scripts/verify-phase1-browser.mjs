@@ -7,20 +7,24 @@ import { createServer } from 'node:net';
 import { join, sep } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { startBrowserStack } from './browser-stack.mjs';
+import { browserAccount } from './browser-account.mjs';
 import { PROJECT_ROOT, assertPortFree, capture, findExecutable } from './dev.mjs';
 import { referenceServer } from '../services/mcp-reference/server.mjs';
 import { loadChromium, browserLaunchOptions } from '../frontend/scripts/browser-runtime.mjs';
 import { command } from './global-library.mjs';
+import { scenarios } from './live-practice-cases.mjs';
 
 const selection = process.argv.slice(2);
-const groups = ['interview', 'training', 'knowledge', 'isolation'];
+const groups = ['interview', 'training', 'knowledge', 'isolation', 'focus'];
 if (selection.includes('--help')) {
-  console.log('node scripts/verify-phase1-browser.mjs [interview|training|knowledge|isolation ...]\n' +
+  console.log('node scripts/verify-phase1-browser.mjs [interview|training|knowledge|isolation|focus|livePractice ...]\n' +
+    'livePractice is opt-in and runs six synthetic demo journeys.\n' +
     'Requires a built backend JAR, frontend dist, Playwright Chromium, local mysql:8.4 and redis:7.4.2 Docker images.');
   process.exit(0);
 }
-assert(selection.every(s => groups.includes(s)), 'Unknown test group');
-const chosen = selection.length ? groups.filter(g => selection.includes(g)) : groups;
+assert(selection.every(s => groups.includes(s) || s === 'livePractice'), 'Unknown test group');
+const chosen = selection.length ? [...groups, 'livePractice'].filter(g => selection.includes(g)) : groups;
+const journeys = chosen.flatMap(name => name === 'livePractice' ? scenarios.map(sample => ({ name, sample })) : [{ name }]);
 const docker = findExecutable('docker');
 const runtime = join(PROJECT_ROOT, '.runtime');
 await mkdir(runtime, { recursive: true });
@@ -74,41 +78,7 @@ async function startApp() {
   throw new Error('Initial global library did not become ready');
 }
 
-async function account(page, mcp) {
-  const { origin } = stack;
-  const username = 'qa_' + randomUUID().replaceAll('-', '').slice(0, 14), password = randomUUID();
-  let token;
-  const api = async (path, method = 'GET', body) => {
-    assert(path.startsWith('/api/'));
-    const response = await fetch(origin + path, { method, redirect: 'error', signal: AbortSignal.timeout(20000),
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
-      body: body === undefined ? undefined : JSON.stringify(body) });
-    const result = await response.json();
-    assert(response.ok && result.success, method + ' ' + path.split('?')[0] + ' ' + response.status + ' ' + result.message);
-    return result.data;
-  };
-  secrets.push(password);
-  token = (await api('/api/auth/register', 'POST', { username, password, displayName: username })).token;
-  assert(token);
-  secrets.push(token);
-  const login = async () => {
-    await page.goto(origin + '/login');
-    await page.getByLabel('用户名', { exact: true }).fill(username);
-    await page.getByLabel('密码', { exact: true }).fill(password);
-    await page.getByRole('button', { name: '登录', exact: true }).click();
-    await page.waitForURL('**/interview');
-    await page.getByRole('button', { name: '账号菜单' }).filter({ hasText: username }).waitFor();
-    const uiToken = await page.evaluate(() => localStorage.getItem('token'));
-    assert(uiToken);
-    secrets.push(uiToken);
-  };
-  const logout = async () => {
-    await page.getByRole('button', { name: '账号菜单' }).click();
-    await page.getByText('退出登录', { exact: true }).click();
-    await page.waitForURL('**/login');
-  };
-  return { username, token, page, origin, api, login, logout, libraryRoot, control, mcp, check };
-}
+const account = (page, mcp) => browserAccount(page, { origin: stack.origin, mcp, libraryRoot, control, secrets, check });
 
 process.once('SIGINT', cancel);
 process.once('SIGTERM', cancel);
@@ -123,17 +93,18 @@ try {
   delete browserEnv.MYSQL_PWD;
   browser = await chromium.launch({ ...browserLaunchOptions(), headless: true, env: browserEnv });
   console.log('[phase1] Chromium ' + browser.version() + ' · Mock · empty shared directory');
-  for (const name of chosen) {
+  for (const { name, sample } of journeys) {
     signal.signal.throwIfAborted();
-    console.log('[phase1] ' + name);
+    const label = sample ? name + '/' + sample.id : name;
+    console.log('[phase1] ' + label);
     const errors = [];
     const context = await browser.newContext({ viewport: { width: 1360, height: 980 } });
     context.setDefaultTimeout(12000);
     context.on('weberror', issue => errors.push(issue.error().message));
     const page = await context.newPage();
     try {
-      const current = await account(page, mcp);
-      await current.login();
+      const current = sample ? { page, origin: stack.origin, sample, secrets, check } : await account(page, mcp);
+      if (!sample) await current.login();
       if (name === 'isolation') {
         current.other = await account(page, mcp);
         current.privateMarker = 'Cobalt' + randomUUID().replace(/[^a-z]/g, '') + 'Quasar';
@@ -143,12 +114,12 @@ try {
       await module[name](current);
       assert.deepEqual(errors, [], 'Browser runtime error: ' + errors.join(', '));
     } catch (error) {
-      failed.push(name);
+      failed.push(label);
       let diagnostic = String(error.stack || error);
       for (const secret of secrets) {
         if (secret) diagnostic = diagnostic.replaceAll(secret, '***');
       }
-      console.error('[failed] ' + name, diagnostic.slice(0, 1300));
+      console.error('[failed] ' + label, diagnostic.slice(0, 1300));
       console.error('[phase1] page=' + new URL(page.url()).pathname + ' errors=' + errors.length);
     } finally {
       await context.close();

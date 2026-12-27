@@ -4,13 +4,16 @@ import { captureAccountScope } from '../../api/accountScope.ts';
 import { acceptRunCommand } from '../../api/modules/runCommand.ts';
 import { describeApiError, isRequestCanceled, toApiError } from '../../api/ApiError.ts';
 import {
+  forgetAnswerDraft,
   forgetPendingAnswer,
   getActiveSession,
   getPendingAnswer,
   pendingResult,
   pruneExpiredPendingAnswers,
+  readAnswerDraft,
   rememberActiveSession,
   rememberPendingAnswer,
+  saveAnswerDraft,
   type PendingAnswer,
 } from './pendingAnswer.ts';
 
@@ -28,6 +31,7 @@ export interface SessionView {
     needsRecovery: boolean;
     retryAt: number;
     activeId: string | null;
+    draftState?: 'saved' | 'restored' | 'unavailable';
     activeRunId?: string;
     lastEventSeq?: number;
     runPhase?: string;
@@ -73,6 +77,18 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
     if (pending) forgetPendingAnswer(userId, pending);
     pending = null;
   };
+  const showSession = (session: InterviewSession) => {
+    // 核对期间另一标签页可能已经推进。切换题目时连同内存里的旧文字一起清掉。
+    const sameTurn = view.server?.sessionId === session.sessionId && view.server.turnCount === session.turnCount;
+    if (!pending && (!sameTurn || session.state === 'FINISHED' || session.sourceRevoked)) {
+      emit({ server: session, draft: '' }, { activeId: session.sessionId, draftState: undefined });
+    } else {
+      emit({ server: session }, { activeId: session.sessionId });
+    }
+  };
+  const saveFailedDraft = () => {
+    if (view.server && view.draft) emit({}, { draftState: saveAnswerDraft(userId, view.server, view.draft) });
+  };
   const schedule = (run: () => void, delay: number) => {
     clearTimeout(pollTimer);
     // 浏览器定时器约 24 天后会溢出，较长的 Retry-After 按截止时间分段等待。
@@ -100,10 +116,12 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
   const settle = (session: InterviewSession) => {
     localStorage.removeItem(`interview-run:${userId}`);
     discardPending();
+    forgetAnswerDraft(userId, session.sessionId);
     emit(
       { server: session, draft: '' },
       {
         phase: 'idle',
+        draftState: undefined,
         error: '',
         needsRecovery: false,
         activeRunId: undefined,
@@ -155,15 +173,22 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
             /* 刷新失败时保留撤销标记和原回答草稿。 */
           }
         }
+        if (!current(signal)) throw new DOMException('Aborted', 'AbortError');
+        saveFailedDraft();
+        const draftNotice = view.server && view.draft ? '回答草稿已保留。' : '';
+        if (run.errorCode === 'RUN_BUDGET') {
+          const next = view.server ? `本轮未提交。${draftNotice}请核对后决定是否重新提交。` : '请核对后再试。';
+          throw new Error(`本轮预算或时间已用尽，无法据此确认是否计费。系统不会自动重试。${next}`);
+        }
         throw new Error(
           run.status === 'CANCELLED'
-            ? '运行已取消，回答草稿已保留。'
+            ? `运行已取消。${draftNotice}`
             : run.errorCode === 'RUN_SOURCE_REVOKED'
-              ? '本场来源已失效（资料已删除，或题目已下架、修订），本轮未提交，回答草稿已保留。请刷新来源后新建训练。'
+              ? `本场来源已失效（资料已删除，或题目已下架、修订），本轮未提交。${draftNotice}请刷新来源后新建训练。`
               : run.errorCode === 'RUN_MEMORY_REVOKED'
-                ? '历史观察已纠正、删除或来源已撤销，本轮未提交，回答草稿已保留。请核对学习观察后重新提交。'
+                ? `历史观察已纠正、删除或来源已撤销，本轮未提交。${draftNotice}请核对学习观察后重新提交。`
                 : run.errorCode === 'RUN_QUEUE_TIMEOUT'
-                  ? '任务排队超时，本轮未提交，回答草稿已保留。请稍后重新提交。'
+                  ? `任务排队超时，本轮未提交。${draftNotice}请稍后重新提交。`
                   : `本轮未完成（${run.errorCode ?? run.status}），可检查后重新提交。`,
         );
       }
@@ -273,7 +298,7 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
           if (localStorage.getItem(marker) === stored) localStorage.removeItem(marker);
           rememberActiveSession(userId, saved.sessionId);
           emit({}, { activeId: saved.sessionId, error: '尚未查到本轮回答的提交记录。' });
-          await reconcile(saved.sessionId, false);
+          await reconcile(saved.sessionId);
           return true;
         }
         if (saved.operation !== 'START') throw error;
@@ -296,7 +321,7 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
           const session = await api.getSession(run.sessionId, signal);
           if (!current(signal)) return true;
           rememberActiveSession(userId, session.sessionId);
-          emit({ server: session }, { activeId: session.sessionId });
+          showSession(session);
           // 另一标签可能已完成这轮；旧回答不能进入新问题的输入框。
           const result = pending ? pendingResult(session, pending) : null;
           if (result === 'committed' || result === 'stale') {
@@ -361,54 +386,66 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
           coolDown(failure.retryAfterMs);
           emit({}, { phase: 'waiting' });
           schedule(() => {
-            void reconcile(answer.sessionId, false);
+            void reconcile(answer.sessionId);
           }, failure.retryAfterMs);
         } else {
-          await reconcile(answer.sessionId, false);
+          await reconcile(answer.sessionId);
         }
       } else {
-        discardPending();
+        if (pending) {
+          discardPending();
+          saveFailedDraft();
+        }
       }
     }
   };
 
-  const reconcile = async (id: string, replay: boolean, attempt = 0): Promise<void> => {
+  // 只核对回执和租约。即使租约到期，也必须由用户主动提交才能发出下一次命令。
+  const reconcile = async (id: string, attempt = 0): Promise<void> => {
     const signal = request.signal;
     if (!current(signal)) return;
     if (await recoverRun(signal)) return;
+    if (!current(signal)) return;
     emit({}, { phase: 'recovering', needsRecovery: true });
     try {
       const latest = await api.getSession(id, signal);
       if (!current(signal)) return;
       if (!pending || pending.sessionId !== id) pending = getPendingAnswer(userId, id);
       if (pending && pending.expiresAt <= Date.now()) discardPending();
-      emit({ server: latest });
+      showSession(latest);
       const result = pending ? pendingResult(latest, pending) : null;
       if (result === 'committed' || result === 'stale') {
         settle(latest);
         return;
       }
-      if (pending) emit({ draft: pending.answer });
+      if (pending) {
+        forgetAnswerDraft(userId, id);
+        emit({ draft: pending.answer }, { draftState: undefined });
+      }
       if (latest.answerLeaseUntil && Date.parse(latest.answerLeaseUntil) > Date.now()) {
-        emit({}, { phase: 'waiting', error: replay ? '' : view.ui.error });
+        emit({}, { phase: 'waiting' });
         schedule(() => {
-          void reconcile(id, replay);
+          void reconcile(id);
         }, 2500);
         return;
+      }
+      if (!pending) {
+        const draft = readAnswerDraft(userId, latest);
+        if (draft) emit({ draft }, { draftState: 'restored' });
       }
       emit(
         {},
         {
           phase: 'idle',
           needsRecovery: false,
-          error: pending && !replay ? `${view.ui.error} 会话已核对，可重试原回答。`.trim() : '',
+          error: pending && !latest.sourceRevoked ? '会话已核对，尚未查到本轮提交回执。可重试原回答。' : '',
         },
       );
-      if (pending && replay) await send(pending, signal);
     } catch (error) {
       if (!current(signal) || isRequestCanceled(error)) return;
       const failure = toApiError(error);
       if (failure.status === 404 || failure.status === 403) {
+        forgetAnswerDraft(userId, id);
         pending ??= getPendingAnswer(userId, id);
         discardPending();
         rememberActiveSession(userId, null);
@@ -429,7 +466,7 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
         coolDown(delay);
         emit({}, { phase: 'waiting' });
         schedule(() => {
-          void reconcile(id, replay, attempt + 1);
+          void reconcile(id, attempt + 1);
         }, delay);
       } else if (failure.status === 429) {
         coolDown(failure.retryAfterMs ?? 5000);
@@ -442,8 +479,8 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
     cancel();
     pending = null;
     rememberActiveSession(userId, id);
-    emit({ server: null, draft: '' }, { activeId: id, error: '', retryAt: 0 });
-    await reconcile(id, true);
+    emit({ server: null, draft: '' }, { activeId: id, error: '', retryAt: 0, draftState: undefined });
+    await reconcile(id);
   };
 
   const restart = () => {
@@ -455,6 +492,7 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
       { server: null, draft: '' },
       {
         activeId: null,
+        draftState: undefined,
         phase: 'idle',
         error: '',
         needsRecovery: false,
@@ -483,10 +521,15 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
       if (view.ui.phase !== 'idle' || view.ui.retryAt > Date.now()) return;
       if (await recoverRun(request.signal)) return;
       if (!view.ui.activeId) return;
-      await reconcile(view.ui.activeId, true);
+      await reconcile(view.ui.activeId);
     },
     setDraft: (draft: string) => {
-      if (view.ui.phase === 'idle' && !view.ui.needsRecovery) emit({ draft });
+      const session = view.server;
+      if (!current(request.signal) || !session || view.ui.phase !== 'idle' || view.ui.needsRecovery) return;
+      if (session.state !== 'WAITING_ANSWER' || (session.sourceRevoked && draft)) return;
+      if (pending && pending.answer !== draft.trim()) discardPending();
+      const draftState = pending ? undefined : saveAnswerDraft(userId, session, draft);
+      emit({ draft }, { draftState, error: pending ? view.ui.error : '' });
     },
     start: async (data: InterviewSessionRequest) => {
       if (!current(request.signal) || view.ui.phase !== 'idle' || view.ui.retryAt > Date.now()) return;
@@ -547,10 +590,13 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
             `answer-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`,
         });
       }
+      forgetAnswerDraft(userId, session.sessionId);
+      emit({}, { draftState: undefined });
       await send(pending, request.signal);
     },
     forgetDeletedSession: (id: string) => {
       if (disposed || !account.isCurrent()) return;
+      forgetAnswerDraft(userId, id);
       const stored = getPendingAnswer(userId, id);
       if (stored) forgetPendingAnswer(userId, stored);
       if (view.ui.activeId === id) restart();
@@ -559,7 +605,7 @@ export const createSessionController = (userId: number, api: SessionApi, onChang
       if (disposed || !account.isCurrent()) return;
       cancel();
       pending = null;
-      emit({}, { activeId: null });
+      emit({ server: null, draft: '' }, { activeId: null, draftState: undefined });
       localStorage.setItem(`interview-run:${userId}`, JSON.stringify({ runId: id }));
       await recoverRun(request.signal);
     },

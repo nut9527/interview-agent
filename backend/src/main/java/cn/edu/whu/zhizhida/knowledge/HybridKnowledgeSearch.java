@@ -7,11 +7,17 @@ import cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot;
 import cn.edu.whu.zhizhida.knowledge.api.KnowledgeDocument.Hit;
 import cn.edu.whu.zhizhida.knowledge.domain.KnowledgeText;
 import io.micrometer.core.instrument.MeterRegistry;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import org.springframework.beans.factory.annotation.Autowired;
 
 /**
@@ -24,6 +30,9 @@ import org.springframework.beans.factory.annotation.Autowired;
         name = "agent.vector.enabled",
         havingValue = "true")
 public final class HybridKnowledgeSearch {
+    // 与公共 HTTP 的四个处理线程同容量。超时后底层 I/O 可能仍未退出，不能提前释放许可。
+    private static final Semaphore PUBLIC_VECTORS = new Semaphore(4);
+    private final long publicBudgetNanos;
     private final KnowledgeVectors vectors;
     private final MeterRegistry metrics;
     private final KnowledgeRetrievalSettings settings;
@@ -39,6 +48,16 @@ public final class HybridKnowledgeSearch {
     @Autowired
     public HybridKnowledgeSearch(
             KnowledgeVectors vectors, MeterRegistry metrics, KnowledgeRetrievalSettings settings) {
+        // MCP 总等待 2.5 秒。词项和向量共用 1 秒，余量留给排队、来源聚合与回传。
+        this(vectors, metrics, settings, Duration.ofSeconds(1));
+    }
+
+    HybridKnowledgeSearch(
+            KnowledgeVectors vectors,
+            MeterRegistry metrics,
+            KnowledgeRetrievalSettings settings,
+            Duration publicBudget) {
+        this.publicBudgetNanos = publicBudget.toNanos();
         this.vectors = vectors;
         this.metrics = metrics;
         this.settings = settings;
@@ -65,8 +84,7 @@ public final class HybridKnowledgeSearch {
     Ranking searchPublic(
             List<KnowledgeSnapshot> snapshots, List<Hit> candidates, String query, int limit) {
         if (limit <= 0 || snapshots.isEmpty()) return new Ranking(List.of(), false);
-        var result = rank(snapshots, candidates, query, limit);
-        return result.fallback() ? result : new Ranking(diversify(result.hits(), limit), false);
+        return rank(snapshots, candidates, query, limit);
     }
 
     private Ranking rank(
@@ -74,6 +92,7 @@ public final class HybridKnowledgeSearch {
             List<Hit> candidates,
             String query,
             int fallbackLimit) {
+        long started = System.nanoTime();
         var scopes =
                 snapshots.stream()
                         .map(d -> new KnowledgeVectors.Scope(d.id(), d.version(), d.sha256()))
@@ -96,7 +115,10 @@ public final class HybridKnowledgeSearch {
         metrics.summary("knowledge.retrieval.candidates", "path", "lexical").record(lexical.size());
         List<KnowledgeVectors.Match> semantic;
         try {
-            semantic = vectors.search(scopes, query, settings.vectorTopN());
+            semantic =
+                    fallbackLimit > 0
+                            ? publicMatches(scopes, query, started)
+                            : vectors.search(scopes, query, settings.vectorTopN());
         } catch (RuntimeException ex) {
             metrics.counter("knowledge.retrieval.failures", "reason", "vector_unavailable")
                     .increment();
@@ -135,7 +157,53 @@ public final class HybridKnowledgeSearch {
                                         .thenComparing(Map.Entry::getKey))
                         .map(e -> qualified.get(e.getKey()))
                         .toList();
+        if (fallbackLimit > 0) {
+            var selected = diversify(ordered, fallbackLimit);
+            return new Ranking(PublicCandidateCoverage.retain(selected, lexical, query), false);
+        }
         return new Ranking(ordered, false);
+    }
+
+    private List<KnowledgeVectors.Match> publicMatches(
+            List<KnowledgeVectors.Scope> scopes, String query, long started) {
+        if (System.nanoTime() - started >= publicBudgetNanos) throw unavailable("deadline");
+        var lookup = new FutureTask<>(() -> vectors.search(scopes, query, settings.vectorTopN()));
+        if (!PUBLIC_VECTORS.tryAcquire()) throw unavailable("busy");
+        try {
+            Thread.ofVirtual()
+                    .name("public-vector")
+                    .inheritInheritableThreadLocals(false)
+                    .start(
+                            () -> {
+                                try {
+                                    lookup.run();
+                                } finally {
+                                    PUBLIC_VECTORS.release();
+                                }
+                            });
+        } catch (RuntimeException | Error failedToStart) {
+            PUBLIC_VECTORS.release();
+            throw failedToStart;
+        }
+        try {
+            return lookup.get(
+                    publicBudgetNanos - (System.nanoTime() - started), TimeUnit.NANOSECONDS);
+        } catch (TimeoutException timeout) {
+            lookup.cancel(true);
+            throw unavailable("deadline");
+        } catch (InterruptedException interrupted) {
+            lookup.cancel(true);
+            Thread.currentThread().interrupt();
+            throw unavailable("interrupted");
+        } catch (ExecutionException failed) {
+            if (failed.getCause() instanceof Error error) throw error;
+            throw new IllegalStateException("Public vector lookup failed", failed.getCause());
+        }
+    }
+
+    private IllegalStateException unavailable(String reason) {
+        metrics.counter("knowledge.retrieval.public.fallback", "reason", reason).increment();
+        return new IllegalStateException("Public vector lookup unavailable");
     }
 
     /**

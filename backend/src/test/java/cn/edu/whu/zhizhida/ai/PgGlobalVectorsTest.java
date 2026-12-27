@@ -10,13 +10,18 @@ import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.openai.OpenAiEmbeddingModel;
 import dev.langchain4j.model.openai.OpenAiEmbeddingModel.OpenAiEmbeddingModelBuilder;
 import dev.langchain4j.model.output.Response;
+import dev.langchain4j.store.embedding.pgvector.PgVectorEmbeddingStore;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.Duration;
 import java.util.List;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.postgresql.ds.PGSimpleDataSource;
+import org.springframework.test.util.ReflectionTestUtils;
 
 class PgGlobalVectorsTest {
     private final EmbeddingModel model = mock(EmbeddingModel.class);
@@ -24,6 +29,98 @@ class PgGlobalVectorsTest {
     private final PgGlobalVectors vectors = new PgGlobalVectors(model, db, "fixture", 512, 0.55);
     private final Scope global = new Scope("global:seed", 1, "sha");
     private final Fragment fragment = new Fragment("a", "text");
+
+    @Test
+    void theGlobalQueryOptionDoesNotReachMaintenanceOrPersonalConnections() {
+        var config = new KnowledgeVectorConfiguration();
+        var url = "http://127.0.0.1:18093/v1";
+        var globalStore =
+                config.globalVectorFactory(
+                                url,
+                                "bge",
+                                512,
+                                "test",
+                                "127.0.0.1",
+                                5432,
+                                "vectordb",
+                                "user",
+                                "fixture",
+                                0.55)
+                        .create();
+        var query = (PGSimpleDataSource) ReflectionTestUtils.getField(globalStore, "searchData");
+        var maintenance = (PGSimpleDataSource) ReflectionTestUtils.getField(globalStore, "data");
+        assertThat(query.getOptions()).isEqualTo("-c lock_timeout=500ms");
+        assertThat(maintenance.getOptions()).isNullOrEmpty();
+
+        // 捕获实际构造的个人数据源，避免触发第三方存储初始化或真实网络连接。
+        try (var stores = mockStatic(PgVectorEmbeddingStore.class)) {
+            var builder = mock(PgVectorEmbeddingStore.DatasourceBuilder.class, RETURNS_SELF);
+            stores.when(PgVectorEmbeddingStore::datasourceBuilder).thenReturn(builder);
+            when(builder.build()).thenReturn(mock(PgVectorEmbeddingStore.class));
+            config.knowledgeVectors(
+                    url,
+                    "bge",
+                    512,
+                    "test",
+                    "127.0.0.1",
+                    5432,
+                    "vectordb",
+                    "user",
+                    "fixture",
+                    0.55);
+            var source = ArgumentCaptor.forClass(PGSimpleDataSource.class);
+            verify(builder).datasource(source.capture());
+            assertThat(source.getValue()).isNotSameAs(query).isNotSameAs(maintenance);
+            assertThat(source.getValue().getOptions()).isNullOrEmpty();
+        }
+    }
+
+    @Test
+    void onlyTheOnlineGlobalSearchConnectionLimitsPostgresLockWaits() throws Exception {
+        var builder = mock(OpenAiEmbeddingModelBuilder.class, RETURNS_SELF);
+        var fake = mock(OpenAiEmbeddingModel.class);
+        when(builder.build()).thenReturn(fake);
+        when(fake.embed("lookup")).thenReturn(Response.from(Embedding.from(new float[] {1, 0})));
+        try (var builders = mockStatic(OpenAiEmbeddingModel.class);
+                var sources = mockConstruction(PGSimpleDataSource.class)) {
+            builders.when(OpenAiEmbeddingModel::builder).thenReturn(builder);
+            var subject =
+                    new KnowledgeVectorConfiguration()
+                            .globalVectorFactory(
+                                    "http://127.0.0.1:18093/v1",
+                                    "bge",
+                                    2,
+                                    "test",
+                                    "pgvector",
+                                    5432,
+                                    "vectors",
+                                    "user",
+                                    "fixture",
+                                    0.55)
+                            .create();
+            assertThat(sources.constructed()).hasSize(2);
+            var maintenance = sources.constructed().getFirst();
+            var search = sources.constructed().getLast();
+            verify(search).setOptions("-c lock_timeout=500ms");
+            verify(maintenance, never()).setOptions(anyString());
+            for (var source : sources.constructed()) {
+                verify(source).setConnectTimeout(3);
+                verify(source).setSocketTimeout(3);
+            }
+            when(maintenance.getConnection()).thenThrow(new SQLException("maintenance"));
+            when(search.getConnection()).thenThrow(new SQLException("search"));
+            assertThatThrownBy(() -> subject.search(List.of(global), "lookup", 1))
+                    .hasRootCauseMessage("search");
+            assertThatThrownBy(() -> subject.index(global, List.of(fragment)))
+                    .hasRootCauseMessage("maintenance");
+            assertThatThrownBy(() -> subject.published(List.of(global)))
+                    .hasRootCauseMessage("maintenance");
+            assertThatThrownBy(() -> subject.remove(global, subject.fingerprint()))
+                    .hasRootCauseMessage("maintenance");
+            verify(search).getConnection();
+            verify(maintenance, times(3)).getConnection();
+        }
+    }
 
     @Test
     void batchWriterHasLongerTimeoutWithoutExtendingOnlineQueries() throws Exception {

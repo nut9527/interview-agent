@@ -265,29 +265,35 @@ public final class InterviewDecisionContract {
     private InterviewDecisionContract() {}
 
     public static JsonNode parse(ObjectMapper json, String text, String phase) {
-        JsonNode envelope = parseEnvelope(json, text, phase, false, false, false);
+        JsonNode envelope = parseEnvelope(json, text, phase, null);
         return phase.equals("ACTION") ? envelope : envelope.path("result");
     }
 
     static JsonNode parseGoalAction(ObjectMapper json, String text) {
-        return parseEnvelope(json, text, "ACTION", false, true, false);
+        return parseEnvelope(json, text, "ACTION", "goalUpdates");
     }
 
     public static JsonNode parseProjectAction(ObjectMapper json, String text) {
-        return parseEnvelope(json, text, "ACTION", false, false, true);
+        return parseEnvelope(json, text, "ACTION", "goalReview");
     }
 
     public static JsonNode parseMaterialFinal(ObjectMapper json, String text) {
-        return parseEnvelope(json, text, "FINAL", true, false, false);
+        return parseEnvelope(json, text, "FINAL", "materialCheck");
+    }
+
+    public static JsonNode parseFactAction(ObjectMapper json, String text) {
+        var action = parseEnvelope(json, text, "ACTION", "fact");
+        if (action.has("fact") != "COMPLETE".equals(action.path("action").asString()))
+            throw InterviewReviewRejected.invalidFact();
+        return action;
+    }
+
+    public static JsonNode parseFactFinal(ObjectMapper json, String text) {
+        return parseEnvelope(json, text, "FINAL", "targetId");
     }
 
     private static JsonNode parseEnvelope(
-            ObjectMapper json,
-            String text,
-            String phase,
-            boolean material,
-            boolean goals,
-            boolean project) {
+            ObjectMapper json, String text, String phase, String extension) {
         JsonNode node;
         try {
             node =
@@ -318,23 +324,17 @@ public final class InterviewDecisionContract {
                         ? (node.has("checks")
                                 ? Set.of("version", "phase", "action", "reason", "checks")
                                 : Set.of("version", "phase", "action", "reason"))
-                        : material && node.has("materialCheck")
-                                ? Set.of("version", "phase", "result", "materialCheck")
-                                : Set.of("version", "phase", "result");
-        if (goals && node.has("goalUpdates")) {
+                        : Set.of("version", "phase", "result");
+        if (extension != null && node.has(extension)) {
             fields = new HashSet<>(fields);
-            fields.add("goalUpdates");
-        }
-        if (project && node.has("goalReview")) {
-            fields = new HashSet<>(fields);
-            fields.add("goalReview");
+            fields.add(extension);
         }
         if (!node.propertyNames().equals(fields))
             throw rejected("$", StructuredOutput.RejectionReason.INVALID_VALUE);
         if (phase.equals("ACTION")) {
             if (!Set.of("COMPLETE", "REVISE").contains(node.path("action").asString()))
                 throw rejected("action", StructuredOutput.RejectionReason.INVALID_VALUE);
-            if (goals
+            if ("goalUpdates".equals(extension)
                     && "COMPLETE".equals(node.path("action").asString())
                     && !node.has("goalUpdates"))
                 throw InterviewReviewRejected.followUpGoalEvidence();

@@ -20,6 +20,7 @@ class Upstream implements AutoCloseable {
     volatile CountDownLatch gate = new CountDownLatch(0);
     volatile CountDownLatch workerCalls = new CountDownLatch(0);
     volatile CountDownLatch apiCalls = new CountDownLatch(0);
+    volatile int finalDelayMs = 600;
 
     Upstream() throws IOException {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
@@ -48,7 +49,7 @@ class Upstream implements AutoCloseable {
                             if (!gate.await(20, TimeUnit.SECONDS))
                                 throw new IOException(
                                         "Worker capacity verification exceeded bound");
-                            Thread.sleep(600); // 单 Worker 与双 Worker 使用相同的有界延迟，保证比较条件一致。
+                            Thread.sleep(finalDelayMs);
                         } else if (resume) {
                             apiCalls.countDown();
                             if (!gate.await(20, TimeUnit.SECONDS))

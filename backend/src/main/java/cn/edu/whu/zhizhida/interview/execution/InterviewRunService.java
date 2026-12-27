@@ -5,6 +5,7 @@ import cn.edu.whu.zhizhida.common.BusinessException;
 import cn.edu.whu.zhizhida.common.ErrorCode;
 import cn.edu.whu.zhizhida.common.JsonFingerprint;
 import cn.edu.whu.zhizhida.common.ResourceNotFoundException;
+import cn.edu.whu.zhizhida.interview.InterviewPracticeEvidenceSource;
 import cn.edu.whu.zhizhida.interview.InterviewRunModel;
 import cn.edu.whu.zhizhida.interview.InterviewSessionRepository;
 import cn.edu.whu.zhizhida.interview.InterviewSourceGuard;
@@ -205,7 +206,8 @@ public class InterviewRunService {
                                 owner,
                                 agent.plan().stream().map(c -> c.id()).toList(),
                                 agent.executionMode(),
-                                session.sessionId());
+                                session.sessionId(),
+                                () -> InterviewPracticeEvidenceSource.context(session));
         input.set("practiceMemory", json.valueToTree(selected));
     }
 

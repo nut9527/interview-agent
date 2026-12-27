@@ -8,10 +8,8 @@ import cn.edu.whu.zhizhida.common.*;
 import cn.edu.whu.zhizhida.interview.api.*;
 import cn.edu.whu.zhizhida.interview.domain.InterviewAgentPolicy;
 import cn.edu.whu.zhizhida.questionbank.api.QuestionTopic;
-
-import org.junit.jupiter.api.Test;
-
 import java.util.Optional;
+import org.junit.jupiter.api.Test;
 
 class QuestionServiceTest {
     private final QuestionRepository repository = mock(QuestionRepository.class);
@@ -23,9 +21,14 @@ class QuestionServiceTest {
     void validatesAndNormalizesSearchBeforePersistence() {
         var page = new PageRequest(2, 12);
         service.page(page, QuestionTopic.JAVA, InterviewDifficulty.STANDARD, "  record  ");
-        verify(repository).page(page, QuestionTopic.JAVA, InterviewDifficulty.STANDARD, "record");
+        verify(repository)
+                .page(page, QuestionTopic.JAVA, InterviewDifficulty.STANDARD, "record", null);
         service.page(page, null, null, null);
-        verify(repository).page(page, null, null, "");
+        verify(repository).page(page, null, null, "", null);
+        service.page(page, null, null, "  retry  ", "storage");
+        verify(repository).page(page, null, null, "retry", "storage");
+        assertThatThrownBy(() -> service.page(page, null, null, "", " "))
+                .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> service.page(page, null, null, "字".repeat(101)))
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> new PageRequest(0, 12))

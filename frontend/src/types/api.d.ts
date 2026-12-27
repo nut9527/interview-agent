@@ -159,6 +159,7 @@ export interface InterviewSessionRequest {
   retryRound?: number;
   targetJobId?: string;
   targetJobRevision?: number;
+  targetRequirementId?: string;
   targetRole: string;
   resumeSummary?: string;
   resumeId?: number;
@@ -339,11 +340,12 @@ export interface InterviewAgentState {
 }
 
 export interface InterviewPreparation {
-  assessmentId: string;
-  diagnostic: Record<string, unknown>;
-  projectField: string;
-  projectSnapshot: ResumeDetails['projects'][number];
+  assessmentId: string | null;
+  diagnostic: Record<string, unknown> | null;
+  projectField: string | null;
+  projectSnapshot: ResumeDetails['projects'][number] | null;
   targetJobSnapshot: import('./targetJob').TargetJob | null;
+  targetRequirementId?: string | null;
   topics: string[];
   followUps: Array<{ turn: number; question: string; answer: string; feedback: string }>;
 }

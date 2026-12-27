@@ -8,11 +8,19 @@ import { PROJECT_ROOT as root, capture, findExecutable } from './dev.mjs';
 const command = 'node scripts/evaluate-global-token-budget.mjs';
 const image = 'maven:3.9-eclipse-temurin-21';
 if (process.argv[2] === '--help') {
-  console.log(`Usage: ${command}\nRequires JDK 21, offline Maven dependencies in .m2/repository and the original date/ corpus and local Docker images ${image} and pgvector/pgvector:pg17. Writes docs/evidence/global-token-budget-<runId>.json.`);
+  console.log(`Usage: ${command} [--phase3|--phase4-search|--live-search|--source-check|--source-recovery|--source-support|--source-precision]
+Requires JDK 21, offline Maven dependencies in .m2/repository and the original date/ corpus and local Docker images ${image} and pgvector/pgvector:pg17. Writes docs/evidence/global-token-budget-<runId>.json by default.
+--live-search also requires public.ecr.aws/docker/library/node:22.14.0-alpine and writes docs/evidence/live-search-<runId>.json.
+The --source-* options keep an isolated index for source comparisons with the same images. See the corresponding docs/evidence/source-*.md. Use close or Ctrl-C to clean up.`);
   process.exit(0);
 }
 const phase3 = process.argv.length === 3 && process.argv[2] === '--phase3';
-const searchLoad = process.argv.length === 3 && process.argv[2] === '--phase4-search';
+const liveSearch = process.argv.length === 3 && process.argv[2] === '--live-search';
+const recovery = process.argv.length === 3 && process.argv[2] === '--source-recovery';
+const precision = process.argv.length === 3 && process.argv[2] === '--source-precision';
+const support = precision || (process.argv.length === 3 && process.argv[2] === '--source-support');
+const sourceCheck = support || recovery || (process.argv.length === 3 && process.argv[2] === '--source-check');
+const searchLoad = sourceCheck || liveSearch || (process.argv.length === 3 && process.argv[2] === '--phase4-search');
 assert(phase3 || searchLoad || process.argv.length === 2, command);
 const docker = findExecutable('docker'), maven = findExecutable('mvn');
 const repo = join(root, '.m2', 'repository'), backend = join(root, 'backend');
@@ -30,8 +38,10 @@ const sources = ['scripts/evaluate-global-token-budget.mjs', 'scripts/rag-token-
   `${main}/knowledge/PublicReferenceSearch.java`, `${main}/knowledge/GlobalLibraryScanner.java`,
   `${main}/knowledge/ReferenceLibrary.java`, `${main}/knowledge/KnowledgeDocumentImporter.java`];
 if (phase3) sources.push(test + '/GlobalTokenBudget.java', 'backend/src/test/resources/rag-corpus/global-cases.json');
-if (searchLoad) sources.push('scripts/phase4-search.mjs', main+'/knowledge/PublicRagServer.java',
+if (searchLoad) sources.push(liveSearch ? 'scripts/live-search.mjs' : 'scripts/phase4-search.mjs', main+'/knowledge/PublicRagServer.java',
   'backend/src/test/resources/rag-corpus/global-cases.json');
+if (liveSearch) sources.push(test+'/GlobalTokenBudget.java', 'scripts/LiveSearch.java',
+  main+'/ai/LangChain4jReferenceClient.java', 'services/mcp-reference/catalog.mjs', 'services/mcp-reference/server.mjs');
 const sha256 = async file => createHash('sha256').update(await readFile(file)).digest('hex');
 const fingerprint = async () => Object.fromEntries(await Promise.all(sources.map(async file => [file, await sha256(join(root, file))])));
 const sourceSha256 = await fingerprint();
@@ -40,10 +50,17 @@ assert.equal(await realpath(source), join(await realpath(root), 'date'));
 const network = 'zhizhida-global-budget-' + runId, label = 'zhizhida.global.budget=' + runId;
 await mkdir(runtime, { recursive: true });
 assert.equal(await realpath(runtime), join(await realpath(root), '.runtime'));
-const workPrefix = searchLoad ? 'phase4-search-' : 'rag-budget-';
+const workPrefix = sourceCheck ? 'source-check-' : liveSearch ? 'live-search-' : searchLoad ? 'phase4-search-' : 'rag-budget-';
 const work = await mkdtemp(join(runtime, workPrefix));
 const env = { ...process.env, TMP: work, TEMP: work, TMPDIR: work,
   MAVEN_OPTS: `-Djava.io.tmpdir="${work}" -XX:-UsePerfData` };
+if (liveSearch || sourceCheck) {
+  env.JAVA_TOOL_OPTIONS = `-Djava.io.tmpdir="${work}" -Duser.home="${work}" -XX:-UsePerfData`;
+  env.AI_PROVIDER = 'mock';
+  env.RUN_REAL_AGENT_EVAL = 'false';
+  delete env.DEEPSEEK_API_KEY;
+  delete env.OPENAI_API_KEY;
+}
 env.POSTGRES_PASSWORD = randomUUID();
 env.PGUSER = 'agent_vectors';
 env.PGPASSWORD = env.AGENT_VECTOR_PG_PASSWORD = randomUUID();
@@ -115,6 +132,16 @@ async function cleanup() {
 }
 
 try {
+  if (sourceCheck) {
+    const { readBaseline,pinnedVersion } = await import('./source-check-baseline.mjs');
+    for (const version of precision ? ['before'] : ['before','after']) {
+      await mkdir(join(work,version));
+      for (const {file, source} of readBaseline(pinnedVersion({support,recovery,precision},version))) {
+        await writeFile(join(work,version,file),source,{flag:'wx'});
+      }
+    }
+    console.log('[source-check] baseline frozen', basename(work));
+  }
   const [imageId, platform] = (await stage('Inspect local image', docker,
     ['image', 'inspect', '--format', '{{.Id}} {{.Os}}/{{.Architecture}}', image])).split(/\s+/);
   assert.match(imageId, /^sha256:[0-9a-f]{64}$/);
@@ -169,7 +196,41 @@ try {
     'PGPASSWORD="$AGENT_VECTOR_PG_PASSWORD" exec psql -h 127.0.0.1 -U agent_vectors -d agent_vectors -Atq -v ON_ERROR_STOP=1 -c "$1"',
     'counts', "SELECT fingerprint,count(DISTINCT generation),count(*) FROM global_knowledge_vectors JOIN global_knowledge_manifests USING(generation) WHERE published GROUP BY fingerprint ORDER BY fingerprint"]);
   console.log(counts);
-  if (searchLoad) {
+  if (sourceCheck) {
+    const frozen = JSON.parse(await readFile(join(root, 'docs/evidence/global-token-budget.json'), 'utf8'));
+    assert.equal(corpus.sha256, frozen.corpus.sha256);
+    assert.match(counts, /budget-new:512\|508\|12139$/);
+    const node = await stage('Check local Node',docker,['image','inspect','--format','{{.Id}}','public.ecr.aws/docker/library/node:22.14.0-alpine']);
+    assert.match(node, /^sha256:[0-9a-f]{64}$/);
+    await start('mcp-reference','--read-only','--user','node','--mount',
+      'type=bind,source=' + join(root,'services/mcp-reference') + ',target=/mcp,readonly',
+      '-e','MCP_BIND_HOST=0.0.0.0','-e','PUBLIC_RAG_URL=http://backend:18094/internal/public-rag/search',
+      node,'node','/mcp/server.mjs');
+    await copyFile(join(root,'backend/src/test/resources/rag-corpus/global-cases.json'),join(work,'global-cases.json'));
+    await writeFile(join(work,'session.json'),JSON.stringify({runId,container,corpus,counts,sourceSha256,recovery,support,precision,
+      modelArtifact,javaVersion,imageId,pgImage,node,stages}),{flag:'wx'});
+    console.log('[source-check] Ready. Run node scripts/source-check.mjs',basename(work),
+      recovery?'pool|before|after|repeat-before|repeat-after|quotes-after|close':
+        support?'pool|before|after|repeat-before|repeat-after|quotes-before|quotes-after|close':
+          'pool|before|after|quotes-before|quotes-after|close');
+    // 保持同一内网和临时向量库，由同项目的显式 close 回收。只读取本次结束标识，不执行文件内容。
+    for (let n=0; !controller.signal.aborted; n++) {
+      const done = await readFile(join(work,'close-session'),'utf8').catch(e=>{
+        if(e.code!=='ENOENT') throw e;
+      });
+      if(done===runId) break;
+      if(n%60===0) console.log('[source-check] Waiting for comparison',basename(work));
+      await new Promise(resolve=>setTimeout(resolve,1000));
+    }
+  } else if (liveSearch) {
+    const { measureLive } = await import('./live-search.mjs');
+    const report = await measureLive({root, work, java, exec, start, docker, stage, corpus, counts});
+    assert.deepEqual(await fingerprint(), sourceSha256, 'Live search source changed during run');
+    const output = join(root, 'docs', 'evidence', 'live-search-' + runId + '.json');
+    await writeFile(output, JSON.stringify({runId, command: command+' --live-search', corpus, counts, imageId,
+      platform, pgImage, javaVersion, modelArtifact, sourceSha256, stages, ...report},null,2)+'\n',{flag:'wx'});
+    console.log('[global-budget] ' + output);
+  } else if (searchLoad) {
     const { measureSearch } = await import('./phase4-search.mjs');
     const report = await measureSearch({root, work, test, java, exec, pg, docker, stage, corpus, counts});
     assert.deepEqual(await fingerprint(), sourceSha256, 'Search benchmark source changed during run');

@@ -936,27 +936,27 @@ class InterviewPromptLayoutTest {
         for (var layout : Layout.values()) saved.put(layout, model(layout).configuration());
         var legacy = json.readTree(saved.get(Layout.LEGACY));
         assertThat(legacy.path("claimBinding").has("layout")).isFalse();
-        // P0 正式对照归档中的两份主张绑定模板指纹，防止新增布局改写旧检查点的规则。
+        // 本次修正只改问句拒绝后的提示，沿用 LEGACY 默认布局。历史配置的拒接另测。
         assertThat(legacy.at("/claimBinding/templateSha256").asString())
-                .isEqualTo("312f2a63cbdf7293edcf086314df36d557b92a4a6cfbc674a583214af62ff80e");
+                .isEqualTo("a78d3cb4258cba124900567e8f26520cdd0f34a720d3655afa0bcad1e3c09637");
         var prefix = json.readTree(saved.get(Layout.PREFIX));
         assertThat(prefix.at("/claimBinding/templateSha256").asString())
-                .isEqualTo("2ebf1bf83dfbd4eae1c395e2a583d21f80f85fc5c02b196a38bfe05872c87dfb");
+                .isEqualTo("07c865f59309c561200cf16029efc6b07b2ed7f81850d443cde502928a0ff52c");
         assertThat(
                         json.readTree(saved.get(Layout.HYBRID))
                                 .at("/claimBinding/templateSha256")
                                 .asString())
-                .isEqualTo("1f02248013dea0355596874398f68ee579fe0bc917a970d33d19077a6b79fa21");
+                .isEqualTo("6ed78a68c67c062b8a92a33536cb11309fc00e3f477b705c7244401208b1fba9");
         assertThat(
                         json.readTree(saved.get(Layout.QUALITY))
                                 .at("/claimBinding/templateSha256")
                                 .asString())
-                .isEqualTo("6d3fe64215c05fc42752fe92d25e4a677f0e58a7148b7b8572a85f0edcc9f09c");
+                .isEqualTo("354e5773838e12be4a8506290ded39ea84dcc0f1c109ca72424e1568121bda89");
         assertThat(
                         json.readTree(saved.get(Layout.SCOPED))
                                 .at("/claimBinding/templateSha256")
                                 .asString())
-                .isEqualTo("ef0fdacd834c563211c1fa4743e9bb450514034dc08b67b975fa90d488e3cda3");
+                .isEqualTo("5fc10c8d35237ec8951d127f80049dc17323380e5393f7a3e85d22b2f74a97cd");
         var renamed = (ObjectNode) prefix.deepCopy();
         renamed.withObject("claimBinding").put("layout", Layout.RECOVERY.name());
         assertThatThrownBy(() -> model(Layout.RECOVERY).requireConfiguration(renamed.toString()))

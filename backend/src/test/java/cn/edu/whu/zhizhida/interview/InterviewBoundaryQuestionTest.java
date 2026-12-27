@@ -2,6 +2,7 @@ package cn.edu.whu.zhizhida.interview;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import cn.edu.whu.zhizhida.interview.api.InterviewSession.InterviewTurn;
 import java.util.List;
@@ -134,6 +135,57 @@ class InterviewBoundaryQuestionTest {
         result.put("nextQuestion", "为什么？");
         assertThatThrownBy(() -> InterviewBoundaryQuestion.render(result, target, RESUME, TURNS))
                 .isInstanceOf(InterviewReviewRejected.class);
+    }
+
+    // 对应行为实验 m4-main-2 与 m3-main-3 的业务背景。失败原文未存，下面两种错误均为合成。
+    @Test
+    void boundaryRepairPreservesTheGoalAndChecksTheCorrectedPlanAgain() {
+        var plan = result("运行满三十秒", "任务已入队四十秒或已开始运行", "告警", "触发");
+        String resume = "任务运行满三十秒时告警。";
+        var rejected =
+                assertThrows(
+                        InterviewReviewRejected.class,
+                        () -> InterviewBoundaryQuestion.render(plan, target, resume, TURNS));
+        assertThat(rejected.fieldPath()).isEqualTo("nextQuestion");
+        assertThat(rejected.detailCode()).isEqualTo("BOUNDARY_CONDITION");
+        assertThat(rejected.repairFeedback())
+                .contains("condition", "备选分支", "FOLLOW_UP", "TEST_BOUNDARY", "ADVANCE")
+                .doesNotContain("四十秒", "运行满三十秒");
+        assertThrows(
+                InterviewReviewRejected.class,
+                () -> InterviewBoundaryQuestion.render(plan, target, resume, TURNS));
+
+        ((ObjectNode) plan.path("nextQuestion")).put("condition", "任务入队四十秒，实际只运行十秒");
+        InterviewBoundaryQuestion.render(plan, target, resume, TURNS);
+        assertThat(plan.path("nextQuestion").asString()).isEqualTo("假设任务入队四十秒，实际只运行十秒，告警是否触发？");
+    }
+
+    @Test
+    void switchingFromBoundaryProbeToAdvanceNeedsAStringAndStillRejectsTwoQuestions() {
+        var result = result("消息大小", "含多字节字符", "代理", "能接受该消息");
+        String invalid = "消息正文大小怎么测？为什么？";
+        result.put("nextQuestion", invalid);
+        var rejected =
+                assertThrows(
+                        InterviewReviewRejected.class,
+                        () -> InterviewBoundaryQuestion.render(result, target, null, TURNS));
+        assertThat(rejected.detailCode()).isEqualTo("BOUNDARY_FIELDS");
+        assertThat(rejected.repairFeedback())
+                .contains("仅 FOLLOW_UP", "TEST_BOUNDARY", "ADVANCE", "问句字符串")
+                .doesNotContain(invalid);
+        ((ObjectNode) result.path("agentDecision")).put("action", "ADVANCE");
+        InterviewBoundaryQuestion.render(result, target, null, TURNS);
+        var punctuation =
+                assertThrows(
+                        InterviewReviewRejected.class,
+                        () ->
+                                InterviewClaimBinding.validateQuestion(
+                                        result.path("nextQuestion").asString()));
+        assertThat(punctuation.detailCode()).isEqualTo("QUESTION_PUNCTUATION");
+        assertThat(punctuation.repairFeedback())
+                .contains("仅末尾写一个问号", "followUpTarget")
+                .doesNotContain(invalid, "TEST_BOUNDARY", "predicate");
+        InterviewClaimBinding.validateQuestion("你用什么记录确认发送失败？");
     }
 
     @Test

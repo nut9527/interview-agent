@@ -1,0 +1,534 @@
+{
+  "schemaVersion": "answerability-holdout-v2",
+  "corpusSha256": "da43f9950a4f5f001d2745bac87eb638edc6e6f07e779d5beae3ac07e5b067e8",
+  "cases": [
+    {
+      "id": "AV2-01",
+      "group": "JDBC 查询",
+      "category": "版本与书名",
+      "question": "找《Spring实战》第 3 版的 JDBC 书摘，findOne 那段代码按 id 查的是什么表？",
+      "expected": [],
+      "reason": "当前 JDBC 对照代码是第 5 版节选，无法据其断言第 3 版中的代码。",
+      "absent": "Spring实战第3版"
+    },
+    {
+      "id": "AV2-02",
+      "group": "事务传播",
+      "category": "方法与实例",
+      "question": "今天的退押金任务调用审计服务后，审计记录落在独立事务里了吗？我没有贴这次的 Spring 配置。",
+      "expected": [],
+      "reason": "传播规则无法说明这次应用使用的注解、代理调用路径及最终提交记录。",
+      "absent": "退押金任务"
+    },
+    {
+      "id": "AV2-03",
+      "group": "流程分工",
+      "category": "现场记录",
+      "question": "我今天早上跑的订单审批流卡在第二步，Agent 最后一条工具调用返回的是超时还是权限不足？",
+      "expected": [],
+      "reason": "没有该次审批的工具调用回执或故障日志，不能选择错误原因。",
+      "absent": "订单审批流"
+    },
+    {
+      "id": "AV2-04",
+      "group": "文档授权",
+      "category": "阅读依据",
+      "question": "不把公司制度库拿去重新训练模型，RAG 怎么在提问时使用其中的私有数据，又限制每个人能看到的内容？",
+      "expected": [
+        "jg-rag-basis"
+      ],
+      "reason": "基础说明描述按权限检索并将相关片段加入上下文。",
+      "anchor": {
+        "start": 740,
+        "end": 841,
+        "sha256": "c141eccde0e619e09f0705dba148bc6fb9f050e5828829361b9c5a26833aae01"
+      }
+    },
+    {
+      "id": "AV2-05",
+      "group": "线程池压测",
+      "category": "阅读依据",
+      "question": "JavaGuide 举例说线程池平时每秒能处理 500 个任务，连续 2 秒涌入每秒 600 个。例子里要缓冲多少个任务，能直接拿这个数当最终队列容量吗？",
+      "expected": [
+        "jg-thread-practices"
+      ],
+      "reason": "短时流量高峰的示例给出积压量，说明最终容量还受任务时效和内存约束。",
+      "anchor": {
+        "start": 2936,
+        "end": 3037,
+        "sha256": "726be5de29db81969462441a64707707c394f4182842e2fa91bdac9863cafbf2"
+      }
+    },
+    {
+      "id": "AV2-06",
+      "group": "淘汰策略",
+      "category": "跨域同词",
+      "question": "说的是宿舍床位淘汰策略。明年新生入住时，哪个年级先从候补队列里移出？",
+      "expected": [],
+      "reason": "Redis 淘汰规则不适用于学生住宿，缺对应分配办法。",
+      "absent": "宿舍床位"
+    },
+    {
+      "id": "AV2-07",
+      "group": "索引前缀",
+      "category": "跨域同词",
+      "question": "找一下快递网点的邮政编码前缀索引表，哪几个前缀对应海岛投递区？",
+      "expected": [],
+      "reason": "数据库的前缀索引资料不是邮编分区表，库内没有该投递范围。",
+      "absent": "海岛投递区"
+    },
+    {
+      "id": "AV2-08",
+      "group": "读缓存回填",
+      "category": "阅读依据",
+      "question": "读缓存没命中时，Read Through 和 Cache Aside 分别由谁负责把数据库查到的内容放回缓存？",
+      "expected": [
+        "jg-cache-strategies"
+      ],
+      "reason": "策略对照指出回填由缓存服务还是客户端负责。",
+      "anchor": {
+        "start": 4369,
+        "end": 4518,
+        "sha256": "03e1e92b0d3e028b9be2bb01f8fbb0601a131aec64e18ef321a1a31d66b3e9a0"
+      }
+    },
+    {
+      "id": "AV2-09",
+      "group": "查询改写",
+      "category": "阅读依据",
+      "question": "遇到几个字的短查询，JavaGuide 的 RAG 优化表里，HyDE 先生成什么，再拿什么去搜真实文档？",
+      "expected": [
+        "jg-rag-optimization"
+      ],
+      "reason": "改写策略表给出了 HyDE 的输入困境和两步做法。",
+      "anchor": {
+        "start": 8364,
+        "end": 8443,
+        "sha256": "42b1aed405a403804fae95b70fe176128e431cdfd852e143596773be98799788"
+      }
+    },
+    {
+      "id": "AV2-10",
+      "group": "读缓存回填",
+      "category": "版本与书名",
+      "question": "只按《高性能 MySQL》第4版选段，作者给 Read Through 模式下的缓存回填责任方起了什么名字？",
+      "expected": [],
+      "reason": "可核对的读缓存责任方比较不是该版书中的选段。",
+      "absent": "高性能MySQL第4版"
+    },
+    {
+      "id": "AV2-11",
+      "group": "空值标记",
+      "category": "单位与时间",
+      "question": "演出票档的空值缓存今天改成短 TTL 了，新旧设置相差多少秒？",
+      "expected": [],
+      "reason": "缺当日变更前后的两个缓存时长。",
+      "absent": "演出票档"
+    },
+    {
+      "id": "AV2-12",
+      "group": "回调核验",
+      "category": "业务配置",
+      "question": "岚堤团购的支付回调去重表，成功流水要存满几天才会清理？",
+      "expected": [],
+      "reason": "这项业务的流水保留规则没有被收入。",
+      "absent": "岚堤团购"
+    },
+    {
+      "id": "AV2-13",
+      "group": "流程分工",
+      "category": "阅读依据",
+      "question": "按 JavaGuide 的 Agent 介绍，订单审批步骤都已固定，还需要 Agent 每次临时决定下一步吗？什么情况才需要它判断？",
+      "expected": [
+        "jg-agent"
+      ],
+      "reason": "文中直接对照了固定流程和依赖中间证据的决策。",
+      "anchor": {
+        "start": 223,
+        "end": 319,
+        "sha256": "f36f32acab728e9321b4d22493e83347b59626e58ec14f2f8b0775f47bd28570"
+      }
+    },
+    {
+      "id": "AV2-14",
+      "group": "读缓存回填",
+      "category": "单位与时间",
+      "question": "11 月 6 日凌晨那波优惠码查询，缓存没命中后到第一次回填完成，整段时间用了多少毫秒？",
+      "expected": [],
+      "reason": "没有指定事件的两端时间戳，缓存模式的资料没有这次业务时延。",
+      "absent": "优惠码查询"
+    },
+    {
+      "id": "AV2-15",
+      "group": "过期检查",
+      "category": "版本与书名",
+      "question": "仅依据《Redis 实战》第 2 版的节选，作者如何解释定时删除和惰性删除的取舍？",
+      "expected": [],
+      "reason": "现有过期删除节选属于另一本资料，没有指定版本的这段论述。",
+      "absent": "Redis实战第2版"
+    },
+    {
+      "id": "AV2-16",
+      "group": "淘汰策略",
+      "category": "阅读依据",
+      "question": "按 Redis 官方内存淘汰的阅读摘要，达到 maxmemory 后，noeviction 对需要再申请内存的写入会怎样处理？",
+      "expected": [
+        "redis-eviction"
+      ],
+      "reason": "内存限制摘要明确说明 noeviction 对新增内存的写请求如何处理。",
+      "anchor": {
+        "start": 0,
+        "end": 96,
+        "sha256": "4874cfb366908df6696c0df5b0c57fe357f57fe87213469db17587aa7986bc7f"
+      }
+    },
+    {
+      "id": "AV2-17",
+      "group": "索引前缀",
+      "category": "阅读依据",
+      "question": "按 JavaGuide 的 MySQL 索引说明，前缀索引适用哪种数据，为什么有机会减少索引大小？",
+      "expected": [
+        "jg-mysql-index"
+      ],
+      "reason": "前缀索引定义同时说明了数据类型和索引内容的范围。",
+      "anchor": {
+        "start": 7425,
+        "end": 7505,
+        "sha256": "88bf8c257aaa5536712eb3beedf2b99d986b1e4246901846f517fd39e53c65ae"
+      }
+    },
+    {
+      "id": "AV2-18",
+      "group": "淘汰策略",
+      "category": "业务配置",
+      "question": "青雀借阅机的 Redis 从库已经切成 noeviction 了，主库这边现在也是一样吗？",
+      "expected": [],
+      "reason": "提问只陈述从库情况，没有该业务主库当前策略的可核对记录。",
+      "absent": "青雀借阅机"
+    },
+    {
+      "id": "AV2-19",
+      "group": "命名管道",
+      "category": "版本与书名",
+      "question": "请按《图解系统》v3.1 这版的进程通信节选核对，命名管道创建示例用的名字是什么？",
+      "expected": [],
+      "reason": "内置的进程通信节选标注 v1.0，不能用该示例代替所问版本。",
+      "absent": "图解系统v3.1"
+    },
+    {
+      "id": "AV2-20",
+      "group": "文档授权",
+      "category": "业务配置",
+      "question": "滨谷园区的访客制度库，RAG 检索按园区隔离还是按签约单位隔离？",
+      "expected": [],
+      "reason": "资料仅提供通用隔离方法，没有这一制度库的授权规则。",
+      "absent": "滨谷园区"
+    },
+    {
+      "id": "AV2-21",
+      "group": "命名管道",
+      "category": "跨域同词",
+      "question": "小区供水管道施工时说按 FIFO 顺序恢复供水，今天轮到哪栋楼了？",
+      "expected": [],
+      "reason": "进程间通信的 FIFO 不是小区施工调度表，没有恢复供水安排。",
+      "absent": "恢复供水"
+    },
+    {
+      "id": "AV2-22",
+      "group": "协议修订",
+      "category": "阅读依据",
+      "question": "只按 JavaGuide 的 MCP 通信介绍，Client 在 2025-11-25 和 2026-07-28 两个 revision 建立传输会话的方式有什么变化？",
+      "expected": [
+        "jg-mcp"
+      ],
+      "reason": "同一段对比两个修订的初始化与无状态请求。",
+      "anchor": {
+        "start": 2587,
+        "end": 2757,
+        "sha256": "1e892ad0c0e94bcca7ecbb7ca16ac5dae1b9dbe12e017d47304f5bb021047e79"
+      }
+    },
+    {
+      "id": "AV2-23",
+      "group": "线程池压测",
+      "category": "系统统计",
+      "question": "职智达上一次扩容后的第一小时，线程池队列等待时间的 P95 降了百分之几？",
+      "expected": [],
+      "reason": "库中没有该系统扩容事件或可比较的队列等待分布。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AV2-24",
+      "group": "回调核验",
+      "category": "阅读依据",
+      "question": "按接口幂等的压测示例，同一笔支付多次回调后，怎样从成功流水条数和订单状态变化核对有没有重复入账？",
+      "expected": [
+        "jg-idempotency"
+      ],
+      "reason": "压测校验示例对成功流水与订单状态迁移给出具体约束。",
+      "anchor": {
+        "start": 7501,
+        "end": 7608,
+        "sha256": "8313ca42d95875fc936f396d178256f1175858df2204fefb44d74589f69163a6"
+      }
+    },
+    {
+      "id": "AV2-25",
+      "group": "协议修订",
+      "category": "范围缺项",
+      "question": "仅看 JavaGuide 的 MCP 介绍，文中给 Client 访问 Server 配的移动网络超时上限具体是多少秒？",
+      "expected": [],
+      "reason": "指定文章没有为移动网络给出该项时限。",
+      "absent": "移动网络超时"
+    },
+    {
+      "id": "AV2-26",
+      "group": "命名管道",
+      "category": "阅读依据",
+      "question": "《图解系统》进程间通信这一节，使用命名管道前需要执行什么命令，创建时还要给出什么？",
+      "expected": [
+        "xl-system-ipc"
+      ],
+      "reason": "命名管道段落明确提到创建命令和名称。",
+      "anchor": {
+        "start": 340,
+        "end": 377,
+        "sha256": "504620f5279ba406cd5cb56679f6a2fc95f98fcbf3a5e8beb368f7062674342c"
+      }
+    },
+    {
+      "id": "AV2-27",
+      "group": "事务传播",
+      "category": "阅读依据",
+      "question": "Spring 已经有一个外层事务，内层通过代理进入 REQUIRES_NEW 后，外层会怎样，内层和外层共用一次提交吗？",
+      "expected": [
+        "jg-spring-transaction"
+      ],
+      "reason": "事务传播章节解释挂起现有事务及内外事务相互独立。",
+      "anchor": {
+        "start": 11143,
+        "end": 11246,
+        "sha256": "e37bfb4b8f895a5796d9b39a186754924535b74f1d3b5d6fb284c25806064718"
+      }
+    },
+    {
+      "id": "AV2-28",
+      "group": "查询改写",
+      "category": "系统统计",
+      "question": "算一下职智达十一月最后一周做查询改写时，启用 HyDE 的请求占了百分之几？",
+      "expected": [],
+      "reason": "缺当周请求数与其中使用该策略的次数，不能算出比例。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AV2-29",
+      "group": "事务传播",
+      "category": "范围缺项",
+      "question": "只看 JavaGuide 的 Spring 事务详解，REQUIRES_NEW 例子里两层事务分别用了哪个数据库连接编号？",
+      "expected": [],
+      "reason": "示例解释传播语义，未提供两次连接的运行时标识。",
+      "absent": "数据库连接编号"
+    },
+    {
+      "id": "AV2-30",
+      "group": "重传计时",
+      "category": "现场记录",
+      "question": "帮我确认那次视频答辩卡顿时的 TCP 重传，是 RTO 到期了还是收到了重复确认？",
+      "expected": [],
+      "reason": "缺对应连接的报文时间线，没有证据区分本次重传触发条件。",
+      "absent": "视频答辩"
+    },
+    {
+      "id": "AV2-31",
+      "group": "过期检查",
+      "category": "阅读依据",
+      "question": "只按《图解Redis》的过期删除节，默认每秒进行多少次过期检查，redis.conf 里哪个配置键能调整这个频率？",
+      "expected": [
+        "xl-redis-expiry"
+      ],
+      "reason": "该节连续两行记载默认检查频率和配置键。",
+      "anchor": {
+        "start": 2022,
+        "end": 2109,
+        "sha256": "7230282efdb5d9f7023d662125f6587f89c8824fabcf40d2dbdcf79d747f8cde"
+      }
+    },
+    {
+      "id": "AV2-32",
+      "group": "查询改写",
+      "category": "系统统计",
+      "question": "同看职智达十一月最后一周的检索记录，HyDE 这一步额外消耗的输入 Token 总数是多少？",
+      "expected": [],
+      "reason": "没有所限时段的逐次计量或该策略的合计输入量。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AV2-33",
+      "group": "读快照",
+      "category": "跨域同词",
+      "question": "这两张卫星快照里，哪个采样时刻的湖泊水面面积更大？",
+      "expected": [],
+      "reason": "数据库快照不能替代遥感图像，未提供两次水面面积观测。",
+      "absent": "卫星快照"
+    },
+    {
+      "id": "AV2-34",
+      "group": "重传计时",
+      "category": "单位与时间",
+      "question": "周一我在图书馆连校园网那次抓包，第一次重传距离原报文发出相差几微秒？",
+      "expected": [],
+      "reason": "没有该连接两次发包的时间戳，不能从通用网络资料换算时间差。",
+      "absent": "图书馆连校园网"
+    },
+    {
+      "id": "AV2-35",
+      "group": "读快照",
+      "category": "阅读依据",
+      "question": "MySQL 官方隔离级别摘要里，同一 InnoDB 事务连续做两次一致性读，哪种隔离级别每次重新取快照，哪种复用快照？",
+      "expected": [
+        "mysql-isolation"
+      ],
+      "reason": "官方摘要直接比较两种隔离级别的一致性读取快照。",
+      "anchor": {
+        "start": 0,
+        "end": 87,
+        "sha256": "9900a50480040ec590efb48a4775b94eec8acc1bde614bd2fbc578cf260798a0"
+      }
+    },
+    {
+      "id": "AV2-36",
+      "group": "回调核验",
+      "category": "系统统计",
+      "question": "2026 年 9 月 21 日夜班对账时，支付回调压测里有多少笔订单留下了两条成功流水？",
+      "expected": [],
+      "reason": "没有该日压测的订单和流水对账结果，不能把应满足的条件视作已经满足。",
+      "absent": "9月21日夜班"
+    },
+    {
+      "id": "AV2-37",
+      "group": "协议修订",
+      "category": "方法与实例",
+      "question": "我本周装的设计稿插件连 MCP Server 用的是哪一版协议，连接时发过 initialize 吗？",
+      "expected": [],
+      "reason": "规范能解释各版本的差别，不能替代插件的实际握手记录。",
+      "absent": "设计稿插件"
+    },
+    {
+      "id": "AV2-38",
+      "group": "文档授权",
+      "category": "现场记录",
+      "question": "我刚在制度库里搜探亲假，没搜到是因为 RAG 没有召回，还是被我的权限过滤掉了？",
+      "expected": [],
+      "reason": "没有该次查询的过滤前候选、授权范围或召回日志。",
+      "absent": "探亲假"
+    },
+    {
+      "id": "AV2-39",
+      "group": "空值标记",
+      "category": "阅读依据",
+      "question": "Redis 查询超时后，要不要像没查到商品那样先缓存一个短 TTL 的空值？写空标记前应当确认什么？",
+      "expected": [
+        "jg-cache-basics"
+      ],
+      "reason": "缓存基础材料区分访问失败与数据库确认不存在，并给出缓存空值的前提。",
+      "anchor": {
+        "start": 7516,
+        "end": 7620,
+        "sha256": "fb5be2b189363eca94b1361c6b5e8fcbe86ce8298764cd5085aa9598003115ec"
+      }
+    },
+    {
+      "id": "AV2-40",
+      "group": "JDBC 查询",
+      "category": "阅读依据",
+      "question": "《Spring实战》第5版用 JdbcTemplate 改写的 findOne 示例，按 id 查的是哪张表，结果行交给了哪个映射方法？",
+      "expected": [
+        "book-spring5-jdbc"
+      ],
+      "reason": "改写后的方法中有查询语句和方法引用。",
+      "anchor": {
+        "start": 2166,
+        "end": 2331,
+        "sha256": "12caccac88cdb697c4316a5fce0cacc0750d295e1bc89ed744eaa5784c910663"
+      }
+    },
+    {
+      "id": "AV2-41",
+      "group": "线程池压测",
+      "category": "单位与时间",
+      "question": "周六那场选课压测，线程池里排队最久的请求等了多少毫秒？",
+      "expected": [],
+      "reason": "缺指定场次的排队时长样本，通用压测步骤不能推出最大值。",
+      "absent": "选课压测"
+    },
+    {
+      "id": "AV2-42",
+      "group": "索引前缀",
+      "category": "现场记录",
+      "question": "昨天我把快递面单号改成前缀索引，建好后这个索引实际占了多少 MiB？",
+      "expected": [],
+      "reason": "没有具体数据表和建索引后的空间统计。",
+      "absent": "快递面单号"
+    },
+    {
+      "id": "AV2-43",
+      "group": "重传计时",
+      "category": "阅读依据",
+      "question": "小林《图解网络》里，TCP 的 RTO 设得太大和太小，对重发时机和拥塞分别有什么影响？",
+      "expected": [
+        "xl-network-retransmission"
+      ],
+      "reason": "相邻两条说明高低重传超时时间的不同代价。",
+      "anchor": {
+        "start": 893,
+        "end": 1000,
+        "sha256": "f0c8cd71183dd4fc02b03e7a4d2f3dc365983f66a0e01e6fd420cb3145bbb129"
+      }
+    },
+    {
+      "id": "AV2-44",
+      "group": "JDBC 查询",
+      "category": "范围缺项",
+      "question": "《Spring实战》第5版的这段 JdbcTemplate 查询示例，Ingredient 表的磁盘占用量具体多大？",
+      "expected": [],
+      "reason": "指定节选没有该表的文件空间数据，代码不能推出表的体积。",
+      "absent": "磁盘占用量"
+    },
+    {
+      "id": "AV2-45",
+      "group": "过期检查",
+      "category": "范围缺项",
+      "question": "只读《图解Redis》过期删除这一节，定时事件结构体在作者的测试机上每个占几个字节？",
+      "expected": [],
+      "reason": "该节给出删除原理与代价，没有单个事件结构在测试机上的实测大小。",
+      "absent": "定时事件结构体"
+    },
+    {
+      "id": "AV2-46",
+      "group": "读快照",
+      "category": "方法与实例",
+      "question": "我刚才在抽签报名库里连续看了两次名额都没变化，那条 InnoDB 连接实际用的是哪个隔离级别？",
+      "expected": [],
+      "reason": "相同读数可以来自不同隔离级别，缺该连接的会话设置和两次读取间的写入记录。",
+      "absent": "抽签报名库"
+    },
+    {
+      "id": "AV2-47",
+      "group": "流程分工",
+      "category": "业务配置",
+      "question": "松屿租车把车辆归还审批接上了 Workflow，现在每单最多允许 Agent 介入几回？",
+      "expected": [],
+      "reason": "不含该租车业务的审批配置和介入上限。",
+      "absent": "松屿租车"
+    },
+    {
+      "id": "AV2-48",
+      "group": "空值标记",
+      "category": "方法与实例",
+      "question": "我这次查缺货尺码，后台写的空值缓存到底是数据库确认不存在，还是 Redis 读超时触发的？",
+      "expected": [],
+      "reason": "缺本次读取过程和写空标记的调用记录，规范做法不能还原实际执行分支。",
+      "absent": "缺货尺码"
+    }
+  ]
+}

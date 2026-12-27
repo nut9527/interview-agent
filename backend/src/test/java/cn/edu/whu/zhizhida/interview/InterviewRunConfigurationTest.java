@@ -338,7 +338,7 @@ class InterviewRunConfigurationTest {
     }
 
     @Test
-    void defaultTemplatesMatchTheBehaviorMeasurementAndRejectThePriorPrompt() throws Exception {
+    void questionRepairKeepsTheDefaultLayoutAndFencesPriorClaimTemplates() throws Exception {
         var json = new JsonMapper();
         var model = claimBindingModel();
         assertThat(model.evidenceContrastEnabled()).isFalse();
@@ -362,12 +362,16 @@ class InterviewRunConfigurationTest {
         assertThat(current.path("templateSha256"))
                 .isEqualTo(old.path("templateSha256"))
                 .isEqualTo(measured.path("templateSha256"));
-        assertThat(current.path("claimBinding"))
-                .isEqualTo(measured.path("claimBinding"))
-                .isNotEqualTo(old.path("claimBinding"));
-        current.set("claimBinding", old.path("claimBinding"));
-        assertThatThrownBy(() -> model.requireConfiguration(current.toString()))
-                .hasMessage("MODEL_CONFIG_CHANGED");
+        assertThat(current.path("claimBinding").has("layout")).isFalse();
+        assertThat(current.at("/claimBinding/version"))
+                .isEqualTo(measured.at("/claimBinding/version"));
+        model.requireConfiguration(current.toString());
+        for (var historical : List.of(old, measured)) {
+            var saved = current.deepCopy();
+            saved.set("claimBinding", historical.path("claimBinding"));
+            assertThatThrownBy(() -> model.requireConfiguration(saved.toString()))
+                    .hasMessage("MODEL_CONFIG_CHANGED");
+        }
     }
 
     @Test

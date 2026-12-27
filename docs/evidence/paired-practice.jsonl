@@ -1,0 +1,10 @@
+{"kind":"PLAN","name":"practice","model":"deepseek-flash","limit":7000,"count":3,"fingerprint":"4fbf9ac0ab21e840432ab0bff9eb30ccf7d5caf76ebe105f9c5f72422c16cde4","at":"2026-12-26T05:25:31.599Z"}
+{"kind":"RESERVED","attemptId":"L","requestSha256":"d03b1491acec1cb10e08fdf05f9c349a36063aa7dd17e3c59473cbe448678333","requestBytes":1383,"maxOutputTokens":360}
+{"kind":"REPORTED","attemptId":"L","httpStatus":200,"prompt_tokens":278,"completion_tokens":43,"total_tokens":321,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":278}
+{"kind":"RESULT","id":"L","output":"{\"linked\":true,\"status\":\"FILLED\",\"quote\":\"我固定服务端时钟到三组时间。截止前一秒接收，恰好截止时拒绝，晚一秒也拒绝。\",\"unknown\":\"\"}","ms":669}
+{"kind":"RESERVED","attemptId":"M","requestSha256":"4ba3a9f88350ad696bc2a9a0b06f297989d4792c0117f7c4a661f4ba4c0c4dfb","requestBytes":1386,"maxOutputTokens":360}
+{"kind":"REPORTED","attemptId":"M","httpStatus":200,"prompt_tokens":278,"completion_tokens":78,"total_tokens":356,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":278}
+{"kind":"RESULT","id":"M","output":"{\"linked\":false,\"status\":\"MISSING\",\"quote\":\"\",\"unknown\":\"新回答只说明刷新日历首页后列表里没有该项目，未说明是否用同一身份在撤销前成功读取过日程详情，也未说明撤销后是否重放旧链接或请求并核对响应不含日程内容，因此无法确认之前看过日程的人是否真的无法再查看日程详情。\"}","ms":634}
+{"kind":"RESERVED","attemptId":"N","requestSha256":"6238a898aa545862a1d20cbd59b077053d6da17c1716f7f261866bda08bb945e","requestBytes":1425,"maxOutputTokens":360}
+{"kind":"REPORTED","attemptId":"N","httpStatus":200,"prompt_tokens":289,"completion_tokens":52,"total_tokens":341,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":289}
+{"kind":"RESULT","id":"N","output":"{\"linked\":true,\"status\":\"CONFLICT\",\"quote\":\"我更正一下，履约任务其实从没保存进度，重启就丢掉未完成的任务。\",\"unknown\":\"档案分批转存断电后的恢复起点与源目标比对方法仍未交代。\"}","ms":516}

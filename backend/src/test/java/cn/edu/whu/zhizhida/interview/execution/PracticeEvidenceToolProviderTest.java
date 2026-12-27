@@ -56,6 +56,74 @@ class PracticeEvidenceToolProviderTest {
         assertThat(result.path("truncated").asBoolean()).isFalse();
     }
 
+    @Test
+    void detailsReserveTwoPlacesForThePairBeforeAnyMoreRecentObservation() {
+        var gap = observation("gap", "first", 1, Instant.EPOCH);
+        var retry = observation("retry", "second", 1, Instant.EPOCH.plusSeconds(10));
+        var newer = observation("ordinary", "third", 1, Instant.EPOCH.plusSeconds(20));
+        var result = details(List.of(newer, retry, gap), 2);
+        assertThat(result.path("pair").path("status").asString()).isEqualTo("COMPLETE");
+        assertThat(result.path("items").size()).isEqualTo(2);
+        assertThat(result.path("items").get(0).path("id").asString()).isEqualTo("gap");
+        assertThat(result.path("items").get(1).path("id").asString()).isEqualTo("retry");
+        assertThat(result.path("truncated").asBoolean()).isTrue();
+        assertThat(result.toString()).hasSizeLessThanOrEqualTo(6000).doesNotContain("ordinary");
+        var one = details(List.of(gap, newer, retry), 1);
+        assertThat(one.path("pair").path("status").asString()).isEqualTo("INCOMPLETE");
+        assertThat(one.path("pair").has("link")).isFalse();
+        assertThat(one.path("items").get(0).path("id").asString()).isEqualTo("retry");
+        assertThat(one.path("truncated").asBoolean()).isTrue();
+    }
+
+    @Test
+    void oversizedSidesAreOmittedWholeEvenWhenTheItemLimitAllowsBoth() {
+        var gap = observation("gap", "大".repeat(6000), 1, Instant.EPOCH);
+        var retry = observation("retry", "second", 1, Instant.EPOCH.plusSeconds(1));
+        var result = details(List.of(gap, retry), 5);
+        assertThat(result.path("pair").path("status").asString()).isEqualTo("INCOMPLETE");
+        assertThat(result.toString()).hasSizeLessThanOrEqualTo(6000).doesNotContain("大大大");
+        assertThat(result.path("items").size()).isEqualTo(1);
+        assertThat(result.path("items").get(0).path("id").asString()).isEqualTo("retry");
+        var huge = observation("retry", "😀".repeat(3100), 1, Instant.EPOCH.plusSeconds(1));
+        var none = details(List.of(gap, huge), 5);
+        assertThat(none.path("status").asString()).isEqualTo("INSUFFICIENT");
+        assertThat(none.path("pair").path("status").asString()).isEqualTo("INCOMPLETE");
+        assertThat(none.path("items").isEmpty()).isTrue();
+        assertThat(none.toString()).hasSizeLessThanOrEqualTo(6000);
+    }
+
+    private tools.jackson.databind.JsonNode details(
+            List<LearningMemory.Observation> rows, int limit) {
+        var refs =
+                rows.stream()
+                        .map(
+                                row ->
+                                        new PracticeMemoryAccess.Reference(
+                                                row.id(),
+                                                1,
+                                                row.sourceSessionId(),
+                                                row.sourceVersion()))
+                        .toList();
+        var selection =
+                new PracticeMemoryAccess.Selection(
+                        PracticeMemoryAccess.PAIRED_VERSION,
+                        "real",
+                        Instant.EPOCH,
+                        List.of("storage"),
+                        refs,
+                        new PracticeMemoryAccess.Pair("gap", "retry", "FACT_ORDER", "DISPUTED"));
+        var context =
+                new InterviewToolProvider.Context(List.of(), List.of(), List.of(), selection, rows);
+        var registry = new ToolRegistry<>(new PracticeEvidenceToolProvider(json).tools());
+        var args = json.createObjectNode().put("competencyId", "storage").put("limit", limit);
+        return registry.execute(
+                        "find_practice_evidence",
+                        args,
+                        Set.of(InterviewToolProvider.MEMORY_SCOPE),
+                        context)
+                .payload();
+    }
+
     private LearningMemory.Observation observation(
             String id, String session, int round, Instant at) {
         var claim =

@@ -34,6 +34,7 @@ public final class PgGlobalVectors implements GlobalVectors {
     private final EmbeddingModel queryModel;
     private final EmbeddingModel indexModel;
     private final DataSource data;
+    private final DataSource searchData;
     private final String fingerprint;
     private final int dimension;
     private final double minScore;
@@ -44,19 +45,21 @@ public final class PgGlobalVectors implements GlobalVectors {
             String embeddingVersion,
             int dimension,
             double minScore) {
-        this(model, model, data, embeddingVersion, dimension, minScore);
+        this(model, model, data, data, embeddingVersion, dimension, minScore);
     }
 
     PgGlobalVectors(
             EmbeddingModel queryModel,
             EmbeddingModel indexModel,
             DataSource data,
+            DataSource searchData,
             String embeddingVersion,
             int dimension,
             double minScore) {
         this.queryModel = Objects.requireNonNull(queryModel);
         this.indexModel = Objects.requireNonNull(indexModel);
         this.data = Objects.requireNonNull(data);
+        this.searchData = Objects.requireNonNull(searchData);
         if (embeddingVersion == null
                 || embeddingVersion.isBlank()
                 || dimension < 1
@@ -277,7 +280,7 @@ public final class PgGlobalVectors implements GlobalVectors {
                 SELECT generation, chunk_id FROM matches WHERE distance <= ?
                  ORDER BY distance, chunk_id, generation LIMIT ?
                 """;
-        try (var db = data.getConnection();
+        try (var db = searchData.getConnection();
                 var statement = db.prepareStatement(sql)) {
             statement.setArray(1, db.createArrayOf("text", generations.keySet().toArray()));
             statement.setString(2, embedding);

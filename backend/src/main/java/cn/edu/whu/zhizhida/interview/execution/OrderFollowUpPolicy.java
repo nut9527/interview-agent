@@ -132,6 +132,10 @@ final class OrderFollowUpPolicy {
                 session.agent().evaluations().reversed().stream()
                         .map(e -> e.followUpGoals())
                         .filter(Objects::nonNull)
+                        .filter(
+                                g ->
+                                        g.goals().stream()
+                                                .anyMatch(goal -> "ACK_ORDER".equals(goal.id())))
                         .findFirst();
         var goals =
                 previous.map(InterviewFollowUpGoals::goals)

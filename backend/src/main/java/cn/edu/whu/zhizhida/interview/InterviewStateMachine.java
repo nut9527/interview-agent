@@ -146,6 +146,11 @@ public class InterviewStateMachine {
                 request.trainingTopic() != null
                         || request.retrySessionId() != null
                         || request.questionId() != null;
+        if (request.targetRequirementId() != null
+                && (request.targetJobId() == null
+                        || trainingRequested
+                        || (request.mode() != null && request.mode() != InterviewMode.GENERAL)))
+            throw new UserInputException("岗位要求首问仅用于已保存岗位的综合能力面试。");
         if (trainingRequested
                 && (request.totalRounds() == null
                         || request.totalRounds() < 3
@@ -218,6 +223,21 @@ public class InterviewStateMachine {
             if (target.revision() != request.targetJobRevision())
                 throw new BusinessException(
                         ErrorCode.TARGET_JOB_REVISION_CONFLICT, "目标岗位已更新，请重新选择后开始面试。");
+            if (request.targetRequirementId() != null) {
+                if (target.requirements().stream()
+                        .noneMatch(item -> item.id().equals(request.targetRequirementId())))
+                    throw new UserInputException("所选要求不在当前岗位中，请重新选择首问重点。");
+                preparation =
+                        new InterviewPreparation(
+                                null,
+                                null,
+                                null,
+                                null,
+                                target,
+                                List.of(),
+                                List.of(),
+                                request.targetRequirementId());
+            }
             targetRole = target.title();
             jobSnapshot =
                     "岗位："
@@ -483,6 +503,16 @@ public class InterviewStateMachine {
     }
 
     public String fixedOpening(InterviewSession s) {
+        // 与题库首问一样，Worker 只消费受理时的快照，不重新读取可能已修改的岗位。
+        var preparation = s.preparation();
+        if (preparation != null && preparation.targetRequirementId() != null) {
+            var requirement =
+                    preparation.targetJobSnapshot().requirements().stream()
+                            .filter(item -> item.id().equals(preparation.targetRequirementId()))
+                            .findFirst()
+                            .orElseThrow();
+            return "你选的岗位要求是「" + requirement.text() + "」。能结合一件具体的事说明你在这方面的做法吗？没有相关经历也可以直接说明。";
+        }
         return s.agent() != null
                         && s.agent().training() != null
                         && s.agent().training().question() != null
@@ -546,7 +576,7 @@ public class InterviewStateMachine {
             ResumeProfile resume, InterviewPreparation preparation, String job, String summary) {
         var projects = new ArrayList<InterviewPlanningContext.Project>();
         var structured =
-                preparation != null
+                preparation != null && preparation.projectSnapshot() != null
                         ? List.of(preparation.projectSnapshot())
                         : resume == null
                                 ? List.<ResumeDetails.Project>of()
@@ -565,7 +595,9 @@ public class InterviewStateMachine {
         return new InterviewPlanningContext(
                 job,
                 projects,
-                preparation != null || resume == null || resume.internshipExperiences() == null
+                (preparation != null && preparation.projectSnapshot() != null)
+                                || resume == null
+                                || resume.internshipExperiences() == null
                         ? List.of()
                         : resume.internshipExperiences(),
                 resume == null || resume.skills() == null ? List.of() : resume.skills(),
@@ -607,7 +639,7 @@ public class InterviewStateMachine {
     }
 
     private String preparationContext(String context, InterviewPreparation preparation) {
-        if (preparation == null) return context;
+        if (preparation == null || preparation.projectSnapshot() == null) return context;
         var project = preparation.projectSnapshot();
         String contributions = String.join("；", project.contributions());
         if (contributions.length() > 4000)

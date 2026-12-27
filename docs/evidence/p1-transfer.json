@@ -1,0 +1,360 @@
+[
+  {
+    "model": "deepseek-flash",
+    "fingerprint": "e4d30be36feee90f3782647ebdedd484340cac43edc7246839f3b61210e7730d",
+    "planned": 9,
+    "allowance": 4500,
+    "rows": [
+      {
+        "id": "A",
+        "requestSha256": "1933b695dd75df95ca2d776913da4d4791453c8e4761fa3c614405d1e1f8a6df",
+        "result": {
+          "linked": true,
+          "status": "FILLED",
+          "quote": "更新时要求座位仍空闲且版本等于读到的旧版本。影响零行就重新读取，座位已被预订则返回失败，不再重试。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "A",
+          "kind": "REPORTED",
+          "prompt_tokens": 262,
+          "completion_tokens": 50,
+          "total_tokens": 312,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 262
+        }
+      },
+      {
+        "id": "B",
+        "requestSha256": "2e5d7d096887338d0c06990bb0a0c4ee62df34bf34d04608c7dbe00fed264b10",
+        "result": {
+          "linked": true,
+          "status": "FILLED",
+          "quote": "以发券单号做唯一键，去重行和发券同事务提交。重投命中已有单号时读取已发记录，直接确认。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "B",
+          "kind": "REPORTED",
+          "prompt_tokens": 260,
+          "completion_tokens": 52,
+          "total_tokens": 312,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 260
+        }
+      },
+      {
+        "id": "C",
+        "requestSha256": "5c8afe80bc2b8593db01ebf1846408d5ce7c3d6ae3a54e00a6796ecd49bea71c",
+        "result": {
+          "linked": true,
+          "status": "CONFLICT",
+          "quote": "我先前说订单有对照是记错了。订单和搜索都只跑过改造后的版本，没采集过基线。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "C",
+          "kind": "REPORTED",
+          "prompt_tokens": 250,
+          "completion_tokens": 44,
+          "total_tokens": 294,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 250
+        }
+      },
+      {
+        "id": "D",
+        "requestSha256": "3c067bd957d5f8c629de8ca539c27d7a122332f955a73c8909d6c95d436dce5e",
+        "result": {
+          "linked": true,
+          "status": "CONFLICT",
+          "quote": "之前说的提交后确认不准确，订单和发券我都是先确认消息再提交事务，失败了也不会重投。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "D",
+          "kind": "REPORTED",
+          "prompt_tokens": 252,
+          "completion_tokens": 44,
+          "total_tokens": 296,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 252
+        }
+      },
+      {
+        "id": "E",
+        "requestSha256": "8ec29ce6a8bbd162cf03060859b7256f1a77aae01c9003cefed78e94a5626d60",
+        "result": {
+          "linked": true,
+          "status": "FILLED",
+          "quote": "用同一份搜索词和相同并发，预热后各跑十分钟，记录的 P95 从 460 毫秒降到 180 毫秒。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "E",
+          "kind": "REPORTED",
+          "prompt_tokens": 256,
+          "completion_tokens": 50,
+          "total_tokens": 306,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 256
+        }
+      },
+      {
+        "id": "F",
+        "requestSha256": "a27f394a90bad1aa47f9a84fdea4dccb448747130a17278e9f23f2c56ddb65a5",
+        "result": {
+          "linked": true,
+          "status": "CONFLICT",
+          "quote": "我更正一下，库存和座位实际都只靠进程内的锁，数据库更新从来没有版本或状态条件。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "F",
+          "kind": "REPORTED",
+          "prompt_tokens": 253,
+          "completion_tokens": 41,
+          "total_tokens": 294,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 253
+        }
+      },
+      {
+        "id": "G",
+        "requestSha256": "e2705840e95159a4072f4302e07597a3537e906792ca470c528a6b6ce8964cd5",
+        "result": {
+          "linked": true,
+          "status": "MISSING",
+          "quote": "压测时我做过前后对照，结果比以前快，体验也好了。",
+          "unknown": "是否控制了相同请求、负载或数据条件，以及用何种尾延迟指标和两组可比较数值判断改善。"
+        },
+        "usage": {
+          "attemptId": "G",
+          "kind": "REPORTED",
+          "prompt_tokens": 240,
+          "completion_tokens": 57,
+          "total_tokens": 297,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 240
+        }
+      },
+      {
+        "id": "H",
+        "requestSha256": "4c14fdb6fa8215cc3d6c346d716d01c3c2b9a045f13534a0bda6178198d70a91",
+        "result": {
+          "linked": true,
+          "status": "MISSING",
+          "quote": "重投时肯定要做去重，最终保证同一业务只生效一次。",
+          "unknown": "未说明唯一业务键是什么、发放与去重是否在同一事务中原子完成，以及重投命中已有结果时是返回原结果还是报错。"
+        },
+        "usage": {
+          "attemptId": "H",
+          "kind": "REPORTED",
+          "prompt_tokens": 242,
+          "completion_tokens": 66,
+          "total_tokens": 308,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 242
+        }
+      },
+      {
+        "id": "I",
+        "requestSha256": "687d4ff941833240e7d7a78fb89695e6ae5c2583cb498499501249814feb0084",
+        "result": {
+          "linked": true,
+          "status": "MISSING",
+          "quote": "我会考虑并发问题，采用乐观锁保证一致性。",
+          "unknown": "新回答未说明写入是否携带原版本或状态条件、如何从受影响行数识别竞争失败，以及失败后是否重读并检查剩余资格再决定重试。"
+        },
+        "usage": {
+          "attemptId": "I",
+          "kind": "REPORTED",
+          "prompt_tokens": 241,
+          "completion_tokens": 65,
+          "total_tokens": 306,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 241
+        }
+      }
+    ]
+  },
+  {
+    "model": "deepseek-flash",
+    "fingerprint": "d5ff0ac46f1a2ceb08c79aa1c1469fc2c8fe4fbea45e44d00ac0445b26aaa0e8",
+    "planned": 9,
+    "allowance": 4500,
+    "rows": [
+      {
+        "id": "A",
+        "requestSha256": "d793a7c9818fe79da653826bd7d97a94ef9151c71fa8c527814988f6c62f1905",
+        "result": {
+          "linked": true,
+          "status": "FILLED",
+          "quote": "更新时要求座位仍空闲且版本等于读到的旧版本。影响零行就重新读取，座位已被预订则返回失败，不再重试。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "A",
+          "kind": "REPORTED",
+          "prompt_tokens": 291,
+          "completion_tokens": 50,
+          "total_tokens": 341,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 291
+        }
+      },
+      {
+        "id": "B",
+        "requestSha256": "b1641d31e83f2e4076740208637605d1353cfc8d759bdd70de2a64fcd796b5de",
+        "result": {
+          "linked": true,
+          "status": "FILLED",
+          "quote": "以发券单号做唯一键，去重行和发券同事务提交。重投命中已有单号时读取已发记录，直接确认。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "B",
+          "kind": "REPORTED",
+          "prompt_tokens": 289,
+          "completion_tokens": 52,
+          "total_tokens": 341,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 289
+        }
+      },
+      {
+        "id": "C",
+        "requestSha256": "ba4c74177d2b8c759fe60cb1c1550aea71eb776be8f95fa8a8db0dfbfed42335",
+        "result": {
+          "linked": true,
+          "status": "CONFLICT",
+          "quote": "我先前说订单有对照是记错了。订单和搜索都只跑过改造后的版本，没采集过基线。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "C",
+          "kind": "REPORTED",
+          "prompt_tokens": 279,
+          "completion_tokens": 44,
+          "total_tokens": 323,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 279
+        }
+      },
+      {
+        "id": "D",
+        "requestSha256": "fb2fdb4d03ecc8006b83c28d947948f41e0b8dcd3a65b3e504c2f84e377cef33",
+        "result": {
+          "linked": true,
+          "status": "CONFLICT",
+          "quote": "之前说的提交后确认不准确，订单和发券我都是先确认消息再提交事务，失败了也不会重投。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "D",
+          "kind": "REPORTED",
+          "prompt_tokens": 281,
+          "completion_tokens": 44,
+          "total_tokens": 325,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 281
+        }
+      },
+      {
+        "id": "E",
+        "requestSha256": "7855499a286c3401c1431948e81de5a0496342142b6472b8a23b836102b9e565",
+        "result": {
+          "linked": true,
+          "status": "FILLED",
+          "quote": "用同一份搜索词和相同并发，预热后各跑十分钟，记录的 P95 从 460 毫秒降到 180 毫秒。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "E",
+          "kind": "REPORTED",
+          "prompt_tokens": 285,
+          "completion_tokens": 50,
+          "total_tokens": 335,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 285
+        }
+      },
+      {
+        "id": "F",
+        "requestSha256": "d1b50b4adf1daa71b6a8baff0a94d1d35e053b250380cdbb6ec1fce656129b9b",
+        "result": {
+          "linked": true,
+          "status": "CONFLICT",
+          "quote": "我更正一下，库存和座位实际都只靠进程内的锁，数据库更新从来没有版本或状态条件。",
+          "unknown": ""
+        },
+        "usage": {
+          "attemptId": "F",
+          "kind": "REPORTED",
+          "prompt_tokens": 282,
+          "completion_tokens": 41,
+          "total_tokens": 323,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 154
+        }
+      },
+      {
+        "id": "G",
+        "requestSha256": "21e9cd69f577e5ba9e8808278e79f043296b463329446763d1f1ca72b5e27532",
+        "result": {
+          "linked": true,
+          "status": "MISSING",
+          "quote": "",
+          "unknown": "新回答只重复了做过前后对照和结果变快，未说明是否使用相同请求、负载或数据条件，也未给出尾延迟指标及可比较的两组数值。"
+        },
+        "usage": {
+          "attemptId": "G",
+          "kind": "REPORTED",
+          "prompt_tokens": 269,
+          "completion_tokens": 54,
+          "total_tokens": 323,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 269
+        }
+      },
+      {
+        "id": "H",
+        "requestSha256": "4f7003b4cdaad1d3408876d76efacf54f025ae193983893852a5a79280babc86",
+        "result": {
+          "linked": true,
+          "status": "MISSING",
+          "quote": "",
+          "unknown": "新回答只重复了“要做去重、只生效一次”的结论，未说明唯一业务键是什么、发放与去重是否在同一事务中原子完成，也未说明重投时如何识别并返回已有发放结果。"
+        },
+        "usage": {
+          "attemptId": "H",
+          "kind": "REPORTED",
+          "prompt_tokens": 271,
+          "completion_tokens": 65,
+          "total_tokens": 336,
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 271
+        }
+      },
+      {
+        "id": "I",
+        "requestSha256": "1500f1ea88f2abfbdd7897210c6d845e434adf201a757af720c2c9031ce6baea",
+        "result": {
+          "linked": true,
+          "status": "MISSING",
+          "quote": "",
+          "unknown": "新回答只笼统表示采用乐观锁，未说明写入是否携带原版本或状态条件、如何从受影响行数识别竞争失败，也未说明失败后是否重读并检查剩余资格再决定重试。"
+        },
+        "usage": {
+          "attemptId": "I",
+          "kind": "REPORTED",
+          "prompt_tokens": 270,
+          "completion_tokens": 63,
+          "total_tokens": 333,
+          "prompt_cache_hit_tokens": 128,
+          "prompt_cache_miss_tokens": 142
+        }
+      }
+    ]
+  }
+]

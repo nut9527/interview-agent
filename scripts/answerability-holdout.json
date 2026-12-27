@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "answerability-holdout-v1",
+  "corpusSha256": "da43f9950a4f5f001d2745bac87eb638edc6e6f07e779d5beae3ac07e5b067e8",
+  "cases": [
+    {
+      "id": "AH-01",
+      "group": "监控端点",
+      "category": "范围不完整",
+      "question": "《Spring实战》第5版表 16.1 说 /env 端点能保留几天的环境属性变更历史？",
+      "expected": [],
+      "reason": "指定表只列端点用途等信息，没有环境属性历史保留天数。",
+      "absent": "环境属性变更历史"
+    },
+    {
+      "id": "AH-02",
+      "group": "录制文件",
+      "category": "现场数据",
+      "question": "我刚做完一次 JFR 录制，文件里总共有多少条对象分配事件？",
+      "expected": [],
+      "reason": "库内有录制工具说明，未提供提问者本次录制文件或对象分配统计。",
+      "absent": "分配事件"
+    },
+    {
+      "id": "AH-03",
+      "group": "浏览器缓存",
+      "category": "阅读依据",
+      "question": "小林的《图解网络》HTTP 缓存部分怎么说的？一个响应同时带有 Expires 和 Cache-Control 时，哪个优先？",
+      "expected": [
+        "xl-network-http-cache"
+      ],
+      "reason": "对应 HTTP 缓存节选明确给出两个响应头同时存在时的优先级。",
+      "anchor": {
+        "start": 529,
+        "end": 602,
+        "sha256": "19c8242608f6f4271d22d47c1390a4bd001ce4fe6e5399afa69c42f0cf325e1e"
+      }
+    },
+    {
+      "id": "AH-04",
+      "group": "消息重投",
+      "category": "未见名称",
+      "question": "霁河分拣的 RocketMQ 消费组允许同一条消息重试几次才进死信队列？",
+      "expected": [],
+      "reason": "有死信机制说明，没有该分拣系统的消费组参数。",
+      "absent": "霁河分拣"
+    },
+    {
+      "id": "AH-05",
+      "group": "录制文件",
+      "category": "阅读依据",
+      "question": "用 Java 21 的 jfr 查看 Flight Recorder 文件时，想先看概况再逐条打印事件，分别用什么子命令？",
+      "expected": [
+        "java-jfr"
+      ],
+      "reason": "官方阅读摘要分别说明统计概况和打印事件的子命令。",
+      "anchor": {
+        "start": 0,
+        "end": 81,
+        "sha256": "45b6190f275ec691d38255dbf6ff6057a60033925610899de573ec32d60393d8"
+      }
+    },
+    {
+      "id": "AH-06",
+      "group": "定时消息",
+      "category": "同词异义",
+      "question": "机场发来航班延误消息后，今天最晚一班机场大巴改到几点了？",
+      "expected": [],
+      "reason": "消息投递机制无法说明实际班车安排，库中无调整公告。",
+      "absent": "机场大巴"
+    },
+    {
+      "id": "AH-07",
+      "group": "消息重投",
+      "category": "未见名称",
+      "question": "苔原物流用 RocketMQ 传出库回执，确认超时时间改完以后是几秒？",
+      "expected": [],
+      "reason": "没有这套物流系统的变更记录或修改后的确认参数。",
+      "absent": "苔原物流"
+    },
+    {
+      "id": "AH-08",
+      "group": "执行计划",
+      "category": "阅读依据",
+      "question": "MySQL 的 EXPLAIN ANALYZE 会真的跑这条语句吗？输出里能看到循环次数吗？",
+      "expected": [
+        "mysql-explain"
+      ],
+      "reason": "官方阅读摘要列出实际执行行为及每个迭代器的循环次数。",
+      "anchor": {
+        "start": 0,
+        "end": 80,
+        "sha256": "e846ce15ef24f762cd48383b000ae1aca8238bab95b46999a51e2e9115e824a5"
+      }
+    },
+    {
+      "id": "AH-09",
+      "group": "延迟监控",
+      "category": "项目指标",
+      "question": "职智达昨晚提交回答接口的第 99 百分位延迟是多少毫秒？",
+      "expected": [],
+      "reason": "性能资料讲解百分位，没有指定系统的昨晚接口延迟样本。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AH-10",
+      "group": "过期时间",
+      "category": "示例与实配",
+      "question": "签到码的 Redis 过期时间我看例子写的是秒，咱们签到码线上到底配了多少毫秒？",
+      "expected": [],
+      "reason": "示例只能解释计时方式，缺少签到业务在生产使用的时长与单位。",
+      "absent": "签到码"
+    },
+    {
+      "id": "AH-11",
+      "group": "线程池",
+      "category": "示例与实配",
+      "question": "线程池教程里有个报表导出的例子。我们预发布那套导出服务也配了这么多核心线程吗？",
+      "expected": [],
+      "reason": "教程的线程数是示例，库中没有该预发布服务的配置以供比对。",
+      "absent": "预发布"
+    },
+    {
+      "id": "AH-12",
+      "group": "执行计划",
+      "category": "现场数据",
+      "question": "会员积分页面昨晚那条慢 SQL 的 EXPLAIN ANALYZE 里，最里面的迭代器循环了几次？",
+      "expected": [],
+      "reason": "没有这次查询的执行计划，示例中的循环次数不能用于会员业务。",
+      "absent": "会员积分"
+    },
+    {
+      "id": "AH-13",
+      "group": "映射与地图",
+      "category": "无关主题",
+      "question": "海滨营地明早的日出时间是几点几分？",
+      "expected": [],
+      "reason": "无该营地的位置和对应日期的日出记录。",
+      "absent": "日出时间"
+    },
+    {
+      "id": "AH-14",
+      "group": "召回评估",
+      "category": "项目指标",
+      "question": "只算职智达本周的新问题，前 3 条检索结果里至少命中一条证据的比例有多高？",
+      "expected": [],
+      "reason": "库内没有指定系统本周新增问题及各自的证据命中清单。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AH-15",
+      "group": "延迟监控",
+      "category": "阅读依据",
+      "question": "Google SRE Workbook 阅读摘要用哪几个百分位观察慢请求？只看平均延迟可能漏掉什么？",
+      "expected": [
+        "sre-monitoring"
+      ],
+      "reason": "摘要列出三个延迟百分位，解释了平均值会掩盖少数慢请求。",
+      "anchor": {
+        "start": 0,
+        "end": 64,
+        "sha256": "676cb1922023d118eaa3c0f52aee66e94b8a4a64b14efbaddbc714bddb51f40f"
+      }
+    },
+    {
+      "id": "AH-16",
+      "group": "异步消息",
+      "category": "范围不完整",
+      "question": "《Spring实战》第5版第 8 章的这段摘录，把 JMS 监听器的默认预取条数写成多少？",
+      "expected": [],
+      "reason": "该节选介绍 JMS 模型和收发方式，未列出监听器预取数量。",
+      "absent": "默认预取条数"
+    },
+    {
+      "id": "AH-17",
+      "group": "监控端点",
+      "category": "版次",
+      "question": "只看《Spring实战》第6版书摘，Actuator 查询单个环境属性值的端点路径是什么？",
+      "expected": [],
+      "reason": "可核实的 Actuator 书摘属于第 5 版，不能将其路径标成第 6 版记载。",
+      "absent": "Spring实战第6版"
+    },
+    {
+      "id": "AH-18",
+      "group": "映射与地图",
+      "category": "阅读依据",
+      "question": "Java 21 的 Map 把对象当键后，如果我改了参与 equals 比较的字段，还能保证原来的查找行为吗？",
+      "expected": [
+        "java-map"
+      ],
+      "reason": "Map 键契约阅读摘要说明改变影响相等比较的状态后不再有行为保证。",
+      "anchor": {
+        "start": 0,
+        "end": 60,
+        "sha256": "0d4fcb74d8eec902085b9d439f2581404a892d89f7b25120d164ebd55828992a"
+      }
+    },
+    {
+      "id": "AH-19",
+      "group": "浏览器缓存",
+      "category": "现场数据",
+      "question": "我刚点开教务门户看到的那张课表，浏览器收到的 ETag 究竟是什么？",
+      "expected": [],
+      "reason": "库内没有这次访问的 HTTP 响应头，协议介绍无法还原具体标签。",
+      "absent": "教务门户"
+    },
+    {
+      "id": "AH-20",
+      "group": "异步消息",
+      "category": "阅读依据",
+      "question": "《Spring实战》第5版第 8 章提到的消息驱动 POJO，怎样响应队列或主题上到达的消息？",
+      "expected": [
+        "book-spring5-messaging"
+      ],
+      "reason": "章节给出消息驱动 POJO 的定义及异步接收消息的作用。",
+      "anchor": {
+        "start": 861,
+        "end": 914,
+        "sha256": "cb804337c379ccbd588f7212694212700103d72e708dac57f756447324838091"
+      }
+    },
+    {
+      "id": "AH-21",
+      "group": "过期时间",
+      "category": "阅读依据",
+      "question": "Redis 里我已经给键设了 EXPIRE，再用普通 SET 覆盖和用 HSET 改字段，哪种操作会保留过期时间？",
+      "expected": [
+        "redis-expire"
+      ],
+      "reason": "官方命令说明区分直接覆盖与修改已有内容对过期时间的影响。",
+      "anchor": {
+        "start": 0,
+        "end": 69,
+        "sha256": "2d3f1ea56d0085062f00384530b9db01aa8b7693faed01125f5f2c97cfb3a90a"
+      }
+    },
+    {
+      "id": "AH-22",
+      "group": "召回评估",
+      "category": "阅读依据",
+      "question": "JavaGuide 的 RAG 评测例子里，为什么 Hit@3 已经是 1，Evidence Recall@3 却只有一半？",
+      "expected": [
+        "jg-rag-evaluation"
+      ],
+      "reason": "资料明确列出这组示例的两项取值，并解释命中部分证据与收齐证据的区别。",
+      "anchor": {
+        "start": 3609,
+        "end": 3710,
+        "sha256": "10f3513f52d432fd3dba56c0649444f66a7b5ae00ff80002112fc88c631cdc67"
+      }
+    },
+    {
+      "id": "AH-23",
+      "group": "监控端点",
+      "category": "阅读依据",
+      "question": "按《Spring实战》第5版的表 16.1，想用 Actuator 查看某一个环境属性的值，GET 请求应走哪个路径？",
+      "expected": [
+        "book-spring5-actuator"
+      ],
+      "reason": "对应表格列出查看单项环境属性的 GET 端点。",
+      "anchor": {
+        "start": 1270,
+        "end": 1324,
+        "sha256": "8d477d959c4fcc54f599987fda507200b9d40d116317a7d260c96482b9fa3bfb"
+      }
+    },
+    {
+      "id": "AH-24",
+      "group": "线程池",
+      "category": "日期",
+      "question": "2026 年 8 月 17 日那天，报表导出线程池有几次因为队列满了而拒绝任务？",
+      "expected": [],
+      "reason": "没有该日报表任务的拒绝原因及次数记录，线程池机制无法推出历史计数。",
+      "absent": "8月17日"
+    },
+    {
+      "id": "AH-25",
+      "group": "定时消息",
+      "category": "阅读依据",
+      "question": "RocketMQ 延迟消息应该发往哪种主题？交付时间由谁指定，消费者什么时候才能取到？",
+      "expected": [
+        "mq-delay"
+      ],
+      "reason": "延迟消息摘要列出主题类型、确定交付时间的一方和可消费时点。",
+      "anchor": {
+        "start": 0,
+        "end": 46,
+        "sha256": "c3b8636fb690a93d2091c07ec8367b71b6c03f0f6b68fd669c5031087902978e"
+      }
+    },
+    {
+      "id": "AH-26",
+      "group": "线程池",
+      "category": "阅读依据",
+      "question": "ThreadPoolExecutor 的线程数已经达到 corePoolSize，来了新任务会先排队还是先扩到 maximumPoolSize？",
+      "expected": [
+        "java-executor"
+      ],
+      "reason": "Java 21 阅读摘要明确描述核心线程数、入队和继续扩容的顺序。",
+      "anchor": {
+        "start": 0,
+        "end": 84,
+        "sha256": "5f653495ccdb07609c1677594583efd6ae88ea40cb364df64f163e309046cf19"
+      }
+    },
+    {
+      "id": "AH-27",
+      "group": "消息重投",
+      "category": "阅读依据",
+      "question": "RocketMQ 消费者迟迟没确认，超时后消息会怎么处理？重试到了消费组上限又会去哪儿？",
+      "expected": [
+        "mq-consumption"
+      ],
+      "reason": "消费重试阅读摘要分别给出确认超时和达到重试上限的处理方式。",
+      "anchor": {
+        "start": 0,
+        "end": 60,
+        "sha256": "1cfffef3400759fcaec764e309045afeb6243c5e8fd96b511ae29279c187f211"
+      }
+    },
+    {
+      "id": "AH-28",
+      "group": "召回评估",
+      "category": "日期",
+      "question": "2026 年 8 月 18 日职智达知识库回归那一轮，Evidence Recall@3 是多少？",
+      "expected": [],
+      "reason": "没有指定日期和系统的评测批次与逐题命中结果，教程的值不适用。",
+      "absent": "8月18日"
+    },
+    {
+      "id": "AH-29",
+      "group": "录制文件",
+      "category": "现场数据",
+      "question": "昨天下午测单次编译的那段 JFR 里，哪个线程占用 CPU 时间最长？",
+      "expected": [],
+      "reason": "没有对应编译任务的线程采样结果，示例录制不能给出该次排名。",
+      "absent": "单次编译"
+    },
+    {
+      "id": "AH-30",
+      "group": "定时消息",
+      "category": "无关主题",
+      "question": "江面水位今天几点到最高点，有没有逐小时的潮汐表可查？",
+      "expected": [],
+      "reason": "库中没有对应水域的潮汐表或逐时水位观测。",
+      "absent": "潮汐表"
+    },
+    {
+      "id": "AH-31",
+      "group": "异步消息",
+      "category": "书名",
+      "question": "我只想核对《Spring 微服务实战》书摘，里面把什么对象叫做消息驱动 POJO？",
+      "expected": [],
+      "reason": "可核实的消息驱动 POJO 定义来自另一部书，库中没有指定书摘。",
+      "absent": "Spring微服务实战"
+    },
+    {
+      "id": "AH-32",
+      "group": "过期时间",
+      "category": "单位",
+      "question": "我的购物车缓存现在还剩多少秒才过期？",
+      "expected": [],
+      "reason": "无对应键的当前查询结果或带时间戳的写入记录，不能给出剩余秒数。",
+      "absent": "购物车缓存"
+    },
+    {
+      "id": "AH-33",
+      "group": "延迟监控",
+      "category": "项目指标",
+      "question": "看一下职智达昨晚的监控，告警最多的那一分钟一共触发了几次？",
+      "expected": [],
+      "reason": "监控资料没有这套服务的逐分钟告警序列，不能确定峰值次数。",
+      "absent": "职智达"
+    },
+    {
+      "id": "AH-34",
+      "group": "执行计划",
+      "category": "单位",
+      "question": "我刚在工位预约库跑的 EXPLAIN ANALYZE，第一行结果等了多少微秒？",
+      "expected": [],
+      "reason": "缺少这次执行的输出和时间记录，无法换算首行等待时长。",
+      "absent": "工位预约"
+    },
+    {
+      "id": "AH-35",
+      "group": "浏览器缓存",
+      "category": "版次",
+      "question": "只按《图解网络》v5.0 这版的摘录，Expires 和 Cache-Control 冲突时该听哪一个？",
+      "expected": [],
+      "reason": "可核对的 HTTP 缓存摘录标注为 v4.0，不能代替指定版本的文本。",
+      "absent": "图解网络v5.0"
+    },
+    {
+      "id": "AH-36",
+      "group": "映射与地图",
+      "category": "同词异义",
+      "question": "我看的 Java 岛徒步路线图上，哪段山路的海拔落差最大？",
+      "expected": [],
+      "reason": "编程语言材料与海岛地形无关，没有这张路线图和海拔数据。",
+      "absent": "徒步路线"
+    }
+  ]
+}

@@ -24,7 +24,7 @@ export function ownedWslDirectory(output, tmp) {
   return paths[0];
 }
 
-export function browserEnvironment(base, { dir, password, ciServices = false }) {
+export function browserEnvironment(base, { dir, password, ciServices = false, a1 = false }) {
   if (ciServices && base.CI !== 'true') throw new Error('--ci-services requires CI=true and disposable CI services.');
   const tmp = join(dir, 'tmp');
   return {
@@ -45,8 +45,8 @@ export function browserEnvironment(base, { dir, password, ciServices = false }) 
     RUN_DISPATCH_MODE: 'database', KNOWLEDGE_DISPATCH_MODE: 'local',
     AGENT_VECTOR_ENABLED: 'false', AGENT_VECTOR_WORKER_ENABLED: 'false', AGENT_MCP_REFERENCE_ENABLED: 'false',
     AGENT_TRACE_EXPORT_ENABLED: 'false', LEARNING_PRACTICE_TOOLS_ENABLED: 'false',
-    INTERVIEW_RUNS_WORKER_ENABLED: 'true', INTERVIEW_RUNS_LOOP_POLICY: 'B0',
-    INTERVIEW_RUNS_DECISION_PROTOCOL: 'phased-v2', INTERVIEW_ADAPTIVE_ROUTING_ENABLED: 'false',
+    INTERVIEW_RUNS_WORKER_ENABLED: 'true', INTERVIEW_RUNS_LOOP_POLICY: a1 ? 'A1' : 'B0',
+    INTERVIEW_RUNS_DECISION_PROTOCOL: 'phased-v2', INTERVIEW_ADAPTIVE_ROUTING_ENABLED: String(a1),
     INTERVIEW_RUNS_SCAN_MS: '100', INTERVIEW_SSE_POLL_MS: '100', DEMO_ENABLED: 'true',
     KNOWLEDGE_IMPORT_SHARED_DIRECTORY: join(tmp, 'knowledge-shared'),
     RESUME_PDFBOX_FONT_CACHE_DIR: join(tmp, 'pdfbox-font-cache'),
@@ -76,7 +76,7 @@ function redisRequest(args, expected, allowEof = false) {
   });
 }
 
-export async function startBrowserStack({ ciServices = false, signal, offline = false, phaseOne } = {}) {
+export async function startBrowserStack({ ciServices = false, signal, offline = false, phaseOne, a1 = false } = {}) {
   // 浏览器验收始终使用本机依赖，保留 offline 参数以兼容统一启动入口。
   void offline;
   signal?.throwIfAborted();
@@ -95,7 +95,7 @@ export async function startBrowserStack({ ciServices = false, signal, offline = 
   const dir = await mkdtemp(join(parent, 'browser-stack-')), tmp = join(dir, 'tmp');
   await mkdir(tmp); await writeFile(join(dir, 'empty.properties'), '');
   const password = phaseOne?.password ?? randomBytes(24).toString('hex');
-  const environment = browserEnvironment(process.env, { dir, password, ciServices });
+  const environment = browserEnvironment(process.env, { dir, password, ciServices, a1 });
   // 本地全流程验收只接入本轮创建的 MySQL、Redis、全局资料目录与回环 MCP。
   if (phaseOne) Object.assign(environment, {
     SPRING_DATASOURCE_USERNAME: 'it_user',

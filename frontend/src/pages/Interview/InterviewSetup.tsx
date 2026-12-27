@@ -25,6 +25,7 @@ import type {
 import type { TargetJob, TargetJobSummary } from '@/types/targetJob';
 import { JobImport, ResumeImport } from './MaterialImport';
 import { buildInterviewRequest, difficultyOptions, trainingTopics } from './interviewSettings';
+import { focusedRequirement, linkedRequirement, type RequirementChoice } from './requirementFocus';
 import styles from './setup.module.css';
 import { knowledgeService } from '@/api/modules/knowledge';
 import type { KnowledgeSummary } from '@/types/knowledge';
@@ -45,6 +46,7 @@ export default function InterviewSetup({
   const resume = resumes.find((item) => item.id === resumeId);
   const [jobs, setJobs] = useState<TargetJobSummary[]>([]);
   const [job, setJob] = useState<TargetJob | null>(null);
+  const [focus, setFocus] = useState<RequirementChoice | undefined>(() => linkedRequirement(params));
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const [reload, setReload] = useState(0);
@@ -84,6 +86,9 @@ export default function InterviewSetup({
   }, [reload]);
   const [difficulty, setDifficulty] = useState<InterviewDifficulty>('STANDARD');
   const [jobSource, setJobSource] = useState<'saved' | 'custom'>(params.has('targetJobId') ? 'saved' : 'custom');
+  const canFocus = jobSource === 'saved' && !specialized && mode === 'GENERAL';
+  const requirement = canFocus ? focusedRequirement(job, focus) : undefined;
+  const staleFocus = canFocus && !!job && !!focus && !requirement;
   const [customRole, setCustomRole] = useState('');
   const [customJd, setCustomJd] = useState('');
   const resumeRequest = useRef<AbortController>();
@@ -176,6 +181,7 @@ export default function InterviewSetup({
       await onStart({
         ...buildInterviewRequest({
           resumeId: resume?.id,
+          focus: canFocus ? focus : undefined,
           jobSource,
           job,
           customRole,
@@ -204,6 +210,8 @@ export default function InterviewSetup({
     preparationHint = '已选简历暂不可用，请刷新材料、选择其他简历或移除本场简历。';
   } else if (jobSource === 'saved' && detailLoading) {
     preparationHint = '正在读取岗位说明…';
+  } else if (staleFocus) {
+    preparationHint = '岗位或要求已变化，请重新选择或取消首问重点。';
   } else if (specialized && !trainingTopic) {
     preparationHint = '请选择一个训练主题。';
   } else if (jobSource === 'custom' && missingJobFields.length && (!specialized || missingJobFields.length === 1)) {
@@ -242,6 +250,7 @@ export default function InterviewSetup({
             disabled={busy}
             onChange={(event) => {
               setSpecialized(event.target.value);
+              setFocus(undefined);
               setStartError('');
               if (event.target.value) setTrainingTopic(trainingTopic ?? 'DATABASE');
             }}
@@ -288,6 +297,7 @@ export default function InterviewSetup({
               value={jobSource}
               onChange={(event) => {
                 setJobSource(event.target.value);
+                setFocus(undefined);
                 setStartError('');
               }}
               disabled={busy}
@@ -336,6 +346,7 @@ export default function InterviewSetup({
                     label: `${item.title}${item.company ? ` · ${item.company}` : ''}`,
                   }))}
                   onChange={(id) => {
+                    setFocus(undefined);
                     if (id) void chooseJob(id);
                     else {
                       detailRequest.current?.abort();
@@ -368,6 +379,43 @@ export default function InterviewSetup({
                       <summary>查看完整 JD</summary>
                       <p className={styles.original}>{job.jdText}</p>
                     </details>
+                    {canFocus && (job.requirements.length > 0 || staleFocus) && (
+                      <div className={styles.customJd}>
+                        <label htmlFor="opening-focus">首问重点 · 岗位修订 {job.revision}</label>
+                        <Select
+                          id="opening-focus"
+                          aria-label="首问重点"
+                          placeholder="可选，默认由面试官开场"
+                          value={requirement?.id}
+                          showSearch
+                          allowClear
+                          optionFilterProp="label"
+                          disabled={busy}
+                          style={{ width: '100%', minWidth: 0 }}
+                          options={job.requirements.map((item) => ({ value: item.id, label: item.text }))}
+                          onChange={(id) => {
+                            setFocus(id ? { jobId: job.id, revision: job.revision, requirementId: id } : undefined);
+                            setStartError('');
+                          }}
+                        />
+                        {staleFocus && (
+                          <Alert
+                            type="warning"
+                            message="原岗位版本或要求已变化，请重新选择。"
+                            action={
+                              <Button size="small" disabled={busy} onClick={() => setFocus(undefined)}>
+                                取消重点
+                              </Button>
+                            }
+                          />
+                        )}
+                        {requirement && (
+                          <p className={styles.hint}>
+                            首问会请你结合具体经历说明「{requirement.text}」。切换岗位或练习方向将取消此重点。
+                          </p>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ) : (
                   !jobError && (
@@ -416,7 +464,14 @@ export default function InterviewSetup({
                 <p className={styles.materialStatus}>
                   <span>就绪</span>
                   <strong>{resume.ownerName}</strong> · {resume.targetRole}
+                  {resume.revision != null && ` · 修订 ${resume.revision}`}
                 </p>
+                {requirement &&
+                  params.get('resumeId') === String(resume.id) &&
+                  params.has('resumeRevision') &&
+                  params.get('resumeRevision') !== String(resume.revision) && (
+                    <Alert type="warning" message="岗位分析后简历已更新。本场将使用新版本，请核对经历。" />
+                  )}
                 <details>
                   <summary>核对面试使用的经历</summary>
                   <div className={styles.original}>
@@ -553,7 +608,10 @@ export default function InterviewSetup({
                 id="interview-direction"
                 aria-label="练习方向"
                 value={mode}
-                onChange={setMode}
+                onChange={(value) => {
+                  setFocus(undefined);
+                  setMode(value);
+                }}
                 disabled={busy}
                 options={[
                   { value: 'GENERAL', label: '综合能力' },
@@ -621,6 +679,7 @@ export default function InterviewSetup({
             setJobs((previous) => [saved, ...previous.filter((item) => item.id !== saved.id)]);
             setTotal((value) => value + 1);
             currentJobId.current = saved.id;
+            setFocus(undefined);
             setJob(saved);
             setDialog(null);
           }}

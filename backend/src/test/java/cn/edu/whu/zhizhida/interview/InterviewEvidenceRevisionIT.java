@@ -24,6 +24,7 @@ import tools.jackson.databind.node.ObjectNode;
             // 修订和旁路复核夹具沿用旧版 sourceId 与原文偏移。
             "interview.runs.claim-binding-enabled=false",
             "interview.shadow-review.enabled=true",
+            "interview.shadow-review.policy=V3_FOCUS",
             "interview.runs.decision-protocol=phased-v2",
             "interview.runs.loop-policy=A1"
         })
@@ -207,9 +208,26 @@ class InterviewEvidenceRevisionIT extends InterviewRunScenario {
                         v -> {
                             assertThat(v.runId()).isEqualTo(id);
                             assertThat(v.status()).isEqualTo("PENDING");
+                            assertThat(v.policyVersion()).isEqualTo("interview-shadow-v3-focus");
                             assertThat(v.claim()).isEqualTo(OBSERVATION);
                         });
         return id;
+    }
+
+    @Test
+    void policyChangeRejectsQueuedReviewBeforeDispatch() throws Exception {
+        var session = session();
+        String id = submitObservedAnswer(session);
+        shadowJdbc.update(
+                "UPDATE interview_shadow_reviews SET policy_version=? WHERE run_id=?",
+                "interview-shadow-v2",
+                id);
+        clearInvocations(client);
+        shadow.processNext();
+        verify(client, never()).complete(any());
+        var review = shadow.forSession(owner, session.sessionId()).getFirst();
+        assertThat(review.failure()).isEqualTo("CONFIG_CHANGED");
+        assertThat(review.verdict()).isNull();
     }
 
     @Test
@@ -224,6 +242,8 @@ class InterviewEvidenceRevisionIT extends InterviewRunScenario {
                             assertThat(request.attemptId()).isEqualTo("shadow-" + id);
                             assertThat(request.toolsAllowed()).isFalse();
                             assertThat(request.messages()).hasSize(2);
+                            assertThat(request.messages().getFirst().path("content").asString())
+                                    .contains("先甲再乙", "甲的 X 和乙的 Y", "能直接排除主张");
                             var input =
                                     objectMapper.readTree(
                                             request.messages()

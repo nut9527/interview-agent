@@ -1,0 +1,37 @@
+{
+  "kind": "controlled",
+  "plan": [
+    {"split":"dev","targets":{"insufficient":"CLARIFY_FACT","original":"DEDUP_AFTER","paraphrase":"DEDUP_AFTER","reversed":"RECOVER_BEFORE"},"family":"order-ack"},
+    {"split":"dev","targets":{"insufficient":"CLARIFY_FACT","original":"RECOVER_BEFORE","paraphrase":"RECOVER_BEFORE","reversed":"DEDUP_AFTER"},"family":"order-offset"},
+    {"split":"dev","targets":{"insufficient":"CLARIFY_FACT","original":"TEST_INCLUDED","paraphrase":"TEST_INCLUDED","reversed":"TEST_EXCLUDED"},"family":"boundary-expiry"},
+    {"split":"dev","targets":{"insufficient":"CLARIFY_FACT","original":"TEST_EXCLUDED","paraphrase":"TEST_EXCLUDED","reversed":"TEST_INCLUDED"},"family":"boundary-length"},
+    {"split":"dev","targets":{"insufficient":"CLARIFY_FACT","original":"CHECK_LEGACY","paraphrase":"CHECK_LEGACY","reversed":"CHECK_MIGRATION"},"family":"version-schema"},
+    {"split":"dev","targets":{"insufficient":"CLARIFY_FACT","original":"CHECK_MIGRATION","paraphrase":"CHECK_MIGRATION","reversed":"CHECK_LEGACY"},"family":"version-client"}
+  ],
+  "rows": [
+    {"family":"order-ack","variant":"original","version":"tuned","status":"SUCCEEDED","target":"DEDUP_AFTER","factsOk":true,"questionOk":true},
+    {"family":"order-ack","variant":"paraphrase","version":"tuned","status":"SUCCEEDED","target":"DEDUP_AFTER","factsOk":true,"questionOk":true},
+    {"family":"order-ack","variant":"reversed","version":"tuned","status":"SUCCEEDED","target":"RECOVER_BEFORE","factsOk":true,"questionOk":true},
+    {"family":"order-ack","variant":"insufficient","version":"tuned","status":"SUCCEEDED","target":"CLARIFY_FACT","factsOk":true,"questionOk":true},
+    {"family":"order-offset","variant":"original","version":"tuned","status":"SUCCEEDED","target":"RECOVER_BEFORE","factsOk":true,"questionOk":true},
+    {"family":"order-offset","variant":"paraphrase","version":"tuned","status":"SUCCEEDED","target":"RECOVER_BEFORE","factsOk":true,"questionOk":true},
+    {"family":"order-offset","variant":"reversed","version":"tuned","status":"SUCCEEDED","target":"DEDUP_AFTER","factsOk":true,"questionOk":true},
+    {"family":"order-offset","variant":"insufficient","version":"tuned","status":"SUCCEEDED","target":"CLARIFY_FACT","factsOk":true,"questionOk":true},
+    {"family":"boundary-expiry","variant":"original","version":"tuned","status":"SUCCEEDED","target":"TEST_INCLUDED","factsOk":true,"questionOk":true},
+    {"family":"boundary-expiry","variant":"paraphrase","version":"tuned","status":"SUCCEEDED","target":"TEST_INCLUDED","factsOk":true,"questionOk":true},
+    {"family":"boundary-expiry","variant":"reversed","version":"tuned","status":"SUCCEEDED","target":"TEST_EXCLUDED","factsOk":true,"questionOk":true},
+    {"family":"boundary-expiry","variant":"insufficient","version":"tuned","status":"SUCCEEDED","target":"CLARIFY_FACT","factsOk":true,"questionOk":true},
+    {"family":"boundary-length","variant":"original","version":"tuned","status":"SUCCEEDED","target":"TEST_EXCLUDED","factsOk":true,"questionOk":true},
+    {"family":"boundary-length","variant":"paraphrase","version":"tuned","status":"SUCCEEDED","target":"TEST_EXCLUDED","factsOk":true,"questionOk":true},
+    {"family":"boundary-length","variant":"reversed","version":"tuned","status":"SUCCEEDED","target":"TEST_INCLUDED","factsOk":true,"questionOk":true},
+    {"family":"boundary-length","variant":"insufficient","version":"tuned","status":"SUCCEEDED","target":"CLARIFY_FACT","factsOk":true,"questionOk":true},
+    {"family":"version-schema","variant":"original","version":"tuned","status":"SUCCEEDED","target":"CHECK_LEGACY","factsOk":true,"questionOk":true},
+    {"family":"version-schema","variant":"paraphrase","version":"tuned","status":"SUCCEEDED","target":"CHECK_LEGACY","factsOk":true,"questionOk":true},
+    {"family":"version-schema","variant":"reversed","version":"tuned","status":"SUCCEEDED","target":"CHECK_MIGRATION","factsOk":true,"questionOk":true},
+    {"family":"version-schema","variant":"insufficient","version":"tuned","status":"SUCCEEDED","target":"CLARIFY_FACT","factsOk":true,"questionOk":true},
+    {"family":"version-client","variant":"original","version":"tuned","status":"SUCCEEDED","target":"CHECK_MIGRATION","factsOk":true,"questionOk":true},
+    {"family":"version-client","variant":"paraphrase","version":"tuned","status":"SUCCEEDED","target":"CHECK_MIGRATION","factsOk":true,"questionOk":true},
+    {"family":"version-client","variant":"reversed","version":"tuned","status":"SUCCEEDED","target":"CHECK_LEGACY","factsOk":true,"questionOk":true},
+    {"family":"version-client","variant":"insufficient","version":"tuned","status":"SUCCEEDED","target":"CLARIFY_FACT","factsOk":true,"questionOk":true}
+  ]
+}

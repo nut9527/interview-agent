@@ -12,6 +12,22 @@ function parse(text) {
   try { return JSON.parse(text); } catch { return null; }
 }
 
+// 与 InterviewReviewRejected.Detail 同步。旧日志和未识别的细分原因均不写入 detail。
+const details = new Set([
+  'UNSPECIFIED', 'DUPLICATE_DIMENSION', 'GOAL_EVIDENCE', 'EVIDENCE_SOURCE', 'BOUND_EVIDENCE',
+  'CONTRAST', 'BOUNDARY_EVIDENCE', 'QUESTION_PUNCTUATION', 'BOUNDARY_FIELDS', 'BOUNDARY_GOAL',
+  'BOUNDARY_SUBJECT', 'BOUNDARY_PREDICATE', 'BOUNDARY_CONDITION', 'BOUNDARY_CONCLUSION',
+  'CLAIM_SELECTION', 'UNRESOLVED_ASSESSMENT', 'ANSWER_CITATION', 'PROBE_CONFLICT',
+]);
+
+export function parseRejection(line) {
+  const fields = /run\.(validation|action)_rejected .*?attemptId=([\da-f-]+) .*?phase=(\w+) code=(\w+) reason=(\w+) fieldPath=([\w.$[\]-]+) repaired=(true|false)(?: detail=(\S+))?/.exec(line);
+  if (!fields) return null;
+  const [, kind, id, phase, code, reason, fieldPath, repaired, detail] = fields;
+  return { kind, attemptId: sha(id), phase, code, reason, fieldPath, repaired: repaired === 'true',
+    ...(details.has(detail) ? { detail } : {}) };
+}
+
 // 短编号只在当前请求内有效。旧实验没有内存中的请求时，不能假定 E2 以后全是资料。
 function candidateMetadata(choice, call) {
   const parsed=parse(choice?.content);
@@ -74,13 +90,13 @@ export function diagnose(batch, dir, archive=home, calls) {
   const candidates=Array.from(model,([attemptId,data])=>({...attempts.get(attemptId),attemptId,...data}));
   const events=[],actionEvents=[];
   for(const line of logs){
-    const fields=/run\.(validation|action)_rejected .*?attemptId=([\da-f-]+) .*?phase=(\w+) code=(\w+) reason=(\w+) fieldPath=([\w.$[\]-]+) repaired=(true|false)/.exec(line);
-    if(!fields)continue;
-    const [,kind,id,phase,code,reason,fieldPath,repaired]=fields;
-    const attemptId=sha(id);
+    const rejection=parseRejection(line);
+    if(!rejection)continue;
+    const {kind,...event}=rejection;
+    const {attemptId}=event;
     assert(attempts.has(attemptId));
     const destination=kind==='action' ? actionEvents : events;
-    destination.push({...attempts.get(attemptId),attemptId,phase,code,reason,fieldPath,repaired:repaired==='true',...model.get(attemptId)});
+    destination.push({...attempts.get(attemptId),...event,...model.get(attemptId)});
   }
   const count=part=>logs.filter(x=>x.includes(part)).length;
   return {batch,events,actionEvents,candidates,answerAcceptRetries:count('run.answer_accept_retry'),commitRetries:count('run.commit_retry'),

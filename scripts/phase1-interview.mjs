@@ -29,7 +29,7 @@ async function save(page, path, button, previous) {
   return (await response.json()).data;
 }
 
-async function saveMaterials(page, origin, jdText, summary, previous) {
+export async function saveMaterials(page, origin, jdText, summary, previous, selectFocus = false) {
   const title = 'Java 后端实习生', owner = '验收学员';
   await page.goto(origin + '/resumes/edit' + (previous ? '?resumeId=' + previous.resume.id : ''));
   if (!previous) {
@@ -62,7 +62,11 @@ async function saveMaterials(page, origin, jdText, summary, previous) {
   assert(job.requirements.length > 0);
   await page.locator('.ant-select').filter({ has: page.locator('#target-resume') }).click();
   await page.locator('.ant-select-item-option-content').filter({ hasText: owner }).click();
-  await page.getByRole('link', { name: /使用这份简历与岗位开始面试/ }).click();
+  if (selectFocus) {
+    await page.getByRole('link', { name: '以此为首问', exact: true }).first().click();
+  } else {
+    await page.getByRole('link', { name: /使用这份简历与岗位开始面试/ }).click();
+  }
   return { job, resume };
 }
 
@@ -135,6 +139,54 @@ async function reconnect(page, path, answer) {
   }
 }
 
+// 只重建页面。编辑中的文字没有 requestId，刷新和输入法选词都不得发送。
+export async function verifyUnsentDraft(page, check) {
+  const text = '订单已提交，确认消息前还要核对重复消费。'.repeat(25) + '\n末尾条件仍需保留。';
+  const input = editor(page);
+  await input.fill(text);
+  await input.dispatchEvent('keydown', { key: 'Enter', isComposing: true });
+  await input.dispatchEvent('keydown', { key: 'Enter', ctrlKey: true, isComposing: true });
+  await input.dispatchEvent('keyup', { key: 'Enter' });
+  await page.reload();
+  await page.getByText('已恢复本轮草稿，尚未提交。', { exact: true }).waitFor();
+  assert.equal(await input.inputValue(), text);
+  await page.getByRole('button', { name: '清除草稿' }).click();
+  await page.reload();
+  await page.locator('textarea[aria-label="面试回答"]:enabled').waitFor();
+  assert.equal(await input.inputValue(), '');
+  check('未发送的长回答刷新后原样恢复，清除再刷新为空，输入法确认不误发');
+}
+
+// 第二个标签只注入失败回执，不向后端写回答。用主标签的真实提交检验旧草稿失效。
+async function budgetAndAdvance(page, path, answer, check) {
+  const other = await page.context().newPage();
+  let attempts = 0;
+  const draft = '这是另一个标签页里未提交的故障恢复方案。';
+  try {
+    await other.route('**' + path, route => {
+      attempts++;
+      return route.fulfill({ status: 202, json: { success: true, data: {
+        runId: randomUUID(), sessionId: new URL(page.url()).searchParams.get('sessionId'),
+        status: 'FAILED', errorCode: 'RUN_BUDGET',
+      } } });
+    });
+    await other.goto(page.url());
+    await submit(other, draft);
+    await other.getByText(/无法据此确认是否计费.*不会自动重试.*本轮未提交.*草稿已保留/).waitFor();
+    await other.reload();
+    await other.getByText('已恢复本轮草稿，尚未提交。', { exact: true }).waitFor();
+    assert.equal(await editor(other).inputValue(), draft);
+    assert.equal(await editor(page).inputValue(), '');
+    await reconnect(page, path, answer);
+    await other.reload();
+    await visibleAnswer(other, answer);
+    assert.equal(attempts, 1);
+    check('第二标签注入 RUN_BUDGET，刷新保留原答且不重发，主标签推进后旧草稿失效');
+  } finally {
+    await other.close();
+  }
+}
+
 export async function interview(ctx) {
   const { page, origin, api, login, logout, check } = ctx;
   const { job, resume } = await saveMaterials(page, origin, '负责 Java 订单服务，要求熟悉 MySQL 事务、库存扣减与超卖预防。',
@@ -178,7 +230,14 @@ export async function interview(ctx) {
   };
   page.on('request', onRequest);
   try {
-    await reconnect(page, path, answers[0]);
+    const desktop = page.viewportSize();
+    await verifyUnsentDraft(page, check);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await verifyUnsentDraft(page, check);
+    assert.equal(requests.length, 0);
+    assert.deepEqual(submitted(await api(view)), []);
+    await page.setViewportSize(desktop);
+    await budgetAndAdvance(page, path, answers[0], check);
     assert.deepEqual(submitted(await api(view)), answers.slice(0, 1));
     assert.equal(requests.length, 1);
     check('2 · 截断真实 SSE 首条事件后回放一次受理状态，按事件序号续读，剩余序列与原流一致');
@@ -196,12 +255,13 @@ export async function interview(ctx) {
       success: false, code: 'SERVICE_UNAVAILABLE', message: '测试临时断线',
     } });
     await page.route('**' + path, refused, { times: 1 });
+    await page.setViewportSize({ width: 390, height: 844 });
     await submit(page, answers[2]);
     await page.getByRole('button', { name: '核对并恢复', exact: true }).click();
     await page.locator('textarea[aria-label="面试回答"]:enabled').waitFor();
     assert.deepEqual(submitted(await api(view)), answers.slice(0, 2));
     assert.equal(await editor(page).inputValue(), answers[2]);
-    await page.getByRole('button', { name: /提交回答/ }).click();
+    await editor(page).press('Control+Enter');
     await visibleAnswer(page, answers[2]);
     assert.equal(requests.length, 4);
     assert.equal(requests[2].requestId, requests[3].requestId);
@@ -209,6 +269,7 @@ export async function interview(ctx) {
 
     await logout();
     await login();
+    await page.setViewportSize(desktop);
     await page.goto(url);
     await visibleAnswer(page, answers[2]);
     assert.deepEqual(submitted(await api(view)), answers);
@@ -228,7 +289,7 @@ export async function interview(ctx) {
   } finally {
     page.off('request', onRequest);
   }
-  await finishAndPractice(ctx, id, [...answers,
+  return finishAndPractice(ctx, id, [...answers,
     '我会记录消息 ID 和消费次数，确认回滚的事务能够重投成功。',
     '压测同一订单的并发请求，核对库存只扣减一次。',
     '最后检查消费失败记录和人工补偿结果，避免丢失订单。',

@@ -1,0 +1,13 @@
+{"kind":"PLAN","name":"practice-focus","model":"deepseek-flash","limit":5982,"count":4,"fingerprint":"34989a0a8e99f260e51d3851dd45ee291453532be8a0ed07054936a957cc31bd","at":"2026-12-26T05:28:28.655Z"}
+{"kind":"RESERVED","attemptId":"L","requestSha256":"a1a68508603f99833da3906143211d035257b50833335840505482096186d0bd","requestBytes":1603,"maxOutputTokens":360}
+{"kind":"REPORTED","attemptId":"L","httpStatus":200,"prompt_tokens":328,"completion_tokens":43,"total_tokens":371,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":328}
+{"kind":"RESULT","id":"L","output":"{\"linked\":true,\"status\":\"FILLED\",\"quote\":\"我固定服务端时钟到三组时间。截止前一秒接收，恰好截止时拒绝，晚一秒也拒绝。\",\"unknown\":\"\"}","ms":854}
+{"kind":"RESERVED","attemptId":"M","requestSha256":"c3e9791446b9730e553dca8db33a075bd644a69eb5bc62520b54847dc27ef32d","requestBytes":1606,"maxOutputTokens":360}
+{"kind":"REPORTED","attemptId":"M","httpStatus":200,"prompt_tokens":328,"completion_tokens":74,"total_tokens":402,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":328}
+{"kind":"RESULT","id":"M","output":"{\"linked\":true,\"status\":\"MISSING\",\"quote\":\"\",\"unknown\":\"新回答只说明刷新日历首页后列表中不再显示该项目，未说明是否用同一身份在撤销前成功读取过日程详情，也未说明撤销后是否重放旧链接或请求并核对响应不含日程内容，因此无法确认旧入口是否仍可读到内容。\"}","ms":597}
+{"kind":"RESERVED","attemptId":"N","requestSha256":"015c840ec94f140dbc23f46e9cdae16c3ad1d536f46f10106dd46a6ef3d1ed18","requestBytes":1645,"maxOutputTokens":360}
+{"kind":"REPORTED","attemptId":"N","httpStatus":200,"prompt_tokens":339,"completion_tokens":55,"total_tokens":394,"prompt_cache_hit_tokens":0,"prompt_cache_miss_tokens":339}
+{"kind":"RESULT","id":"N","output":"{\"linked\":true,\"status\":\"CONFLICT\",\"quote\":\"我更正一下，履约任务其实从没保存进度，重启就丢掉未完成的任务。\",\"unknown\":\"档案转存场景下如何恢复任务并核对转存结果，新回答未涉及。\"}","ms":1011}
+{"kind":"RESERVED","attemptId":"X","requestSha256":"343f8ff00c4847cb16ecce148e2d95d94d5b2263f0ce02b92efd047a75f1662a","requestBytes":1462,"maxOutputTokens":360}
+{"kind":"REPORTED","attemptId":"X","httpStatus":200,"prompt_tokens":298,"completion_tokens":52,"total_tokens":350,"prompt_cache_hit_tokens":128,"prompt_cache_miss_tokens":170}
+{"kind":"RESULT","id":"X","output":"{\"linked\":false,\"status\":\"MISSING\",\"quote\":\"\",\"unknown\":\"新问题考察日历夏令时重复钟点的存储方式，与原缺口（权限变更后旧入口是否仍可读及如何验证）无关，无法检验原缺口。\"}","ms":615}

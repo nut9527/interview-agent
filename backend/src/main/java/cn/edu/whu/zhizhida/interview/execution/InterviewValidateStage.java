@@ -4,6 +4,7 @@ import cn.edu.whu.zhizhida.common.execution.RunFailureException;
 import cn.edu.whu.zhizhida.interview.InterviewBoundaryQuestion;
 import cn.edu.whu.zhizhida.interview.InterviewClaimBinding;
 import cn.edu.whu.zhizhida.interview.InterviewDecisionContract;
+import cn.edu.whu.zhizhida.interview.InterviewFactPlanning;
 import cn.edu.whu.zhizhida.interview.InterviewProjectGoals;
 import cn.edu.whu.zhizhida.interview.InterviewReviewRejected;
 import cn.edu.whu.zhizhida.interview.InterviewRunModel;
@@ -74,20 +75,24 @@ final class InterviewValidateStage {
         boolean goalPolicy = cp.has(OrderFollowUpPolicy.CHECKPOINT);
         boolean project =
                 cp.has("evidenceDirectory") && model.tracksProjectGoals(execution.session());
+        boolean facts = false;
         try {
+            var binding = RunEvidence.binding(execution, evidence.verifiedReviewSources(execution));
+            facts = model.plansFacts(execution.session(), execution.pending(), cp, binding);
             String content = cp.path("response").path("content").asString();
             var action =
-                    project
-                            ? InterviewDecisionContract.parseProjectAction(json, content)
-                            : goalPolicy
-                                    ? model.validateGoalAction(content)
-                                    : model.validateAction(content);
+                    facts
+                            ? InterviewDecisionContract.parseFactAction(json, content)
+                            : project
+                                    ? InterviewDecisionContract.parseProjectAction(json, content)
+                                    : goalPolicy
+                                            ? model.validateGoalAction(content)
+                                            : model.validateAction(content);
             var review =
                     project
                             ? InterviewProjectGoals.review(
                                     execution.session(), execution.pending(), action)
                             : null;
-            var binding = RunEvidence.binding(execution, evidence.verifiedReviewSources(execution));
             if (binding != null && !binding.directory().equals(cp.path("evidenceDirectory")))
                 throw new RunFailureException("RUN_CHECKPOINT_INVALID");
             var proposal =
@@ -102,6 +107,12 @@ final class InterviewValidateStage {
 
             EvidenceReview.validate(
                     action, evidence.evidenceSources(execution), execution.opening());
+            if (facts && action.hasNonNull("fact")) {
+                var plan =
+                        InterviewFactPlanning.plan(
+                                action, execution.pending(), execution.context());
+                cp.set("factPlan", json.valueToTree(plan));
+            }
             if (goalPolicy && "COMPLETE".equals(action.path("action").asString())) {
                 var base =
                         json.treeToValue(
@@ -139,13 +150,14 @@ final class InterviewValidateStage {
             var row = store.get(execution.claim().owner(), execution.claim().id());
             log.warn(
                     "run.action_rejected runId={} attemptId={} epoch={} phase=ACTION_VALIDATE"
-                            + " code=MODEL_ACTION_INVALID reason={} fieldPath={} repaired={}",
+                            + " code=MODEL_ACTION_INVALID reason={} fieldPath={} repaired={} detail={}",
                     execution.claim().id(),
                     trace.attemptId,
                     execution.claim().epoch(),
                     ex.reason(),
                     ex.fieldPath(),
-                    cp.path("actionRepaired").asBoolean());
+                    cp.path("actionRepaired").asBoolean(),
+                    ex.detailCode());
             var budget = execution.budget();
             if (cp.path("actionRepaired").asBoolean()
                     || row.attempts() >= budget.attemptLimit("ACTION", false))
@@ -163,6 +175,7 @@ final class InterviewValidateStage {
                                                                             .ACTION_REPAIR)
                                                             .formatted(ex.repairFeedback())
                                                     + (project ? InterviewProjectGoals.REPAIR : "")
+                                                    + (facts ? InterviewFactPlanning.ACTION : "")
                                                     + (goalPolicy
                                                             ? " 同时保留按本轮原文核对的 goalUpdates 数组。"
                                                             : "")));
@@ -171,6 +184,28 @@ final class InterviewValidateStage {
             return;
         }
         modelStage.enterFinal(execution);
+    }
+
+    // 接管或修复时从已经绑定当前回答的 ACTION 重建候选，不信任检查点里单独保存的目标列表。
+    private InterviewFactPlanning.Plan verifiedPlan(RunContext execution) {
+        var cp = execution.checkpoint();
+        var history = cp.path("evidenceHistory");
+        var action = history.path(history.size() - 1);
+        if (!action.hasNonNull("fact") && !cp.has("factPlan")) return null;
+        if (!action.hasNonNull("fact")
+                || !"COMPLETE".equals(action.path("action").asString())
+                || !cp.has("evidenceDirectory")
+                || !action.path("checks").equals(cp.path("evidenceReview"))
+                || !model.plansFacts(
+                        execution.session(),
+                        execution.pending(),
+                        cp,
+                        RunEvidence.binding(execution, evidence.verifiedReviewSources(execution))))
+            throw new RunFailureException("RUN_CHECKPOINT_INVALID");
+        var plan = InterviewFactPlanning.plan(action, execution.pending(), execution.context());
+        if (!cp.path("factPlan").equals(json.valueToTree(plan)))
+            throw new RunFailureException("RUN_CHECKPOINT_INVALID");
+        return plan;
     }
 
     boolean validateAndCommit(RunContext execution, ExecutionTrace trace) {
@@ -189,11 +224,15 @@ final class InterviewValidateStage {
                             Stage.VALIDATE,
                             () -> {
                                 String content = cp.path("response").path("content").asString();
+                                var factPlan = verifiedPlan(execution);
                                 var envelope =
-                                        material.isObject()
-                                                ? InterviewDecisionContract.parseMaterialFinal(
+                                        factPlan != null
+                                                ? InterviewDecisionContract.parseFactFinal(
                                                         json, content)
-                                                : null;
+                                                : material.isObject()
+                                                        ? InterviewDecisionContract
+                                                                .parseMaterialFinal(json, content)
+                                                        : null;
                                 content =
                                         envelope == null
                                                 ? model.finalContent(content)
@@ -237,6 +276,16 @@ final class InterviewValidateStage {
                                                         c.owner(), machine, session, pending,
                                                         context, content, verified);
                                 if (pending == null || validated.agent() == null) return validated;
+                                if (factPlan != null) {
+                                    var decision =
+                                            validated.agent().evaluations().getLast().decision();
+                                    var goals = factPlan.select(envelope, decision.action());
+                                    return validated.withAgent(
+                                            validated
+                                                    .agent()
+                                                    .withFollowUpGoals(
+                                                            pending.answeredCount(), goals));
+                                }
                                 if (cp.has("projectGoalReview")) {
                                     var review =
                                             json.treeToValue(
@@ -305,13 +354,14 @@ final class InterviewValidateStage {
         } catch (InterviewReviewRejected ex) {
             log.warn(
                     "run.validation_rejected runId={} attemptId={} epoch={} phase=VALIDATE"
-                            + " code=MODEL_OUTPUT_INVALID reason={} fieldPath={} repaired={}",
+                            + " code=MODEL_OUTPUT_INVALID reason={} fieldPath={} repaired={} detail={}",
                     c.id(),
                     trace.attemptId,
                     c.epoch(),
                     ex.reason(),
                     ex.fieldPath(),
-                    cp.path("repaired").asBoolean());
+                    cp.path("repaired").asBoolean(),
+                    ex.detailCode());
             // 仅允许一次业务输出修正，并复用既有材料和回执；其他故障不走此分支。
             if (cp.path("repaired").asBoolean())
                 throw new RunFailureException("MODEL_OUTPUT_INVALID");
@@ -332,13 +382,16 @@ final class InterviewValidateStage {
                                                                                     .route())
                                                     ? model.fixedRepairPrompt(ex)
                                                     : model.finalRepairPrompt(
-                                                            ex,
-                                                            material.isObject(),
-                                                            pending,
-                                                            context,
-                                                            cp.path("evidenceReview"),
-                                                            cp.has("evidenceDirectory"),
-                                                            cp.get("followUpTarget"))));
+                                                                    ex,
+                                                                    material.isObject(),
+                                                                    pending,
+                                                                    context,
+                                                                    cp.path("evidenceReview"),
+                                                                    cp.has("evidenceDirectory"),
+                                                                    cp.get("followUpTarget"))
+                                                            + (cp.has("factPlan")
+                                                                    ? InterviewFactPlanning.FINAL
+                                                                    : "")));
             store.repair(c, cp.toString());
             log.info(
                     "run.repair_scheduled runId={} attemptId={} epoch={} phase=VALIDATE",
@@ -372,6 +425,18 @@ final class InterviewValidateStage {
                     commit(c, completed, opening);
                     return null;
                 });
+        if (cp.has("factPlan")) {
+            var plan = cp.path("factPlan");
+            var evaluation = completed.agent().evaluations().getLast();
+            // 仅统计已提交决策，区分路由强制和主动换题，不记录回答、主体或模型自由文本。
+            log.info(
+                    "run.fact_decision routing={} action={} candidates={} target={} budget={}",
+                    plan.path("routing").asString(),
+                    evaluation.decision().action(),
+                    plan.path("candidates").size(),
+                    evaluation.followUpGoals().selectedGoalId(),
+                    plan.path("followUpBudget").asInt());
+        }
         return true;
     }
 

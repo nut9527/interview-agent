@@ -26,9 +26,10 @@ export function compile() {
   execute('javac',['-J-Djava.io.tmpdir='+build,'-proc:none','-encoding','UTF-8','@'+build+'/bridge.args','-d',build,
     'scripts/claim-study/ClaimStudy.java']);
 }
-export function bridge(topics) {
+export function bridge(topics, policy = 'V2') {
+  assert(['V2', 'V3', 'V3_FOCUS'].includes(policy));
   return JSON.parse(execute('java',['-Djava.io.tmpdir='+build,'@'+build+'/bridge.args',
-    'cn.edu.whu.zhizhida.interview.execution.ClaimStudy'],JSON.stringify(topics)));
+    'cn.edu.whu.zhizhida.interview.execution.ClaimStudy',policy],JSON.stringify(topics)));
 }
 export function freeze() {
   compile();

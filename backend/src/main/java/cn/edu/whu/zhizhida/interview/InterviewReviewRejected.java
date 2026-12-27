@@ -10,6 +10,32 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
     private final StructuredOutput.RejectionReason reason;
     private final String fieldPath;
     private final String targetedConstraint;
+    private final Detail detail;
+
+    /** 诊断只用服务端枚举。不能从模型字段名、引文或异常文本推断原因。 */
+    enum Detail {
+        UNSPECIFIED,
+        DUPLICATE_DIMENSION,
+        GOAL_EVIDENCE,
+        FACT_EVIDENCE,
+        FACT_TARGET,
+        EVIDENCE_SOURCE,
+        BOUND_EVIDENCE,
+        CONTRAST,
+        BOUNDARY_EVIDENCE,
+        QUESTION_PUNCTUATION,
+        BOUNDARY_FIELDS,
+        BOUNDARY_GOAL,
+        BOUNDARY_SUBJECT,
+        BOUNDARY_PREDICATE,
+        BOUNDARY_CONDITION,
+        BOUNDARY_CONCLUSION,
+        CLAIM_SELECTION,
+        UNRESOLVED_ASSESSMENT,
+        ANSWER_CITATION,
+        PROBE_CONFLICT
+    }
+
     static final String UNRESOLVED_ASSESSMENT_REPAIR =
             "本轮 ACTION 对 %s 缺少可支撑确定结论的检查。逐项核对 evidenceReview，未检查或检查为 INSUFFICIENT 的维度在 "
                     + "assessment.items 和 assessment.detail.items 中使用 status=NOT_OBSERVED、claimStatus=INSUFFICIENT，"
@@ -34,17 +60,19 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
 
     InterviewReviewRejected(
             String message, StructuredOutput.RejectionReason reason, String fieldPath) {
-        this(message, reason, fieldPath, null);
+        this(message, reason, fieldPath, Detail.UNSPECIFIED, null);
     }
 
     private InterviewReviewRejected(
             String message,
             StructuredOutput.RejectionReason reason,
             String fieldPath,
+            Detail detail,
             String targetedConstraint) {
         super(message);
         this.reason = reason;
         this.fieldPath = StructuredOutput.diagnosticField(fieldPath);
+        this.detail = detail;
         this.targetedConstraint = targetedConstraint;
     }
 
@@ -53,6 +81,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "最终评价不能推翻已核对的证据状态或将待核对维度改为确定结论",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "assessment",
+                Detail.UNRESOLVED_ASSESSMENT,
                 UNRESOLVED_ASSESSMENT_REPAIR.formatted(dimension.name()));
     }
 
@@ -62,7 +91,26 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "证据检查维度重复",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "checks",
+                Detail.DUPLICATE_DIMENSION,
                 DUPLICATE_DIMENSION_REPAIR.formatted(first, repeated, dimension.name()));
+    }
+
+    static InterviewReviewRejected invalidFact() {
+        return new InterviewReviewRejected(
+                "事实范围或本轮引文不合法",
+                StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
+                "fact",
+                Detail.FACT_EVIDENCE,
+                "仅 COMPLETE 在根层提供 fact。核对关系取值及 E1 唯一连续原文，已知值须引用本轮 checks 的回答引文。无适用关系写 null。");
+    }
+
+    static InterviewReviewRejected invalidTarget() {
+        return new InterviewReviewRejected(
+                "追问目标不在本轮候选内",
+                StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
+                "targetId",
+                Detail.FACT_TARGET,
+                "只有 FOLLOW_UP 须在 FINAL 根层填写 factPlan.candidates 中的一个 targetId。无候选时按路由换题或结束。");
     }
 
     public static InterviewReviewRejected followUpGoalEvidence() {
@@ -70,6 +118,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "追问目标缺少本轮可核对原文",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "goalUpdates",
+                Detail.GOAL_EVIDENCE,
                 "COMPLETE 必须保留 goalUpdates 数组。每个 id 只能出现一次，每项仅含 id、status 和本轮唯一连续原文 quote。"
                         + "ACK_ORDER 的 status 从 AFTER_COMMIT、BEFORE_COMMIT、DISPUTED 中选择；"
                         + "其余项从 CLARIFIED、DISPUTED 中选择。若没有目标更新，返回空数组。");
@@ -80,6 +129,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "证据检查引文不在已提供来源中",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "checks",
+                Detail.EVIDENCE_SOURCE,
                 "checks 的 sourceId 必须从 answers、materialSections 或 assessmentSources 取完整 ID，"
                         + "不能代用 materialAnalysis 的 chunkId。无法定位原文时使用 INSUFFICIENT 和空 evidence，保留已有 goalUpdates。");
     }
@@ -89,6 +139,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "短编号引文或证据组合无效",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "checks",
+                Detail.BOUND_EVIDENCE,
                 "evidence 每项只含 evidenceId 和该编号内唯一连续的 quote。确定判断须引用 E1；技术判断还须引用独立资料。"
                         + "没有对应原文时保留 INSUFFICIENT 和空 evidence。");
     }
@@ -98,6 +149,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "技术矛盾缺少双侧差异原文",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "checks",
+                Detail.CONTRAST,
                 "只有实现互斥才用 CONTRADICTED，并在该检查写 contrast.answer 和 contrast.rule，"
                         + "分别从首条回答和资料引文中逐字摘出不同的做法，各1至80字。"
                         + "实现一致但业务目标未验证时用 SUPPORTED。未交代做法时只引用适用资料作背景。");
@@ -108,16 +160,21 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "追问所用的验证范围无效",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "checks",
+                Detail.BOUNDARY_EVIDENCE,
                 "boundary 只可用于同时有 E1 和资料依据的技术 SUPPORTED 检查。verified 必须是 E1 唯一连续原文，"
                         + "axis 只选 FAILURE、CONCURRENCY、CHANGE 或 TRADEOFF。无法确认就省略 boundary。");
     }
 
-    static InterviewReviewRejected questionPlan(String constraint) {
+    static InterviewReviewRejected questionPlan(Detail detail, String constraint) {
+        // 修复时可以重新选择允许的动作。不能把上次失败的字段类型强加给另一个分支。
         return new InterviewReviewRejected(
                 "追问计划不满足单一情境要求",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "nextQuestion",
-                constraint + " 保留原风险方向，重写 nextQuestion 对象，不要输出完整问句。");
+                detail,
+                "上次边界题未通过。仅 FOLLOW_UP 且本轮目标为 TEST_BOUNDARY 时按以下约束重写 nextQuestion 对象："
+                        + constraint
+                        + "保留原风险方向，由服务端拼成问句。若允许并选择 ADVANCE，则写一个问句字符串，仅末尾写一个问号。");
     }
 
     static InterviewReviewRejected singleQuestion() {
@@ -125,8 +182,10 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "下一问必须是一个疑问句",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "nextQuestion",
-                "根据本轮能力目标重写 nextQuestion，只需回答一个事实。如有 followUpTarget 则遵守该目标。仅末尾写一个问号。"
-                        + "删去职责、理由等附加要求，不要把多问用逗号拼接。");
+                Detail.QUESTION_PUNCTUATION,
+                "上次问句的问号数量或位置不对。重写 nextQuestion，只问一个事实，字符串仅末尾写一个问号。"
+                        + "多问只保留能改变判断的一问，不要用逗号拼接。删去问号后的解释和附加任务。"
+                        + "仅选 FOLLOW_UP 时遵守本轮 followUpTarget，选 ADVANCE 时围绕新能力提问。");
     }
 
     static InterviewReviewRejected boundClaims() {
@@ -134,6 +193,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 "只能选用本轮已检查主张",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "assessment",
+                Detail.CLAIM_SELECTION,
                 "result.claimIds 必须是 approvedClaims 中不重复的编号数组，无可用主张写 []。不要生成 assessment。");
     }
 
@@ -142,6 +202,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 message,
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "assessment",
+                Detail.ANSWER_CITATION,
                 CURRENT_ANSWER_REPAIR);
     }
 
@@ -150,6 +211,7 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 rejected.getMessage(),
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "agentDecision.probe",
+                Detail.PROBE_CONFLICT,
                 PROBE_REPAIR.formatted(rejected.allowedProbes()));
     }
 
@@ -159,6 +221,10 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
 
     public String fieldPath() {
         return fieldPath;
+    }
+
+    public String detailCode() {
+        return detail.name();
     }
 
     /** 修复指令只携带协议字段与固定约束，不反射任意异常内容或模型字段名。 */

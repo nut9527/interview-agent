@@ -13,6 +13,7 @@ import {
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import type { InterviewHistoryItem, InterviewSessionRequest, SpeakerType } from '@/types/api.d';
 import InterviewSetup from './InterviewSetup';
+import { RequirementReview } from './RequirementReview';
 import InterviewIllustration from './InterviewIllustration';
 import { difficultyOptions, trainingTopics } from './interviewSettings';
 import { RelatedRetries, TrainingComparison } from './TrainingReview';
@@ -412,7 +413,7 @@ function InterviewPage({ userId }: { userId: number }) {
                     showIcon
                     message={recoveryError || '正在核对服务端回答状态，请稍候…'}
                     action={
-                      recoveryError ? (
+                      recoveryError && needsRecovery ? (
                         <Button disabled={busy || coolingDown} onClick={() => void restoreSession()}>
                           核对并恢复
                         </Button>
@@ -425,6 +426,11 @@ function InterviewPage({ userId }: { userId: number }) {
                 )}
                 <div className={styles.answerHeading}>
                   <label htmlFor="interview-answer">面试回答</label>
+                  {inputValue && !busy && !needsRecovery && (
+                    <Button type="link" size="small" onClick={() => controller.current?.setDraft('')}>
+                      清除草稿
+                    </Button>
+                  )}
                   <span>
                     {inputValue.length} / {answerLimit}
                   </span>
@@ -467,6 +473,15 @@ function InterviewPage({ userId }: { userId: number }) {
                 />
                 <div className={styles.composerFooter}>
                   <div className={styles.composerHints}>
+                    {!busy && !needsRecovery && view.ui.draftState && (
+                      <p role="status">
+                        {view.ui.draftState === 'unavailable'
+                          ? '草稿仅保留在当前页面，刷新或离开可能丢失。'
+                          : view.ui.draftState === 'restored'
+                            ? '已恢复本轮草稿，尚未提交。'
+                            : '草稿在本标签页保留 10 分钟。'}
+                      </p>
+                    )}
                     {!formal && <p id="interview-answer-tip">举例时，讲清你做了什么，以及怎样判断结果。</p>}
                     <p id="interview-shortcuts" className={styles.shortcuts}>
                       <span>
@@ -564,6 +579,7 @@ function InterviewPage({ userId }: { userId: number }) {
                 </p>
               )}
               {session.jobId && <p>岗位 #{session.jobId}</p>}
+              <RequirementReview session={session} />
               {session.jobSnapshot && (
                 <details>
                   <summary>创建时的岗位 / JD</summary>

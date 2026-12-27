@@ -182,7 +182,9 @@ test('cleanup stops only the spawned service, including its child process', asyn
     const {createServer}=require('node:net');
     const grandchild=spawn(process.execPath,['-e','setTimeout(()=>{},30000)'],{stdio:'ignore'});
     const server=createServer();server.listen(0,'127.0.0.1',()=>console.log(JSON.stringify({port:server.address().port,grandchild:grandchild.pid})));
-    setInterval(()=>{},1000);
+    // 父进程保留子进程句柄直到退出，避免容器 PID 1 不回收孤儿时误判。
+    // 只关闭监听端口，孙进程必须由 stopChild 发给进程组的信号终止。
+    process.once('SIGTERM',()=>server.close());
   `], { detached: process.platform !== 'win32', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
   try {
     const [chunk] = await once(child.stdout, 'data');

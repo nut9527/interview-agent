@@ -186,12 +186,136 @@ function paired(rows) {
   };
 }
 
-// 允许中途归档。仅计实测命令，未出现的标签不补零，未完成盲评单列 pending。
-export function report(rows, cases, { unknownFamilies = [] } = {}) {
+// 按预登记情境计算，防止缺行、未提交或第二答导致整组分母缩水。独立于已冻结的 report 输出。
+function groups(plan, variants, rows, versions, score, extra = () => ({})) {
+  assert(plan.length, 'Empty plan');
+  assert.equal(new Set(plan.map(p => p.split)).size, 1, 'Do not pool development and heldout cases');
+  const families = new Map(plan.map(p => [p.family, p]));
+  assert.equal(families.size, plan.length, 'Duplicate family');
+  const seen = new Map();
+  const key = (version, family, variant) => JSON.stringify([version, family, variant]);
+  for (const r of rows) {
+    const p = families.get(r.family);
+    assert(p && versions.includes(r.version) && variants.includes(r.variant), 'Unplanned observation');
+    if ('split' in r) assert.equal(r.split, p.split, 'Unexpected split');
+    assert(['SUCCEEDED', 'FAILED', 'CANCELLED', 'EXPIRED'].includes(r.status), 'Expected terminal status');
+    const id = key(r.version, r.family, r.variant);
+    assert(!seen.has(id), 'Duplicate observation');
+    seen.set(id, score(r, p));
+  }
+  const outcomes = versions.map(version => plan.map(p => {
+    const answers = Object.fromEntries(variants.map(v =>
+      [v, seen.get(key(version, p.family, v)) ?? { deviation: 'notRun' }]));
+    return { family: p.family, split: p.split, answers,
+      complete: Object.values(answers).every(r => r.hit) };
+  }));
+  const stats = outcomes.map(families => {
+    const results = families.flatMap(f => Object.values(f.answers));
+    const deviations = families.flatMap(f => Object.entries(f.answers).filter(([, r]) => r.deviation)
+      .map(([variant, r]) => ({ family: f.family, variant, stage: r.deviation })));
+    return {
+      submitted: count(results, r => r.submitted), hits: count(results, r => r.hit),
+      complete: count(families, f => f.complete),
+      firstDeviation: histogram(deviations.map(r => r.stage)), deviations,
+      ...extra(families.map(f => f.answers)),
+    };
+  });
+  // 只有双方均有完整档案才估计差值，未提交的已运行任务仍在分母内。
+  const paired = versions.length === 2 && stats.every(s => !s.firstDeviation.notRun && !s.firstDeviation.pending)
+    ? transition(outcomes[0].map((f, i) => [f, outcomes[1][i]]), f => f.complete) : null;
+  return { families: plan.length, planned: variants.length * plan.length,
+    versions: Object.fromEntries(versions.map((v, i) => [v, stats[i]])), paired };
+}
+
+export function firstAnswerGroups(rows, cases) {
+  const variants = ['adequate', 'conflict', 'offtopic', 'shallow', 'unanswered', 'wrong'];
+  const plan = [...Map.groupBy(cases, c => c.family)].map(([family, items]) => {
+    const split = items[0].split;
+    assert.deepEqual(items.map(c => c.kind).sort(), variants, 'Incomplete six-branch family');
+    assert(items.every(c => c.split === split && c.id === family + '-' + c.kind));
+    return { family, split };
+  });
+  const first = rows.filter(r => r.mode === 'pairs' && r.group === 'first')
+    .map(r => ({ ...r, variant: r.kind }));
+  validate(first, cases);
+  return groups(plan, variants, first, ['base', 'tuned'], r => {
+    assert.equal(r.label, r.family + '-' + r.kind, 'Invalid first answer');
+    const hit = !!allPass(r);
+    // 未取证也可能碰巧判断正确。只给综合失败样本分配首个可观察偏差，不改变历史评分。
+    const deviation = hit ? null : !committed(r) ? 'submission' : !reviewed(r) ? 'pending'
+      : r.need === 'required' && !fetched(r) ? 'retrieval'
+        : !technicalMatch(r) ? 'relation' : r.evaluation.issues.length ? 'evidence' : 'question';
+    return { submitted: committed(r), hit, deviation };
+  });
+}
+
+export function followUpGroups({ kind, plan, rows }) {
+  assert(['controlled', 'paired'].includes(kind), 'Unknown evaluation kind');
+  const variants = ['original', 'paraphrase', 'reversed', 'insufficient'];
+  for (const { family, split, targets } of plan) {
+    assert(typeof family === 'string' && family && ['dev', 'heldout'].includes(split));
+    assert.deepEqual(Object.keys(targets).sort(), [...variants].sort());
+    assert(variants.every(v => typeof targets[v] === 'string' && targets[v].trim()));
+    assert(targets.original === targets.paraphrase &&
+      new Set(Object.values(targets)).size === 3, 'Invalid counterfactual targets');
+  }
+  const versions = kind === 'controlled' ? ['tuned'] : ['base', 'tuned'];
+  const stages = ['retrieval', 'facts', 'question'];
+  const result = groups(plan, variants, rows, versions, (r, p) => {
+    for (const stage of stages) {
+      const field = stage + 'Ok';
+      if (field in r) assert.equal(typeof r[field], 'boolean', 'Invalid stage flag');
+    }
+    // 受控导出的检查基于已落库内容。未提交时没有可用于反推上游阶段的数据。
+    if (kind === 'controlled' && !committed(r)) return { deviation: 'submission' };
+    const correct = r.target === p.targets[r.variant];
+    // 主指标仅核对提交与目标；额外诊断包括碰巧选对目标但事实或问句错误的记录。
+    let deviation;
+    if (r.retrievalOk === false) deviation = 'retrieval';
+    else if (r.factsOk === false) deviation = 'facts';
+    else if (!correct && (committed(r) || r.target)) deviation = 'target';
+    else if (r.questionOk === false) deviation = 'question';
+    else if (!committed(r)) deviation = 'submission';
+    return { submitted: committed(r), hit: committed(r) && correct, deviation, checks: r };
+  }, answers => {
+    const results = answers.flatMap(Object.values);
+    return {
+      sameMeaning: count(answers, a => a.original.hit && a.paraphrase.hit),
+      reversal: count(answers, a => a.original.hit && a.reversed.hit),
+      insufficient: count(answers, a => a.insufficient.hit),
+      stages: Object.fromEntries(stages.map(stage => {
+        const field = stage + 'Ok';
+        const checked = results.filter(r => r.checks?.[field] !== undefined);
+        return [stage, { n: checked.length, ok: count(checked, r => r.checks[field]) }];
+      })),
+    };
+  });
+  return { kind, split: plan[0].split, ...result };
+}
+
+// Java 参数化测试的结束顺序不固定。按情境和分支核对本次运行及预标，不能只比较总分。
+export function verifyControlledRun(run, archived) {
+  assert.equal(run.kind, 'controlled');
+  assert.equal(archived.kind, 'controlled');
+  const summary = followUpGroups(run);
+  const actual = summary.versions.tuned;
+  assert.equal(actual.complete, summary.families, 'Some scenarios did not commit all expected targets');
+  for (const stage of ['facts', 'question']) {
+    assert.equal(actual.stages[stage].ok, summary.planned, `Missing or failed ${stage} checks`);
+  }
+  followUpGroups(archived); // 在转为 Map 之前检查重复行和非法预标。
+  const index = ({ plan, rows }) => ({
+    plan: new Map(plan.map(p => [p.family, p])),
+    rows: new Map(rows.map(r => [JSON.stringify([r.family, r.variant]), r])),
+  });
+  assert.deepEqual(index(run), index(archived), 'Controlled run differs from the reviewed archive');
+  return summary;
+}
+
+function validate(rows, cases) {
   const fixture = new Map(cases.map(c => [c.id, c]));
   assert.equal(fixture.size, cases.length, 'Duplicate input label');
   const families = new Map(cases.map(c => [c.family, c.split]));
-  const unknown = new Set(unknownFamilies);
   const seen = new Set();
   for (const r of rows) {
     assert(['base','tuned','candidate'].includes(r.version) && ['pairs','repeat','dialogues'].includes(r.mode));
@@ -224,6 +348,12 @@ export function report(rows, cases, { unknownFamilies = [] } = {}) {
       && !(r.review.aligned && r.review.repeat),
     'Invalid review for command');
   }
+}
+
+// 允许中途归档。仅计实测命令，未出现的标签不补零，未完成盲评单列 pending。
+export function report(rows, cases, { unknownFamilies = [] } = {}) {
+  validate(rows, cases);
+  const unknown = new Set(unknownFamilies);
   const versions = [...new Set(rows.map(r => r.version))].sort();
   const layer = split => {
     const included = r => !split || r.split === split;

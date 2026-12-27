@@ -14,9 +14,9 @@ import java.util.stream.Collectors;
 public final class GlobalTokenBudget {
     private static final int[] BUDGETS = {1000, 2000, 4000};
 
-    private record Evidence(String doc, String heading, int start, String text) {}
+    record Evidence(String doc, String heading, int start, String text) {}
 
-    private record Question(
+    record Question(
             String id,
             String split,
             String kind,
@@ -51,13 +51,13 @@ public final class GlobalTokenBudget {
 
     private record Section(String doc, String heading) {}
 
-    private final GlobalBudgetCorpus corpus;
+    final GlobalBudgetCorpus corpus;
     private final Map<String, Hit> byId = new HashMap<>();
     private final Map<String, Integer> numbers = new HashMap<>();
     private final List<Question> cases = new ArrayList<>();
     private final String fixture;
 
-    private GlobalTokenBudget(String variant) throws Exception {
+    GlobalTokenBudget(String variant) throws Exception {
         corpus = new GlobalBudgetCorpus(variant);
         for (var h : corpus.hits) {
             if (byId.put(h.chunk().id(), h) != null)
@@ -254,8 +254,8 @@ public final class GlobalTokenBudget {
         return rows;
     }
 
-    // 导出仅供本机复用的同池对照。先冻结两路排名，再定位所有完整引文及其原始偏移。
-    private void pool(int from, int to, Path file) throws Exception {
+    List<Question> withNegatives() throws Exception {
+        var cases = new ArrayList<>(this.cases);
         var base = KnowledgeCorpusFixture.load(JSON, KnowledgeCorpusFixture.RESOURCE);
         for (var q : base.path("cases")) {
             if (q.path("evidence").isEmpty())
@@ -270,6 +270,12 @@ public final class GlobalTokenBudget {
                                 List.of()));
         }
         if (cases.size() != 151) throw new IllegalStateException("Unexpected negative set");
+        return List.copyOf(cases);
+    }
+
+    // 导出仅供本机复用的同池对照。先冻结两路排名，再定位所有完整引文及其原始偏移。
+    private void pool(int from, int to, Path file) throws Exception {
+        var cases = withNegatives();
         var rows = new ArrayList<Object>();
         var chunks = new TreeMap<Integer, Object>();
         // 预热一组，避免把分词器和 HTTP 客户端冷启动算作某个策略的额外开销。

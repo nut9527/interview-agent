@@ -2,6 +2,7 @@ package cn.edu.whu.zhizhida.interview.api;
 
 import cn.edu.whu.zhizhida.common.PageRequest;
 import cn.edu.whu.zhizhida.common.PageResult;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
 import java.time.Instant;
@@ -33,31 +34,174 @@ public interface InterviewService {
             @Min(1) @Max(12) Integer retryRound,
             @Size(min = 1, max = 64) String questionId,
             @Positive Integer questionVersion,
-            @Size(max=5) java.util.List<@NotBlank @Size(max=64) String> knowledgeDocumentIds,
+            @Size(max = 5) java.util.List<@NotBlank @Size(max = 64) String> knowledgeDocumentIds,
             InterviewExperience.Format experienceMode,
-            @Min(1) @Max(180) Integer timeLimitMinutes
-    ) {
-        public InterviewStartRequest(String role, String summary, Long resumeId, String jd, InterviewMode mode,
-                Integer rounds, String jobId, Long revision, InterviewDifficulty difficulty,
-                InterviewTraining.Topic topic, String retrySession, Integer retryRound, String questionId, Integer questionVersion,
+            @Min(1) @Max(180) Integer timeLimitMinutes,
+            @JsonInclude(JsonInclude.Include.NON_NULL) @Size(min = 1, max = 60)
+                    String targetRequirementId) {
+        public InterviewStartRequest(
+                String role,
+                String summary,
+                Long resumeId,
+                String jd,
+                InterviewMode mode,
+                Integer rounds,
+                String jobId,
+                Long revision,
+                InterviewDifficulty difficulty,
+                InterviewTraining.Topic topic,
+                String retrySession,
+                Integer retryRound,
+                String questionId,
+                Integer questionVersion,
+                java.util.List<String> knowledgeIds,
+                InterviewExperience.Format format,
+                Integer timeLimitMinutes) {
+            this(
+                    role,
+                    summary,
+                    resumeId,
+                    jd,
+                    mode,
+                    rounds,
+                    jobId,
+                    revision,
+                    difficulty,
+                    topic,
+                    retrySession,
+                    retryRound,
+                    questionId,
+                    questionVersion,
+                    knowledgeIds,
+                    format,
+                    timeLimitMinutes,
+                    null);
+        }
+
+        public InterviewStartRequest(
+                String role,
+                String summary,
+                Long resumeId,
+                String jd,
+                InterviewMode mode,
+                Integer rounds,
+                String jobId,
+                Long revision,
+                InterviewDifficulty difficulty,
+                InterviewTraining.Topic topic,
+                String retrySession,
+                Integer retryRound,
+                String questionId,
+                Integer questionVersion,
                 java.util.List<String> knowledgeIds) {
-            this(role, summary, resumeId, jd, mode, rounds, jobId, revision, difficulty, topic, retrySession, retryRound,
-                    questionId, questionVersion, knowledgeIds, null, null);
+            this(
+                    role,
+                    summary,
+                    resumeId,
+                    jd,
+                    mode,
+                    rounds,
+                    jobId,
+                    revision,
+                    difficulty,
+                    topic,
+                    retrySession,
+                    retryRound,
+                    questionId,
+                    questionVersion,
+                    knowledgeIds,
+                    null,
+                    null);
         }
-        public InterviewStartRequest(String role, String summary, Long resumeId, String jd, InterviewMode mode,
-                Integer rounds, String jobId, Long revision, InterviewDifficulty difficulty,
-                InterviewTraining.Topic topic, String retrySession, Integer retryRound, String questionId, Integer questionVersion) {
-            this(role, summary, resumeId, jd, mode, rounds, jobId, revision, difficulty, topic, retrySession, retryRound, questionId, questionVersion, null);
+
+        public InterviewStartRequest(
+                String role,
+                String summary,
+                Long resumeId,
+                String jd,
+                InterviewMode mode,
+                Integer rounds,
+                String jobId,
+                Long revision,
+                InterviewDifficulty difficulty,
+                InterviewTraining.Topic topic,
+                String retrySession,
+                Integer retryRound,
+                String questionId,
+                Integer questionVersion) {
+            this(
+                    role,
+                    summary,
+                    resumeId,
+                    jd,
+                    mode,
+                    rounds,
+                    jobId,
+                    revision,
+                    difficulty,
+                    topic,
+                    retrySession,
+                    retryRound,
+                    questionId,
+                    questionVersion,
+                    null);
         }
-        public InterviewStartRequest(String role, String summary, Long resumeId, String jd, InterviewMode mode,
-                Integer rounds, String jobId, Long revision, InterviewDifficulty difficulty,
-                InterviewTraining.Topic topic, String retrySession, Integer retryRound) {
-            this(role, summary, resumeId, jd, mode, rounds, jobId, revision, difficulty, topic, retrySession, retryRound, null, null);
+
+        public InterviewStartRequest(
+                String role,
+                String summary,
+                Long resumeId,
+                String jd,
+                InterviewMode mode,
+                Integer rounds,
+                String jobId,
+                Long revision,
+                InterviewDifficulty difficulty,
+                InterviewTraining.Topic topic,
+                String retrySession,
+                Integer retryRound) {
+            this(
+                    role,
+                    summary,
+                    resumeId,
+                    jd,
+                    mode,
+                    rounds,
+                    jobId,
+                    revision,
+                    difficulty,
+                    topic,
+                    retrySession,
+                    retryRound,
+                    null,
+                    null);
         }
-        public InterviewStartRequest(String role, String summary, Long resumeId, String jd, InterviewMode mode,
-                Integer rounds, String jobId, Long revision, InterviewDifficulty difficulty) {
-            this(role, summary, resumeId, jd, mode, rounds, jobId, revision, difficulty, null, null, null);
+
+        public InterviewStartRequest(
+                String role,
+                String summary,
+                Long resumeId,
+                String jd,
+                InterviewMode mode,
+                Integer rounds,
+                String jobId,
+                Long revision,
+                InterviewDifficulty difficulty) {
+            this(
+                    role,
+                    summary,
+                    resumeId,
+                    jd,
+                    mode,
+                    rounds,
+                    jobId,
+                    revision,
+                    difficulty,
+                    null,
+                    null,
+                    null);
         }
+
         public InterviewStartRequest(String role, String summary, Long resumeId) {
             this(role, summary, resumeId, null, null, null, null, null, null);
         }
@@ -76,12 +220,29 @@ public interface InterviewService {
             int answeredCount,
             String preview,
             Instant createdAt,
-            Instant updatedAt
-    ) {
-        public InterviewHistoryItem(String sessionId, String targetRole, Long resumeId, InterviewState state,
-                                    int turnCount, int answeredCount, String preview, Instant createdAt, Instant updatedAt) {
-            this(sessionId, targetRole, resumeId, InterviewMode.GENERAL, 3,
-                    state, turnCount, answeredCount, preview, createdAt, updatedAt);
+            Instant updatedAt) {
+        public InterviewHistoryItem(
+                String sessionId,
+                String targetRole,
+                Long resumeId,
+                InterviewState state,
+                int turnCount,
+                int answeredCount,
+                String preview,
+                Instant createdAt,
+                Instant updatedAt) {
+            this(
+                    sessionId,
+                    targetRole,
+                    resumeId,
+                    InterviewMode.GENERAL,
+                    3,
+                    state,
+                    turnCount,
+                    answeredCount,
+                    preview,
+                    createdAt,
+                    updatedAt);
         }
     }
 }

@@ -14,13 +14,23 @@ import static org.mockito.Mockito.verify;
 
 import cn.edu.whu.zhizhida.IntegrationTestBase;
 import cn.edu.whu.zhizhida.common.MemoryRevokedException;
+import cn.edu.whu.zhizhida.evaluation.api.AssessmentDraft;
+import cn.edu.whu.zhizhida.evaluation.api.AssessmentEvaluator;
+import cn.edu.whu.zhizhida.evaluation.api.AssessmentResult;
+import cn.edu.whu.zhizhida.evaluation.api.DetailedAssessment;
+import cn.edu.whu.zhizhida.evaluation.api.DetailedAssessmentDraft;
 import cn.edu.whu.zhizhida.interview.InterviewRunModel;
 import cn.edu.whu.zhizhida.interview.InterviewSessionRepository;
+import cn.edu.whu.zhizhida.interview.api.InterviewFollowUpGoals;
+import cn.edu.whu.zhizhida.interview.api.InterviewSession;
 import cn.edu.whu.zhizhida.interview.execution.InterviewEvidenceTools;
 import cn.edu.whu.zhizhida.interview.execution.InterviewRunStore;
 import cn.edu.whu.zhizhida.interview.execution.InterviewRunWorker;
 import cn.edu.whu.zhizhida.learning.api.LearningMemory;
+import cn.edu.whu.zhizhida.learning.api.PracticeEvidenceSource;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
+import java.time.Instant;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,8 +52,13 @@ import tools.jackson.databind.JsonNode;
 
 @SpringBootTest(
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "learning.practice-tools-enabled=true")
+        properties = {
+            "learning.practice-tools-enabled=true",
+            "learning.paired-practice-enabled=true"
+        })
 class PracticeMemoryRunsIT extends IntegrationTestBase {
+    @Autowired AssessmentEvaluator evaluator;
+    @Autowired PracticeEvidenceSource sources;
     @Autowired LearningMemoryStore observations;
     @Autowired LearningMemoryService review;
     @Autowired PracticeMemoryAccess memory;
@@ -627,12 +642,299 @@ class PracticeMemoryRunsIT extends IntegrationTestBase {
         }
     }
 
+    String linkedRetry() throws Exception {
+        return linkedRetry(history);
+    }
+
+    // Mock 模型默认六维均未观察。只替换复练第 1 轮的合成提案，走真实评测引文校验和观察投影。
+    String linkedRetry(String original) throws Exception {
+        String id =
+                data(startInterview(
+                                Map.of(
+                                        "targetRole",
+                                        "复练",
+                                        "retrySessionId",
+                                        original,
+                                        "retryRound",
+                                        1,
+                                        "totalRounds",
+                                        3),
+                                token))
+                        .path("sessionId")
+                        .asString();
+        String answer = "重投时由请求号唯一约束防重，订单和去重记录在同一个事务中提交。提交后才确认消息。";
+        for (int round = 1; round <= 3; round++)
+            data(
+                    answerInterview(
+                            id,
+                            Map.of(
+                                    "answer",
+                                    answer,
+                                    "expectedTurn",
+                                    round,
+                                    "requestId",
+                                    UUID.randomUUID().toString()),
+                            token));
+        var session = sessions.findById(owner, id).orElseThrow();
+        var quote =
+                new DetailedAssessmentDraft.Citation(
+                        "answer",
+                        0,
+                        answer.length(),
+                        answer,
+                        DetailedAssessmentDraft.Relation.SELF_REPORT);
+        var items =
+                Arrays.stream(DetailedAssessment.Dimension.values())
+                        .map(
+                                d ->
+                                        d == DetailedAssessment.Dimension.CAUSAL_EXPLANATION
+                                                ? new DetailedAssessmentDraft.Item(
+                                                        d,
+                                                        AssessmentResult.Observation.OBSERVED,
+                                                        "补充重投防重与事务边界",
+                                                        AssessmentResult.ClaimStatus.SUPPORTED,
+                                                        "仅为自述",
+                                                        false,
+                                                        List.of(quote))
+                                                : new DetailedAssessmentDraft.Item(
+                                                        d,
+                                                        AssessmentResult.Observation.NOT_OBSERVED,
+                                                        "未观察",
+                                                        AssessmentResult.ClaimStatus.INSUFFICIENT,
+                                                        "待核对",
+                                                        false,
+                                                        List.of()))
+                        .toList();
+        var proposal =
+                new AssessmentDraft(null, new DetailedAssessmentDraft("six-dimensions-v1", items));
+        var assessment =
+                evaluator.evaluateAnswer(
+                        owner, id + ":answer:1", answer, Instant.now(), proposal, "mock");
+        sessions.save(owner, session.withAgent(session.agent().withAssessment(1, assessment)));
+        for (var event : observations.pending()) if (event.owner() == owner) review.consume(event);
+        clearInvocations(model);
+        return id;
+    }
+
+    // 复用 A 的正式存储结构，合成来源只模拟模型输出，不为 Mock 模式开启真实模型路径。
+    void factGoal(String sessionId, boolean clarified) {
+        var source = sessions.findById(owner, sessionId).orElseThrow();
+        var fact =
+                new InterviewFollowUpGoals.Goal(
+                        "FACT_ORDER",
+                        "订单",
+                        clarified
+                                ? InterviewFollowUpGoals.Status.CLARIFIED
+                                : InterviewFollowUpGoals.Status.OPEN,
+                        1,
+                        clarified ? "提交后才确认消息" : "尚未说明确认消息的时机",
+                        "确认消息｜相对提交｜" + (clarified ? "AFTER" : "UNKNOWN"));
+        String selected = clarified ? "DEDUP_AFTER" : "CLARIFY_FACT";
+        var risk =
+                new InterviewFollowUpGoals.Goal(
+                        selected,
+                        clarified ? "核对重复投递" : "澄清时机",
+                        InterviewFollowUpGoals.Status.OPEN,
+                        null,
+                        null);
+        var goals = new InterviewFollowUpGoals(List.of(fact, risk), selected);
+        sessions.save(owner, source.withAgent(source.agent().withFollowUpGoals(1, goals)));
+        for (var event : observations.pending()) if (event.owner() == owner) review.consume(event);
+    }
+
+    @Test
+    void storedFactOrderAndSelectedRiskGoalProduceAScopedClarificationReceipt() throws Exception {
+        var config = new HashMap<>(configuration());
+        config.remove("knowledgeDocumentIds");
+        String original = data(startInterview(config, token)).path("sessionId").asString();
+        for (int round = 1; round <= 3; round++)
+            data(
+                    answerInterview(
+                            original,
+                            Map.of(
+                                    "answer",
+                                    "订单写入会防重，尚未说明确认消息的时机。",
+                                    "expectedTurn",
+                                    round,
+                                    "requestId",
+                                    UUID.randomUUID().toString()),
+                            token));
+        factGoal(original, false);
+        String retry = linkedRetry(original);
+        factGoal(retry, true);
+        enabled(true);
+        String run =
+                data(performPost(
+                                "/api/interviews/start-commands",
+                                Map.of(
+                                        "requestId",
+                                        UUID.randomUUID().toString(),
+                                        "configuration",
+                                        config),
+                                token))
+                        .path("runId")
+                        .asString();
+        var selection = selected(run);
+        assertThat(selection.pair()).isNotNull();
+        assertThat(selection.pair().target()).isEqualTo("FACT_ORDER");
+        assertThat(selection.pair().relation()).isEqualTo("CLARIFICATION_CANDIDATE");
+        var rows = memory.read(owner, selection);
+        assertThat(rows)
+                .extracting(LearningMemory.Observation::sourceSessionId)
+                .doesNotContain(history);
+        var receipt =
+                tools.history(
+                        selection,
+                        rows,
+                        "find_practice_evidence",
+                        objectMapper.readTree("{\"competencyId\":\"storage\",\"limit\":2}"));
+        assertThat(receipt.path("pair").path("link").path("relation").asString())
+                .isEqualTo("CLARIFICATION_CANDIDATE");
+        assertThat(receipt.toString()).contains(original, retry, "提交后才确认消息");
+        runs.cancel(owner, run);
+        // 撤回目标后，即使观察投影尚未消费新的来源版本也必须拒绝旧引用。
+        var revised = sessions.findById(owner, retry).orElseThrow();
+        sessions.save(owner, revised.withAgent(revised.agent().withFollowUpGoals(1, null)));
+        assertThatThrownBy(() -> memory.read(owner, selection))
+                .isInstanceOf(MemoryRevokedException.class);
+    }
+
+    @Test
+    void eightSessionsRetainTheOriginalRoundAndItsActualRetryOutsideTheLatestFour()
+            throws Exception {
+        String retry = linkedRetry();
+        var session = sessions.findById(owner, history).orElseThrow();
+        for (int i = 0; i < 6; i++) {
+            tools.jackson.databind.node.ObjectNode duplicate = objectMapper.valueToTree(session);
+            duplicate.put("sessionId", UUID.randomUUID().toString());
+            sessions.save(owner, objectMapper.treeToValue(duplicate, InterviewSession.class));
+        }
+        for (var event : observations.pending()) if (event.owner() == owner) review.consume(event);
+        assertThat(
+                        jdbc.queryForObject(
+                                "SELECT COUNT(DISTINCT source_session_id) FROM"
+                                        + " learning_observations WHERE owner_id=?",
+                                Long.class,
+                                owner))
+                .isEqualTo(8L);
+        // 固定记录顺序，避免数据库时间列精度影响最近四场窗口。
+        jdbc.update(
+                "UPDATE learning_observations SET"
+                        + " created_at=TIMESTAMPADD(DAY,-2,CURRENT_TIMESTAMP(6)) WHERE owner_id=? AND"
+                        + " source_session_id=?",
+                owner,
+                history);
+        jdbc.update(
+                "UPDATE learning_observations SET"
+                        + " created_at=TIMESTAMPADD(DAY,-1,CURRENT_TIMESTAMP(6)) WHERE owner_id=? AND"
+                        + " source_session_id=?",
+                owner,
+                retry);
+        String off = start();
+        assertThat(selected(off).available()).isFalse();
+        runs.cancel(owner, off);
+        enabled(true);
+        var scope = List.of("storage");
+        var baseline = memory.freeze(owner, scope, "mock", "new");
+        assertThat(baseline.version()).isEqualTo(PracticeMemoryAccess.VERSION);
+        var recent = observations.practiceCandidates(owner, scope, "mock", baseline.since(), "new");
+        assertThat(recent)
+                .extracting(LearningMemory.Observation::sourceSessionId)
+                .doesNotContain(history, retry);
+        assertThat(baseline.references())
+                .hasSize(20)
+                .extracting(PracticeMemoryAccess.Reference::sourceSessionId)
+                .doesNotContain(history, retry);
+        var args = objectMapper.readTree("{\"competencyId\":\"storage\",\"limit\":2}");
+        var oldReceipt =
+                tools.history(
+                        baseline, memory.read(owner, baseline), "find_practice_evidence", args);
+        assertThat(oldReceipt.path("items").size()).isEqualTo(2);
+        assertThat(oldReceipt.toString())
+                .doesNotContain(history, retry)
+                .hasSizeLessThanOrEqualTo(6000);
+        String id = start();
+        var selection = selected(id);
+        var pair = selection.pair();
+        assertThat(selection.version()).isEqualTo(PracticeMemoryAccess.PAIRED_VERSION);
+        assertThat(pair).isNotNull();
+        assertThat(pair.relation()).isEqualTo("NEW_SELF_REPORT");
+        var hints = sources.retryHints(owner, scope, "mock", selection.since(), "new");
+        assertThat(observations.retryCandidates(owner, hints, "mock", selection.since(), "new"))
+                .contains(pair.gapId(), pair.retryId());
+        var rows = memory.read(owner, selection);
+        assertThat(rows).hasSize(20);
+        assertThat(rows.subList(0, 2))
+                .extracting(LearningMemory.Observation::sourceSessionId)
+                .containsExactly(history, retry);
+        assertThat(rows.subList(0, 2)).allMatch(row -> row.sourceRound() == 1);
+        var receipt = tools.history(selection, rows, "find_practice_evidence", args);
+        assertThat(receipt.path("pair").path("status").asString()).isEqualTo("COMPLETE");
+        assertThat(receipt.path("items").size()).isEqualTo(2);
+        assertThat(receipt.toString())
+                .contains(history, retry, "同一个事务")
+                .hasSizeLessThanOrEqualTo(6000);
+        reply(n -> n == 1 ? call("find_practice_evidence", args.toString()) : finalOutput());
+        execute(id);
+        assertThat(runs.get(owner, id).status()).isEqualTo("SUCCEEDED");
+        var committed = sessions.findById(owner, runs.get(owner, id).sessionId()).orElseThrow();
+        assertThat(committed.agent().memoryReferences())
+                .extracting(r -> r.observationId())
+                .containsExactly(pair.gapId(), pair.retryId());
+        assertThat(committed.agent().evaluations()).isEmpty();
+    }
+
+    @Test
+    void correctionAfterPairToolCallPreventsCommitAndAnotherPairing() throws Exception {
+        linkedRetry();
+        enabled(true);
+        String id = start();
+        var selection = selected(id);
+        assertThat(selection.pair()).isNotNull();
+        var retry = selection.references().get(1);
+        reply(
+                n -> {
+                    if (n == 1)
+                        return call(
+                                "find_practice_evidence",
+                                "{\"competencyId\":\"storage\",\"limit\":2}");
+                    try {
+                        data(
+                                performPost(
+                                        "/api/learning/observations/" + retry.id() + "/corrections",
+                                        Map.of(
+                                                "expectedRevision",
+                                                retry.revision(),
+                                                "text",
+                                                "上次说的是另一个项目。"),
+                                        token));
+                    } catch (Exception error) {
+                        throw new IllegalStateException(error);
+                    }
+                    return finalOutput();
+                });
+        execute(id);
+        assertThat(runs.get(owner, id).error()).isEqualTo("RUN_MEMORY_REVOKED");
+        assertThat(sessions.findById(owner, runs.get(owner, id).sessionId())).isEmpty();
+        assertThatThrownBy(
+                        () ->
+                                tx.executeWithoutResult(
+                                        status -> memory.lockForCommit(owner, selection)))
+                .isInstanceOf(MemoryRevokedException.class);
+        String next = start();
+        assertThat(selected(next).pair()).isNull();
+        assertThat(selected(next).references()).noneMatch(r -> r.id().equals(retry.id()));
+        runs.cancel(owner, next);
+    }
+
     @Test
     void correctionBeforeReceiptReuseStopsWithoutAnotherModelRequest() throws Exception {
+        linkedRetry();
         enabled(true);
         String id = start();
         var claim = runs.claim(runs.get(owner, id));
         var selection = selected(id);
+        assertThat(selection.pair()).isNotNull();
         var ref = selection.references().getFirst();
         var cp =
                 objectMapper
@@ -677,9 +979,11 @@ class PracticeMemoryRunsIT extends IntegrationTestBase {
 
     @Test
     void sourceDeletionAndCrossAccountSelectionsCannotReuseHistory() throws Exception {
+        linkedRetry();
         enabled(true);
         String id = start();
         var selection = selected(id);
+        assertThat(selection.pair()).isNotNull();
         assertThatThrownBy(() -> memory.read(owner + 100000, selection))
                 .isInstanceOf(RuntimeException.class);
         data(performDelete("/api/knowledge/documents/" + doc, token));

@@ -82,10 +82,11 @@ public final class ClaimStudy {
 
     public static void main(String[] args) throws Exception {
         var input = JSON.readTree(System.in);
-        var out = JSON.createObjectNode().put("policy", EvidenceReviewModel.POLICY);
-        var rows = out.putArray("rows");
         var capture = new Capture();
-        var review = new EvidenceReviewModel(capture, JSON, AiMode.MODEL);
+        var policy = EvidenceReviewModel.Policy.valueOf(args.length == 0 ? "V2" : args[0]);
+        var review = new EvidenceReviewModel(capture, JSON, AiMode.MODEL, policy);
+        var out = JSON.createObjectNode().put("policy", review.policyVersion());
+        var rows = out.putArray("rows");
         for (var topic : input) for (var item : topic.get("claims")) {
             var candidate = bind(topic,item);
             var row = rows.addObject().put("key",item.get("key").asString());

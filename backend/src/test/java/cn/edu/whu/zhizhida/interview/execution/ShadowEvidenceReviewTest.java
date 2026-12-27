@@ -65,11 +65,26 @@ class ShadowEvidenceReviewTest {
                                 null);
                     }
                 };
-        var review = new EvidenceReviewModel(client, json, AiMode.MODEL);
-        var reply = review.review("test", json.writeValueAsString(candidate));
-        assertThat(reply.complete()).isTrue();
-        assertThat(candidate.validate(json.readTree(reply.content())).status())
-                .isEqualTo("SUPPORTED");
+        var baseline =
+                new EvidenceReviewModel(client, json, AiMode.MODEL, EvidenceReviewModel.Policy.V2);
+        var revised =
+                new EvidenceReviewModel(client, json, AiMode.MODEL, EvidenceReviewModel.Policy.V3);
+        var focus =
+                new EvidenceReviewModel(
+                        client, json, AiMode.MODEL, EvidenceReviewModel.Policy.V3_FOCUS);
+        assertThat(baseline.policyVersion()).isEqualTo("interview-shadow-v2");
+        assertThat(revised.policyVersion()).isEqualTo("interview-shadow-v3");
+        assertThat(focus.policyVersion()).isEqualTo("interview-shadow-v3-focus");
+        var variants = List.of(baseline, revised, focus);
+        assertThat(variants)
+                .extracting(EvidenceReviewModel::configurationHash)
+                .doesNotHaveDuplicates();
+        for (var review : variants) {
+            var reply = review.review("test", json.writeValueAsString(candidate));
+            assertThat(reply.complete()).isTrue();
+            assertThat(candidate.validate(json.readTree(reply.content())).status())
+                    .isEqualTo("SUPPORTED");
+        }
     }
 
     @Test

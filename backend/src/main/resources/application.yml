@@ -191,6 +191,7 @@ interview:
     enabled: ${INTERVIEW_FOLLOW_UP_GOALS_ENABLED:false}
   shadow-review:
     enabled: ${INTERVIEW_SHADOW_REVIEW_ENABLED:false}
+    policy: ${INTERVIEW_SHADOW_REVIEW_POLICY:V2}
     control-percent: ${INTERVIEW_SHADOW_REVIEW_CONTROL_PERCENT:10}
   prompts:
     # 留空使用内置模板；外部完整模板包在启动时加载，修改后需重启。
@@ -208,6 +209,7 @@ interview:
       max-outstanding: ${INTERVIEW_RUNS_MAX_OUTSTANDING:20}
       queue-seconds: ${INTERVIEW_RUNS_QUEUE_SECONDS:10}
     loop-policy: ${INTERVIEW_RUNS_LOOP_POLICY:A1}
+    fact-planning-enabled: ${INTERVIEW_RUNS_FACT_PLANNING_ENABLED:false}
     decision-protocol: ${INTERVIEW_RUNS_DECISION_PROTOCOL:phased-v2}
     claim-binding-enabled: ${INTERVIEW_RUNS_CLAIM_BINDING_ENABLED:true}
   agent:
@@ -218,6 +220,7 @@ interview:
 learning:
   # 新命令使用练习工具时，发布开关与用户偏好必须同时允许。
   practice-tools-enabled: ${LEARNING_PRACTICE_TOOLS_ENABLED:true}
+  paired-practice-enabled: ${LEARNING_PAIRED_PRACTICE_ENABLED:false}
 
 # 默认保留数据库派发；协调 Redis 始终必需，缓存与 MQ 可选。
 app:

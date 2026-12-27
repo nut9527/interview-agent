@@ -6,13 +6,11 @@ import cn.edu.whu.zhizhida.common.UserInputException;
 import cn.edu.whu.zhizhida.interview.api.InterviewDifficulty;
 import cn.edu.whu.zhizhida.interview.api.QuestionPracticeHistory;
 import cn.edu.whu.zhizhida.questionbank.api.*;
-
+import java.util.Arrays;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Arrays;
 
 /** 提供已发布题目的浏览与抽题，并通过面试模块的历史接口获取当前用户的练习进度。 */
 @Service
@@ -33,10 +31,23 @@ public class QuestionService {
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public PageResult<Question.Summary> page(
             PageRequest page, QuestionTopic topic, InterviewDifficulty difficulty, String keyword) {
+        return page(page, topic, difficulty, keyword, null);
+    }
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public PageResult<Question.Summary> page(
+            PageRequest page,
+            QuestionTopic topic,
+            InterviewDifficulty difficulty,
+            String keyword,
+            String competencyId) {
         users.requireUserId();
+        if (competencyId != null && (competencyId.isBlank() || competencyId.length() > 32))
+            throw new UserInputException("无效能力标识");
         if (keyword != null && keyword.length() > 100)
             throw new UserInputException("关键词不能超过 100 字符");
-        return repository.page(page, topic, difficulty, keyword == null ? "" : keyword.strip());
+        return repository.page(
+                page, topic, difficulty, keyword == null ? "" : keyword.strip(), competencyId);
     }
 
     public Question find(String id) {

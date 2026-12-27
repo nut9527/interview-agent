@@ -181,9 +181,11 @@ jobs:
     needs: baseline
     if: needs.baseline.outputs.docs_only != 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       AI_PROVIDER: mock
+      # 连接本任务的临时 Redis，启用 SSE 限额和运行记录清理的真实并发测试。
+      TEST_REDIS_PORT: '6379'
       IT_DATABASE_URL: jdbc:mysql://127.0.0.1:3306/zhizhida_test?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=3000&socketTimeout=10000
       IT_DATABASE_USERNAME: it_user
       IT_DATABASE_PASSWORD: ci_ephemeral_only
@@ -228,9 +230,19 @@ jobs:
           MYSQL_CONTAINER: ${{ job.services.mysql.id }}
         run: |
           docker exec "$MYSQL_CONTAINER" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql --user=root --execute="SET GLOBAL log_bin_trust_function_creators = 1;"'
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
       - name: Unit tests, MySQL and Redis integration tests and coverage gate
         working-directory: backend
-        run: mvn --batch-mode --no-transfer-progress verify
+        # 整个 Failsafe JVM 共用进程预算，保留单条用例的 300 秒限制。
+        run: >-
+          mvn --batch-mode --no-transfer-progress verify
+          -Dspring.test.context.cache.maxSize=6
+          -Dzhizhida.it.fork.timeout.seconds=1200
+          -DfactPlanning.export=true
+      - name: Compare controlled interview decisions with the reviewed scenarios
+        run: node scripts/behavior-groups.mjs --verify-controlled backend/target/fact-planning-controlled.json
       - name: Check the isolated LangChain4j protocol suite
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress -f compatibility/langchain4j/pom.xml test "-Dmaven.repo.local=$GITHUB_WORKSPACE/.m2/repository"
@@ -282,6 +294,7 @@ jobs:
             backend/target/failsafe-reports/
             backend/target/site/jacoco/
             backend/target/openapi.json
+            backend/target/fact-planning-controlled.json
             backend/target/knowledge-retrieval-*.json
 
   frontend:
@@ -309,15 +322,21 @@ jobs:
         working-directory: frontend
         run: pnpm install --frozen-lockfile
       - name: Test scripts, documentation, MCP reference service and startup smoke checks
-        run: node --test scripts/*.test.mjs frontend/scripts/*.test.mjs services/mcp-reference/*.test.mjs
+        # Node 22.14 需要显式启用类型擦除，回放测试复用前端的 .ts 解析器。
+        run: node --experimental-strip-types --test scripts/*.test.mjs frontend/scripts/*.test.mjs services/mcp-reference/*.test.mjs
       - name: Check types, lint, tests and production build
         working-directory: frontend
         run: |
           pnpm lint
           pnpm test
           pnpm build
-      - name: Build frontend image
-        run: docker build --build-arg DOCKER_REGISTRY=docker.io/library --tag zhizhida-frontend:verify frontend
+      - name: Package the verified frontend and check Nginx
+        run: |
+          docker build --build-arg DOCKER_REGISTRY=docker.io/library \
+            --build-context verified=frontend/dist --build-arg DIST_SOURCE=verified \
+            --tag zhizhida-frontend:verify frontend
+          docker run --rm --network none --add-host backend:127.0.0.1 \
+            zhizhida-frontend:verify nginx -t
       - uses: actions/upload-artifact@v4
         with:
           name: frontend-dist
@@ -385,10 +404,10 @@ jobs:
         working-directory: frontend
         timeout-minutes: 5
         run: pnpm browser:install --with-deps
-      - name: Verify demo login, interview, recovery and review over real HTTP
+      - name: Verify A1 demo login, drafts, recovery and review over real HTTP
         working-directory: frontend
         timeout-minutes: 5
-        run: pnpm test:e2e --ci-services
+        run: pnpm test:e2e --ci-services --a1
       - name: Save browser acceptance report and diagnostics
         if: always()
         uses: actions/upload-artifact@v4

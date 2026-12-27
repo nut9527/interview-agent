@@ -406,10 +406,17 @@ class SplitRuntimeIT {
 
     // 先保存逐任务数值，再做成功断言。失败时也能核对哪些已受理任务从未开始。
     void sample(String group, List<Accepted> accepted, JdbcTemplate jdbc) throws Exception {
+        sample(group, accepted, jdbc, Map.of());
+    }
+
+    void sample(
+            String group, List<Accepted> accepted, JdbcTemplate jdbc, Map<String, Double> progress)
+            throws Exception {
         var data = new ArrayList<Map<String, Object>>();
         for (var run : accepted) {
             var observation = new LinkedHashMap<>(RunObservation.read(jdbc, run.id()));
             observation.put("http_ms", run.httpMs());
+            if (progress.containsKey(run.id())) observation.put("sse_ms", progress.get(run.id()));
             data.add(observation);
         }
         var file = Path.of("target", "middleware-live", TestBroker.prefix(), "observations.jsonl");
@@ -431,6 +438,9 @@ class SplitRuntimeIT {
     void compareWorkersAndReplayDurableProgressWithCancellation() throws Exception {
         var jdbc = database();
         var report = new LinkedHashMap<String, Object>();
+        String waves = System.getenv("SPLIT_WAVE_DELAY_MS");
+        int delay = waves == null ? 600 : Integer.parseInt(waves);
+        assertThat(delay).isBetween(100, 1500);
         try (var upstream = new Upstream()) {
             var settings =
                     Map.of(
@@ -453,14 +463,17 @@ class SplitRuntimeIT {
             try (var api = launch("api", settings)) {
                 Throwable failure = null;
                 try {
-                    for (int i = 0; i < 8; i++) accounts.add(register(api.port(), "load"));
+                    for (int i = 0; i < (waves == null ? 8 : 12); i++)
+                        accounts.add(register(api.port(), "load"));
                     try (var first = launch("worker", settings)) {
                         measure(api.port(), jdbc, upstream, 2, 2, "one-warmup");
                         report.put("oneWorker", measure(api.port(), jdbc, upstream, 2, 8, "one"));
+                        if (waves != null) waves(api.port(), jdbc, upstream, 1, delay, report);
                         try (var second = launch("worker", settings)) {
                             measure(api.port(), jdbc, upstream, 4, 2, "two-warmup");
                             report.put(
                                     "twoWorkers", measure(api.port(), jdbc, upstream, 4, 8, "two"));
+                            if (waves != null) waves(api.port(), jdbc, upstream, 2, delay, report);
                             checkSharedProgressAndCapacity(api.port(), jdbc, upstream, report);
                         }
                         checkRecovery(api.port(), jdbc, upstream, first, settings, report);
@@ -763,23 +776,74 @@ class SplitRuntimeIT {
         }
     }
 
+    // 只改变 Worker 数。两边沿用同一组账号、请求、延迟与上游并发上限。
+    void waves(
+            int port,
+            JdbcTemplate jdbc,
+            Upstream upstream,
+            int workers,
+            int delay,
+            Map<String, Object> report)
+            throws Exception {
+        upstream.finalDelayMs = delay;
+        try {
+            report.put("waveFinalDelayMs", delay);
+            for (int size : List.of(1, 4, 8, 12)) {
+                var group = "wave-" + workers + "-" + size;
+                report.put(group, measure(port, jdbc, upstream, workers * 2, size, group));
+            }
+        } finally {
+            upstream.finalDelayMs = 600;
+        }
+    }
+
+    // 从各自订阅时刻到首条 model.started，含已持久化事件回放。与队列、执行时间重叠。
+    void observeProgress(int port, List<Accepted> accepted, Map<String, Double> timings)
+            throws Exception {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(25);
+        try (var readers = Executors.newVirtualThreadPerTaskExecutor()) {
+            var streams = new ArrayList<ProgressRead>();
+            var pending = new LinkedHashMap<String, Future<Double>>();
+            try {
+                for (var run : accepted) {
+                    var stream = new ProgressRead();
+                    streams.add(stream);
+                    pending.put(
+                            run.id(),
+                            readers.submit(
+                                    () -> replayProgress(port, run, deadline, stream, false)));
+                }
+                for (var entry : pending.entrySet())
+                    timings.put(
+                            entry.getKey(),
+                            entry.getValue().get(remaining(deadline), TimeUnit.NANOSECONDS));
+            } finally {
+                pending.values().forEach(task -> task.cancel(true));
+                streams.forEach(ProgressRead::close);
+                readers.shutdownNow();
+            }
+        }
+    }
+
     Map<String, Object> measure(
             int port, JdbcTemplate jdbc, Upstream upstream, int limit, int size, String group)
             throws Exception {
         upstream.reset();
         long started = System.nanoTime();
         var accepted = burst(port, size);
+        var progress = new LinkedHashMap<String, Double>();
         long finished;
         try {
+            if (group.startsWith("wave-")) observeProgress(port, accepted, progress);
             for (var run : accepted) completed(port, run.account().token(), run.id());
             finished = System.nanoTime();
         } finally {
-            sample(group, accepted, jdbc);
+            sample(group, accepted, jdbc, progress);
         }
         awaitIdle(upstream);
         double elapsed = (finished - started) / 1e9;
         assertThat(upstream.peak.get()).isBetween(1, limit);
-        if (limit == 4 && size >= 4)
+        if (limit == 4 && size >= 4 && !group.startsWith("wave-"))
             assertThat(upstream.peak.get())
                     .as("second Worker contributes concurrent execution")
                     .isGreaterThan(2);

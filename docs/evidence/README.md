@@ -8,6 +8,18 @@
 | --- | --- | --- |
 | [第五阶段工程收尾](phase5/README.md) | 干净源码构建、迁移、浏览器、RocketMQ、Redis 和本地检索，附候选清单及失败记录 | 未使用付费模型。格式检查、功能回归与发布验收分别记录。 |
 | [浏览器业务闭环](phase1-browser.md) | 五套场景覆盖岗位与简历版本、中断恢复、复盘与训练、资料生命周期、账号和工具隔离 | 使用 Mock 模型、数据库派发，验证页面行为与持久化结果。 |
+| [A1 整场与回答恢复](a1-rehearsal.md) | 标准与分进程 Compose 各 3 组，六轮面试接三轮复练。另测跨标签恢复、合成资料混合检索和 Worker 接管 | Mock、RocketMQ、双 Redis。进程故障使用独立合成上游，未测真实模型完成率。 |
+| [岗位首问与换题复练](p1-learning.md) | 岗位版本与原答可核对，选题和观察可跨页。九组合成换题的分类均正确，引文等全部条件通过 6/9 → 9/9 | 两批共 18 次 DeepSeek 复核，5,705 Token。同题对照，未测用户学习效果。 |
+| [公共检索与 MCP 回退](p1-search.md) | 慢向量组工具超时 8/8 → 0/8，恢复组 8/8 回到混合检索 | 真实客户端、MCP 和 HTTP，向量接口注入固定候选与延迟。 |
+| [分进程等待与场均用量](p1-runtime.md) | 单、双 Worker 各测并发 1、4、8、12，50 个合成开场各提交一次。另按完成场次复算历史 Token | 合成上游，时间分段有重叠。历史成本单列，不计入本次真实调用。 |
+| [复核顺序与并发](p2-schedule.md) | 48 次真实复核共 28,404 Token。双路交错组比连续组少 297 个未命中输入。单路两组命中总量相同 | 固定来源前置布局，四组用不同合成主张。[历史重复请求](p2-history.md)另算。线上配置未变。 |
+| [独立换题演练](live-practice.md) | 六组从岗位到复练，五组保存换题首答，一组按设计中止。另有窄屏、键盘和错误恢复 | 浏览器使用 Mock 与合成题答，未测真人学习效果。 |
+| [全库并发与等锁](live-search.md) | 508 篇、12,139 块。288 次正式请求，限时后锁等待段末残留降至 0。另追踪 151 题的正确来源 | 旧版基线使用相同参数的专用连接。当时 11 道无答案题均有误返。 |
+| [来源筛选与无答案](source-check.md) | 相同的 151 题，混合检索实收 119 → 144 个正确来源，词项检索 120 → 144。两路无答案误返均从 11 降到 0 | 按原句核对时混合路径新增 74 条、失去 7 条。使用本地真实索引与生产工厂，未调用对话模型。 |
+| [来源恢复与独立题](source-recovery.md) | 混合检索实收 144 → 156 个标注来源，完整引文 90 → 110 条，恢复此前失去的 7 条。[独立新题](answerability-holdout.md)中，正例均收到指定来源，混合检索误返 18/24 → 15/24，纯词项 18/24 → 14/24 | 151 道调试题与 36 道新题分开。误返按缺乏依据却返回资料计，未测生成答案。 |
+| [补查正文与第二批新题](source-support.md) | 混合检索完整引文从 110 增至 126 条，保留所有旧命中。第一批开发题误返 15/24 → 0/24。[第二批 48 题](answerability-holdout-v2.md)正例仍为 16/16 送达，误返 24/32 → 20/32 | 补查不计入初排召回。两批合成题难度不同，结论按同题新旧版比较。 |
+| [现场记录与摘要篇幅](source-precision.md) | 第二批误返 20/32 → 0/32。混合检索引文 126 → 133，摘要总长减少 8.9%。[第三批 48 题](answerability-holdout-v3.md)误返 16/32 → 10/32，正例来源 14/16 → 13/16 | 前两批已用于开发。第三批仍有 3 道误拒，其中 1 道新增。长度按 UTF-16 码元计。 |
+| [错例与换题复核](paired-results.md) | V2 和 V3 对照 18/24 → 22/24。补测三条原错例与四条检查通过。换题另测关联性 | [预算和样本](paired-protocol.md)单列。含开发补测共 62 次 DeepSeek 调用，41,803 Token。默认策略未变。 |
 | [动态追问与评价](phase2/README.md) | DeepSeek Flash 对五组题、每组六种回答进行三版对照。最终版首答后提交 29/30，综合通过 19/30 | 已提交问句、需主动取证的 10 题和多轮尝试分别计分。使用程序校验和 AI 评审，无人工评分。 |
 | [主张绑定与独立复核](claim-study/README.md) | 27 个情境、162 条主张。留出三分类正确 107/114 → 109/114，支持类误报 6/38 → 0/38 | 逐字交接与语义判断分开测。证据不足误判为矛盾从 1/38 增至 5/38。 |
 | [取证、追问与考点切换](behavior-study/README.md) | 每版 120 条配对首答，留出综合通过 46/60 → 53/60，六轮完成 13/20 → 14/20 | 两版重新采样。20 条各测三遍，三遍都通过从 15 条降到 12 条。附盲评、人工抽检和两项用量汇总。 |
@@ -25,6 +37,16 @@
 ```sh
 node --test scripts/phase2-evidence.test.mjs scripts/phase3-evidence.test.mjs scripts/phase4-report.test.mjs scripts/phase4-search.test.mjs
 node --test scripts/claim-study.test.mjs scripts/behavior-evidence.test.mjs
+node --test scripts/p2-history.test.mjs scripts/p2-schedule.test.mjs
+node --test scripts/paired-review.test.mjs scripts/live-practice-cases.test.mjs scripts/live-search-report.test.mjs
+node --test scripts/source-check-report.test.mjs
+node scripts/source-check-report.mjs
+node --test scripts/answerability-holdout.test.mjs scripts/source-recovery-report.test.mjs
+node scripts/source-recovery-report.mjs
+node --test scripts/answerability-holdout-v2.test.mjs scripts/source-support-report.test.mjs
+node scripts/source-support-report.mjs
+node --test scripts/answerability-holdout-v3.test.mjs scripts/source-precision-report.test.mjs
+node scripts/source-precision-report.mjs
 node scripts/behavior-ledger.mjs --check
 node scripts/behavior-report.mjs --check
 node scripts/cache-stats.mjs --check

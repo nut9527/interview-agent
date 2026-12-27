@@ -12,14 +12,12 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HexFormat;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.LongAdder;
+import java.util.stream.Collectors;
 
 /** 只读公共快照。入口不接受资料范围，无法调用个人库的仓储、检索或索引。 */
 final class PublicReferenceSearch implements PublicQueries {
@@ -34,10 +32,12 @@ final class PublicReferenceSearch implements PublicQueries {
 
     private final IndexBuilder builder;
     private final int catalogSize;
-    private final Map<String, Reference> references = new HashMap<>();
+    private final Map<String, PublicSourceRanking.Document> references = new HashMap<>();
+    private final boolean global;
     private final List<Hit> notes = new ArrayList<>();
     private final List<KnowledgeSnapshot> documents;
     private final List<Hit> hits;
+    private final Map<String, List<Hit>> passages;
     private final SimpleMeterRegistry metrics = new SimpleMeterRegistry();
     private final LongAdder hybridQueries = new LongAdder();
     private final LongAdder fallbacks = new LongAdder();
@@ -45,6 +45,7 @@ final class PublicReferenceSearch implements PublicQueries {
 
     PublicReferenceSearch(ReferenceLibrary library, IndexBuilder builder) throws IOException {
         this.builder = builder;
+        global = false;
         catalogSize = library.entries().size();
         var snapshots = new ArrayList<KnowledgeSnapshot>();
         var candidates = new ArrayList<Hit>();
@@ -53,7 +54,10 @@ final class PublicReferenceSearch implements PublicQueries {
             if (entry.url() == null) continue;
             String id = "public:" + entry.id();
             var reference = new Reference(entry.referenceTitle(), entry.url(), entry.summary());
-            references.put(id, reference);
+            references.put(
+                    id,
+                    new PublicSourceRanking.Document(
+                            reference, entry.sourceLabel(), entry.terms()));
             String heading = reference.title() + " " + String.join(" ", entry.terms());
             String content = library.content(entry);
             // 摘要也作为检索片段，原有关键词仅供召回，不附加到任何返回正文中。
@@ -91,11 +95,13 @@ final class PublicReferenceSearch implements PublicQueries {
         }
         documents = List.copyOf(snapshots);
         hits = List.copyOf(candidates);
+        passages = Map.of();
     }
 
     /** 资料与切块先发布词项快照，再按已完成的代际参与向量召回。 */
     PublicReferenceSearch(List<GlobalLibraryStore.Doc> docs) {
         builder = null;
+        global = true;
         catalogSize = docs.size();
         var snapshots = new ArrayList<KnowledgeSnapshot>();
         var candidates = new ArrayList<Hit>();
@@ -103,7 +109,7 @@ final class PublicReferenceSearch implements PublicQueries {
             var m = doc.meta();
             String id = doc.id();
             String url = m.url() == null ? "/knowledge?reference=global-" + doc.hash() : m.url();
-            references.put(id, new Reference(m.title(), url, m.summary()));
+            references.put(id, PublicSourceRanking.Document.from(doc, url));
             String heading = (m.title() + " " + String.join(" ", m.terms())).strip();
             if (m.summary() != null && !m.summary().isBlank()) {
                 var note =
@@ -136,6 +142,11 @@ final class PublicReferenceSearch implements PublicQueries {
         }
         documents = List.copyOf(snapshots);
         hits = List.copyOf(candidates);
+        // 只引用本次发布的快照。切换资料库时与排名索引一起替换。
+        passages =
+                hits.stream()
+                        .filter(h -> h.chunk().ordinal() > 0)
+                        .collect(Collectors.groupingBy(Hit::documentId));
     }
 
     List<KnowledgeSnapshot> snapshots() {
@@ -187,73 +198,29 @@ final class PublicReferenceSearch implements PublicQueries {
     }
 
     private Result result(String mode, List<Hit> ranked, String query, int topK) {
-        // MCP 返回的是来源摘要。按来源去重后，在片段排名基础上融合摘要 BM25F，
-        // 避免长文中偶然出现的通用词挤掉与问题直接相关的短文档。
-        var scores = new LinkedHashMap<String, Double>();
-        for (var hit : ranked) scores.putIfAbsent(hit.documentId(), 1.0 / (10 + scores.size()));
-        var topics = KnowledgeText.rank(notes, query, notes.size());
-        var supported = new java.util.HashSet<String>();
-        for (int i = 0; i < topics.size(); i++) {
-            String id = topics.get(i).documentId();
-            supported.add(id);
-            // 展示的是摘要和链接，让直接匹配摘要的头部结果优先于正文中的零散匹配。
-            double bonus = 1.0 / (5 + i);
-            scores.computeIfPresent(id, (key, score) -> score + bonus);
-        }
-        // 摘要未覆盖的细节允许命中正文。长问题至少需要两个词项出现在同一片段，
-        // 不能仅凭一个偶合的中文二元词或最近邻为无关问题推荐来源。
-        var tokens = KnowledgeText.tokens(query);
-        if (!tokens.isEmpty()) {
-            for (var hit : ranked) {
-                if (supported.contains(hit.documentId())) continue;
-                String body =
-                        (hit.chunk().heading() + " " + hit.chunk().content())
-                                .toLowerCase(Locale.ROOT);
-                if (tokens.stream().filter(body::contains).limit(2).count()
-                        >= Math.min(tokens.size(), 2)) {
-                    supported.add(hit.documentId());
-                }
-            }
-        }
         return new Result(
                 mode,
-                scores.keySet().stream()
-                        .filter(supported::contains)
-                        // 仅在证据足够的候选中优先完整标题匹配，避免通用词命中摘要挤掉同名正文。
-                        .sorted(
-                                Comparator.comparing((String id) -> exactTitle(id, query))
-                                        .thenComparing(scores::get)
-                                        .reversed())
+                selection(ranked, query, topK).sources().stream()
                         .limit(topK)
-                        .map(id -> reference(id, ranked, tokens))
+                        .map(
+                                source -> {
+                                    var ref = references.get(source.id()).ref();
+                                    return new Reference(ref.title(), ref.url(), source.summary());
+                                })
                         .toList());
     }
 
-    private boolean exactTitle(String id, String query) {
-        String title = references.get(id).title();
-        return title != null
-                && Normalizer.normalize(title, Normalizer.Form.NFKC)
-                        .strip()
-                        .equalsIgnoreCase(query);
+    List<PublicSourceRanking.Source> select(List<Hit> ranked, String query) {
+        return selection(ranked, query, 3).sources();
     }
 
-    private Reference reference(String id, List<Hit> ranked, List<String> tokens) {
-        var ref = references.get(id);
-        if (ref.url().startsWith("https://")) return ref;
-        var hit = ranked.stream().filter(h -> h.documentId().equals(id)).findFirst().orElseThrow();
-        String body = hit.chunk().content().replaceAll("\\s+", " ").strip();
-        String lower = body.toLowerCase(Locale.ROOT);
-        int at = tokens.stream().mapToInt(lower::indexOf).filter(i -> i >= 0).min().orElse(0);
-        int start = Math.max(0, at - 80);
-        if (start > 0 && Character.isLowSurrogate(body.charAt(start))) start--;
-        int end = Math.min(body.length(), start + 360);
-        if (end < body.length() && Character.isLowSurrogate(body.charAt(end))) end--;
-        return new Reference(
-                ref.title(),
-                ref.url(),
-                (start > 0 ? "…" : "")
-                        + body.substring(start, end)
-                        + (end < body.length() ? "…" : ""));
+    List<Hit> supplemental(List<Hit> ranked, String query) {
+        return selection(ranked, query, 3).supplemental();
+    }
+
+    private PublicSourceRanking.Selection selection(List<Hit> ranked, String query, int topK) {
+        return new PublicSourceRanking(query)
+                .select(ranked, references, global, notes, passages, Math.min(topK, 3));
     }
 
     public Map<String, Object> health() {

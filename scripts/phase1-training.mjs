@@ -104,7 +104,7 @@ export async function finishAndPractice({ page, origin, api, check }, sessionId,
   const link = page.getByLabel('关联复练记录').getByRole('link', { name: /查看复练与对照/ });
   assert.equal(new URL(await link.getAttribute('href'), origin).searchParams.get('sessionId'), retryId);
   check('任务按 3 次真实提交完成，前后对照包含原回答和每轮复练回答，原场次可追溯复练');
-  return { task, target, source, finished, report };
+  return { task, target, source, finished, completed, report };
 }
 
 export async function training(ctx) {

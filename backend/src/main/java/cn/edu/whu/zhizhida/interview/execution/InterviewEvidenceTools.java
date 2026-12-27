@@ -10,17 +10,14 @@ import cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot;
 import cn.edu.whu.zhizhida.interview.execution.InterviewToolProvider.Context;
 import cn.edu.whu.zhizhida.learning.api.LearningMemory.Observation;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess.Selection;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.node.ObjectNode;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 /** 工具仅处理传入的固定材料，不访问请求身份、外部网址、实时文档或文件系统。 */
 @Component
@@ -81,7 +78,7 @@ public class InterviewEvidenceTools {
                 s.resumeRevision() == null ? "archived" : s.resumeRevision().toString(),
                 s.resumeSnapshot() != null && s.resumeSnapshot().length() >= 12000);
         material(result, "jd", s.jobSnapshot(), "archived", false);
-        if (s.preparation() != null)
+        if (s.preparation() != null && s.preparation().projectSnapshot() != null)
             material(
                     result,
                     "project",

@@ -148,6 +148,35 @@ public class LearningMemoryStore implements ObservationJournal {
                 args.toArray());
     }
 
+    /** 补查复练及它所指定的原轮。独立于最近四场的窗口，不扩大普通候选。 */
+    List<String> retryCandidates(
+            long owner,
+            List<PracticeEvidenceSource.RetryHint> hints,
+            String mode,
+            java.time.Instant since,
+            String excluded) {
+        if (hints.isEmpty()) return List.of();
+        var args =
+                new ArrayList<Object>(
+                        List.of(owner, mode, java.sql.Timestamp.from(since), excluded));
+        for (var hint : hints) {
+            args.add(hint.sessionId());
+            args.add(hint.originalSessionId());
+            args.add(hint.originalRound());
+        }
+        String match = "source_session_id=? OR (source_session_id=? AND source_round=?)";
+        return jdbc.queryForList(
+                """
+                SELECT id FROM learning_observations
+                WHERE owner_id=? AND execution_mode=? AND created_at>=? AND source_session_id<>?
+                  AND status='ACTIVE' AND rubric_version IN ('qualitative-v1','behavioral-six-v1')
+                  AND (%s)
+                """
+                        .formatted(String.join(" OR ", Collections.nCopies(hints.size(), match))),
+                String.class,
+                args.toArray());
+    }
+
     private final RowMapper<Observation> mapper = (r, n) -> map(r);
 
     private Observation map(java.sql.ResultSet r) throws java.sql.SQLException {
@@ -191,6 +220,24 @@ public class LearningMemoryStore implements ObservationJournal {
                 mapper,
                 owner,
                 size,
+                offset);
+    }
+
+    List<Observation> goalOptions(
+            long owner, String competency, java.time.Instant since, long offset, int limit) {
+        return jdbc.query(
+                """
+SELECT * FROM learning_observations
+WHERE owner_id=? AND competency_id=? AND status='ACTIVE' AND execution_mode='deepseek'
+    AND payload_json IS NOT NULL AND correction_json IS NULL AND created_at>=?
+    AND rubric_version IN ('qualitative-v1','behavioral-six-v1')
+ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?
+""",
+                mapper,
+                owner,
+                competency,
+                java.sql.Timestamp.from(since),
+                limit,
                 offset);
     }
 

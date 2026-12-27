@@ -8,6 +8,7 @@ import java.net.URI;
 import java.net.http.*;
 import java.nio.file.*;
 import java.sql.SQLException;
+import java.text.Normalizer;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.*;
@@ -18,8 +19,8 @@ public final class Phase4Search implements PublicQueries, KnowledgeVectors {
     private record Query(String id, String text) {}
 
     private static final class Trace {
-        long entered, vectorStarted, vectorFinished, finished;
-        String sqlState, vectorError;
+        volatile long entered, vectorStarted, vectorFinished, finished;
+        volatile String sqlState, vectorError;
     }
 
     private record Sample(
@@ -38,7 +39,6 @@ public final class Phase4Search implements PublicQueries, KnowledgeVectors {
     private final GlobalBudgetCorpus corpus;
     private final PublicReferenceSearch service;
     private final ConcurrentMap<String, Trace> traces = new ConcurrentHashMap<>();
-    private final ThreadLocal<Trace> current = new ThreadLocal<>();
     private MeterRegistry registry;
 
     private Phase4Search(GlobalBudgetCorpus corpus) {
@@ -54,21 +54,24 @@ public final class Phase4Search implements PublicQueries, KnowledgeVectors {
     @Override
     public PublicReferenceSearch.Result search(String query, int topK) {
         var t = new Trace();
-        current.set(t);
+        // 向量查询可在独立线程执行。每一档的题目唯一，按查询关联两端的计时。
+        if (traces.putIfAbsent(normalize(query), t) != null)
+            throw new IllegalStateException("Duplicate query");
         t.entered = System.nanoTime();
         try {
             return service.search(query, topK);
         } finally {
             t.finished = System.nanoTime();
-            current.remove();
-            if (traces.putIfAbsent(query, t) != null)
-                throw new IllegalStateException("Duplicate query");
         }
+    }
+
+    private static String normalize(String query) {
+        return Normalizer.normalize(query, Normalizer.Form.NFKC).strip();
     }
 
     @Override
     public List<Match> search(List<Scope> scopes, String query, int limit) {
-        var t = current.get();
+        var t = Objects.requireNonNull(traces.get(query));
         t.vectorStarted = System.nanoTime();
         try {
             return corpus.vectors.search(scopes, query, limit);
@@ -134,21 +137,30 @@ public final class Phase4Search implements PublicQueries, KnowledgeVectors {
         var result = JSON.readTree(response.body());
         if (!result.path("references").isArray())
             throw new IllegalStateException("Invalid response");
-        var t = Objects.requireNonNull(traces.remove(q.text));
-        if (t.entered > t.vectorStarted
-                || t.vectorStarted >= t.vectorFinished
-                || t.vectorFinished > t.finished) throw new IllegalStateException("Missing timing");
+        var t = Objects.requireNonNull(traces.remove(normalize(q.text)));
+        long vectorStarted = t.vectorStarted, vectorFinished = t.vectorFinished;
+        String error = t.vectorError;
+        // 只计入响应路径上的等待，回退后才结束的向量 I/O 不计入该请求耗时。
+        if ("bm25f".equals(result.path("mode").asString()) && error == null) {
+            error = vectorStarted == 0 ? "PUBLIC_BYPASS" : "PUBLIC_CANCELLED";
+            if (vectorStarted == 0) vectorStarted = t.finished;
+        }
+        if (error != null && (vectorFinished == 0 || vectorFinished > t.finished))
+            vectorFinished = t.finished;
+        if (t.entered > vectorStarted
+                || vectorStarted > vectorFinished
+                || vectorFinished > t.finished) throw new IllegalStateException("Missing timing");
         return new Sample(
                 q.id,
                 PublicReferenceSearch.sha256(response.body()),
                 result.path("references").size(),
                 result.path("mode").asString(),
                 t.sqlState,
-                t.vectorError,
+                error,
                 ms(elapsed),
-                ms(t.vectorStarted - t.entered),
-                ms(t.vectorFinished - t.vectorStarted),
-                ms(t.finished - t.vectorFinished),
+                ms(vectorStarted - t.entered),
+                ms(vectorFinished - vectorStarted),
+                ms(t.finished - vectorFinished),
                 ms(elapsed - t.finished + t.entered));
     }
 
