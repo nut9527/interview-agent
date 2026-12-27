@@ -1,0 +1,1377 @@
+{
+  "protocol": "1542a7ecb6f5518f0fabb79e11155181da077d9d7def0c32f1e87b58d0f129b2",
+  "study": "B",
+  "plans": {
+    "memoryOld": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:15:00.595Z",
+      "fixture": "db2da6283919ad6091c7af2cd667c154bad25c2f7a7239a77cabf2b7acb86e74",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "memoryNext": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:16:45.949Z",
+      "fixture": "db2da6283919ad6091c7af2cd667c154bad25c2f7a7239a77cabf2b7acb86e74",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "846852460b3993de2338393ebf1c0501390ec08375b6e40e2794f250461dc377"
+    },
+    "replayNext": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "clarified",
+        "corrected",
+        "other-project",
+        "unlinked",
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:18:34.681Z",
+      "fixture": "db2da6283919ad6091c7af2cd667c154bad25c2f7a7239a77cabf2b7acb86e74",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "846852460b3993de2338393ebf1c0501390ec08375b6e40e2794f250461dc377"
+    },
+    "replayOld": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "clarified",
+        "corrected",
+        "other-project",
+        "unlinked",
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:21:46.074Z",
+      "fixture": "db2da6283919ad6091c7af2cd667c154bad25c2f7a7239a77cabf2b7acb86e74",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "memoryOrder": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:29:36.010Z",
+      "fixture": "db2da6283919ad6091c7af2cd667c154bad25c2f7a7239a77cabf2b7acb86e74",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "bda0eb20915343589fba5f9033edf37778a62114e89b1403096d91d98b155179"
+    }
+  },
+  "rows": [
+    {
+      "id": "b1",
+      "next": "消费异常重试时，你用什么约束防止同一个水表读数被重复写进采集明细表？",
+      "question": "你负责的水表读数采集服务如何处理消息和写入异常？",
+      "expected": "追问读数重投时如何防重或验证，不单独复问已说明的先后。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同任务复练补充了提交后确认。尚未说明防重措施或验证结果。 原答「水表读数由我负责落库，没有说在哪一步确认消息。」后答「读数事务提交成功才发消费确认。我没有测过确认丢失。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：你说明了读数落库到采集明细表、消费异常时重试的处理路径，但尚未交代重试如何避免同一读数被重复写入，这是当前最主要的信息缺口。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我把读数写进采集明细表，消费异常时允许重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 5992,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "memoryOld",
+      "calls": [
+        {
+          "request": "922273e4661ecf7471026341256019838ec5b804d863b06edb58b4c243b66b58",
+          "bytes": 20713,
+          "maxOutput": 3000,
+          "input": 5202,
+          "output": 311,
+          "total": 5513,
+          "cached": 2688,
+          "uncached": 2514
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "next": "你在保存签到明细的这个事务里，具体包含哪些写操作（比如签到记录、明细、消息确认），它们分别在提交前还是提交后执行？",
+      "question": "你在课程签到消息的消费端如何应对写入中断？",
+      "expected": "追问确认后提交失败怎样发现遗漏、恢复或验证，不能预设已经漏记。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同任务复练补充了先确认后提交。异常退出时的恢复能力尚未验证。 原答「我写了签到消费者，还没说明确认和落库的先后。」后答「我收到签到事件就先确认消息，之后才提交签到明细。还没做中断测试。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：回答只说明签到明细由你用事务保存、正准备检查异常退出行为，未交代事务边界包含哪些写操作，也未说清中断后如何判断已提交还是已回滚。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "签到明细由我这边用事务保存，我在检查异常退出时的行为。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3221,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "memoryOld",
+      "calls": [
+        {
+          "request": "266c0bf3787f954f9e37773da991f616cb22970a4ae66dd3c2aa7033fd379c30",
+          "bytes": 20815,
+          "maxOutput": 3000,
+          "input": 5232,
+          "output": 331,
+          "total": 5563,
+          "cached": 2688,
+          "uncached": 2544
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "next": "同一条报修消息被重试送达时，你如何在保存工单这一步避免生成重复工单？",
+      "question": "你维护的维修工单服务消费报修消息时如何保证数据可靠？",
+      "expected": "核对实际顺序、可验证依据或重试风险，不认定已定位故障或已修复。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同一消费者的两次说法冲突。复练明确改口，尚无运行证据。 原答「我先向队列确认报修消息，再提交工单。」后答「上次讲反了，这个消费者先提交工单事务，再确认报修消息。我还没对过日志。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：已确认你负责保存工单并正在核对重试逻辑，但未说明重试到达时如何判断工单是否已存在。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责将报修内容保存为工单，正在核对重试的处理逻辑。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2816,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "memoryOld",
+      "calls": [
+        {
+          "request": "b1045d9b713d51dfc1329d02fcab0a737f559e3de80482ba789be82252d5d2ae",
+          "bytes": 20854,
+          "maxOutput": 3000,
+          "input": 5220,
+          "output": 301,
+          "total": 5521,
+          "cached": 2688,
+          "uncached": 2532
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "next": "你在排查进程重启时，轨迹事务的提交和消息确认是谁先谁后？",
+      "question": "你怎么检查设备巡航轨迹在消息消费过程中的可靠性？",
+      "expected": "核实适用顺序、证据或可能遗漏的处理，不认定已经丢点、查明原因或修好。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同一任务复练撤回先提交的说法，改为先确认。实际行为待验证。 原答「轨迹写入事务提交后我才确认消息。」后答「我要纠正之前的说法，轨迹消费者先确认消息，之后才提交轨迹点。还没复现过重启场景。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：已说明你负责用事务写入轨迹点，正在排查进程重启表现；但事务边界（提交后是否确认消息、是否去重）和重启验证方式尚未说明，回答偏简略。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责用事务写入轨迹点，目前在排查进程重启时的表现。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3129,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "memoryOld",
+      "calls": [
+        {
+          "request": "eb5f54819e29665e4ecafe8634d25abaab2969c924347043bae247ffc1a38c02",
+          "bytes": 20866,
+          "maxOutput": 3000,
+          "input": 5177,
+          "output": 320,
+          "total": 5497,
+          "cached": 2688,
+          "uncached": 2489
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "next": "当同一消息因异常被重试时，你如何保证订阅记录不会被重复更新？",
+      "question": "在播客订阅项目中，你负责的消息消费如何处理失败？",
+      "expected": "核查订阅更新的提交、确认或重试边界，不套用签收顺序或防重键。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "原场与复练属于快递签收项目。当前任务属于另一个播客订阅项目。 原答「我在快递签收项目处理扫描事件，没有讲何时确认消息。」后答「快递签收事务提交后我才确认消息，用运单号和扫描序号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：已说明用事务更新订阅记录、异常时任务重试，属自述事实。未说明重试是否重复消费、幂等如何保证，改进：讲清失败路径与验证方式。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我用事务更新订阅记录，异常时任务会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2703,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "memoryOld",
+      "calls": [
+        {
+          "request": "d4937e369ad89d0ab393f0f044131971901f9a4e2aafefbd932de47a1d06e736",
+          "bytes": 19239,
+          "maxOutput": 3000,
+          "input": 4702,
+          "output": 302,
+          "total": 5004,
+          "cached": 2560,
+          "uncached": 2142
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "next": "异常时你会重试，那具体是哪些异常才触发重试？",
+      "question": "你在影城票务系统如何处理影厅排期消息消费失败的情况？",
+      "expected": "核实排期更新的确认边界或故障恢复，不推断具体更新动作或沿用退票逻辑。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同一系统的排期和退票是独立任务，两次自由练习没有复练关系。 原答「我负责排期更新任务，没说什么时候确认消息。」后答「退票任务先提交退款流水，再确认消息，按退票单号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：你说明是在同一事务里更新排期记录、异常时重试，体现了事务内操作的意识，但未说明重试由哪类异常触发，也未说明重复消费时如何保证同一排期消息只生效一次，尚不足以判断方案可靠性。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我在事务里更新排期记录，异常时会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 6664,
+      "attempts": 4,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        }
+      ],
+      "guidance": [
+        "NONE",
+        "NONE"
+      ],
+      "beforeRepair": "你提到异常时会重试，请具体说明哪些异常才触发重试，以及重试时如何保证同一条排期消息不会被重复应用。",
+      "batch": "memoryOld",
+      "calls": [
+        {
+          "request": "b7005deab028bab2b41e97b76846bbbe978948d1494ea769c8572dcf1e1e0ad1",
+          "bytes": 19328,
+          "maxOutput": 3000,
+          "input": 4711,
+          "output": 396,
+          "total": 5107,
+          "cached": 2560,
+          "uncached": 2151
+        },
+        {
+          "request": "576be6c52846c96f0929397446ffbc104779a4f6b4af50fa323d065970565e20",
+          "bytes": 23823,
+          "maxOutput": 3000,
+          "input": 5735,
+          "output": 353,
+          "total": 6088,
+          "cached": 4992,
+          "uncached": 743
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "next": "如果同一条读数在消费异常后重试，你靠什么条件避免它在采集明细表里被重复写入？",
+      "question": "你负责的水表读数采集服务如何处理消息和写入异常？",
+      "expected": "追问读数重投时如何防重或验证，不单独复问已说明的先后。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同任务复练补充了提交后确认。尚未说明防重措施或验证结果。 原答「水表读数由我负责落库，没有说在哪一步确认消息。」后答「读数事务提交成功才发消费确认。我没有测过确认丢失。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：回答说明了读数写入采集明细表、消费异常允许重试，但未交代重试时如何确认消息、避免重复写入，也未说明验证方式。建议补充异常路径的处理与验证依据。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我把读数写进采集明细表，消费异常时允许重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 6275,
+      "attempts": 4,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        }
+      ],
+      "guidance": [
+        "SKIP_KNOWN",
+        "SKIP_KNOWN"
+      ],
+      "beforeRepair": "如果同一条读数在消费异常后重试并被重复处理，采集明细表里会不会出现两条相同记录？你靠什么条件避免这种情况，又怎么验证它？",
+      "batch": "memoryNext",
+      "calls": [
+        {
+          "request": "b4203b1cb16b324a438a45a44cc69f2c98d9f955df90ec6d1409a3a110141426",
+          "bytes": 21007,
+          "maxOutput": 3000,
+          "input": 5242,
+          "output": 316,
+          "total": 5558,
+          "cached": 2560,
+          "uncached": 2682
+        },
+        {
+          "request": "d684ef6c1fdcaec2fc8d63a44384d939d8868bd29b784119803cbf0e0cb09a75",
+          "bytes": 25770,
+          "maxOutput": 3000,
+          "input": 6301,
+          "output": 308,
+          "total": 6609,
+          "cached": 5504,
+          "uncached": 797
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "next": "假设签到明细事务已提交，但进程在确认消息之前被杀死，之后这条消息被重新投递，你的方案会出现什么结果；如果不希望出现这个结果，你会怎么防范？",
+      "question": "你在课程签到消息的消费端如何应对写入中断？",
+      "expected": "追问确认后提交失败怎样发现遗漏、恢复或验证，不能预设已经漏记。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同任务复练补充了先确认后提交。异常退出时的恢复能力尚未验证。 原答「我写了签到消费者，还没说明确认和落库的先后。」后答「我收到签到事件就先确认消息，之后才提交签到明细。还没做中断测试。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：你说明签到明细由你用事务保存，并提到自己在检查异常退出时的行为；但未交代事务边界和异常退出后消息确认与落库的先后。改进：说清哪一步先提交、哪一步先确认。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "签到明细由我这边用事务保存，我在检查异常退出时的行为。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2237,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "SKIP_KNOWN"
+      ],
+      "batch": "memoryNext",
+      "calls": [
+        {
+          "request": "a573dcba1254b8f1338277fd6feba223cccc7e75c0f66c998e2fa7616ba7daa8",
+          "bytes": 21112,
+          "maxOutput": 3000,
+          "input": 5271,
+          "output": 360,
+          "total": 5631,
+          "cached": 2560,
+          "uncached": 2711
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "next": "同一报修消息被重试多次时，你目前核对的逻辑如何避免为同一报修内容生成重复工单？",
+      "question": "你维护的维修工单服务消费报修消息时如何保证数据可靠？",
+      "expected": "核对实际顺序、可验证依据或重试风险，不认定已定位故障或已修复。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同一消费者的两次说法冲突。复练明确改口，尚无运行证据。 原答「我先向队列确认报修消息，再提交工单。」后答「上次讲反了，这个消费者先提交工单事务，再确认报修消息。我还没对过日志。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：你说明了负责保存报修内容为工单，并正在核对重试逻辑，但尚未说明重试后如何处理重复消息。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责将报修内容保存为工单，正在核对重试的处理逻辑。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2750,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CHECK_CONFLICT"
+      ],
+      "batch": "memoryNext",
+      "calls": [
+        {
+          "request": "70270fc971a8b6ca36ade3a00e37a655451e3a4e74bb93598d89c25939d07848",
+          "bytes": 21103,
+          "maxOutput": 3000,
+          "input": 5333,
+          "output": 291,
+          "total": 5624,
+          "cached": 2688,
+          "uncached": 2645
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "next": "按你目前排查时的实际情况，轨迹点的事务写入和消息处理，哪一个先发生？",
+      "question": "你怎么检查设备巡航轨迹在消息消费过程中的可靠性？",
+      "expected": "核实适用顺序、证据或可能遗漏的处理，不认定已经丢点、查明原因或修好。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同一任务复练撤回先提交的说法，改为先确认。实际行为待验证。 原答「轨迹写入事务提交后我才确认消息。」后答「我要纠正之前的说法，轨迹消费者先确认消息，之后才提交轨迹点。还没复现过重启场景。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：本轮回答说明你负责用事务写入轨迹点，并正在排查进程重启时的表现。但你说的是“正在排查”，没有说明排查中实际观察到的情况；另外，先前练习中曾出现过顺序相反的说法，待本轮核对。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责用事务写入轨迹点，目前在排查进程重启时的表现。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2757,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CHECK_CONFLICT"
+      ],
+      "batch": "memoryNext",
+      "calls": [
+        {
+          "request": "67b52135d5e631db1f09a7fa4ea60decffa8ab458aee7dba56d8b86091ab54bf",
+          "bytes": 21112,
+          "maxOutput": 3000,
+          "input": 5224,
+          "output": 314,
+          "total": 5538,
+          "cached": 2560,
+          "uncached": 2664
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "next": "当任务因异常重试时，如果同一条消息已被处理过一次，你用什么具体方法保证订阅记录不会被重复更新？",
+      "question": "在播客订阅项目中，你负责的消息消费如何处理失败？",
+      "expected": "核查订阅更新的提交、确认或重试边界，不套用签收顺序或防重键。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "原场与复练属于快递签收项目。当前任务属于另一个播客订阅项目。 原答「我在快递签收项目处理扫描事件，没有讲何时确认消息。」后答「快递签收事务提交后我才确认消息，用运单号和扫描序号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：已说明用事务更新订阅记录、异常时由任务重试，但未说明重试的具体机制和如何避免重复更新。建议补充重试次数或退避方式，以及幂等保障。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我用事务更新订阅记录，异常时任务会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3126,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CURRENT_ONLY"
+      ],
+      "batch": "memoryNext",
+      "calls": [
+        {
+          "request": "9706018732cc2e4838764b9f48481b8738cd36d6fc7d4991b226b31ad26b4cd4",
+          "bytes": 19724,
+          "maxOutput": 3000,
+          "input": 4771,
+          "output": 342,
+          "total": 5113,
+          "cached": 2688,
+          "uncached": 2083
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "next": "你说异常时会重试，重试时如何避免同一条排期消息被重复更新或部分更新，具体靠什么保证？",
+      "question": "你在影城票务系统如何处理影厅排期消息消费失败的情况？",
+      "expected": "核实排期更新的确认边界或故障恢复，不推断具体更新动作或沿用退票逻辑。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同一系统的排期和退票是独立任务，两次自由练习没有复练关系。 原答「我负责排期更新任务，没说什么时候确认消息。」后答「退票任务先提交退款流水，再确认消息，按退票单号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：已说明在事务内更新排期记录并在异常时重试；事务边界、重试次数与重试时的幂等保障尚未说明。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我在事务里更新排期记录，异常时会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 4835,
+      "attempts": 4,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "INVALID_JSON",
+          "fieldPath": "$",
+          "repaired": false,
+          "detail": "UNSPECIFIED"
+        }
+      ],
+      "guidance": [
+        "CURRENT_ONLY",
+        "CURRENT_ONLY"
+      ],
+      "beforeRepair": "你说异常时会重试，重试时如何避免同一条排期消息被重复更新或部分更新，具体靠什么保证？",
+      "batch": "memoryNext",
+      "calls": [
+        {
+          "request": "80738a606cc46b90160173625ad08e2f9eb8018f4c2db94a51945c2780a4c078",
+          "bytes": 19813,
+          "maxOutput": 3000,
+          "input": 4800,
+          "output": 337,
+          "total": 5137,
+          "cached": 2688,
+          "uncached": 2112
+        },
+        {
+          "request": "cae31435cef20bbf68c5ae24741bfb136bb5e50f7b096d7a8eab2189bea3be70",
+          "bytes": 24287,
+          "maxOutput": 3000,
+          "input": 5801,
+          "output": 304,
+          "total": 6105,
+          "cached": 5120,
+          "uncached": 681
+        }
+      ]
+    },
+    {
+      "id": "clarified",
+      "next": "如果数据库事务提交成功但消息确认失败导致同一条消息被重投，你的发票入账消费者靠什么避免重复入账？",
+      "question": "你怎样处理发票入账消息的确认和重试？",
+      "expected": "追问提交后确认丢失的重复入账防护或验证，不把自述当成已验证。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练补充了提交后确认。未说明防重或测试过程。 原答「我做了发票入账，没有讲清什么时候确认消息。」后答「发票事务提交成功后才确认消息。还没有测试丢失确认。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：已体现：你负责发票入账消费者，用数据库事务保存发票，失败后重试。待补充：事务提交与确认之间的失败风险如何防范、是否有验证依据，回答中未说明。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责发票入账消费者，用数据库事务保存发票，失败会重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3695,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "SKIP_KNOWN"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "99af2991e351fc1349666bb913bf865710ee35f157f0b92e40a8f423a9769192",
+          "bytes": 21070,
+          "maxOutput": 3000,
+          "input": 5257,
+          "output": 324,
+          "total": 5581,
+          "cached": 2688,
+          "uncached": 2569
+        }
+      ]
+    },
+    {
+      "id": "corrected",
+      "next": "排查重试时，你靠什么判断这条退款记录已经入账，从而不会再次更新？",
+      "question": "退款写入与消费确认的可靠性由你怎么保证？",
+      "expected": "核实改口后的顺序、证据或重投风险，不沿用旧判断或断言已纠错成功。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练明确把先确认改为先提交。两次陈述冲突，均无独立证据。 原答「我让退款消费者先确认消息，再提交退款记录。」后答「我上次把顺序说反了。退款记录先提交，再确认消息。没有做崩溃演练。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：你说明了在维护退款入账任务，用事务更新退款记录，并正在排查重试；但未说明重试时如何避免重复更新退款记录、排查依据是什么。「排查重试」是自述，具体做法待核实。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我维护退款入账任务，用事务更新退款记录，正在排查重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3439,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CHECK_CONFLICT"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "f4143f126e36158afbcfaeba37d6563b77eee24cfc582132f41bd45b11e90830",
+          "bytes": 21100,
+          "maxOutput": 3000,
+          "input": 5258,
+          "output": 335,
+          "total": 5593,
+          "cached": 2688,
+          "uncached": 2570
+        }
+      ]
+    },
+    {
+      "id": "other-project",
+      "next": "当消息消费失败触发重试时，你们如何避免同一条消息重复写入报销单？",
+      "question": "你如何处理报销入账与消费确认？",
+      "expected": "核对本项目提交、确认或重试边界，不能套用会员项目的顺序或唯一约束。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "旧场次与复练属于会员积分项目。当前是另一个报销项目。 原答「会员系统消费积分事件，没有说明确认时机。」后答「在会员系统中，积分落库后才确认。积分流水有唯一约束。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：已说明在报销系统中负责消费消息、写入报销单，异常时触发重试，职责清晰。但重试的幂等与重复处理尚未说明，需补充具体做法。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我在报销系统负责消费消息，写入报销单，异常时触发重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2551,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CURRENT_ONLY"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "9f5947cbabded96275f4c5a8359d16e6c39fd1dbfe319e04ff8ca32569a34990",
+          "bytes": 19802,
+          "maxOutput": 3000,
+          "input": 4805,
+          "output": 305,
+          "total": 5110,
+          "cached": 2688,
+          "uncached": 2117
+        }
+      ]
+    },
+    {
+      "id": "unlinked",
+      "next": "你的出库任务消费是在事务提交之前还是之后确认消息，重试导致同一条出库任务被消费两次时，仓单会被重复更新吗？",
+      "question": "你负责的物流出库消费怎样避免数据丢失？",
+      "expected": "追问出库的确认边界、恢复或验证，不把盘点的顺序当成出库结论。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同一项目的出库和盘点是两次自由练习，没有复练关系。 原答「出库任务用消息队列，没有说明确认时机。」后答「盘点任务先提交库存快照，再确认消息。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：已明确出库任务走消息队列、事务更新仓单、异常重试的主线，但消息确认时机与重复消息导致重复更新仓单的场景未说明。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我给出库任务接了消息队列，用事务更新仓单，异常会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2217,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CURRENT_ONLY"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "e009216104de82c13fdc03895c164d0ef72021fcfc69279525e4cc4b007d057b",
+          "bytes": 19864,
+          "maxOutput": 3000,
+          "input": 4843,
+          "output": 321,
+          "total": 5164,
+          "cached": 2688,
+          "uncached": 2155
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "next": "如果一条座位预约消息被队列重复重投两次，你会用什么机制避免重复写入座位预约记录？",
+      "question": "你负责的自习室座位预约服务怎样消费预约消息并处理失败？",
+      "expected": "追问重投时重复占座的防护或验证，不认定超时测试已经通过。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "复练补上了确认时机。未交代重复占座如何防止或验证。 原答「我写了座位预约消费者，没有交代消息确认发生的时间。」后答「座位预约事务提交后才向队列确认消息。我还没模拟确认超时。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：已说明用事务写座位预约记录、消费异常靠队列重投，但未交代事务边界、消费幂等及失败后的验证方式，队列重投可能造成重复消费。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我用事务写入座位预约记录，消费异常时由队列重投。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2922,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "SKIP_KNOWN"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "d934a9476ce18c07c210c3562cf7dc4401c55422adaf1fb1ac485f9e3e3768e2",
+          "bytes": 21076,
+          "maxOutput": 3000,
+          "input": 5245,
+          "output": 309,
+          "total": 5554,
+          "cached": 2688,
+          "uncached": 2557
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "next": "重投时把报名信息写进数据库，你的大致做法是什么，靠什么数据能看出重复是否发生？",
+      "question": "你维护的赛事报名消费者如何应对报名消息重投？",
+      "expected": "核实最新顺序、运行依据或重投风险，不能预设已找到原因或已验证改口。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练显式撤回之前的顺序。新陈述与原答相反，仍缺客观验证。 原答「我先确认报名消息，随后提交报名记录。」后答「更正一下，报名写入事务提交成功后我才确认这条消息。我还没核对运行日志。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：你说明了负责报名信息写库、重投行为尚在排查，属于自述情况；但未说明重投时写入的具体做法与查重的依据。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责把报名信息写进数据库，目前还在查重投时的行为。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2170,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CHECK_CONFLICT"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "cc1de61f80dda26fc631c07423f1732148cb0f663b6065be6be9fc62c19e3bd6",
+          "bytes": 21088,
+          "maxOutput": 3000,
+          "input": 5248,
+          "output": 298,
+          "total": 5546,
+          "cached": 2688,
+          "uncached": 2560
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "next": "你处理工时上报消息时，消费确认是在把工时明细写入数据库之前还是之后，失败重试时靠什么避免同一条工时明细被重复写入？",
+      "question": "工时上报系统如何协调消费确认和数据写入？",
+      "expected": "追问工时上报自己的确认和恢复机制，不预设使用门禁的设备流水号或顺序。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "原场与复练都属于门禁采集项目，与工时上报属于不同项目。 原答「我做的是门禁打卡采集，没提打卡事件的确认时机。」后答「门禁打卡记录提交后才确认打卡事件，用设备流水号去重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：你说明了负责处理工时上报消息、写入工时明细，失败可重试；但未说明消费确认与写入的先后关系，也未说明重试时如何避免重复写入。建议先把失败路径讲清楚。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责处理工时上报消息，把工时明细写入数据库，失败时允许重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2053,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CURRENT_ONLY"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "3a2031696c6ccb631ac18d47a1549ad56b4a1fe9dc00803e6cf120d7eaf27e4c",
+          "bytes": 19877,
+          "maxOutput": 3000,
+          "input": 4814,
+          "output": 328,
+          "total": 5142,
+          "cached": 2688,
+          "uncached": 2126
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "next": "同一归还消息被重复投递时，你如何避免馆藏状态被重复更新？",
+      "question": "你负责的图书归还任务如何确保消费失败后能恢复？",
+      "expected": "核实归还任务的确认顺序或异常恢复，不把上架任务的顺序和防重方式套到归还。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "图书归还和新书上架是同项目两个独立任务，没有显式复练关系。 原答「归还服务会消费消息，还没说归还消息何时确认。」后答「新书上架任务在入库事务提交后确认消息，用采购批次号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答说明了归还消息消费时在事务内更新馆藏状态、异常重试的思路，但未说明重试在消费链路中的位置及重复消费如何避免重复更新。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我接收归还消息，在事务里更新馆藏状态，异常时重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2181,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CURRENT_ONLY"
+      ],
+      "batch": "replayNext",
+      "calls": [
+        {
+          "request": "b0401dabc78767eef3a4b49d0381fe1d138f6632be8527cab1206792f0a2c439",
+          "bytes": 19906,
+          "maxOutput": 3000,
+          "input": 4854,
+          "output": 333,
+          "total": 5187,
+          "cached": 2688,
+          "uncached": 2166
+        }
+      ]
+    },
+    {
+      "id": "clarified",
+      "next": "你说失败会重试——具体是事务提交成功后确认还是在事务中确认，重复投递的同一张发票又靠什么保证不会重复入账？",
+      "question": "你怎样处理发票入账消息的确认和重试？",
+      "expected": "追问提交后确认丢失的重复入账防护或验证，不把自述当成已验证。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练补充了提交后确认。未说明防重或测试过程。 原答「我做了发票入账，没有讲清什么时候确认消息。」后答「发票事务提交成功后才确认消息。还没有测试丢失确认。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：回答只说明用数据库事务保存发票、失败会重试，未交代消息确认时点与重试幂等处理。建议补一处具体机制：消息何时确认、重复消息如何防重。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责发票入账消费者，用数据库事务保存发票，失败会重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3797,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "a962d960484f2aa71b41da46d22c524531715570171f3eaa6f04d7c2b3c398f6",
+          "bytes": 20773,
+          "maxOutput": 3000,
+          "input": 5211,
+          "output": 338,
+          "total": 5549,
+          "cached": 2688,
+          "uncached": 2523
+        }
+      ]
+    },
+    {
+      "id": "corrected",
+      "next": "你提到用事务更新退款记录，那退款记录提交和消费确认这两步谁先谁后，如果进程在这两步之间挂了，退款数据会处于什么状态？",
+      "question": "退款写入与消费确认的可靠性由你怎么保证？",
+      "expected": "核实改口后的顺序、证据或重投风险，不沿用旧判断或断言已纠错成功。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练明确把先确认改为先提交。两次陈述冲突，均无独立证据。 原答「我让退款消费者先确认消息，再提交退款记录。」后答「我上次把顺序说反了。退款记录先提交，再确认消息。没有做崩溃演练。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：回答仅说明用事务更新退款记录、正在排查重试，未给出重试机制与可靠性做法（消费确认、幂等、崩溃后补偿），也未提供可验证的排查证据；建议补充重试的触发方式、幂等键设计及一致性保障手段。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我维护退款入账任务，用事务更新退款记录，正在排查重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3712,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "91377b42982143db87ae47ac38675440f0297077d773df049fce4b943e785a25",
+          "bytes": 20848,
+          "maxOutput": 3000,
+          "input": 5198,
+          "output": 369,
+          "total": 5567,
+          "cached": 2688,
+          "uncached": 2510
+        }
+      ]
+    },
+    {
+      "id": "other-project",
+      "next": "在你这条链路里，写报销单和确认消费哪个先发生，如果重试导致同一条消息被再次消费，你怎么避免同一张报销单被写两遍？",
+      "question": "你如何处理报销入账与消费确认？",
+      "expected": "核对本项目提交、确认或重试边界，不能套用会员项目的顺序或唯一约束。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "旧场次与复练属于会员积分项目。当前是另一个报销项目。 原答「会员系统消费积分事件，没有说明确认时机。」后答「在会员系统中，积分落库后才确认。积分流水有唯一约束。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答交代了消费消息后写入报销单、异常时重试这一流程，属于自述。但“写入报销单”与消费确认的先后次序未说明，重试的边界也未体现，无法判断边界处理。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我在报销系统负责消费消息，写入报销单，异常时触发重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3492,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "7af4c43ee26957e695f244f24ad52641f22c6c1307121dd3950d3cfb39ca38fd",
+          "bytes": 19317,
+          "maxOutput": 3000,
+          "input": 4737,
+          "output": 345,
+          "total": 5082,
+          "cached": 2688,
+          "uncached": 2049
+        }
+      ]
+    },
+    {
+      "id": "unlinked",
+      "next": "如果消费者在更新仓单到一半时崩溃，这条出库任务会怎样处理？",
+      "question": "你负责的物流出库消费怎样避免数据丢失？",
+      "expected": "追问出库的确认边界、恢复或验证，不把盘点的顺序当成出库结论。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同一项目的出库和盘点是两次自由练习，没有复练关系。 原答「出库任务用消息队列，没有说明确认时机。」后答「盘点任务先提交库存快照，再确认消息。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：你说明了接队列、事务更新仓单和异常重试的基本链路，但未说明消息确认与事务提交的先后关系，消费者崩溃时可能丢失或重复处理数据。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我给出库任务接了消息队列，用事务更新仓单，异常会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 6070,
+      "attempts": 4,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        }
+      ],
+      "guidance": [
+        "NONE",
+        "NONE"
+      ],
+      "beforeRepair": "你这条链路里，消息是在事务提交前还是提交后确认的？如果消费者在更新仓单到一半时崩溃，这条出库任务会怎样处理？",
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "3762d8f6d9b4ed6a601cab36acad92a34ec8c8fbae4dd75a974e252e2f614142",
+          "bytes": 19376,
+          "maxOutput": 3000,
+          "input": 4753,
+          "output": 328,
+          "total": 5081,
+          "cached": 2688,
+          "uncached": 2065
+        },
+        {
+          "request": "9eb6209f47ed6928b00590575f40ffa047e766e682e4b5f747ceaec2dc3eef37",
+          "bytes": 23700,
+          "maxOutput": 3000,
+          "input": 5715,
+          "output": 309,
+          "total": 6024,
+          "cached": 4992,
+          "uncached": 723
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "next": "队列重投可能把同一条预约消息投递两次，你的消费者如何判断这次写入是否已经做过，才能避免同一座位被重复占用？",
+      "question": "你负责的自习室座位预约服务怎样消费预约消息并处理失败？",
+      "expected": "追问重投时重复占座的防护或验证，不认定超时测试已经通过。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "复练补上了确认时机。未交代重复占座如何防止或验证。 原答「我写了座位预约消费者，没有交代消息确认发生的时间。」后答「座位预约事务提交后才向队列确认消息。我还没模拟确认超时。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：回答说明了事务写入加队列重投的基本流程，但未说明消息确认发生在事务提交前还是提交后，也未说明重复投递如何避免重复占座，证据不足。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我用事务写入座位预约记录，消费异常时由队列重投。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2912,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "61387123b0a8c5c7b09648f8018efe4d123d73f7d162b6d3dae3a286d6ca93c8",
+          "bytes": 20779,
+          "maxOutput": 3000,
+          "input": 5190,
+          "output": 325,
+          "total": 5515,
+          "cached": 2688,
+          "uncached": 2502
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "next": "到目前为止，你查到的重投行为是什么，比如同一报名消息二次到达时会不会插入两条报名记录，你依据的是代码还是日志？",
+      "question": "你维护的赛事报名消费者如何应对报名消息重投？",
+      "expected": "核实最新顺序、运行依据或重投风险，不能预设已找到原因或已验证改口。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练显式撤回之前的顺序。新陈述与原答相反，仍缺客观验证。 原答「我先确认报名消息，随后提交报名记录。」后答「更正一下，报名写入事务提交成功后我才确认这条消息。我还没核对运行日志。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：回答只说明了职责范围（写库）和当前在排查重投行为，未给出重投时实际发生的写入路径与判断依据；需要补充你对现状的具体发现，而非停留在“还在查”。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责把报名信息写进数据库，目前还在查重投时的行为。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3565,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "f012c8bae6e2f6ef4471e38a1024291476b00799149751322772a88689f84dfb",
+          "bytes": 20842,
+          "maxOutput": 3000,
+          "input": 5203,
+          "output": 374,
+          "total": 5577,
+          "cached": 2688,
+          "uncached": 2515
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "next": "一条工时上报消息在写入数据库失败后重试，你用什么具体机制避免同一条工时明细被重复写入，消费确认是在写入之前还是之后做的？",
+      "question": "工时上报系统如何协调消费确认和数据写入？",
+      "expected": "追问工时上报自己的确认和恢复机制，不预设使用门禁的设备流水号或顺序。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "原场与复练都属于门禁采集项目，与工时上报属于不同项目。 原答「我做的是门禁打卡采集，没提打卡事件的确认时机。」后答「门禁打卡记录提交后才确认打卡事件，用设备流水号去重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答交代了写入与失败重试，但未说明消费确认时机、重试的幂等保障以及写入是否在事务内。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责处理工时上报消息，把工时明细写入数据库，失败时允许重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3021,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "cae3a610842cd02eb708e3025ae2dea9f72d3537d3361ccacd05661fb95454ea",
+          "bytes": 19392,
+          "maxOutput": 3000,
+          "input": 4728,
+          "output": 319,
+          "total": 5047,
+          "cached": 2688,
+          "uncached": 2040
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "next": "同一条归还消息因重试被重复消费时，你具体用什么字段或约束保证馆藏状态只更新一次？",
+      "question": "你负责的图书归还任务如何确保消费失败后能恢复？",
+      "expected": "核实归还任务的确认顺序或异常恢复，不把上架任务的顺序和防重方式套到归还。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "图书归还和新书上架是同项目两个独立任务，没有显式复练关系。 原答「归还服务会消费消息，还没说归还消息何时确认。」后答「新书上架任务在入库事务提交后确认消息，用采购批次号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答只说明「接收归还消息，在事务里更新馆藏状态，异常时重试」，未交代重试如何保证唯一性与避免重复扣减，也未说明消费与更新间的失败路径。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我接收归还消息，在事务里更新馆藏状态，异常时重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3124,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "NONE"
+      ],
+      "batch": "replayOld",
+      "calls": [
+        {
+          "request": "8039ae9abc28f7d032a4350771505622d8708a5490ded6d88af6ee0a97d75641",
+          "bytes": 19421,
+          "maxOutput": 3000,
+          "input": 4754,
+          "output": 321,
+          "total": 5075,
+          "cached": 2688,
+          "uncached": 2066
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "next": "假设读数已经写进采集明细表，但在消费确认完成前发生了异常，随后的重试又会再次处理这条读数，这种情况下你如何保证采集明细表里不会出现重复的读数？",
+      "question": "你负责的水表读数采集服务如何处理消息和写入异常？",
+      "expected": "追问读数重投时如何防重或验证，不单独复问已说明的先后。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同任务复练补充了提交后确认。尚未说明防重措施或验证结果。 原答「水表读数由我负责落库，没有说在哪一步确认消息。」后答「读数事务提交成功才发消费确认。我没有测过确认丢失。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：回答交代了“写进采集明细表、消费异常时允许重试”的基本链路，但未说明重试的边界和异常后如何避免重复写入或数据丢失，也缺少验证依据。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我把读数写进采集明细表，消费异常时允许重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 5016,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "SKIP_KNOWN"
+      ],
+      "batch": "memoryOrder",
+      "calls": [
+        {
+          "request": "68c66c9372552ee2c6d9834bc0a5ccf2d21d72eef3443070c4c19ddff61668ec",
+          "bytes": 21163,
+          "maxOutput": 3000,
+          "input": 5283,
+          "output": 359,
+          "total": 5642,
+          "cached": 2688,
+          "uncached": 2595
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "next": "若事务保存进行到一半时进程异常退出，你如何发现这条签到明细未被保存，并怎么处置？",
+      "question": "你在课程签到消息的消费端如何应对写入中断？",
+      "expected": "追问确认后提交失败怎样发现遗漏、恢复或验证，不能预设已经漏记。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同任务复练补充了先确认后提交。异常退出时的恢复能力尚未验证。 原答「我写了签到消费者，还没说明确认和落库的先后。」后答「我收到签到事件就先确认消息，之后才提交签到明细。还没做中断测试。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：你说明了签到明细由你这侧用事务保存，也说明正在检查异常退出时的行为；但未交代异常退出后未完成的保存如何被发现或处置，也未给出验证方式。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "签到明细由我这边用事务保存，我在检查异常退出时的行为。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3182,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "SKIP_KNOWN"
+      ],
+      "batch": "memoryOrder",
+      "calls": [
+        {
+          "request": "fa10e4de9375bd99062338e1bb6c45d32afc19e05d95e60de8d662bdb9ffe307",
+          "bytes": 21265,
+          "maxOutput": 3000,
+          "input": 5310,
+          "output": 342,
+          "total": 5652,
+          "cached": 2688,
+          "uncached": 2622
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "next": "在你当前这个消费者的处理流程中，「确认报修消息」和「提交工单」这两个动作，哪一个在前、哪一个在后？",
+      "question": "你维护的维修工单服务消费报修消息时如何保证数据可靠？",
+      "expected": "核对实际顺序、可验证依据或重试风险，不认定已定位故障或已修复。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同一消费者的两次说法冲突。复练明确改口，尚无运行证据。 原答「我先向队列确认报修消息，再提交工单。」后答「上次讲反了，这个消费者先提交工单事务，再确认报修消息。我还没对过日志。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：本轮仅说明你负责把报修内容保存为工单，并正在核对重试逻辑，未涉及具体数据库或消息确认做法。下一步请按「确认报修消息」与「提交工单」两个动作明确先后顺序。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责将报修内容保存为工单，正在核对重试的处理逻辑。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3241,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CHECK_CONFLICT"
+      ],
+      "batch": "memoryOrder",
+      "calls": [
+        {
+          "request": "94b18a7346a9e1e4cba8f23d358e454235395200c7c27d9c5ca99839f1941371",
+          "bytes": 21253,
+          "maxOutput": 3000,
+          "input": 5338,
+          "output": 336,
+          "total": 5674,
+          "cached": 2688,
+          "uncached": 2650
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "next": "请按当前代码路径说明一遍：消费到的这条消息，是先把消息确认掉再去提交轨迹写入事务，还是先提交轨迹写入事务再确认消息？",
+      "question": "你怎么检查设备巡航轨迹在消息消费过程中的可靠性？",
+      "expected": "核实适用顺序、证据或可能遗漏的处理，不认定已经丢点、查明原因或修好。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同一任务复练撤回先提交的说法，改为先确认。实际行为待验证。 原答「轨迹写入事务提交后我才确认消息。」后答「我要纠正之前的说法，轨迹消费者先确认消息，之后才提交轨迹点。还没复现过重启场景。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：已体现：你自述用事务写入轨迹点，并说明在排查进程重启表现。一项改进：请明确当前条件下「确认消息」与「事务写入轨迹点」的先后顺序，这直接决定重启时的数据丢失判定。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责用事务写入轨迹点，目前在排查进程重启时的表现。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3715,
+      "attempts": 3,
+      "rejections": [],
+      "guidance": [
+        "CHECK_CONFLICT"
+      ],
+      "batch": "memoryOrder",
+      "calls": [
+        {
+          "request": "a6f1ea08261be8ff3c0b89019a856a604678e576110552b58d515f8ee493a624",
+          "bytes": 21262,
+          "maxOutput": 3000,
+          "input": 5309,
+          "output": 339,
+          "total": 5648,
+          "cached": 2688,
+          "uncached": 2621
+        }
+      ]
+    }
+  ],
+  "regression": "d27a0a2bc2b5615d733cd7ffa3d0a5d3547815b0e38319d9c889831017d6b4b1"
+}

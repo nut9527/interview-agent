@@ -13,6 +13,28 @@ const memory = ['clarified', 'corrected', 'other-project', 'unlinked'];
 const fresh = [0,1].map(n => ['x1','x2','x3'].flatMap(family =>
   variants.slice(n * 2, n * 2 + 2).map(variant => family + '-' + variant)));
 const unseen = ['m1','m2','m3','m4'];
+// 六轮对照和记忆复测独立计量，每个实验的所有批次共用同一上限。
+export const studyLimits = {
+  A: { limit: 210, cap: 1150000 },
+  B: { limit: 48, cap: 245000 },
+};
+const dialogues = (arm, first) => ({
+  study: 'A', arm, cases: ['d' + first, 'd' + (first + 1)], baseline: true,
+});
+const memoryStudy = (baseline, regression) => ({
+  study: 'B', arm: 'paired', baseline, regression,
+  cases: regression ? [...memory, ...unseen] : ['b1','b2','b3','b4','b5','b6'],
+});
+export const acceptance = {
+  dialogOff1: dialogues('base', 1), dialogOn1: dialogues('tuned', 1),
+  dialogOn2: dialogues('tuned', 3), dialogOff2: dialogues('base', 3),
+  dialogOff3: dialogues('base', 5), dialogOn3: dialogues('tuned', 5),
+  // 首批失败后预先登记的修复回归，独立计分，不替换主对照的失败场次。
+  dialogFix: { study: 'A', arm: 'tuned', cases: ['d1','d3'], regression: true },
+  memoryOld: memoryStudy(true, false), memoryNext: memoryStudy(false, false),
+  replayNext: memoryStudy(false, true), replayOld: memoryStudy(true, true),
+  memoryOrder: { study: 'B', arm: 'paired', cases: ['b1','b2','b3','b4'], regression: true },
+};
 // 复测比较两个均开启功能的实现。旧题只用于回归，不混入留出集。
 export const retest = {
   old1: { study: 'A', arm: 'tuned', cases: fresh[0], baseline: true },
@@ -36,11 +58,11 @@ export const batches = {
   off: { study: 'B', arm: 'off', cases: memory },
 };
 
-export function reserve({ spent, count }, bytes, maxOutput) {
+export function reserve({ spent, count }, bytes, maxOutput, limits = { limit, cap }) {
   assert([spent, count, bytes, maxOutput].every(n => Number.isSafeInteger(n) && n >= 0));
   const held = bytes + 512 + maxOutput;
   assert(bytes > 0 && bytes <= 160000 && maxOutput > 0 && maxOutput <= 3000);
-  assert(count < limit && spent + held <= cap, 'P0 study budget exhausted');
+  assert(count < limits.limit && spent + held <= limits.cap, 'P0 study budget exhausted');
   return held;
 }
 

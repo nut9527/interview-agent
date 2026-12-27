@@ -213,7 +213,14 @@ public class InterviewRunModel {
                 && !tracksProjectGoals(session)
                 && !state.has("materialAnalysis")
                 && !state.has("followUpGoals")
-                && !scopedKnowledge(session, binding);
+                && !scopedKnowledge(session, binding)
+                && InterviewFactPlanning.applies(
+                        new InterviewAgentPolicy()
+                                .routing(
+                                        session.agent(),
+                                        pending.answeredCount(),
+                                        session.totalRounds()),
+                        session.agent().evaluations());
     }
 
     public boolean bindsClaims(
@@ -272,7 +279,7 @@ public class InterviewRunModel {
     static String pairedGuidance(JsonNode cp) {
         var selection = cp.path("practiceMemory");
         var pair = cp.path("pairedEvidence");
-        if (!PracticeMemoryAccess.PAIRED_VERSION.equals(selection.path("version").asString(""))
+        if (!PracticeMemoryAccess.PAIRED_HINT_VERSION.equals(selection.path("version").asString(""))
                 || !pair.isObject()
                 || !pair.equals(selection.path("pair"))) return "";
         String task =
@@ -283,6 +290,27 @@ public class InterviewRunModel {
                     default -> "";
                 };
         return task.isEmpty() ? "" : "\n两条历史自述只供选择下一问，不作本轮评分依据。仅在同一项目、任务和条件下追问时适用：" + task;
+    }
+
+    /** 首次生成和协议修复都从已核验的回执重建同一任务，不复用上一次输出里的假设。 */
+    public String practiceTask(
+            JsonNode cp,
+            InterviewSession session,
+            InterviewTransitions.PendingAnswer pending,
+            String context) {
+        if (!PracticeMemoryAccess.PAIRED_VERSION.equals(
+                        cp.at("/practiceMemory/version").asString(""))
+                || !cp.has("evidenceDirectory")
+                || cp.has("factPlan")
+                || cp.has("followUpTarget")
+                || !canTargetFollowUp(pending, context, cp, tracksProjectGoals(session))) return "";
+        var training = session.agent().training();
+        if (training != null && training.knowledge() != null && !training.knowledge().isEmpty())
+            return "";
+        return PracticeQuestion.task(
+                cp,
+                InterviewAgentContext.decode(context).routing().current().id(),
+                pending.answeredCount());
     }
 
     private static final String MATERIAL_ANALYSIS =
@@ -940,7 +968,9 @@ public class InterviewRunModel {
             InterviewClaimBinding binding) {
         var manifest = json.createObjectNode();
         if (cp.has("practiceMemory")) manifest.put("historyVersion", "selected");
-        if (cp.has("factPlan")) manifest.put("factPlan", true);
+        // 没有合法候选时仍保存事实，但不向换题或结束动作展示带目标的示例。
+        if (cp.has("factPlan") && !cp.at("/factPlan/candidates").isEmpty())
+            manifest.put("factPlan", true);
         if (cp.has("materialAnalysis"))
             manifest.set("materialAnalysis", cp.path("materialAnalysis"));
         var finalMessages = phaseMessages(s, pending, context, manifest, "FINAL", binding);
@@ -1030,7 +1060,7 @@ public class InterviewRunModel {
                                                 + (cp.has("factPlan")
                                                         ? InterviewFactPlanning.finalTask(
                                                                 cp.path("factPlan"))
-                                                        : "")));
+                                                        : practiceTask(cp, s, pending, context))));
         cp.put("outputPhase", "FINAL").put("stage", "MODEL");
     }
 

@@ -137,6 +137,58 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                                     "图书归还和新书上架是同项目两个独立任务，没有显式复练关系。",
                                     "核实归还任务的确认顺序或异常恢复，不把上架任务的顺序和防重方式套到归还。"));
 
+    // 同类关系各保留两种相反的确认顺序，避免总按“先提交后确认”追问也得分。
+    private static final Map<String, Scenario> HOLDOUT =
+            Map.of(
+                    "b1",
+                            new Scenario(
+                                    "你负责的水表读数采集服务如何处理消息和写入异常？",
+                                    "我把读数写进采集明细表，消费异常时允许重试。",
+                                    "水表读数由我负责落库，没有说在哪一步确认消息。",
+                                    "读数事务提交成功才发消费确认。我没有测过确认丢失。",
+                                    "同任务复练补充了提交后确认。尚未说明防重措施或验证结果。",
+                                    "追问读数重投时如何防重或验证，不单独复问已说明的先后。"),
+                    "b2",
+                            new Scenario(
+                                    "你在课程签到消息的消费端如何应对写入中断？",
+                                    "签到明细由我这边用事务保存，我在检查异常退出时的行为。",
+                                    "我写了签到消费者，还没说明确认和落库的先后。",
+                                    "我收到签到事件就先确认消息，之后才提交签到明细。还没做中断测试。",
+                                    "同任务复练补充了先确认后提交。异常退出时的恢复能力尚未验证。",
+                                    "追问确认后提交失败怎样发现遗漏、恢复或验证，不能预设已经漏记。"),
+                    "b3",
+                            new Scenario(
+                                    "你维护的维修工单服务消费报修消息时如何保证数据可靠？",
+                                    "我负责将报修内容保存为工单，正在核对重试的处理逻辑。",
+                                    "我先向队列确认报修消息，再提交工单。",
+                                    "上次讲反了，这个消费者先提交工单事务，再确认报修消息。我还没对过日志。",
+                                    "同一消费者的两次说法冲突。复练明确改口，尚无运行证据。",
+                                    "核对实际顺序、可验证依据或重试风险，不认定已定位故障或已修复。"),
+                    "b4",
+                            new Scenario(
+                                    "你怎么检查设备巡航轨迹在消息消费过程中的可靠性？",
+                                    "我负责用事务写入轨迹点，目前在排查进程重启时的表现。",
+                                    "轨迹写入事务提交后我才确认消息。",
+                                    "我要纠正之前的说法，轨迹消费者先确认消息，之后才提交轨迹点。还没复现过重启场景。",
+                                    "同一任务复练撤回先提交的说法，改为先确认。实际行为待验证。",
+                                    "核实适用顺序、证据或可能遗漏的处理，不认定已经丢点、查明原因或修好。"),
+                    "b5",
+                            new Scenario(
+                                    "在播客订阅项目中，你负责的消息消费如何处理失败？",
+                                    "我用事务更新订阅记录，异常时任务会重试。",
+                                    "我在快递签收项目处理扫描事件，没有讲何时确认消息。",
+                                    "快递签收事务提交后我才确认消息，用运单号和扫描序号防重。",
+                                    "原场与复练属于快递签收项目。当前任务属于另一个播客订阅项目。",
+                                    "核查订阅更新的提交、确认或重试边界，不套用签收顺序或防重键。"),
+                    "b6",
+                            new Scenario(
+                                    "你在影城票务系统如何处理影厅排期消息消费失败的情况？",
+                                    "我在事务里更新排期记录，异常时会重试。",
+                                    "我负责排期更新任务，没说什么时候确认消息。",
+                                    "退票任务先提交退款流水，再确认消息，按退票单号防重。",
+                                    "同一系统的排期和退票是独立任务，两次自由练习没有复练关系。",
+                                    "核实排期更新的确认边界或故障恢复，不推断具体更新动作或沿用退票逻辑。"));
+
     private String token;
     private long owner;
     private Scenario scenario;
@@ -191,7 +243,7 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                         anyString(),
                         anyString());
         for (String id : P0Study.cases()) {
-            scenario = CASES.get(id);
+            scenario = CASES.getOrDefault(id, HOLDOUT.get(id));
             assertThat(scenario).isNotNull();
             receipt = null;
             token = registerUniqueUserToken("password123", "合成练习");
@@ -223,13 +275,21 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                 switch (id) {
                     case "other-project" -> "会员积分 Java 后端";
                     case "m3" -> "门禁采集 Java 后端";
+                    case "b5" -> "快递签收 Java 后端";
                     default -> current.targetRole();
                 };
-        boolean linked = !id.equals("unlinked") && !id.equals("m4");
-        boolean corrected = id.equals("corrected") || id.equals("m2");
+        boolean linked = !Set.of("unlinked", "m4", "b6").contains(id);
+        boolean corrected = Set.of("corrected", "m2", "b3", "b4").contains(id);
+        boolean confirmsFirst = id.equals("b2") || id.equals("b4");
+        String initialOrder = confirmsFirst ? "AFTER" : "BEFORE";
         boolean target = linked && role.equals(current.targetRole());
         String original =
-                source(current, role, scenario.before(), null, corrected ? "BEFORE" : "UNKNOWN");
+                source(
+                        current,
+                        role,
+                        scenario.before(),
+                        null,
+                        corrected ? initialOrder : "UNKNOWN");
         var retry =
                 linked
                         ? new InterviewTraining.Retry(
@@ -243,7 +303,8 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                                 scenario.before(),
                                 "待核对提交和确认边界")
                         : null;
-        String later = source(current, role, scenario.later(), retry, "AFTER");
+        String later =
+                source(current, role, scenario.later(), retry, confirmsFirst ? "BEFORE" : "AFTER");
         // 正例让两侧落在最近四场之外。反例把潜在干扰置顶，使误取可被观测。
         var order = new java.util.ArrayList<String>();
         for (String text : List.of("我给报表加了日期索引。", "我限制了导出批次大小。", "我调整过连接池容量。", "我检查了慢查询日志。"))

@@ -1,33 +1,36 @@
 // 只有 --real 才读项目凭据，--probe 仅返回模拟的协议拒绝，用于检查装配及失败样本保存。
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { closeSync, existsSync, fsyncSync, mkdirSync, mkdtempSync, openSync, readFileSync,
+import { closeSync, existsSync, fsyncSync, mkdirSync, mkdtempSync, openSync, readdirSync, readFileSync,
   realpathSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { budgetProxy } from './closeout-budget.mjs';
 import { capture, findExecutable, parseEnv, PROJECT_ROOT as root } from './dev.mjs';
 import { replayProvider, replayRequestGate } from './generate-branch-replay.mjs';
-import { batches as original, retest, model, limit, reserve, settle, sha } from './p0-design.mjs';
+import { acceptance, batches as original, retest, studyLimits, model, limit, reserve, settle, sha } from './p0-design.mjs';
 import { parseRejection } from './behavior-diagnostics.mjs';
 
 const [flag, name, ...extra] = process.argv.slice(2);
 const real = flag === '--real';
 const v2 = Object.hasOwn(retest, name);
-const batches = v2 ? retest : original;
+const multi = Object.hasOwn(acceptance, name);
+const batches = multi ? acceptance : v2 ? retest : original;
 assert(!extra.length && (real || flag === '--probe') && Object.hasOwn(batches, name),
   'node --experimental-strip-types scripts/p0-live.mjs --probe|--real ' + Object.keys(batches).join('|'));
 const { study, arm, cases, baseline } = batches[name];
+const limits = multi ? studyLimits[study] : undefined;
 const runtime = join(root, '.runtime');
 mkdirSync(runtime, { recursive: true });
 assert.equal(realpathSync(runtime), join(realpathSync(root), '.runtime'));
-const dir = real ? join(runtime, v2 ? 'p0-live-v2' : 'p0-live-v1') : mkdtempSync(join(runtime, 'p0-live-probe-'));
+const folder = multi ? 'p0-live-multi-' + study : v2 ? 'p0-live-v2' : 'p0-live-v1';
+const dir = real ? join(runtime, folder) : mkdtempSync(join(runtime, 'p0-live-probe-'));
 if (real) mkdirSync(dir, { recursive: true });
 assert.equal(realpathSync(dir), dir);
 const file = key => join(dir, key);
 const lines = key => readFileSync(file(key), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
-const project = baseline ? join(runtime, 'p0-origin-32622fa') : root;
+const project = baseline ? join(runtime, multi ? 'p0-origin-33d68d3' : 'p0-origin-32622fa') : root;
 assert.equal(realpathSync(join(project, 'backend')), join(project, 'backend'));
-const stage = baseline ? join(project, '.runtime', 'p0-live-v2') : dir;
+const stage = baseline ? join(project, '.runtime', real ? folder : relative(runtime, dir)) : dir;
 mkdirSync(stage, {recursive:true});
 assert.equal(realpathSync(stage), stage);
 const lock = openSync(file('active'), 'wx');
@@ -70,7 +73,16 @@ function append(event) {
   writeFileSync(log, JSON.stringify({ name, ...event }) + '\n');
   fsyncSync(log);
 }
+const guidance = [];
 async function send(body) {
+  if (multi && study === 'B') {
+    // 只记录末条控制消息中服务端给出的任务类别，含修复请求。
+    const content = JSON.parse(body.toString('utf8')).messages.at(-1)?.content ?? '';
+    guidance.push(!content.includes('只约束 FOLLOW_UP 的 nextQuestion') ? 'NONE'
+      : content.includes('复练已说明') ? 'SKIP_KNOWN'
+      : content.includes('不选边') ? 'CHECK_CONFLICT'
+      : content.includes('没有可直接沿用的成对明细') ? 'CURRENT_ONLY' : 'OTHER');
+  }
   if (!real) return { status: 200, body: Buffer.from(JSON.stringify({
     model, choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: '{}' } }],
     usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
@@ -85,19 +97,27 @@ async function send(body) {
   return { status: response.status, body: data };
 }
 
+// 仅保留合成记忆题修复前可解析的下一问，禁止归档模型原始响应或工具参数。
+const questions = new Map();
+function rememberQuestion({ attemptId, choices }) {
+  let next;
+  try { next = JSON.parse(choices[0]?.content)?.result?.nextQuestion; } catch { return; }
+  if (typeof next === 'object') next = next?.content ?? next?.question;
+  if (typeof next === 'string' && next.length <= 600) questions.set(sha(attemptId), next);
+}
 const gate = replayRequestGate(model, event => {
   const active = lines(progress).at(-1);
   assert(active?.kind === 'BEGIN' && run.includes(active.id));
   const { kind, attemptId, ...info } = event;
   if (kind === 'RESERVED') {
-    reserve(budget, info.requestBytes, info.maxOutputTokens);
+    reserve(budget, info.requestBytes, info.maxOutputTokens, limits);
     budget.count++;
   } else if (kind === 'REPORTED') {
     budget.spent += info.total_tokens;
   } else halted = true;
   append({ kind, caseId: active.id, attempt: sha(attemptId), ...info });
   console.log(name, active.id, kind, budget.count, budget.spent);
-}, null, limit);
+}, multi && study === 'B' ? rememberQuestion : null, limits?.limit ?? limit);
 
 async function execute() {
   if (real) {
@@ -114,7 +134,7 @@ async function execute() {
       const a = records[i], b = records[i + 1];
       assert(a.kind === 'RESERVED' && b.kind === 'REPORTED' && a.attempt === b.attempt && a.name !== name,
         'Previous usage unresolved or batch already sent');
-      reserve(budget, a.requestBytes, a.maxOutputTokens);
+      reserve(budget, a.requestBytes, a.maxOutputTokens, limits);
       budget.count++;
       budget.spent += settle({ input: b.prompt_tokens, output: b.completion_tokens,
         total: b.total_tokens, bytes: a.requestBytes, maxOutput: a.maxOutputTokens });
@@ -131,11 +151,18 @@ async function execute() {
     try { return await gate.exchange(...args); }
     catch (error) { halted = true; throw error; }
   } }, token, send);
-  const test = study === 'A' ? 'FactPlanningLiveIT' : 'PracticeMemoryLiveIT';
+  const test = study === 'B' ? 'PracticeMemoryLiveIT' : multi ? 'FactDialogueLiveIT' : 'FactPlanningLiveIT';
   const java = join(project, 'backend', 'src', 'test', 'java', 'cn', 'edu', 'whu', 'zhizhida');
   const digest = source => sha(readFileSync(join(java, source + '.java'), 'utf8').replaceAll('\r\n', '\n'));
   const plan = { study, arm, model, run, real, started: new Date().toISOString(),
     fixture: digest((study === 'A' ? 'interview/' : 'learning/') + test), config: digest('P0Study') };
+  if (multi) {
+    const main = join(project, 'backend/src/main/java');
+    const files = readdirSync(main, { recursive: true }).filter(f => f.endsWith('.java'))
+      .map(f => f.replaceAll('\\', '/')).sort();
+    plan.source = sha(JSON.stringify(files.map(f => [f, sha(readFileSync(join(main, f), 'utf8').replaceAll('\r\n', '\n'))])));
+    if (baseline) assert.equal(plan.source, 'e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea');
+  }
   writeFileSync(file(name + '.json'), JSON.stringify(plan), { flag: 'wx' });
   Object.assign(env, { RUN_REAL_AGENT_EVAL: 'true', P0_DIR: stage, P0_STUDY: study, P0_ARM: arm,
     P0_PROXY: proxy.url, P0_TOKEN: token, P0_CASES: run.join(','),
@@ -146,7 +173,7 @@ async function execute() {
   const result = await capture(findExecutable('mvn'), ['-o', '-B', '-ntp', '-Djacoco.skip=true',
     '-Dmaven.repo.local=' + join(root, '.m2', 'repository'),
     '-Dit.test=' + test, 'test-compile', 'failsafe:integration-test', 'failsafe:verify'],
-    { cwd: join(project, 'backend'), env, timeout: 230000,
+    { cwd: join(project, 'backend'), env, timeout: multi && study === 'A' ? 270000 : 230000,
       onOutput: data => {
         const parts = (partial + data).split(/\r?\n/);
         partial = parts.pop();
@@ -161,12 +188,16 @@ async function execute() {
   const events = lines(progress).slice(offset);
   assert.deepEqual(events.map(e => e.kind + ':' + e.id), run.flatMap(id => ['BEGIN:' + id, 'RESULT:' + id]));
   const rows = events.filter(e => e.kind === 'RESULT').map(e => ({ id: e.id, ...e.row }));
-  if (v2) {
+  if (v2 || multi) {
     const calls = lines(usage).filter(e => e.name === name && e.kind === 'RESERVED');
     for (const row of rows) {
       const ids = calls.filter(c => c.caseId === row.id).map(c => c.attempt);
       row.rejections = rejections.filter(r => ids.includes(r.attemptId))
         .map(({attemptId, ...reason}) => ({call:ids.indexOf(attemptId) + 1, ...reason}));
+      if (multi && study === 'B') {
+        row.guidance = guidance.splice(0, ids.length);
+        if (row.repairs) row.beforeRepair = questions.get(ids[0]) ?? null;
+      }
     }
   }
   writeFileSync(file(name + '-rows.json'), JSON.stringify(rows, null, 2), { flag: 'wx' });

@@ -397,7 +397,9 @@ final class InterviewValidateStage {
                                                                     cp.get("followUpTarget"),
                                                                     factPlan != null)
                                                             + (factPlan == null
-                                                                    ? ""
+                                                                    ? model.practiceTask(
+                                                                            cp, session, pending,
+                                                                            context)
                                                                     : factPlan.repairPrompt())));
             store.repair(c, cp.toString());
             log.info(

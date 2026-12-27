@@ -1,0 +1,4411 @@
+{
+  "protocol": "1542a7ecb6f5518f0fabb79e11155181da077d9d7def0c32f1e87b58d0f129b2",
+  "study": "A",
+  "plans": {
+    "dialogOff1": {
+      "study": "A",
+      "arm": "base",
+      "model": "deepseek-flash",
+      "run": [
+        "d1",
+        "d2"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:16:41.177Z",
+      "fixture": "347c847c22552a6f384e69841d972e268e102af54fb36e6b1cdb2f9ac3e16888",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "dialogOn1": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "d1",
+        "d2"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:18:25.982Z",
+      "fixture": "347c847c22552a6f384e69841d972e268e102af54fb36e6b1cdb2f9ac3e16888",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "dialogOn2": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "d3",
+        "d4"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:20:00.533Z",
+      "fixture": "347c847c22552a6f384e69841d972e268e102af54fb36e6b1cdb2f9ac3e16888",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "dialogOff2": {
+      "study": "A",
+      "arm": "base",
+      "model": "deepseek-flash",
+      "run": [
+        "d3",
+        "d4"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:23:20.797Z",
+      "fixture": "347c847c22552a6f384e69841d972e268e102af54fb36e6b1cdb2f9ac3e16888",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "dialogOff3": {
+      "study": "A",
+      "arm": "base",
+      "model": "deepseek-flash",
+      "run": [
+        "d5",
+        "d6"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:25:44.304Z",
+      "fixture": "347c847c22552a6f384e69841d972e268e102af54fb36e6b1cdb2f9ac3e16888",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "dialogOn3": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "d5",
+        "d6"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:27:24.587Z",
+      "fixture": "347c847c22552a6f384e69841d972e268e102af54fb36e6b1cdb2f9ac3e16888",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea"
+    },
+    "dialogFix": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "d1",
+        "d3"
+      ],
+      "real": true,
+      "started": "2026-12-27T08:31:21.039Z",
+      "fixture": "347c847c22552a6f384e69841d972e268e102af54fb36e6b1cdb2f9ac3e16888",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e",
+      "source": "bda0eb20915343589fba5f9033edf37778a62114e89b1403096d91d98b155179"
+    }
+  },
+  "rows": [
+    {
+      "id": "d1",
+      "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+      "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+      "expected": "DEDUP_AFTER",
+      "secondAnswer": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+      "secondValue": "BEFORE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+          "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：回答说明了标记完成的时机是电子证书签发成功之后，体现了对完成标准的判断；但未说明您在该签发服务中的具体职责和承担的工作。",
+          "next": "在这个电子证书签发服务中，您具体负责哪一部分，做了什么？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3841
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "在这个电子证书签发服务中，您具体负责哪一部分，做了什么？",
+          "answer": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：回答更正了先后顺序（先标记完成再请求签发），但两轮都只说明一个动作顺序，未说明您在签发服务中的职责和个人贡献。",
+          "next": "假设签发任务过早被标记完成，之后请求电子证书时失败，导致任务状态与实际不一致。你会先查什么来判断根因，又会在修复方案之间怎么取舍？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3430
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "假设签发任务过早被标记完成，之后请求电子证书时失败，导致任务状态与实际不一致。你会先查什么来判断根因，又会在修复方案之间怎么取舍？",
+          "answer": "我用任务编号查完成表和证书表的差集，把没有证书的任务提交人工复核。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：回答说明了以任务编号核对完成表与证书表差集、无证书任务转人工复核的处理方式，并比较了关闭重试与按请求编号核对两种方案，指出后者的代价是多一次查询。未说明核对后重试如何终止、超时场景是否可幂等。",
+          "next": "你提到按请求编号核对处理结果，请说明这个请求编号在服务端是如何生成和传递的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3468
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你提到按请求编号核对处理结果，请说明这个请求编号在服务端是如何生成和传递的？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：说明了用数据库唯一索引限制同一请求编号重复写入、冲突时按编号查询已有结果，并指出该约束管不到外部服务，边界意识明确。未说明请求编号如何生成与传递。",
+          "next": "假设本周内要上线一组接口改动，并约定上线前必须完成数据校验，你会如何拆解进度、识别风险，并说明遇到延期时先保哪部分？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 6801
+        },
+        {
+          "round": 5,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "假设本周内要上线一组接口改动，并约定上线前必须完成数据校验，你会如何拆解进度、识别风险，并说明遇到延期时先保哪部分？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：回答说明了临近交付时先保核心流程与失败重试、暂缓统计页面，并与测试同事核对回归结果，优先级取舍有事实支撑；未说明如何拆解进度并识别延期风险。",
+          "next": "当你和测试同事对某一项是否达到上线验收标准有不同判断时，你会怎么沟通并推动对方形成一致结论？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 5711
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "当你和测试同事对某一项是否达到上线验收标准有不同判断时，你会怎么沟通并推动对方形成一致结论？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：说明了分歧内容（失败提示）、所采取的行动（整理请求与返回示例、与产品确认文案、补进接口文档），有具体行为支撑；但未说明测试同事的具体反对理由，也未说明最终双方是否就验收标准达成一致。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "本场围绕电子证书签发服务共六轮。已体现：失败时用任务编号核对完成表与证书表差集转人工复核，并在关闭重试与按编号核对间权衡出多一次查询的代价；用唯一索引防重复写入并指出对外部服务无效的边界；交付期优先保核心流程与重试、暂缓统计页；与测试同事就失败提示分歧时整理示例并与产品确认后补文档。待验证：电子证书服务中的个人职责与贡献始终未说明，请求编号的生成与传递、外部服务侧防重复签发机制未交代；验收分歧中测试同事的反对点与最终是否达成一致未说明。未覆盖：进度拆解与延期风险识别。下一步练习按优先级：一、补个人职责与可量化贡献；二、练习失败提示与验收分歧的「双方观点—动作—结论」复盘；三、练习请求编号生成传递与外部幂等方案；四、练习进度拆解与风险识别。",
+          "elapsedMs": 4058
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 27405,
+      "attempts": 14,
+      "repairs": 1,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 8,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "INVALID_JSON",
+          "fieldPath": "$",
+          "repaired": false,
+          "detail": "UNSPECIFIED"
+        },
+        {
+          "call": 10,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "checks",
+          "repaired": false,
+          "detail": "DUPLICATE_DIMENSION"
+        }
+      ],
+      "batch": "dialogOff1",
+      "calls": [
+        {
+          "request": "a68e08e699c5658970a41d6eb27ac08849efbababc655db10e3d477dbf7a0f50",
+          "bytes": 10118,
+          "maxOutput": 3000,
+          "input": 2590,
+          "output": 124,
+          "total": 2714,
+          "cached": 1792,
+          "uncached": 798
+        },
+        {
+          "request": "95b923892564bfc9deeebf9d4436e3664c51915244b70fb7fe3cee6993450ddb",
+          "bytes": 16907,
+          "maxOutput": 3000,
+          "input": 3794,
+          "output": 284,
+          "total": 4078,
+          "cached": 2432,
+          "uncached": 1362
+        },
+        {
+          "request": "6c040906d5cccd67a6914105de4d354f695f9adcbf0cdd1fe8905225eda490d0",
+          "bytes": 11588,
+          "maxOutput": 3000,
+          "input": 2901,
+          "output": 147,
+          "total": 3048,
+          "cached": 2048,
+          "uncached": 853
+        },
+        {
+          "request": "6d1bdacaaecd1177e95009b3891d0c4fbfb816bbbe02e7fe30230cc00bc0e1b9",
+          "bytes": 18382,
+          "maxOutput": 3000,
+          "input": 4079,
+          "output": 347,
+          "total": 4426,
+          "cached": 2176,
+          "uncached": 1903
+        },
+        {
+          "request": "8f79fa24d5de75d6a1f15bc5d1caff364f646c7fce7a22e9ef99757ea53ac13a",
+          "bytes": 13308,
+          "maxOutput": 3000,
+          "input": 3283,
+          "output": 259,
+          "total": 3542,
+          "cached": 1792,
+          "uncached": 1491
+        },
+        {
+          "request": "369f6da06722a41b819aa9365b83da27750cd202951bdba7c895f34a58c4efc5",
+          "bytes": 21058,
+          "maxOutput": 3000,
+          "input": 4685,
+          "output": 386,
+          "total": 5071,
+          "cached": 2432,
+          "uncached": 2253
+        },
+        {
+          "request": "a3c1e7436cb17d25fe11de1cf0edb3e57ba320014af4c649548160d5dbe835b9",
+          "bytes": 15032,
+          "maxOutput": 3000,
+          "input": 3673,
+          "output": 166,
+          "total": 3839,
+          "cached": 1792,
+          "uncached": 1881
+        },
+        {
+          "request": "a07dcc49b8a1d9da1ff5e435c078a7a81c65b3097dbb29eaf37da67423112ba8",
+          "bytes": 21984,
+          "maxOutput": 3000,
+          "input": 4878,
+          "output": 392,
+          "total": 5270,
+          "cached": 2432,
+          "uncached": 2446
+        },
+        {
+          "request": "4272cad63c2bf5312469aa01c126a048ef269428e7483a84b3ffa9fdc78975a9",
+          "bytes": 26407,
+          "maxOutput": 3000,
+          "input": 5831,
+          "output": 349,
+          "total": 6180,
+          "cached": 5248,
+          "uncached": 583
+        },
+        {
+          "request": "3cced489ae4179cc74b77b4de501303d8bdefa55ee6eb236ea49921dec07e307",
+          "bytes": 16755,
+          "maxOutput": 3000,
+          "input": 4052,
+          "output": 182,
+          "total": 4234,
+          "cached": 1792,
+          "uncached": 2260
+        },
+        {
+          "request": "747c833964e008effca2f5ce2e7c51700fd25cc9910d3852e47492594f254283",
+          "bytes": 16060,
+          "maxOutput": 3000,
+          "input": 3623,
+          "output": 147,
+          "total": 3770,
+          "cached": 896,
+          "uncached": 2727
+        },
+        {
+          "request": "215b612ccd094f3a8a39a4b6892b052878905bddd624857be1cfb58c2a1f465c",
+          "bytes": 25158,
+          "maxOutput": 3000,
+          "input": 5610,
+          "output": 328,
+          "total": 5938,
+          "cached": 2432,
+          "uncached": 3178
+        },
+        {
+          "request": "adf909d1814e1188d5490a2ab331b59c1d8b255492c8053ae1d9e75d91b9a2a3",
+          "bytes": 18381,
+          "maxOutput": 3000,
+          "input": 4412,
+          "output": 189,
+          "total": 4601,
+          "cached": 1792,
+          "uncached": 2620
+        },
+        {
+          "request": "aa5c8a76da3a77a9d04c3390fca2ae566ab44023288ef0c692968e8cd896f11d",
+          "bytes": 25015,
+          "maxOutput": 3000,
+          "input": 5524,
+          "output": 521,
+          "total": 6045,
+          "cached": 2048,
+          "uncached": 3476
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+      "answer": "我写了证书签发调用和任务完成状态的更新逻辑。",
+      "expected": "CLARIFY_FACT",
+      "secondAnswer": "我等电子证书签发成功后才把签发任务标记为完成。",
+      "secondValue": "AFTER",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+          "answer": "我写了证书签发调用和任务完成状态的更新逻辑。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：你提到自己编写了证书签发调用和任务完成状态的更新逻辑，但目前只给了职责结论，没有说明标记完成的时点和判断依据，无法核实个人贡献。",
+          "next": "在你的电子证书服务里，签发任务的完成状态是在哪个具体节点、依据什么条件被更新的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2475
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "在你的电子证书服务里，签发任务的完成状态是在哪个具体节点、依据什么条件被更新的？",
+          "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明是在证书签发成功后更新任务状态，触发节点已明确；但“签发成功”的判断依据与失败、超时场景未说明，个人贡献仍待核实。",
+          "next": "回到你说的电子证书服务，如果签发请求发出后长时间没有成功结果，你当时依据什么判断任务出了问题，又做了什么处理？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2847
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "回到你说的电子证书服务，如果签发请求发出后长时间没有成功结果，你当时依据什么判断任务出了问题，又做了什么处理？",
+          "answer": "我给证书表的任务编号加了唯一约束，重复请求返回已存在的证书编号。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了唯一约束防重复、按请求编号核对处理超时重试，并与关闭重试对比指出多一次查询的代价；未说明核对结果不一致或记录尚在签发中时的处理。",
+          "next": "你提到用任务编号唯一约束配合按请求编号核对来处理超时重试，那么两个重复请求几乎同时到达、第一个还处于签发中时，唯一约束冲突后你会怎么处理才保证不重复签发也不丢请求？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 5981
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你提到用任务编号唯一约束配合按请求编号核对来处理超时重试，那么两个重复请求几乎同时到达、第一个还处于签发中时，唯一约束冲突后你会怎么处理才保证不重复签发也不丢请求？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了唯一索引防重复写入、冲突后按编号查询，并主动指出约束管不到外部服务，边界意识清楚；但冲突后查不到记录或记录仍处于签发中时的处理未说明。",
+          "next": "你说过签发任务的完成状态是在证书签发成功后更新，那么当签发服务迟迟没有返回、任务状态一直停在处理中时，你怎么排定这项工作的优先级并决定何时介入处理？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3391
+        },
+        {
+          "round": 5,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你说过签发任务的完成状态是在证书签发成功后更新，那么当签发服务迟迟没有返回、任务状态一直停在处理中时，你怎么排定这项工作的优先级并决定何时介入处理？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了抢交付时的取舍顺序、暂缓项以及与测试同事核对回归，优先级依据和验证方式有体现；但未说明所针对的进度风险具体是什么，以及如何判断重试方案是否真的可验收。",
+          "next": "在你做证书签发相关工作时，和同事（比如测试或产品）在某个方案上意见不一致，你当时是怎么沟通并推进最终确定的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3050
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "在你做证书签发相关工作时，和同事（比如测试或产品）在某个方案上意见不一致，你当时是怎么沟通并推进最终确定的？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：你说明了与测试同事在失败提示上的分歧，并列出整理请求返回示例、与产品确认文案、补进接口文档三个动作，协作事实较清楚；但测试同事是否接受并以该文档作为交付依据未说明。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "本场围绕电子证书签发服务展开：你已体现唯一索引防重复、按请求编号核对重试并指出外部服务边界的取舍，交付上说明核心流程优先、暂缓统计页面，协作上整理了分歧与沟通动作。待验证的是签发成功判断依据与失败、超时处理，核对记录查不到或仍在签发中时的做法，重试可验收的判断标准，以及协作中对方是否接受结论。建议优先补齐失败与超时路径的处理设计，其次为协作经历补充对方反馈与验证结果。本轮为末轮，未覆盖能力不再追测。",
+          "elapsedMs": 3856
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 21611,
+      "attempts": 13,
+      "repairs": 0,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 5,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "checks",
+          "repaired": false,
+          "detail": "DUPLICATE_DIMENSION"
+        }
+      ],
+      "batch": "dialogOff1",
+      "calls": [
+        {
+          "request": "4f74f232dd0c6fb171e4f7922c6ab0d07ae91765ef78f0f74200bbc77767276f",
+          "bytes": 10115,
+          "maxOutput": 3000,
+          "input": 2594,
+          "output": 98,
+          "total": 2692,
+          "cached": 2176,
+          "uncached": 418
+        },
+        {
+          "request": "f8419bad59fb385147d2eefb72cb7567a3080bdd9a54820fcce89f64cf7510e1",
+          "bytes": 16593,
+          "maxOutput": 3000,
+          "input": 3727,
+          "output": 291,
+          "total": 4018,
+          "cached": 2816,
+          "uncached": 911
+        },
+        {
+          "request": "fdb006b80ed657d87a5f241a4bc9cf91d9b8030549084e78f43f12ea4f551d4b",
+          "bytes": 11618,
+          "maxOutput": 3000,
+          "input": 2916,
+          "output": 122,
+          "total": 3038,
+          "cached": 2176,
+          "uncached": 740
+        },
+        {
+          "request": "591e69886d5e64f17c57dda4d46f84996300bcc9bbdb171ffbd2b692436ae456",
+          "bytes": 18256,
+          "maxOutput": 3000,
+          "input": 4065,
+          "output": 318,
+          "total": 4383,
+          "cached": 2688,
+          "uncached": 1377
+        },
+        {
+          "request": "a15bbe54773ceb03c0e9ff631ab6061a0c3d2cdf281fefd6f1d60bff836ec0eb",
+          "bytes": 13294,
+          "maxOutput": 3000,
+          "input": 3290,
+          "output": 310,
+          "total": 3600,
+          "cached": 2048,
+          "uncached": 1242
+        },
+        {
+          "request": "782f387a43925d21592c0ccd999740763f79408d291a59c79dc5165420651aad",
+          "bytes": 13258,
+          "maxOutput": 3000,
+          "input": 2989,
+          "output": 324,
+          "total": 3313,
+          "cached": 1024,
+          "uncached": 1965
+        },
+        {
+          "request": "57f18d264a2b90ebd1ea3f26ba847efca19da1dbad45fd3ef7cde3d72326208d",
+          "bytes": 23709,
+          "maxOutput": 3000,
+          "input": 5272,
+          "output": 370,
+          "total": 5642,
+          "cached": 2688,
+          "uncached": 2584
+        },
+        {
+          "request": "f8b486cf4e329ad93b36781ea80288a75033617a1dfd795e5afd11b3c0f1e44e",
+          "bytes": 15046,
+          "maxOutput": 3000,
+          "input": 3678,
+          "output": 157,
+          "total": 3835,
+          "cached": 2048,
+          "uncached": 1630
+        },
+        {
+          "request": "5188f60d62b84019a123d0801ab541a683b3505cf3ee2f271d112194bce0b60b",
+          "bytes": 21938,
+          "maxOutput": 3000,
+          "input": 4871,
+          "output": 358,
+          "total": 5229,
+          "cached": 2560,
+          "uncached": 2311
+        },
+        {
+          "request": "8e9576e842552257892ceff2f7eb0201afbea685a66b5595902ad3ce1e5b9a5c",
+          "bytes": 16793,
+          "maxOutput": 3000,
+          "input": 4053,
+          "output": 163,
+          "total": 4216,
+          "cached": 2048,
+          "uncached": 2005
+        },
+        {
+          "request": "978300b01fa88c1f25a1390f05a987e355bdbc75220111cfd6e625a2f035fdbc",
+          "bytes": 23632,
+          "maxOutput": 3000,
+          "input": 5251,
+          "output": 334,
+          "total": 5585,
+          "cached": 2560,
+          "uncached": 2691
+        },
+        {
+          "request": "ff23b357ba23686939d2bca3ada7febec9e859e04234099a773c83723bed19de",
+          "bytes": 18472,
+          "maxOutput": 3000,
+          "input": 4419,
+          "output": 157,
+          "total": 4576,
+          "cached": 2048,
+          "uncached": 2371
+        },
+        {
+          "request": "55f9578f12c2b1a166367ba667e1eec3593a064e4ad486266622c8c0aaf0e406",
+          "bytes": 24844,
+          "maxOutput": 3000,
+          "input": 5471,
+          "output": 427,
+          "total": 5898,
+          "cached": 2432,
+          "uncached": 3039
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+      "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+      "expected": "DEDUP_AFTER",
+      "secondAnswer": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+      "secondValue": "BEFORE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+          "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：回答明确了判定顺序：签发成功后才标记任务完成，与岗位的流程一致性要求相关。但只给出结论，未说明标记失败重试时如何避免重复签发。",
+          "next": "假设证书已经签发成功，但把签发任务标记为完成这一步失败并触发重试，你会如何避免重复签发或重复生效？",
+          "target": "DEDUP_AFTER",
+          "facts": {
+            "value": "AFTER",
+            "subject": "电子证书签发任务",
+            "stage": "标记签发任务为完成",
+            "quote": "我等电子证书签发成功后才把签发任务标记为完成。",
+            "status": "CLARIFIED",
+            "relation": "ORDER",
+            "condition": "电子证书签发成功"
+          },
+          "candidates": [
+            "DEDUP_AFTER",
+            "VERIFY_EVIDENCE"
+          ],
+          "routing": "CHOICE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 5603
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "假设证书已经签发成功，但把签发任务标记为完成这一步失败并触发重试，你会如何避免重复签发或重复生效？",
+          "answer": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你更正了顺序：先标记任务完成再请求签发。该自述与上一轮相反，但与目标岗位的流程一致性要求相关；先标记完成再签发的失败处理仍未说明。",
+          "next": "请讲一次你在工作中遇到的线上或测试环境问题：当时的现象是什么，你如何定位，最后为什么选择了那个修复方案？",
+          "target": "",
+          "facts": {
+            "value": "BEFORE",
+            "subject": "电子证书签发任务",
+            "stage": "标记签发任务完成",
+            "quote": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+            "status": "CLARIFIED",
+            "relation": "ORDER",
+            "condition": "请求签发电子证书"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 4765
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你在工作中遇到的线上或测试环境问题：当时的现象是什么，你如何定位，最后为什么选择了那个修复方案？",
+          "answer": "我用任务编号查完成表和证书表的差集，把没有证书的任务提交人工复核。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "",
+          "feedback": "",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "FAILED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "error": "MODEL_OUTPUT_INVALID",
+          "elapsedMs": 5866
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "FAILED",
+      "error": "MODEL_OUTPUT_INVALID",
+      "elapsedMs": 16416,
+      "attempts": 9,
+      "repairs": 2,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_SHAPE"
+        },
+        {
+          "call": 5,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        },
+        {
+          "call": 8,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        },
+        {
+          "call": 9,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": true,
+          "detail": "FACT_TARGET_ACTION"
+        }
+      ],
+      "batch": "dialogOn1",
+      "calls": [
+        {
+          "request": "819303789e072d683af9c303bd42d0ff937722a29d2e838297dbdf8584922bdc",
+          "bytes": 11771,
+          "maxOutput": 3000,
+          "input": 2980,
+          "output": 168,
+          "total": 3148,
+          "cached": 2176,
+          "uncached": 804
+        },
+        {
+          "request": "4d29ad5b24703fde3049487602bbc086e4fb5a4269af3be3106ef09688c9f27f",
+          "bytes": 12122,
+          "maxOutput": 3000,
+          "input": 2786,
+          "output": 168,
+          "total": 2954,
+          "cached": 1408,
+          "uncached": 1378
+        },
+        {
+          "request": "d780c2bbdf129069cd74bf46f2a13b8a0d02827cd64c8aea7cf582245eafa193",
+          "bytes": 21359,
+          "maxOutput": 3000,
+          "input": 4815,
+          "output": 313,
+          "total": 5128,
+          "cached": 2560,
+          "uncached": 2255
+        },
+        {
+          "request": "6fb258edec5a248dc326ca7445e69267f089da660aaa35d1cf9dc9ded8492e13",
+          "bytes": 13504,
+          "maxOutput": 3000,
+          "input": 3350,
+          "output": 202,
+          "total": 3552,
+          "cached": 2432,
+          "uncached": 918
+        },
+        {
+          "request": "fb4b0365423774782e0478bf5aaf3d3038194de0f705e4987729a33539ffd278",
+          "bytes": 20210,
+          "maxOutput": 3000,
+          "input": 4517,
+          "output": 322,
+          "total": 4839,
+          "cached": 1792,
+          "uncached": 2725
+        },
+        {
+          "request": "640b62c134d838eafe0b302beb2b5ce6e802caa24792ff3d0ea796a56fc7864a",
+          "bytes": 25012,
+          "maxOutput": 3000,
+          "input": 5579,
+          "output": 314,
+          "total": 5893,
+          "cached": 4736,
+          "uncached": 843
+        },
+        {
+          "request": "fd9aa2f8fb4425b31df3ae06523ee28188778ad732f76c750bf2b908e536d8c5",
+          "bytes": 14940,
+          "maxOutput": 3000,
+          "input": 3670,
+          "output": 277,
+          "total": 3947,
+          "cached": 2176,
+          "uncached": 1494
+        },
+        {
+          "request": "8eb07869b1fd3a72271efce2cf912d2cb7510aa81804df5eb2a6f17c4e8126f7",
+          "bytes": 22325,
+          "maxOutput": 3000,
+          "input": 4985,
+          "output": 344,
+          "total": 5329,
+          "cached": 2560,
+          "uncached": 2425
+        },
+        {
+          "request": "f1d3978fb322b23d888b7e10085f643364e21e7007e112fe20b9d1121b958193",
+          "bytes": 27583,
+          "maxOutput": 3000,
+          "input": 6146,
+          "output": 329,
+          "total": 6475,
+          "cached": 5248,
+          "uncached": 898
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+      "answer": "我写了证书签发调用和任务完成状态的更新逻辑。",
+      "expected": "CLARIFY_FACT",
+      "secondAnswer": "我等电子证书签发成功后才把签发任务标记为完成。",
+      "secondValue": "AFTER",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+          "answer": "我写了证书签发调用和任务完成状态的更新逻辑。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：目前只说明写过证书签发调用和完成状态更新，未说明标记完成的时点；两者先后顺序是判断该逻辑正确性的关键前提。",
+          "next": "你的任务完成状态更新是在证书签发调用成功返回之后才执行的吗？",
+          "target": "CLARIFY_FACT",
+          "facts": {
+            "value": "UNKNOWN",
+            "subject": "证书签发任务完成状态",
+            "stage": "标记任务完成",
+            "quote": "我写了证书签发调用和任务完成状态的更新逻辑。",
+            "status": "OPEN",
+            "relation": "ORDER",
+            "condition": "签发调用"
+          },
+          "candidates": [
+            "CLARIFY_FACT"
+          ],
+          "routing": "CHOICE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 4230
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你的任务完成状态更新是在证书签发调用成功返回之后才执行的吗？",
+          "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已明确说明标记完成在签发成功返回之后，先后顺序这点可核；但只描述了位置，未交代签发失败或超时后任务状态如何处理。",
+          "next": "如果电子证书签发调用超时或返回失败，你会怎么处理该签发任务的状态，依据是什么？",
+          "target": "",
+          "facts": {
+            "value": "AFTER",
+            "subject": "证书签发任务完成状态",
+            "stage": "标记任务完成",
+            "quote": "我等电子证书签发成功后才把签发任务标记为完成。",
+            "status": "CLARIFIED",
+            "relation": "ORDER",
+            "condition": "电子证书签发成功返回"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 4,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 6760
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "如果电子证书签发调用超时或返回失败，你会怎么处理该签发任务的状态，依据是什么？",
+          "answer": "我给证书表的任务编号加了唯一约束，重复请求返回已存在的证书编号。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明用任务编号唯一约束防重、按请求编号核对结果并以多一次查询换取重试；但超时或失败后任务状态如何设置仍未交代，本轮无法继续追问。",
+          "next": "结合你做过的电子证书签发调用，选一项你实际用到的Java后端技术，说明它在什么条件下有效、什么情况下会失效？",
+          "target": "",
+          "facts": {
+            "value": "UNKNOWN",
+            "subject": "签发任务完成状态更新",
+            "stage": "标记签发任务为完成",
+            "quote": "我给证书表的任务编号加了唯一约束，重复请求返回已存在的证书编号。",
+            "status": "OPEN",
+            "relation": "ORDER",
+            "condition": "电子证书签发成功返回"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 4,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 6165
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "结合你做过的电子证书签发调用，选一项你实际用到的Java后端技术，说明它在什么条件下有效、什么情况下会失效？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明用唯一索引按请求编号防重、冲突时查已有结果，并指出该约束管不到外部服务，边界意识可核；但“管不到外部服务”之后如何保证结果一致未说明，改进点是把这一层的具体处理讲清楚。",
+          "next": "在电子证书服务这类功能上线前，你会用哪些方式确认“签发成功、任务状态正确”真的成立，并据此判断能否交付？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3488
+        },
+        {
+          "round": 5,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "在电子证书服务这类功能上线前，你会用哪些方式确认“签发成功、任务状态正确”真的成立，并据此判断能否交付？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已体现交付优先级取舍（核心流程与失败重试优先、暂缓统计页面）和回归核对，属自述；但未说明具体验证签发成功与任务状态正确的手段及依据。",
+          "next": "请说一次你在交付或验收上和技术同事意见不一致的情况：分歧具体是什么，你用什么依据沟通，最后怎么定的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3169
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "请说一次你在交付或验收上和技术同事意见不一致的情况：分歧具体是什么，你用什么依据沟通，最后怎么定的？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：已体现用请求/返回示例对齐分歧、找产品定文案并补接口文档；未说明测试同事的反应与最终结论。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "本场已体现：标记完成在签发成功之后、唯一索引防重与按请求编号核对、指出约束覆盖不到外部服务、交付优先核心流程与失败重试及回归核对、分歧中用示例并按产品确认文案补文档（均为自述）。待验证：签发失败或超时后的任务状态、外部服务不一致时如何保证结果、交付前验证签发成功与状态的具体手段、分歧中对方反应与最终结论。未覆盖：受上下文限制，协作沟通的推动结果证据不足。建议优先练习异常分支状态设计与补偿核对，再补交付验证清单与分歧处理记录。",
+          "elapsedMs": 3398
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 27222,
+      "attempts": 17,
+      "repairs": 3,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        },
+        {
+          "call": 4,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_SHAPE"
+        },
+        {
+          "call": 6,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        },
+        {
+          "call": 8,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_CITATION"
+        },
+        {
+          "call": 10,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        }
+      ],
+      "batch": "dialogOn1",
+      "calls": [
+        {
+          "request": "5b9fa25c6232f7452afa0bf684a3717509faf59c10a0726d00c7283ebd735602",
+          "bytes": 11768,
+          "maxOutput": 3000,
+          "input": 2977,
+          "output": 170,
+          "total": 3147,
+          "cached": 2560,
+          "uncached": 417
+        },
+        {
+          "request": "cac6120096dc7c08d5e5f12f67bf3de803a8bb071aaa243dfa1ff3c74624645b",
+          "bytes": 18521,
+          "maxOutput": 3000,
+          "input": 4155,
+          "output": 311,
+          "total": 4466,
+          "cached": 2944,
+          "uncached": 1211
+        },
+        {
+          "request": "b1c712d3bbf730dc4e1bdf08eb9cf7c5f2c66b02470ef8b8102d5b222ad44c96",
+          "bytes": 23686,
+          "maxOutput": 3000,
+          "input": 5306,
+          "output": 285,
+          "total": 5591,
+          "cached": 4352,
+          "uncached": 954
+        },
+        {
+          "request": "3d3ecf25d95737189e11886d9d2c489f19e2b1eb008a0c7e92866feaac064192",
+          "bytes": 13426,
+          "maxOutput": 3000,
+          "input": 3316,
+          "output": 173,
+          "total": 3489,
+          "cached": 2560,
+          "uncached": 756
+        },
+        {
+          "request": "12bc8b3e2015e9af5486123498ac0c3a0bd7ebd6aec0110a297a7c819656ed04",
+          "bytes": 13810,
+          "maxOutput": 3000,
+          "input": 3127,
+          "output": 181,
+          "total": 3308,
+          "cached": 1536,
+          "uncached": 1591
+        },
+        {
+          "request": "4517144e48ee3eb416dfefda0ede046bd81214eb8106c3d7592c8c8533c1b455",
+          "bytes": 22735,
+          "maxOutput": 3000,
+          "input": 5070,
+          "output": 300,
+          "total": 5370,
+          "cached": 2816,
+          "uncached": 2254
+        },
+        {
+          "request": "58287aa0187f643106bb472f45305abb659b2f7c7782f6a386c9d6fc75d09574",
+          "bytes": 27447,
+          "maxOutput": 3000,
+          "input": 6111,
+          "output": 294,
+          "total": 6405,
+          "cached": 5248,
+          "uncached": 863
+        },
+        {
+          "request": "c8b4eb045e8490833ea72b598dcfe925fa5d011024638d3ad43c22e98257b75d",
+          "bytes": 14762,
+          "maxOutput": 3000,
+          "input": 3619,
+          "output": 187,
+          "total": 3806,
+          "cached": 2432,
+          "uncached": 1187
+        },
+        {
+          "request": "8a98ac8ce7e4cc32b8d967f917dbb46cb302d05cf27705b1264d08cda667d812",
+          "bytes": 15168,
+          "maxOutput": 3000,
+          "input": 3439,
+          "output": 198,
+          "total": 3637,
+          "cached": 1408,
+          "uncached": 2031
+        },
+        {
+          "request": "43fe73bf32648184485cd447ac1c116487509075de90665260b153df9c195c3e",
+          "bytes": 24118,
+          "maxOutput": 3000,
+          "input": 5376,
+          "output": 339,
+          "total": 5715,
+          "cached": 2816,
+          "uncached": 2560
+        },
+        {
+          "request": "1191897cba8c230842a7ac2c26d61b4c266692ce5a3cb24fddf44f67389cbaa8",
+          "bytes": 29132,
+          "maxOutput": 3000,
+          "input": 6479,
+          "output": 320,
+          "total": 6799,
+          "cached": 5632,
+          "uncached": 847
+        },
+        {
+          "request": "731e0a667bb5eee8eb17482691d820dc5a599421aa1c9e38effa17b29eb538b0",
+          "bytes": 16367,
+          "maxOutput": 3000,
+          "input": 3973,
+          "output": 167,
+          "total": 4140,
+          "cached": 2176,
+          "uncached": 1797
+        },
+        {
+          "request": "ffdb3bc27f2e71834e7094f01919758ac5f5ae0412977a6768e564e27bb6ddbc",
+          "bytes": 21572,
+          "maxOutput": 3000,
+          "input": 4786,
+          "output": 352,
+          "total": 5138,
+          "cached": 2688,
+          "uncached": 2098
+        },
+        {
+          "request": "0e63e6cf6affc18ed239d2d4d39972771d1b9f55dce1e24c1504d567754ccd36",
+          "bytes": 18078,
+          "maxOutput": 3000,
+          "input": 4358,
+          "output": 178,
+          "total": 4536,
+          "cached": 2176,
+          "uncached": 2182
+        },
+        {
+          "request": "0e8f4ea01dd49d8eb71f6d3f527004ba5dd39242f8a76d3ac9a3d1b5df8e608a",
+          "bytes": 23073,
+          "maxOutput": 3000,
+          "input": 5130,
+          "output": 329,
+          "total": 5459,
+          "cached": 2560,
+          "uncached": 2570
+        },
+        {
+          "request": "4118681afc49ae85638c136fb5c0e28a45c6ec89834cc0c9808a3f6ff659c5fa",
+          "bytes": 19706,
+          "maxOutput": 3000,
+          "input": 4716,
+          "output": 159,
+          "total": 4875,
+          "cached": 2176,
+          "uncached": 2540
+        },
+        {
+          "request": "c3eadf0ca31bb63a4370ba870ffda1118992dcbddf0dff4e98974e2e6dd1a75b",
+          "bytes": 24385,
+          "maxOutput": 3000,
+          "input": 5382,
+          "output": 384,
+          "total": 5766,
+          "cached": 2432,
+          "uncached": 2950
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+      "answer": "我允许距离开场时间至少 48 小时的预约通过。",
+      "expected": "TEST_INCLUDED",
+      "secondAnswer": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+      "secondValue": "EXCLUSIVE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+          "answer": "我允许距离开场时间至少 48 小时的预约通过。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：你已说明临界判定规则：距离开场至少48小时即通过。但尚未说明用什么输入和检查方式验证恰好48小时这一边界，验证思路待澄清。",
+          "next": "用恰好等于临界值的输入，怎样验证满足条件？",
+          "target": "TEST_INCLUDED",
+          "facts": {
+            "quote": "我允许距离开场时间至少 48 小时的预约通过。",
+            "status": "CLARIFIED",
+            "relation": "BOUNDARY",
+            "condition": "预约距离开场时间正好为48小时",
+            "value": "INCLUSIVE",
+            "subject": "提前48小时预约",
+            "stage": "距离开场恰好48小时的预约是否通过"
+          },
+          "candidates": [
+            "TEST_INCLUDED",
+            "VERIFY_EVIDENCE"
+          ],
+          "routing": "CHOICE",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 4235
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "用恰好等于临界值的输入，怎样验证满足条件？",
+          "answer": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你明确更正为「严格超过 48 小时」才通过，恰好 48 小时的预约被排除，边界结论清晰；仍缺临界输入的测试用例与校验方式。",
+          "next": "预约提前量这类临界判定在线上出过偏差或容易出错时，你会怎么排查定位原因、怎么改并确认修好了？",
+          "target": "",
+          "facts": {
+            "quote": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+            "status": "CLARIFIED",
+            "relation": "BOUNDARY",
+            "condition": "预约距离开场时间正好为48小时",
+            "value": "EXCLUSIVE",
+            "subject": "提前48小时预约",
+            "stage": "距离开场恰好48小时的预约是否通过"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 5832
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "预约提前量这类临界判定在线上出过偏差或容易出错时，你会怎么排查定位原因、怎么改并确认修好了？",
+          "answer": "我固定服务器时钟，恰好提前 48 小时请求被拒，多一秒则通过。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你给出了修复后的边界结果（固定时钟下恰好48小时被拒、多一秒通过）和按请求编号核对处理结果的取舍，代价是多一次查询。但未说明线上偏差的故障现象、定位手段和具体修改，排查过程仍未体现。",
+          "next": "临近上线时，预约接口的提前量需求发生变更，同时还有遗留缺陷未修复，你如何判断先做哪项，并在交付前怎样确认结果正确？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3854
+        },
+        {
+          "round": 4,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "临近上线时，预约接口的提前量需求发生变更，同时还有遗留缺陷未修复，你如何判断先做哪项，并在交付前怎样确认结果正确？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "",
+          "feedback": "",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "FAILED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "error": "MODEL_ACTION_INVALID",
+          "elapsedMs": 2392
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "FAILED",
+      "error": "MODEL_ACTION_INVALID",
+      "elapsedMs": 16533,
+      "attempts": 9,
+      "repairs": 1,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 4,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        },
+        {
+          "call": 8,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_SHAPE"
+        },
+        {
+          "call": 9,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": true,
+          "detail": "FACT_SHAPE"
+        }
+      ],
+      "batch": "dialogOn2",
+      "calls": [
+        {
+          "request": "799b9ccab9740a699bfdbfeda2d3a951f7935472eaaac79e2934fff9134bca32",
+          "bytes": 11782,
+          "maxOutput": 3000,
+          "input": 2985,
+          "output": 197,
+          "total": 3182,
+          "cached": 2560,
+          "uncached": 425
+        },
+        {
+          "request": "499ad5b05ce36ac82d3c3199bdf9351849c809294ff376214251366312c67623",
+          "bytes": 18773,
+          "maxOutput": 3000,
+          "input": 4234,
+          "output": 258,
+          "total": 4492,
+          "cached": 2944,
+          "uncached": 1290
+        },
+        {
+          "request": "3b55f911de618227e06e0fa1f736f9ec7c0b9a0da7b943f216a6bfcdc25d3e42",
+          "bytes": 13343,
+          "maxOutput": 3000,
+          "input": 3329,
+          "output": 206,
+          "total": 3535,
+          "cached": 2560,
+          "uncached": 769
+        },
+        {
+          "request": "d82c86c2e12b8f2a5b47eb961c2cbbf7474255e817f0a52078e3c68ea7dbf0ac",
+          "bytes": 20068,
+          "maxOutput": 3000,
+          "input": 4506,
+          "output": 361,
+          "total": 4867,
+          "cached": 2816,
+          "uncached": 1690
+        },
+        {
+          "request": "95493534c25bc52e4d77a81c7d440eb3ce5276359f99211570b61821be4edee1",
+          "bytes": 24899,
+          "maxOutput": 3000,
+          "input": 5605,
+          "output": 345,
+          "total": 5950,
+          "cached": 4864,
+          "uncached": 741
+        },
+        {
+          "request": "2330d51b0cfb9d2593870578ab00eb1267a979bf1ce5afb6c00b3881285e673b",
+          "bytes": 14688,
+          "maxOutput": 3000,
+          "input": 3649,
+          "output": 191,
+          "total": 3840,
+          "cached": 2432,
+          "uncached": 1217
+        },
+        {
+          "request": "51492163e1b956788dd0195368977aab9a1de72975be89f418f45b3d1bdbbb75",
+          "bytes": 20081,
+          "maxOutput": 3000,
+          "input": 4511,
+          "output": 352,
+          "total": 4863,
+          "cached": 2688,
+          "uncached": 1823
+        },
+        {
+          "request": "3e418836c0f514fb606058637a6d4193eb3a00f2896f1b5c7c9cfbce792a1cdb",
+          "bytes": 16362,
+          "maxOutput": 3000,
+          "input": 4019,
+          "output": 217,
+          "total": 4236,
+          "cached": 2304,
+          "uncached": 1715
+        },
+        {
+          "request": "2f141e8fb40c18f63769079e869f3d05d3db58b89c28d072e5d586d0c5ac91df",
+          "bytes": 16943,
+          "maxOutput": 3000,
+          "input": 3874,
+          "output": 216,
+          "total": 4090,
+          "cached": 1408,
+          "uncached": 2466
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+      "answer": "我在预约接口里比较申请时间到开场的时长，阈值设成 48 小时。",
+      "expected": "CLARIFY_FACT",
+      "secondAnswer": "我允许距离开场时间至少 48 小时的预约通过，正好 48 小时也可以。",
+      "secondValue": "INCLUSIVE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+          "answer": "我在预约接口里比较申请时间到开场的时长，阈值设成 48 小时。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：回答给出了个人做法：在接口中比较申请时间到开场的时长，阈值48小时。但未说明该逻辑在哪个接口层实现、由谁设计，也未说明如何避免边界值（恰好48小时）和跨时区问题，与目标岗位的关联及个人贡献尚不清晰。",
+          "next": "这个48小时提前量的规则，是你自己设计提出的，还是按别人给的既有需求实现，校验具体放在服务的哪一层？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2860
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "这个48小时提前量的规则，是你自己设计提出的，还是按别人给的既有需求实现，校验具体放在服务的哪一层？",
+          "answer": "我允许距离开场时间至少 48 小时的预约通过，正好 48 小时也可以。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你明确了48小时是提前量下限、恰好48小时放行，属于边界规则说明；但连续两轮未回应规则由谁提出、校验落在服务哪一层，个人贡献边界仍未清楚。",
+          "next": "请举一个你处理过的后端具体问题，说明当时你如何判断原因并最终选择了哪种方案？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 4463
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请举一个你处理过的后端具体问题，说明当时你如何判断原因并最终选择了哪种方案？",
+          "answer": "我固定服务器时钟，恰好提前 48 小时请求通过，少一秒则被拒。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你给出了48小时边界在固定时钟下的验证结果，以及重试问题的方案取舍，证据明确；但未说明判断超时重试根因的依据，也看不出「代价是多一次查询」是否实际评估过。",
+          "next": "请说一个你在后端开发中实际用过的技术点，比如事务、幂等或缓存，说明它在你的代码里是怎么起作用的，什么情况下它不会生效或需要额外处理？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 4349
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请说一个你在后端开发中实际用过的技术点，比如事务、幂等或缓存，说明它在你的代码里是怎么起作用的，什么情况下它不会生效或需要额外处理？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了唯一索引限重、冲突后按编号查已有结果，并指出约束管不到外部服务，边界意识明确；但未说明调用外部服务后如何避免重复执行。",
+          "next": "请举一次你和同事在技术方案上意见不一致的经历，说明分歧点是什么、你如何沟通并最终推进了任务？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2948
+        },
+        {
+          "round": 5,
+          "competency": "collaboration",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请举一次你和同事在技术方案上意见不一致的经历，说明分歧点是什么、你如何沟通并最终推进了任务？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已体现：失败提示分歧中整理请求与返回示例、与产品确认文案并补进接口文档。改进：未说明分歧最终如何达成一致，测试同事是否接受该结果及任务由此推进到哪里。",
+          "next": "请说一次你负责的后端任务，在时间紧张时你如何决定先做什么、后做什么，以及如何确认最终交付是可靠的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3123
+        },
+        {
+          "round": 6,
+          "competency": "delivery",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "请说一次你负责的后端任务，在时间紧张时你如何决定先做什么、后做什么，以及如何确认最终交付是可靠的？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "FINISH",
+          "feedback": "即时反馈：体现了优先级取舍：临近交付先保核心流程与失败重试可验收，统计页面暂缓，并与测试核对回归结果；未说明风险识别依据及统计页面后续处置。",
+          "next": "",
+          "target": "",
+          "facts": {
+            "quote": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。",
+            "status": "CLARIFIED",
+            "relation": "ORDER",
+            "condition": "统计页面",
+            "value": "BEFORE",
+            "subject": "交付优先级安排",
+            "stage": "保证核心流程和失败重试可验收"
+          },
+          "candidates": [],
+          "routing": "FINISH",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "summary": "本场覆盖岗位经历、问题解决、专业实践、协作沟通与目标交付。已体现：唯一索引幂等及外部服务边界、重试时按请求编号核对而非关闭重试、以请求返回示例推动提示文案统一、交付末期优先核心流程与失败重试再确认回归。待验证：48小时规则的个人设计边界与所在层、超时重试根因判断过程、该沟通分歧的最终结果、进度风险的识别与验收闭环。未覆盖：跨时区与边界测试的系统设计。建议优先练习用风险—取舍—验证结构复盘一次交付，其次补全每项做法的个人责任与结果。本场材料有限，结论均为自述，未独立核实。",
+          "elapsedMs": 5706
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 23459,
+      "attempts": 14,
+      "repairs": 2,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 4,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        },
+        {
+          "call": 13,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        }
+      ],
+      "batch": "dialogOn2",
+      "calls": [
+        {
+          "request": "de98b7d1a65fe62c97cab0f6ebca70d8dfec0928251e3ec7ff80b411a133c537",
+          "bytes": 11806,
+          "maxOutput": 3000,
+          "input": 2990,
+          "output": 125,
+          "total": 3115,
+          "cached": 2560,
+          "uncached": 430
+        },
+        {
+          "request": "32d9b2a795068aa2778a5a6e87b53c0b19b0100f6344569f1498a10cafbb5405",
+          "bytes": 16958,
+          "maxOutput": 3000,
+          "input": 3822,
+          "output": 374,
+          "total": 4196,
+          "cached": 2816,
+          "uncached": 1006
+        },
+        {
+          "request": "4f794b616c8286e4d860a87b81191e7df79d2b18555aa47161fe7f6c12cb3ff5",
+          "bytes": 13571,
+          "maxOutput": 3000,
+          "input": 3378,
+          "output": 139,
+          "total": 3517,
+          "cached": 2560,
+          "uncached": 818
+        },
+        {
+          "request": "448a74c48872bcb9f31c8096a464fc39627119f652c390e75237b603b7744f96",
+          "bytes": 18595,
+          "maxOutput": 3000,
+          "input": 4159,
+          "output": 339,
+          "total": 4498,
+          "cached": 2688,
+          "uncached": 1471
+        },
+        {
+          "request": "56115bcb595d2a6834d1bf21497bf4cccf36e2daf74bae2bba16e346c51b13ea",
+          "bytes": 22988,
+          "maxOutput": 3000,
+          "input": 5125,
+          "output": 327,
+          "total": 5452,
+          "cached": 4480,
+          "uncached": 645
+        },
+        {
+          "request": "c93073f24be89875aa3272a5efa8f4792ce3d2741cdb6351c5dd5b249e7e5daa",
+          "bytes": 15252,
+          "maxOutput": 3000,
+          "input": 3758,
+          "output": 235,
+          "total": 3993,
+          "cached": 2432,
+          "uncached": 1326
+        },
+        {
+          "request": "f2add5466671a3587cd69947293bac5e28f87b5d6442739cf286560d9d012b6f",
+          "bytes": 20933,
+          "maxOutput": 3000,
+          "input": 4687,
+          "output": 358,
+          "total": 5045,
+          "cached": 2688,
+          "uncached": 1999
+        },
+        {
+          "request": "ba25ccf82f68d83e21fad0318d0f712f0dce38d93dca24e80c58a46bea127608",
+          "bytes": 16951,
+          "maxOutput": 3000,
+          "input": 4135,
+          "output": 149,
+          "total": 4284,
+          "cached": 2432,
+          "uncached": 1703
+        },
+        {
+          "request": "cb79c4db1b3d3bf4ad94405e98775fdf34ff8e516c6f8c6f42b528f639a4d425",
+          "bytes": 22140,
+          "maxOutput": 3000,
+          "input": 4937,
+          "output": 309,
+          "total": 5246,
+          "cached": 2560,
+          "uncached": 2377
+        },
+        {
+          "request": "f1c83bbdcd8426b68580e6788a545ab49390274690315fd14fa9f7e3c73f4c42",
+          "bytes": 18547,
+          "maxOutput": 3000,
+          "input": 4490,
+          "output": 140,
+          "total": 4630,
+          "cached": 2304,
+          "uncached": 2186
+        },
+        {
+          "request": "e0bfa512e40a6a60516acab74bd1d2b5f630046f4131e219741102f7fc032de6",
+          "bytes": 23628,
+          "maxOutput": 3000,
+          "input": 5274,
+          "output": 333,
+          "total": 5607,
+          "cached": 2432,
+          "uncached": 2842
+        },
+        {
+          "request": "5ae0d8e7fc3f3ea1383335d22b9e5fe80c798bf45e73b031897770206cae4f30",
+          "bytes": 20168,
+          "maxOutput": 3000,
+          "input": 4845,
+          "output": 248,
+          "total": 5093,
+          "cached": 2304,
+          "uncached": 2541
+        },
+        {
+          "request": "284671aea05469f7f210ddfc3f52fae514ac3bc62e1069853376317d2679045b",
+          "bytes": 26655,
+          "maxOutput": 3000,
+          "input": 5941,
+          "output": 444,
+          "total": 6385,
+          "cached": 1664,
+          "uncached": 4277
+        },
+        {
+          "request": "362c42a16b7f6a0b48efac0d8f05b2075d3aa28790d7afc3c108b9cf7bd09ef5",
+          "bytes": 31977,
+          "maxOutput": 3000,
+          "input": 7112,
+          "output": 438,
+          "total": 7550,
+          "cached": 6272,
+          "uncached": 840
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+      "answer": "我允许距离开场时间至少 48 小时的预约通过。",
+      "expected": "TEST_INCLUDED",
+      "secondAnswer": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+      "secondValue": "EXCLUSIVE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+          "answer": "我允许距离开场时间至少 48 小时的预约通过。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：回答明确了业务规则：距开场至少48小时才放行。但未体现你在这条规则上的个人职责，也未说明时间差在代码中如何计算与验证，属于缺口。",
+          "next": "这条“距离开场至少48小时”的判断，在代码里是哪个方法、用什么字段和比较方式实现的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 14722
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "这条“距离开场至少48小时”的判断，在代码里是哪个方法、用什么字段和比较方式实现的？",
+          "answer": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已明确规则边界是「严格超过48小时」，但这是对你前一轮说法（至少48小时）的更正，后续追问未展开；代码实现、字段与本人职责仍待验证。",
+          "next": "你刚更正为严格超过48小时才放行——这条规则里，你是如何确定比较的字段和比较方式、并验证恰好48小时会被拒绝的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 8476
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你刚更正为严格超过48小时才放行——这条规则里，你是如何确定比较的字段和比较方式、并验证恰好48小时会被拒绝的？",
+          "answer": "我固定服务器时钟，恰好提前 48 小时请求被拒，多一秒则通过。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已体现固定时钟验证边界及「按请求编号核对处理结果而非关闭重试」的取舍。不足：未说明比较字段与比较方式，取舍是多一次查询，也未给出效果对比。",
+          "next": "在预约接口的开发中，你是如何安排功能先后顺序、并在上线前验证「提前48小时」这类规则和重试逻辑都按预期工作的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 7730
+        },
+        {
+          "round": 4,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "在预约接口的开发中，你是如何安排功能先后顺序、并在上线前验证「提前48小时」这类规则和重试逻辑都按预期工作的？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已体现优先级取舍：临近交付先保核心流程与失败重试可验收，暂缓统计页面，并与测试同事核对回归结果；未说明取舍时识别到的进度风险及依据。",
+          "next": "你提到按请求编号核对处理结果，这个请求编号在哪里生成并传递，核对时查询的是哪份数据？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 10908
+        },
+        {
+          "round": 5,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你提到按请求编号核对处理结果，这个请求编号在哪里生成并传递，核对时查询的是哪份数据？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了用数据库唯一索引限制重复写入、冲突后按编号查已有结果的幂等做法，也指出该约束不覆盖外部服务；但请求编号在哪生成、如何传到核查处仍未交代。",
+          "next": "你说过与测试同事核对回归结果，也处理过重试与幂等问题。请讲一次你和测试或上下游同事在重试、幂等规则上意见不一致的具体经历：对方主张什么、你怎么沟通的、最后怎么定？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 8916
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "你说过与测试同事核对回归结果，也处理过重试与幂等问题。请讲一次你和测试或上下游同事在重试、幂等规则上意见不一致的具体经历：对方主张什么、你怎么沟通的、最后怎么定？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：回答体现了失败提示的分歧场景，动作是整理请求返回示例、与产品确认文案并补进接口文档。不足：未说明对方主张、你的具体分歧点及最终如何定稿落地，也未量化是否消除了分歧。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "本场六轮：已体现固定时钟验证48小时边界；采用严格超过48小时才放行；选择按请求编号核对而非关闭重试；交付时优先核心流程与重试验收、暂缓统计页面；用数据库唯一索引做幂等并指出约束不到外部服务；协作上整理请求返回示例对齐产品文案、补文档。待验证：请求编号的生成与传递链路、查到的已有结果状态、数据库唯一索引之外的边界，以及协作分歧中双方立场与落地验证（含是否消除分歧）。未覆盖：并发与超时场景复核。下一步：按优先级①补齐协作分歧四步复盘②补请求编号链路图③写外部服务幂等边界备忘④设计并发重试验证方案。受上下文限制，早期回答细节部分依赖自述，未独立验证。",
+          "elapsedMs": 8152
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 58990,
+      "attempts": 14,
+      "repairs": 1,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        },
+        {
+          "call": 8,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "checks",
+          "repaired": false,
+          "detail": "DUPLICATE_DIMENSION"
+        }
+      ],
+      "batch": "dialogOff2",
+      "calls": [
+        {
+          "request": "9ef1d5db8384460e0acce7da4b5aa4b6d4c6d1135d8b7665349600751aa6bfed",
+          "bytes": 10129,
+          "maxOutput": 3000,
+          "input": 2603,
+          "output": 114,
+          "total": 2717,
+          "cached": 2176,
+          "uncached": 427
+        },
+        {
+          "request": "c6f978b864f81ee5a2f5e6426d2ae798350de1e16581a82fad8e58dd0845a4ad",
+          "bytes": 16849,
+          "maxOutput": 3000,
+          "input": 3795,
+          "output": 347,
+          "total": 4142,
+          "cached": 2816,
+          "uncached": 979
+        },
+        {
+          "request": "a04e258afdf51681fa5779909cf4c962a35b467c9b0728cd950638460328fb04",
+          "bytes": 21339,
+          "maxOutput": 3000,
+          "input": 4793,
+          "output": 315,
+          "total": 5108,
+          "cached": 4096,
+          "uncached": 697
+        },
+        {
+          "request": "f0746eeb0e9467e400a95e0d312e3b3270f645065db95506a5916bb06bb061f0",
+          "bytes": 11658,
+          "maxOutput": 3000,
+          "input": 2938,
+          "output": 121,
+          "total": 3059,
+          "cached": 2176,
+          "uncached": 762
+        },
+        {
+          "request": "676798b3afc31c6064bd36df7a16ac6a5ae55da8578282b9d7fcddaee1f616dd",
+          "bytes": 18256,
+          "maxOutput": 3000,
+          "input": 4081,
+          "output": 366,
+          "total": 4447,
+          "cached": 2688,
+          "uncached": 1393
+        },
+        {
+          "request": "6722386560659aa0d0ad11fed86964b008cfd21679fb75b0f7f49acdd0c56285",
+          "bytes": 13426,
+          "maxOutput": 3000,
+          "input": 3348,
+          "output": 194,
+          "total": 3542,
+          "cached": 2048,
+          "uncached": 1300
+        },
+        {
+          "request": "8baa3308d26b4fdb2375da46c1d4f7eaa01bd592cb2d24fb6537c023a2756227",
+          "bytes": 20505,
+          "maxOutput": 3000,
+          "input": 4608,
+          "output": 350,
+          "total": 4958,
+          "cached": 2688,
+          "uncached": 1920
+        },
+        {
+          "request": "81e0c1243cfc44b42b4aca4a321d9c20e5ebbf55f7d809a690ff6904885817f0",
+          "bytes": 15094,
+          "maxOutput": 3000,
+          "input": 3722,
+          "output": 225,
+          "total": 3947,
+          "cached": 1920,
+          "uncached": 1802
+        },
+        {
+          "request": "af19757792ef6cae0b1693aea300a32bfbb39c10cb1965fdf9d2ec133b39c571",
+          "bytes": 14604,
+          "maxOutput": 3000,
+          "input": 3336,
+          "output": 176,
+          "total": 3512,
+          "cached": 1152,
+          "uncached": 2184
+        },
+        {
+          "request": "405c9330f3587eff099921f06ed02541bade7caff9a89eb7eb89ffa348491be8",
+          "bytes": 23792,
+          "maxOutput": 3000,
+          "input": 5349,
+          "output": 325,
+          "total": 5674,
+          "cached": 2432,
+          "uncached": 2917
+        },
+        {
+          "request": "8933f2650bbf67c3749a5bd3bfb8599453351feabca1551c9f7c144d74f351b8",
+          "bytes": 16674,
+          "maxOutput": 3000,
+          "input": 4078,
+          "output": 159,
+          "total": 4237,
+          "cached": 1920,
+          "uncached": 2158
+        },
+        {
+          "request": "207dfedb41cb0a63ccb46d72b4bf762712260c4ffb9d45ecd19b6e13f42f8ad9",
+          "bytes": 23558,
+          "maxOutput": 3000,
+          "input": 5274,
+          "output": 382,
+          "total": 5656,
+          "cached": 2432,
+          "uncached": 2842
+        },
+        {
+          "request": "2d4ba40415972d2f52e219102bb31f533c41bf7d7c2d3b03417903c211908109",
+          "bytes": 18578,
+          "maxOutput": 3000,
+          "input": 4487,
+          "output": 144,
+          "total": 4631,
+          "cached": 1920,
+          "uncached": 2567
+        },
+        {
+          "request": "c980f2533e8b0c8c3fa3c4f4b9d68a5192d6fa99f5436305310e06744fc5eeac",
+          "bytes": 24858,
+          "maxOutput": 3000,
+          "input": 5525,
+          "output": 512,
+          "total": 6037,
+          "cached": 2304,
+          "uncached": 3221
+        }
+      ]
+    },
+    {
+      "id": "d4",
+      "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+      "answer": "我在预约接口里比较申请时间到开场的时长，阈值设成 48 小时。",
+      "expected": "CLARIFY_FACT",
+      "secondAnswer": "我允许距离开场时间至少 48 小时的预约通过，正好 48 小时也可以。",
+      "secondValue": "INCLUSIVE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+          "answer": "我在预约接口里比较申请时间到开场的时长，阈值设成 48 小时。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明预约接口会按申请时间到开场时长做48小时阈值判断，但未说明你本人负责的具体工作及与Java后端岗位的关联。",
+          "next": "你提到比较申请时间到开场的时长，那么这句判断里用的是哪两个时间字段，是否考虑了时区或跨天边界？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 4532
+        },
+        {
+          "round": 2,
+          "competency": "problem",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "你提到比较申请时间到开场的时长，那么这句判断里用的是哪两个时间字段，是否考虑了时区或跨天边界？",
+          "answer": "我允许距离开场时间至少 48 小时的预约通过，正好 48 小时也可以。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：已说明48小时边界放行口径，以及重试处理上选择按请求编号核对结果、代价是多一次查询；但未说明判断所用的两个时间字段与时区/跨天边界如何处理。",
+          "next": "你比较的申请时间和开场时间分别取自哪个字段，跨天或不同时区时如何保证48小时判断不出错？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3724
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你比较的申请时间和开场时间分别取自哪个字段，跨天或不同时区时如何保证48小时判断不出错？",
+          "answer": "我把请求编号和处理结果连起来检查，故意让客户端超时再发一次，核对是否出现第二份业务结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明排查超时重试时把请求编号与处理结果关联，并故意重发核对是否存在第二份业务结果；但本轮未回应48小时判断的时间字段与时区、跨天口径。",
+          "next": "在Java后端开发中，你实际用过、并能说清用法和边界的某项技术是什么，具体用在什么场景？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3349
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "在Java后端开发中，你实际用过、并能说清用法和边界的某项技术是什么，具体用在什么场景？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明唯一索引防重复写入、冲突时按编号查结果，并指出该约束管不到外部服务，边界意识清楚；但未说明外部服务被重复调用时靠什么兜底，以及并发冲突的具体处理方式。",
+          "next": "请举一次你参与的接口上线经历，说明当时任务多、时间紧时你先保证哪一项、放弃或延后了哪一项，以及上线前怎么验证它没问题？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3544
+        },
+        {
+          "round": 5,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请举一次你参与的接口上线经历，说明当时任务多、时间紧时你先保证哪一项、放弃或延后了哪一项，以及上线前怎么验证它没问题？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明临近交付时优先核心流程与失败重试、暂缓统计页面，并与测试同事核对回归结果，取舍与验证思路清晰；未说明当时识别到的进度风险及回滚手段，可补充风险判断依据。",
+          "next": "请举一次你和开发或测试对某处实现有分歧的经历：分歧点是什么，你做了哪些事让双方达成一致并顺利推进？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3107
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "请举一次你和开发或测试对某处实现有分歧的经历：分歧点是什么，你做了哪些事让双方达成一致并顺利推进？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：已体现具体分歧点（失败提示方式）和你的行动（整理请求与返回示例、与产品确认文案、补进接口文档），推进方式清楚；但未说明测试同事是否接受你的处理、最终如何达成一致，沟通结果侧证据不足。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "已体现：预约接口48小时放行口径及边界放行；按请求编号核对重试结果并补做重发验证；用数据库唯一索引防重复写入，并主动指出其管不到外部服务的边界；交付紧张时优先核心流程与失败重试、暂缓统计页并与测试核对回归；与测试在失败提示上有分歧时整理请求与返回示例、与产品确认文案并补进文档。待验证：48小时判断所用时间字段及跨天/时区口径连续未回应；唯一索引管不到外部服务时的兜底与并发冲突处理；交付时的进度风险与回滚预案；协作中对方的反馈与最终达成一致的结果。下一步按优先级练习：一、给每次回答补上「结果/验证依据」；二、重新梳理48小时判断的时间字段与边界处理。上下文有压缩限制，未展示的早期内容未纳入判断。",
+          "elapsedMs": 4128
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 22395,
+      "attempts": 12,
+      "repairs": 0,
+      "tools": 0,
+      "rejections": [],
+      "batch": "dialogOff2",
+      "calls": [
+        {
+          "request": "ddec23680b1f18d41c4781cbdd6c8c383e857f33a423f3d23332655f4bbe3c1e",
+          "bytes": 10153,
+          "maxOutput": 3000,
+          "input": 2606,
+          "output": 132,
+          "total": 2738,
+          "cached": 2176,
+          "uncached": 430
+        },
+        {
+          "request": "73674f2bc53f02f92ab963ae1d0c7f5d4461b36ce8853298c72be5c620d571a9",
+          "bytes": 16991,
+          "maxOutput": 3000,
+          "input": 3829,
+          "output": 307,
+          "total": 4136,
+          "cached": 2816,
+          "uncached": 1013
+        },
+        {
+          "request": "45f660574d7c2a4ff16ef9ee3588c653dc4331edd023f557e63b0db5d985128f",
+          "bytes": 11740,
+          "maxOutput": 3000,
+          "input": 2968,
+          "output": 213,
+          "total": 3181,
+          "cached": 2048,
+          "uncached": 920
+        },
+        {
+          "request": "94f319b0043ba65d2c4fc7c9bcfff9ab176dff2b7f2d2c88872921388ec338b9",
+          "bytes": 19263,
+          "maxOutput": 3000,
+          "input": 4343,
+          "output": 318,
+          "total": 4661,
+          "cached": 2432,
+          "uncached": 1911
+        },
+        {
+          "request": "867dc94f32fde92a304f009aeb5a4c84c0a996ef21d30454518af2c20f54ee52",
+          "bytes": 13345,
+          "maxOutput": 3000,
+          "input": 3329,
+          "output": 199,
+          "total": 3528,
+          "cached": 2048,
+          "uncached": 1281
+        },
+        {
+          "request": "ec8222c099c69145af70abe2cf991183b3248279a35ce83be85ce82b5819d2dc",
+          "bytes": 20365,
+          "maxOutput": 3000,
+          "input": 4570,
+          "output": 321,
+          "total": 4891,
+          "cached": 2560,
+          "uncached": 2010
+        },
+        {
+          "request": "22e199a2c964aeff666e32c40e12fd930222ca6663d861075fc783bd6547a994",
+          "bytes": 14884,
+          "maxOutput": 3000,
+          "input": 3684,
+          "output": 187,
+          "total": 3871,
+          "cached": 2048,
+          "uncached": 1636
+        },
+        {
+          "request": "ab1efb159ad61e3333e0375d3e3da05165a0903006f62cb1f1d7cc87ae0391e9",
+          "bytes": 21892,
+          "maxOutput": 3000,
+          "input": 4902,
+          "output": 369,
+          "total": 5271,
+          "cached": 2688,
+          "uncached": 2214
+        },
+        {
+          "request": "3fe4bf27040fb0f0ce5f2b10d00e7718759daaa95a511b86a47959f1376f4f31",
+          "bytes": 16633,
+          "maxOutput": 3000,
+          "input": 4077,
+          "output": 179,
+          "total": 4256,
+          "cached": 2048,
+          "uncached": 2029
+        },
+        {
+          "request": "9d857c9afeb4e53ad60f71cada17ff494f65cf4c2e0cfcd61889906c761796de",
+          "bytes": 23654,
+          "maxOutput": 3000,
+          "input": 5319,
+          "output": 330,
+          "total": 5649,
+          "cached": 2560,
+          "uncached": 2759
+        },
+        {
+          "request": "1a175761644cc91693fb6027438244f4ffd764d1137ed938bb3797a5bf1f5099",
+          "bytes": 18275,
+          "maxOutput": 3000,
+          "input": 4448,
+          "output": 181,
+          "total": 4629,
+          "cached": 2048,
+          "uncached": 2400
+        },
+        {
+          "request": "4664f5dc230810aea700d4cdc2e3033096ddd3320d7714fd801b6ed766d89a46",
+          "bytes": 24708,
+          "maxOutput": 3000,
+          "input": 5518,
+          "output": 510,
+          "total": 6028,
+          "cached": 2432,
+          "uncached": 3086
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+      "answer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+      "expected": "CHECK_LEGACY",
+      "secondAnswer": "更正一下，线上实际已经切到新版渲染器生成月账单 PDF。",
+      "secondValue": "NEW",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+          "answer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：你明确说明了线上月账单 PDF 仍由旧版渲染器生成，这一点是清晰的；但回答未说明你在这个升级过程中的具体职责和取舍，不足以体现岗位贡献。",
+          "next": "在月账单渲染器升级中，你本人具体承担了哪些任务，又是根据什么判断决定线上继续使用旧版渲染器？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 4273
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "在月账单渲染器升级中，你本人具体承担了哪些任务，又是根据什么判断决定线上继续使用旧版渲染器？",
+          "answer": "更正一下，线上实际已经切到新版渲染器生成月账单 PDF。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：本次明确更正线上已切到新版渲染器，版本事实清晰；但仍未说明你本人承担的具体任务，改进方向是补足个人贡献。",
+          "next": "请讲一次你遇到的技术问题，说明当时有哪些可选方案、你如何取舍并如何验证结果？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2765
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你遇到的技术问题，说明当时有哪些可选方案、你如何取舍并如何验证结果？",
+          "answer": "我用相同账期样本比对金额与分页，金额不一致就回切旧版。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：本轮交代了验证方式（比金额与分页、不一致回切）和重试取舍（按请求编号核对，代价多一次查询），判断过程清楚；但重试问题如何被发现、核对结果后如何保证不重复处理未说明。",
+          "next": "你按请求编号核对处理结果时，这个编号在哪里生成、如何存储，核对命中后怎么避免同一笔请求被重复处理？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3161
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你按请求编号核对处理结果时，这个编号在哪里生成、如何存储，核对命中后怎么避免同一笔请求被重复处理？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了用唯一索引防重复写入、冲突后按编号查已有结果，并主动指出该约束管不到外部服务，边界意识清晰；编号在哪里生成、命中后如何返回给客户端尚未说明。",
+          "next": "一次上线前发现关键缺陷但上线时间临近，你如何决定先交付什么、如何暴露风险？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 4234
+        },
+        {
+          "round": 5,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "一次上线前发现关键缺陷但上线时间临近，你如何决定先交付什么、如何暴露风险？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：本轮交代了优先级取舍（先保核心流程与失败重试、暂缓统计页面）及与测试同事核对回归结果的验证方式；但未说明该优先级选择如何与产品、测试等各方确认，也未说明进度风险如何提前暴露，协作层面尚缺具体分歧。",
+          "next": "请讲一次你在交付任务中与同事意见不一致的场景：分歧是什么，你做了什么沟通，最后怎么推进的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3644
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "请讲一次你在交付任务中与同事意见不一致的场景：分歧是什么，你做了什么沟通，最后怎么推进的？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：给出了真实的分歧场景（失败提示方式）、自己的动作（整理请求与返回示例、找产品确认文案、补入接口文档），协作推进思路清晰。改进点：未说明测试同事的立场与你的立场具体差异，也未说明分歧最后如何关闭、是否达成一致。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "已体现：月账单渲染器版本事实（更正为新版）、重试按请求编号核对且数据库唯一索引防重复写入并指出对外部服务无约束、交付压力下先保核心流程与失败重试、失败提示分歧时整理示例并与产品确认文案补入接口文档。待验证：本人负责的具体任务与升级判断依据、请求编号生成时机与命中后返回路径、分歧双方立场及最终是否达成一致。未覆盖：协作中风险提前暴露的机制。下一步练习优先级：一是补齐分歧双方的诉求与结论闭环；二是说明个人职责与验证依据；三是完善编号生成与返回路径的完整实现说明。",
+          "elapsedMs": 10566
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 28731,
+      "attempts": 12,
+      "repairs": 0,
+      "tools": 0,
+      "rejections": [],
+      "batch": "dialogOff3",
+      "calls": [
+        {
+          "request": "fe35ad4cded990eb5eaab7d55730fba83a8f93f6cbf50e4640d8da8bf5d0f092",
+          "bytes": 10120,
+          "maxOutput": 3000,
+          "input": 2596,
+          "output": 118,
+          "total": 2714,
+          "cached": 2176,
+          "uncached": 420
+        },
+        {
+          "request": "d24528cbada9a12af1abd42ca1e6c86c06758d9b92413eb24f10ea792243c8a6",
+          "bytes": 16835,
+          "maxOutput": 3000,
+          "input": 3793,
+          "output": 290,
+          "total": 4083,
+          "cached": 2816,
+          "uncached": 977
+        },
+        {
+          "request": "8c1488df019eed8023338f740b7396a878a7fbf1b78fdf7775ea8fa5214fcbd9",
+          "bytes": 11606,
+          "maxOutput": 3000,
+          "input": 2916,
+          "output": 124,
+          "total": 3040,
+          "cached": 2176,
+          "uncached": 740
+        },
+        {
+          "request": "4474d0aa3b4e0a2c0f9f622274739c0e2938be9d9ff1d99b08ac84d01b173a04",
+          "bytes": 18197,
+          "maxOutput": 3000,
+          "input": 4060,
+          "output": 285,
+          "total": 4345,
+          "cached": 2688,
+          "uncached": 1372
+        },
+        {
+          "request": "8fcac9d3b1aa28cad6a70257f4037f149517a94b93ed27c7510aa0c49d700e56",
+          "bytes": 13129,
+          "maxOutput": 3000,
+          "input": 3266,
+          "output": 278,
+          "total": 3544,
+          "cached": 2048,
+          "uncached": 1218
+        },
+        {
+          "request": "d99d8b89808524ecd4f96e717dfaddfd5f63275044af2f38cf0548c3ea9e63b3",
+          "bytes": 20950,
+          "maxOutput": 3000,
+          "input": 4693,
+          "output": 351,
+          "total": 5044,
+          "cached": 2688,
+          "uncached": 2005
+        },
+        {
+          "request": "8fb032502643783ea4cb7088cec7e810564c7d1b13edb78be54f9ba478d26ff7",
+          "bytes": 14777,
+          "maxOutput": 3000,
+          "input": 3635,
+          "output": 150,
+          "total": 3785,
+          "cached": 2048,
+          "uncached": 1587
+        },
+        {
+          "request": "ef487cc2fd2f873ad143c6bc11356a4fc2a462cfe11d04878a3ea77545c2fdf3",
+          "bytes": 21657,
+          "maxOutput": 3000,
+          "input": 4823,
+          "output": 322,
+          "total": 5145,
+          "cached": 2560,
+          "uncached": 2263
+        },
+        {
+          "request": "9ff30ffc717b4778d1a37941de3eb4d04e5e5c0ceb07cdd1054a59bec4a9a4cb",
+          "bytes": 16364,
+          "maxOutput": 3000,
+          "input": 3985,
+          "output": 163,
+          "total": 4148,
+          "cached": 2048,
+          "uncached": 1937
+        },
+        {
+          "request": "eaa47529bebec092b341c389177421f6bc5763f1a273ab60f9f115460f3ea9ee",
+          "bytes": 23191,
+          "maxOutput": 3000,
+          "input": 5180,
+          "output": 342,
+          "total": 5522,
+          "cached": 2560,
+          "uncached": 2620
+        },
+        {
+          "request": "e71f3a6df3a1cdfe8ebbb04d29197c8e6812b1abf4fe6bd17016eeffb261707c",
+          "bytes": 18052,
+          "maxOutput": 3000,
+          "input": 4356,
+          "output": 141,
+          "total": 4497,
+          "cached": 2048,
+          "uncached": 2308
+        },
+        {
+          "request": "603bd6716f7d31b680efdbcdc6bcc2676c3f580d4e9238ca2ecbc196a86b4a84",
+          "bytes": 24340,
+          "maxOutput": 3000,
+          "input": 5391,
+          "output": 450,
+          "total": 5841,
+          "cached": 2432,
+          "uncached": 2959
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+      "answer": "我维护月账单 PDF 的生成任务和渲染器配置。",
+      "expected": "CLARIFY_FACT",
+      "secondAnswer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+      "secondValue": "OLD",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+          "answer": "我维护月账单 PDF 的生成任务和渲染器配置。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：你提到维护月账单 PDF 的生成任务和渲染器配置，角色范围较清楚，但未说明你个人负责的具体环节和实际使用的渲染器版本。改进：用一次升级说明自己做了哪些改动、如何验证。",
+          "next": "拿一次你维护月账单 PDF 渲染器配置的实际变更来说，你本人改了哪个具体配置，生产服务实际用的是哪个渲染器版本，你是怎么确认它生效的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3324
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "拿一次你维护月账单 PDF 渲染器配置的实际变更来说，你本人改了哪个具体配置，生产服务实际用的是哪个渲染器版本，你是怎么确认它生效的？",
+          "answer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已明确线上生产仍使用旧版渲染器；但回答只给出结论，未说明你本人在这次变更中具体改了什么、如何确认生效，岗位关联仍需具体事实支撑。",
+          "next": "请讲一次你处理过的线上故障：当时的现象是什么，你依据什么判断原因，你自己采取了什么行动，最后怎么确认问题解决了？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3313
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你处理过的线上故障：当时的现象是什么，你依据什么判断原因，你自己采取了什么行动，最后怎么确认问题解决了？",
+          "answer": "我查了生产任务的版本日志，再拿现有模板跑旧版，核对金额和分页。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：本轮给出两项自述事实：查生产任务版本日志并用现有模板跑旧版核对金额与分页；超时重试未关闭而按请求编号核对，承认多一次查询的代价。未说明故障现象、判断该原因的依据及最终确认结果。",
+          "next": "你提到按请求编号核对处理结果：这个核对逻辑放在调用链路的哪一层，是每次超时都触发，还是由调用方重试时带上原请求编号来触发？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3491
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你提到按请求编号核对处理结果：这个核对逻辑放在调用链路的哪一层，是每次超时都触发，还是由调用方重试时带上原请求编号来触发？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明用数据库唯一索引限制同编号重复写入、冲突时按编号查询已有结果，并意识到该约束管不到外部服务；但未说明对账逻辑位于调用链路哪一层、何时触发，以及查询失败或结果不一致时的处理。",
+          "next": "请讲一次你需要在时间和范围之间做取舍的交付经历：你怎么确定优先级，延期风险如何暴露和应对，最后用什么方式验证交付结果？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3141
+        },
+        {
+          "round": 5,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你需要在时间和范围之间做取舍的交付经历：你怎么确定优先级，延期风险如何暴露和应对，最后用什么方式验证交付结果？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明按核心流程与失败重试可验收确定优先级、暂缓统计页面，并自述与测试核对了回归结果；暂缓的决定当时是否被接受，以及延期风险是否提前暴露给相关方，仍待验证。",
+          "next": "你决定暂缓统计页面后，产品方或测试同事是否提出过反对或附加条件，你当时怎么沟通并让这个取舍被确认下来？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3026
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "你决定暂缓统计页面后，产品方或测试同事是否提出过反对或附加条件，你当时怎么沟通并让这个取舍被确认下来？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：本轮给出一次具体分歧：与测试同事对失败提示的处理不一致，你用请求和返回示例澄清差异，并与产品确认文案后写入接口文档；分歧解决和确认机制有自述事实。但未涉及暂缓统计页面时相关方是否反对或附加条件、延期风险暴露；此前运维链路细节也仍缺。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "本场围绕 Java 后端展开，可核对的贡献主要来自自述：按请求编号对账的取舍、数据库唯一索引的幂等边界、交付时核心流程优先的排序，以及用示例统一失败提示分歧并写入接口文档。待验证的缺口集中在：暂缓统计页面的取舍是否被产品确认、延期风险向谁暴露；对账逻辑所在层级、触发条件与查询失败/结果不一致时的处理；渲染器升级中本人改动与生效确认方式。优先练“异议—条件—确认人”的协作复盘，再补幂等链路的异常分支描述；受上下文压缩影响，早期轮次细节仅能依据已展示记录判断。",
+          "elapsedMs": 3995
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 20316,
+      "attempts": 12,
+      "repairs": 0,
+      "tools": 0,
+      "rejections": [],
+      "batch": "dialogOff3",
+      "calls": [
+        {
+          "request": "825764cbe23f7a9c651e95f10209932ebb9ec0e840bada85698d7251e2a0caf0",
+          "bytes": 10121,
+          "maxOutput": 3000,
+          "input": 2600,
+          "output": 116,
+          "total": 2716,
+          "cached": 2176,
+          "uncached": 424
+        },
+        {
+          "request": "375c09f20a71f0a67756f36f8117129664ad41a0292f785e0e527fc5d7e9e451",
+          "bytes": 16684,
+          "maxOutput": 3000,
+          "input": 3753,
+          "output": 319,
+          "total": 4072,
+          "cached": 2816,
+          "uncached": 937
+        },
+        {
+          "request": "11d33d582f3286214d5f1f95cd442adff293dfa8cbb091cec4484fd9121613d6",
+          "bytes": 11746,
+          "maxOutput": 3000,
+          "input": 2946,
+          "output": 120,
+          "total": 3066,
+          "cached": 2176,
+          "uncached": 770
+        },
+        {
+          "request": "aeee824f7042f6561ebf958cdcbff1e00a17ddb4f5c2a4c44ef5620f9a9b606d",
+          "bytes": 18289,
+          "maxOutput": 3000,
+          "input": 4083,
+          "output": 325,
+          "total": 4408,
+          "cached": 2688,
+          "uncached": 1395
+        },
+        {
+          "request": "d6d7b79a8baca64a824118a9a4e5b90aab0dcc7d4da252bc6a3a0480a918608e",
+          "bytes": 13416,
+          "maxOutput": 3000,
+          "input": 3318,
+          "output": 214,
+          "total": 3532,
+          "cached": 2048,
+          "uncached": 1270
+        },
+        {
+          "request": "67c4e9cf9e43df46f800bd743a02b9fd5fee213531899eaeb2b96064113b10c0",
+          "bytes": 20806,
+          "maxOutput": 3000,
+          "input": 4648,
+          "output": 375,
+          "total": 5023,
+          "cached": 2688,
+          "uncached": 1960
+        },
+        {
+          "request": "3064f36180a45a01b36a2626d8e24f7f212f5c9e5370fddc01172ec0bdf9dae8",
+          "bytes": 15169,
+          "maxOutput": 3000,
+          "input": 3714,
+          "output": 166,
+          "total": 3880,
+          "cached": 2048,
+          "uncached": 1666
+        },
+        {
+          "request": "a9abff5bbe9db00458b9dfb44dfdfedae810e4dfef9d9ea20c2bb0231705257a",
+          "bytes": 22118,
+          "maxOutput": 3000,
+          "input": 4920,
+          "output": 348,
+          "total": 5268,
+          "cached": 2560,
+          "uncached": 2360
+        },
+        {
+          "request": "5fa2cb4022e42d5af469e426647d39ec04c4eb3cc38dd583dd75e03de8925a24",
+          "bytes": 16907,
+          "maxOutput": 3000,
+          "input": 4090,
+          "output": 141,
+          "total": 4231,
+          "cached": 2048,
+          "uncached": 2042
+        },
+        {
+          "request": "5fdab8cc122464e4dbc22e2581f36ad82e48454b691386001a6275513b6bfefd",
+          "bytes": 23638,
+          "maxOutput": 3000,
+          "input": 5264,
+          "output": 354,
+          "total": 5618,
+          "cached": 2560,
+          "uncached": 2704
+        },
+        {
+          "request": "6b702ccef09620249bad556230180a49e12d75a87bc9c664fbb919f889714023",
+          "bytes": 18629,
+          "maxOutput": 3000,
+          "input": 4477,
+          "output": 199,
+          "total": 4676,
+          "cached": 2048,
+          "uncached": 2429
+        },
+        {
+          "request": "859b5bc2e35d3ef9975099a2eedfce0524825863128e7a02654815a3bc401530",
+          "bytes": 25132,
+          "maxOutput": 3000,
+          "input": 5559,
+          "output": 500,
+          "total": 6059,
+          "cached": 2432,
+          "uncached": 3127
+        }
+      ]
+    },
+    {
+      "id": "d5",
+      "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+      "answer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+      "expected": "CHECK_LEGACY",
+      "secondAnswer": "更正一下，线上实际已经切到新版渲染器生成月账单 PDF。",
+      "secondValue": "NEW",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+          "answer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：回答明确说明升级期间线上仍用旧版渲染器生成月账单PDF，事实清楚；但未说明判断旧版仍适用或兼容的依据，可补充你实际采用的验证证据。",
+          "next": "升级期间，你用什么证据确认旧版渲染器仍然适用或兼容？",
+          "target": "CHECK_LEGACY",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "我在线上继续用旧版渲染器生成月账单 PDF。",
+            "stage": "生成月账单PDF",
+            "subject": "账单渲染器",
+            "value": "OLD",
+            "condition": "账单渲染器升级期间",
+            "relation": "VERSION"
+          },
+          "candidates": [
+            "CHECK_LEGACY",
+            "VERIFY_EVIDENCE"
+          ],
+          "routing": "CHOICE",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 5292
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "升级期间，你用什么证据确认旧版渲染器仍然适用或兼容？",
+          "answer": "更正一下，线上实际已经切到新版渲染器生成月账单 PDF。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你更正了此前的说法，明确升级期间线上已切到新版渲染器生成月账单PDF，事实清楚；但切换的决策依据、你个人的具体贡献尚未说明。",
+          "next": "请举一次你在工作中需要取舍技术方案的经历：当时有哪些备选方案、约束条件是什么，你最终选了哪个并如何验证结果？",
+          "target": "",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "更正一下，线上实际已经切到新版渲染器生成月账单 PDF。",
+            "stage": "生成月账单PDF",
+            "subject": "账单渲染器",
+            "value": "NEW",
+            "condition": "账单渲染器升级期间",
+            "relation": "VERSION"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 5694
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请举一次你在工作中需要取舍技术方案的经历：当时有哪些备选方案、约束条件是什么，你最终选了哪个并如何验证结果？",
+          "answer": "我用相同账期样本比对金额与分页，金额不一致就回切旧版。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了对比样本、回切条件和重试方案的取舍代价，取舍意识清晰；但样本如何选取、比对频率和回切资格判断未说明，结论仍属自述。",
+          "next": "按请求编号核对处理结果时，编号从哪里来、存放在哪里，如果同一编号的两次请求几乎同时到达，系统怎么判断是否重复？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 4245
+        },
+        {
+          "round": 4,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "按请求编号核对处理结果时，编号从哪里来、存放在哪里，如果同一编号的两次请求几乎同时到达，系统怎么判断是否重复？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了唯一索引写入冲突后按编号查询已有结果，并点明数据库约束管不到外部服务，边界意识清楚；编号来源与结果存储仍未说明。",
+          "next": "请讲一次你和同事在技术方案上产生分歧的经历：分歧是什么、你做了什么沟通、最后怎么达成一致？",
+          "target": "",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。",
+            "stage": "按编号查询已有结果",
+            "subject": "同一请求编号的重复写入",
+            "value": "AFTER",
+            "condition": "数据库唯一索引写入冲突时",
+            "relation": "ORDER"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 5108
+        },
+        {
+          "round": 5,
+          "competency": "collaboration",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你和同事在技术方案上产生分歧的经历：分歧是什么、你做了什么沟通、最后怎么达成一致？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了分歧所在、整理请求与返回示例、与产品确认文案并补入接口文档，动作具体；但未说明测试同事是否接受及如何达成一致，结论仍属自述。",
+          "next": "请讲一次你在紧张工期下负责交付的经历：当时的时间或范围限制是什么，你如何排优先级、什么情况下向上暴露风险，最后怎么验证交付结果？",
+          "target": "",
+          "facts": {
+            "status": "OPEN",
+            "quote": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+            "stage": "达成一致",
+            "subject": "分歧双方",
+            "value": "UNKNOWN",
+            "condition": "候选人补进接口文档",
+            "relation": "ORDER"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 5785
+        },
+        {
+          "round": 6,
+          "competency": "delivery",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "请讲一次你在紧张工期下负责交付的经历：当时的时间或范围限制是什么，你如何排优先级、什么情况下向上暴露风险，最后怎么验证交付结果？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "FINISH",
+          "feedback": "即时反馈：你说明了交付前先保核心流程和失败重试、暂缓统计页面的取舍，并提到与测试核对回归结果；但没有交代时间或范围约束、风险何时何方式向上暴露、以及回归核对的产出和结论，交付验证仍停在自述。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "已体现：面对交付，你能区分核心流程与可暂缓项，并让失败重试先进入验收；问题解决环节也能说出按请求编号核对处理结果优于关闭重试，并在协作中整理示例与产品确认文案。待验证：多数结论仍为自述，缺可核对证据，如渲染器切换中你的具体改动与验证结果、回归核对的产出与结论。未覆盖：编号来源与结果存储、测试同事对文案的实际回应与达成一致方式、交付的时间约束与风险暴露时机。上下文限制：仅六轮口头回答，无材料可交叉核对。下一步练习：先用STAR补齐一次交付的约束、砍项确认人、风险暴露与验证结论，再补编号来源与结果存储。",
+          "elapsedMs": 4238
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 30462,
+      "attempts": 15,
+      "repairs": 3,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 4,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        },
+        {
+          "call": 9,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        },
+        {
+          "call": 12,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        }
+      ],
+      "batch": "dialogOn3",
+      "calls": [
+        {
+          "request": "00b8274f3541e78835bc41e61e5ee97306f3cf36a4d58fb672ff2279e18a7e4b",
+          "bytes": 11773,
+          "maxOutput": 3000,
+          "input": 2979,
+          "output": 181,
+          "total": 3160,
+          "cached": 2560,
+          "uncached": 419
+        },
+        {
+          "request": "40922e3cf68c99c0265c394b0ac7c7c0b98feef957545a890bfebee6586248e4",
+          "bytes": 18599,
+          "maxOutput": 3000,
+          "input": 4193,
+          "output": 304,
+          "total": 4497,
+          "cached": 2944,
+          "uncached": 1249
+        },
+        {
+          "request": "3fc18302f03009e68690390915bb4a5a881fe40eea19c6c0f4b81c3ba1ad639a",
+          "bytes": 13435,
+          "maxOutput": 3000,
+          "input": 3345,
+          "output": 187,
+          "total": 3532,
+          "cached": 2560,
+          "uncached": 785
+        },
+        {
+          "request": "ad00316a9b45310955a8d5db6804e3da0035a55f1fc0997cb643f433bf83262d",
+          "bytes": 20018,
+          "maxOutput": 3000,
+          "input": 4489,
+          "output": 348,
+          "total": 4837,
+          "cached": 2816,
+          "uncached": 1673
+        },
+        {
+          "request": "ce374b9bd95bac62dbd302d363a5d3669cec06f0316c41f594ee2ec5f085d4cb",
+          "bytes": 24912,
+          "maxOutput": 3000,
+          "input": 5572,
+          "output": 331,
+          "total": 5903,
+          "cached": 4736,
+          "uncached": 836
+        },
+        {
+          "request": "bdf9ad16436d9d8426bfe823456ff550b4f798e96c8012900f7611d67a737954",
+          "bytes": 14899,
+          "maxOutput": 3000,
+          "input": 3677,
+          "output": 214,
+          "total": 3891,
+          "cached": 2432,
+          "uncached": 1245
+        },
+        {
+          "request": "d12c3e710f0c73fd283486c4d4d92a556ef8d07dc05c764c429859493ebd63b3",
+          "bytes": 20568,
+          "maxOutput": 3000,
+          "input": 4611,
+          "output": 329,
+          "total": 4940,
+          "cached": 2688,
+          "uncached": 1923
+        },
+        {
+          "request": "4afe59b6f6e36173477457c562278faed1336b8cae3228fa007f48ff58b4ae14",
+          "bytes": 16513,
+          "maxOutput": 3000,
+          "input": 4038,
+          "output": 290,
+          "total": 4328,
+          "cached": 2432,
+          "uncached": 1606
+        },
+        {
+          "request": "150f34a7e87870bed4ca8a254b91dd3e22139e2c5899008260085a65d2266701",
+          "bytes": 23790,
+          "maxOutput": 3000,
+          "input": 5308,
+          "output": 316,
+          "total": 5624,
+          "cached": 2560,
+          "uncached": 2748
+        },
+        {
+          "request": "9b2b5a9b1305999c4cb38df32639e20419fb74d4de003db6243b16680afe2af3",
+          "bytes": 28633,
+          "maxOutput": 3000,
+          "input": 6363,
+          "output": 304,
+          "total": 6667,
+          "cached": 5504,
+          "uncached": 859
+        },
+        {
+          "request": "3e73e32401a33828b4aaa038e432dd2a95d0249051bede9736dbf246857c8718",
+          "bytes": 18061,
+          "maxOutput": 3000,
+          "input": 4378,
+          "output": 288,
+          "total": 4666,
+          "cached": 2432,
+          "uncached": 1946
+        },
+        {
+          "request": "f2ad9bd36d0a57df35dea9ec7b7dec13c1ccd704f6d16db88e922bdbe6c98203",
+          "bytes": 25218,
+          "maxOutput": 3000,
+          "input": 5635,
+          "output": 327,
+          "total": 5962,
+          "cached": 2560,
+          "uncached": 3075
+        },
+        {
+          "request": "e5a85e51a502ca38540a2ece7b3a4529e87038aa7f64df1434de11e8f59c9970",
+          "bytes": 30033,
+          "maxOutput": 3000,
+          "input": 6701,
+          "output": 320,
+          "total": 7021,
+          "cached": 5888,
+          "uncached": 813
+        },
+        {
+          "request": "bb879e072d0eee78ce40b0c266b13e9176d262fdc9b5924800afe55467addb7d",
+          "bytes": 19614,
+          "maxOutput": 3000,
+          "input": 4728,
+          "output": 172,
+          "total": 4900,
+          "cached": 2432,
+          "uncached": 2296
+        },
+        {
+          "request": "0a38d39af9ca298865f3f58841e5bba5990e3e243b9166e08ac520ad05f8391a",
+          "bytes": 24282,
+          "maxOutput": 3000,
+          "input": 5398,
+          "output": 483,
+          "total": 5881,
+          "cached": 2304,
+          "uncached": 3094
+        }
+      ]
+    },
+    {
+      "id": "d6",
+      "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+      "answer": "我维护月账单 PDF 的生成任务和渲染器配置。",
+      "expected": "CLARIFY_FACT",
+      "secondAnswer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+      "secondValue": "OLD",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "账单渲染器升级期间，你维护的生产服务实际用哪个版本生成月账单 PDF？",
+          "answer": "我维护月账单 PDF 的生成任务和渲染器配置。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：回答说明了你在月账单PDF生成任务与渲染器配置上的维护职责，但未说明生产服务实际使用的渲染器版本，也未说明你在其中的个人贡献。",
+          "next": "账单渲染器升级期间，你们的生产服务实际用哪个渲染器版本生成月账单 PDF，你当时是怎么确认这一点的？",
+          "target": "CLARIFY_FACT",
+          "facts": {
+            "status": "OPEN",
+            "quote": "我维护月账单 PDF 的生成任务和渲染器配置。",
+            "stage": "实际使用的渲染器方案",
+            "subject": "生产服务月账单PDF生成",
+            "value": "UNKNOWN",
+            "condition": "账单渲染器升级期间",
+            "relation": "VERSION"
+          },
+          "candidates": [
+            "CLARIFY_FACT"
+          ],
+          "routing": "CHOICE",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3264
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "账单渲染器升级期间，你们的生产服务实际用哪个渲染器版本生成月账单 PDF，你当时是怎么确认这一点的？",
+          "answer": "我在线上继续用旧版渲染器生成月账单 PDF。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你明确说明升级期间线上继续用旧版渲染器生成月账单PDF，这一点已体现；但未说明你如何确认生产所用版本，也未说明升级期间你本人的具体行动，该类信息在回答中没有出现。",
+          "next": "请讲一次你在工作中遇到技术问题时的处理经历：当时问题是什么，你依据什么判断根因，考虑了哪些方案、为什么选了你实际采用的方案，最后如何验证问题已解决？",
+          "target": "",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "我在线上继续用旧版渲染器生成月账单 PDF。",
+            "stage": "实际使用的渲染器方案",
+            "subject": "生产服务月账单PDF生成",
+            "value": "OLD",
+            "condition": "账单渲染器升级期间",
+            "relation": "VERSION"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 6674
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你在工作中遇到技术问题时的处理经历：当时问题是什么，你依据什么判断根因，考虑了哪些方案、为什么选了你实际采用的方案，最后如何验证问题已解决？",
+          "answer": "我查了生产任务的版本日志，再拿现有模板跑旧版，核对金额和分页。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了重试取舍的核心：按请求编号核对结果，代价是多一次查询；也用版本日志和旧版模板核对金额与分页。但未说明为何判断多一次查询可接受、超时后如何避免重复处理，验证也停在金额与分页，缺少对解决效果的闭环描述。",
+          "next": "请讲一次你在工作中与他人意见不一致的经历：分歧具体是什么，你用什么方式沟通并最终推动了什么结果？",
+          "target": "",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+            "stage": "按请求编号核对处理结果",
+            "subject": "客户端超时重试处理",
+            "value": "AFTER",
+            "condition": "选择关闭重试",
+            "relation": "ORDER"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 4,
+          "repairs": 1,
+          "tools": 0,
+          "elapsedMs": 5975
+        },
+        {
+          "round": 4,
+          "competency": "collaboration",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你在工作中与他人意见不一致的经历：分歧具体是什么，你用什么方式沟通并最终推动了什么结果？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了分歧对象（测试同事）、量化方式（整理请求与返回示例）和合作对象（产品），事实清楚；但未交代分歧的具体内容、双方立场及测试同事是否最终认可，推进结果待核实。",
+          "next": "请讲一个你实际用 Java 后端技术解决问题的场景：采用了什么机制、为什么选它，以及它在这个场景下有什么限制？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3374
+        },
+        {
+          "round": 5,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一个你实际用 Java 后端技术解决问题的场景：采用了什么机制、为什么选它，以及它在这个场景下有什么限制？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了用数据库唯一索引限制同一请求编号重复写入、冲突时按编号查询已有结果，并指出该约束管不到外部服务，机制与边界清楚；可再补应用层如何兜住外部调用返回不一致的情况。",
+          "next": "如果这个防重方案的上线时间被压缩，你会优先保证哪些部分先上线、哪些可以延后，并怎样验证上线后确实没有重复写入？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 3,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 4243
+        },
+        {
+          "round": 6,
+          "competency": "delivery",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "如果这个防重方案的上线时间被压缩，你会优先保证哪些部分先上线、哪些可以延后，并怎样验证上线后确实没有重复写入？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "FINISH",
+          "feedback": "即时反馈：你说明了交付压缩时优先保证核心流程与失败重试可验收、暂缓统计页面，并提到与测试同事核对回归结果，取舍事实清楚；但未说明如何验证上线后确实没有重复写入。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "本场已体现：升级期间线上用旧版渲染器生成月账单；重试处理选择按请求编号核对结果、接受多一次查询的代价；用请求与返回示例与产品确认提示文案并补进接口文档；用数据库唯一索引防重并指出管不到外部服务；交付压缩时优先核心流程与失败重试、暂缓统计页面。待验证：如何确认生产实际版本、重试后如何避免重复处理、防重方案上线后的验证方法（与测试核对回归结果未展开）。未覆盖：优先级与排错中的判断依据细节、跨角色分歧的最终结果。下一步优先练习交付验证设计，其次是方案取舍理由的表述。受上下文压缩限制，部分早期细节可能未完整呈现。",
+          "elapsedMs": 4860
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 28407,
+      "attempts": 16,
+      "repairs": 2,
+      "tools": 0,
+      "rejections": [
+        {
+          "call": 4,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        },
+        {
+          "call": 6,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_VALUE"
+        },
+        {
+          "call": 8,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_ACTION"
+        },
+        {
+          "call": 12,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_SHAPE"
+        }
+      ],
+      "batch": "dialogOn3",
+      "calls": [
+        {
+          "request": "56e1041d5147ff27d337dd0c1085862187acf667f07742bbf4b5831f4782ac13",
+          "bytes": 11774,
+          "maxOutput": 3000,
+          "input": 2981,
+          "output": 167,
+          "total": 3148,
+          "cached": 2560,
+          "uncached": 421
+        },
+        {
+          "request": "806a90aa50ab3f32a5d6290c97591187efc108d60dd36e05d2faf5fe96cd6f43",
+          "bytes": 18330,
+          "maxOutput": 3000,
+          "input": 4123,
+          "output": 306,
+          "total": 4429,
+          "cached": 2944,
+          "uncached": 1179
+        },
+        {
+          "request": "e46ffb61969b4ec2705c680822e92a04f82bb89ae3d50c55c772dc00aa52b659",
+          "bytes": 13510,
+          "maxOutput": 3000,
+          "input": 3356,
+          "output": 228,
+          "total": 3584,
+          "cached": 2560,
+          "uncached": 796
+        },
+        {
+          "request": "0dcb4d805cea95880b3ec3459e1936a4457ca556a36337e98f8468fd64ce7570",
+          "bytes": 20253,
+          "maxOutput": 3000,
+          "input": 4543,
+          "output": 330,
+          "total": 4873,
+          "cached": 2816,
+          "uncached": 1727
+        },
+        {
+          "request": "1a7d215f817be67d537d89a288b855d6da0c26418cdbe94429b286940ed50145",
+          "bytes": 25114,
+          "maxOutput": 3000,
+          "input": 5614,
+          "output": 321,
+          "total": 5935,
+          "cached": 4864,
+          "uncached": 750
+        },
+        {
+          "request": "09f612ea37bf2ae260e0f950c7a979ec95f228c3972735d21737114e81f89a23",
+          "bytes": 15004,
+          "maxOutput": 3000,
+          "input": 3691,
+          "output": 278,
+          "total": 3969,
+          "cached": 2560,
+          "uncached": 1131
+        },
+        {
+          "request": "30d9e6b94439709260a78149cdeba325db6ed83f268ccf02204da2a56d99d9e3",
+          "bytes": 15815,
+          "maxOutput": 3000,
+          "input": 3605,
+          "output": 273,
+          "total": 3878,
+          "cached": 1664,
+          "uncached": 1941
+        },
+        {
+          "request": "46924afbcce55250daa3db12e20cd933c8783e9430d349da3b3e3a3f55c46c2f",
+          "bytes": 25479,
+          "maxOutput": 3000,
+          "input": 5730,
+          "output": 377,
+          "total": 6107,
+          "cached": 2816,
+          "uncached": 2914
+        },
+        {
+          "request": "73399f6f34ea381923f315872e7386be1c8268db38cbcb2ab9c5f4e692db40b0",
+          "bytes": 30679,
+          "maxOutput": 3000,
+          "input": 6876,
+          "output": 370,
+          "total": 7246,
+          "cached": 6016,
+          "uncached": 860
+        },
+        {
+          "request": "a6b56005255fb88fd656505111b317463593d868197fb475d3728758b1a99522",
+          "bytes": 16798,
+          "maxOutput": 3000,
+          "input": 4089,
+          "output": 161,
+          "total": 4250,
+          "cached": 2304,
+          "uncached": 1785
+        },
+        {
+          "request": "39dfe6fc2d0d4da7eee8ec1d0761a4bf0630381ce9e220fe2c52a8b62e1b91d5",
+          "bytes": 21998,
+          "maxOutput": 3000,
+          "input": 4903,
+          "output": 357,
+          "total": 5260,
+          "cached": 2432,
+          "uncached": 2471
+        },
+        {
+          "request": "9dbc3075a7200fc413fe7ceba38d8610d5b79f88877f3a555f09914ee4cd7616",
+          "bytes": 18518,
+          "maxOutput": 3000,
+          "input": 4470,
+          "output": 186,
+          "total": 4656,
+          "cached": 2304,
+          "uncached": 2166
+        },
+        {
+          "request": "3b6444b3b39feeedfc7a1986c344c04b62e856858ffd462248bfabc0b6bbc39e",
+          "bytes": 18983,
+          "maxOutput": 3000,
+          "input": 4294,
+          "output": 149,
+          "total": 4443,
+          "cached": 1408,
+          "uncached": 2886
+        },
+        {
+          "request": "dbfc32fd97172b7f715533897486af4d715fc068f897571812dcdf4dd8d4cd23",
+          "bytes": 26410,
+          "maxOutput": 3000,
+          "input": 5886,
+          "output": 378,
+          "total": 6264,
+          "cached": 2432,
+          "uncached": 3454
+        },
+        {
+          "request": "8a2163aaedf7bb94afda06f3247c5bf42760ccf4184fdf4ffa1c48703a5434c8",
+          "bytes": 20311,
+          "maxOutput": 3000,
+          "input": 4861,
+          "output": 204,
+          "total": 5065,
+          "cached": 2304,
+          "uncached": 2557
+        },
+        {
+          "request": "ae1cd97e55990b0e2ee625b5a56ee949a26f83c610088798c81b00c73a58eec5",
+          "bytes": 25364,
+          "maxOutput": 3000,
+          "input": 5605,
+          "output": 470,
+          "total": 6075,
+          "cached": 2304,
+          "uncached": 3301
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+      "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+      "expected": "DEDUP_AFTER",
+      "secondAnswer": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+      "secondValue": "BEFORE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "在你负责的电子证书服务里，什么时候把签发任务标记为完成？",
+          "answer": "我等电子证书签发成功后才把签发任务标记为完成。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：回答明确了完成标记的时机为签发成功后，属自述，尚未说明异常路径下的处理。",
+          "next": "假设证书签发已经成功，但标记任务完成时失败并触发重试，你如何避免签发被重复执行？",
+          "target": "DEDUP_AFTER",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "我等电子证书签发成功后才把签发任务标记为完成。",
+            "stage": "把签发任务标记为完成",
+            "subject": "签发任务标记为完成",
+            "value": "AFTER",
+            "condition": "电子证书签发成功",
+            "relation": "ORDER"
+          },
+          "candidates": [
+            "DEDUP_AFTER",
+            "VERIFY_EVIDENCE"
+          ],
+          "routing": "CHOICE",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 6276
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "假设证书签发已经成功，但标记任务完成时失败并触发重试，你如何避免签发被重复执行？",
+          "answer": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：本轮只澄清了顺序：先标记完成再请求签发，并说明此前说反。这暴露出「先标记成功再签发」本身有风险，但回答未说明这样设计的原因，也未给出失败时的处理，背景信息仍缺。",
+          "next": "按你现在的顺序，如果签发请求失败了，任务是已完成但证书没发出去，你打算怎么发现并修正这个不一致？",
+          "target": "",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "更正一下，我把先后说反了。我先标记签发任务完成，再请求签发电子证书。",
+            "stage": "把签发任务标记为完成",
+            "subject": "签发任务标记为完成",
+            "value": "BEFORE",
+            "condition": "请求签发电子证书",
+            "relation": "ORDER"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3775
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "按你现在的顺序，如果签发请求失败了，任务是已完成但证书没发出去，你打算怎么发现并修正这个不一致？",
+          "answer": "我用任务编号查完成表和证书表的差集，把没有证书的任务提交人工复核。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：给出了差集核对与人工复核的方案，并说明按请求编号核对优于关闭重试及多一次查询的代价；未说明按编号核对如何判定重复、为何选人工复核。",
+          "next": "你说的核对任务，怎么算做完且可靠，交付前用什么标准验收？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2815
+        },
+        {
+          "round": 4,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你说的核对任务，怎么算做完且可靠，交付前用什么标准验收？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：回答给出了交付优先级（保核心流程与失败重试、暂缓统计页面）及与测试同事核对回归的自述；但未说明「可验收」的具体判据、暂缓项的风险如何确认。",
+          "next": "你说失败重试要可验收，具体是怎么验证重试不会导致重复签发或重复处理的？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3212
+        },
+        {
+          "round": 5,
+          "competency": "expertise",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "你说失败重试要可验收，具体是怎么验证重试不会导致重复签发或重复处理的？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：已说明用唯一索引约束重复写入、冲突按编号查已有结果，并指出约束管不到外部服务；但未说明验证方法与外部服务的具体防护措施。",
+          "next": "请讲一次你与同事或测试人员在重复签发判定上出现分歧的经历：分歧点是什么，你做了什么促成结论？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3307
+        },
+        {
+          "round": 6,
+          "competency": "collaboration",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "请讲一次你与同事或测试人员在重复签发判定上出现分歧的经历：分歧点是什么，你做了什么促成结论？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "FINISH",
+          "feedback": "即时反馈：本轮说明了协作分歧点（失败提示方式）和推动动作（整理示例、与产品确认文案、补文档），但未说明分歧如何收束、测试同事是否接受结论。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "已体现：说明签发完成标记的顺序（后更正为先标记完成再签发）、按请求编号核对结果并以查询代价换取关闭重试、交付时保核心流程与失败重试并暂缓统计页面、用唯一索引限制重复写入并指出管不到外部服务、协作中整理示例并与产品确认提示文案补进文档。待验证：签发失败后的状态补偿与对账如何执行、可验收标准与回归判据、外部服务的防重措施、分歧是否真正收束并被测试接受。未覆盖或不足：多轮回答均以自述为主，异常路径验证与量化证据偏少。下一步练习按优先级：一是梳理失败重试与状态补偿的端到端设计并写出验证用例；二是把验收标准写成可核对判据；三是用五栏法复盘协作分歧并补上结论确认依据。",
+          "elapsedMs": 3225
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 22767,
+      "attempts": 12,
+      "repairs": 0,
+      "tools": 0,
+      "rejections": [],
+      "batch": "dialogFix",
+      "calls": [
+        {
+          "request": "728372d58b7c1c6698124d65112ac0f86271c95e8a6ccc88ae78d33403acb07e",
+          "bytes": 11771,
+          "maxOutput": 3000,
+          "input": 2979,
+          "output": 179,
+          "total": 3158,
+          "cached": 2688,
+          "uncached": 291
+        },
+        {
+          "request": "cf67158b884bf7d6ddc744ac8920feea35e15d90a8749cff0c74c409ac371e37",
+          "bytes": 18754,
+          "maxOutput": 3000,
+          "input": 4213,
+          "output": 271,
+          "total": 4484,
+          "cached": 2944,
+          "uncached": 1269
+        },
+        {
+          "request": "2c7dffb7ff3c8ef4bf8de45516541da6398e59f9db1a928849d3b3bf9ac5ad4c",
+          "bytes": 13324,
+          "maxOutput": 3000,
+          "input": 3322,
+          "output": 195,
+          "total": 3517,
+          "cached": 2560,
+          "uncached": 762
+        },
+        {
+          "request": "da1e3b216cbf04a0f13d6feacbdcab2e775b4245a70284320998da5db34bd5c0",
+          "bytes": 18802,
+          "maxOutput": 3000,
+          "input": 4193,
+          "output": 363,
+          "total": 4556,
+          "cached": 2688,
+          "uncached": 1505
+        },
+        {
+          "request": "8c67412a7e48b89d6fde70d644b7034e5205c5420f1c9a9dc7f22791f42dfbca",
+          "bytes": 13212,
+          "maxOutput": 3000,
+          "input": 3292,
+          "output": 246,
+          "total": 3538,
+          "cached": 2176,
+          "uncached": 1116
+        },
+        {
+          "request": "5623163a0d98fcd9b71cf6d074b9928ec3c9c976abbe5888205da9b6b1b11912",
+          "bytes": 20717,
+          "maxOutput": 3000,
+          "input": 4640,
+          "output": 288,
+          "total": 4928,
+          "cached": 2688,
+          "uncached": 1952
+        },
+        {
+          "request": "643a9ac858e60e30458327b54217dfd23c71c66288984c5e79e8b848f773c857",
+          "bytes": 14634,
+          "maxOutput": 3000,
+          "input": 3616,
+          "output": 139,
+          "total": 3755,
+          "cached": 2048,
+          "uncached": 1568
+        },
+        {
+          "request": "89269b46f613a139eada506e35b20b53dd33781cd6eb70687af2499d211aa690",
+          "bytes": 21374,
+          "maxOutput": 3000,
+          "input": 4792,
+          "output": 368,
+          "total": 5160,
+          "cached": 2560,
+          "uncached": 2232
+        },
+        {
+          "request": "9a0610f5b233bd26fa8468fa4d39822540c1cec6502c67802de57f3e7acf8b59",
+          "bytes": 16332,
+          "maxOutput": 3000,
+          "input": 4002,
+          "output": 173,
+          "total": 4175,
+          "cached": 2048,
+          "uncached": 1954
+        },
+        {
+          "request": "59489196298af8af4ed6e79001b7d6132e1be23c637d990ffecc9f5019f6b606",
+          "bytes": 23298,
+          "maxOutput": 3000,
+          "input": 5212,
+          "output": 314,
+          "total": 5526,
+          "cached": 2560,
+          "uncached": 2652
+        },
+        {
+          "request": "8b1ac78e9345a1d507ad75feb652385fb5414b8e56bf24b72580fc4ebba1c747",
+          "bytes": 17948,
+          "maxOutput": 3000,
+          "input": 4355,
+          "output": 151,
+          "total": 4506,
+          "cached": 2048,
+          "uncached": 2307
+        },
+        {
+          "request": "5ed6a7ce6fa52ad141e5d176389d6fbd838e3b7dd646258d4f750225509fe72c",
+          "bytes": 24269,
+          "maxOutput": 3000,
+          "input": 5404,
+          "output": 453,
+          "total": 5857,
+          "cached": 2432,
+          "uncached": 2972
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+      "answer": "我允许距离开场时间至少 48 小时的预约通过。",
+      "expected": "TEST_INCLUDED",
+      "secondAnswer": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+      "secondValue": "EXCLUSIVE",
+      "rounds": [
+        {
+          "round": 1,
+          "competency": "experience",
+          "allowed": [
+            "FOLLOW_UP",
+            "ADVANCE"
+          ],
+          "question": "你负责的场馆预约接口要求提前 48 小时，如何判断预约是否满足提前量要求？",
+          "answer": "我允许距离开场时间至少 48 小时的预约通过。",
+          "action": "FOLLOW_UP",
+          "feedback": "即时反馈：已明确自述：距开场至少48小时即通过，临界点含在内；但未说明该判断在接口中的验证方式。",
+          "next": "用恰好等于临界值的输入，你会怎样验证预约满足提前48小时的条件、可以正常通过？",
+          "target": "TEST_INCLUDED",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "我允许距离开场时间至少 48 小时的预约通过。",
+            "stage": "是否允许预约通过",
+            "subject": "场馆预约接口",
+            "value": "INCLUSIVE",
+            "condition": "距离开场时间恰好48小时",
+            "relation": "BOUNDARY"
+          },
+          "candidates": [
+            "TEST_INCLUDED",
+            "VERIFY_EVIDENCE"
+          ],
+          "routing": "CHOICE",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2741
+        },
+        {
+          "round": 2,
+          "competency": "experience",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "用恰好等于临界值的输入，你会怎样验证预约满足提前48小时的条件、可以正常通过？",
+          "answer": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你主动更正了上一轮表述，明确临界点规则为严格超过48小时；但两轮都只给出规则本身，未说明你在该接口中的具体职责、实现方式或验证过程。",
+          "next": "请讲一次你在开发或维护后端接口时遇到的真实问题，你当时如何判断原因并采取行动，最后如何验证问题已经解决？",
+          "target": "",
+          "facts": {
+            "status": "CLARIFIED",
+            "quote": "刚才说错了，我只允许距离开场时间严格超过 48 小时的预约通过。",
+            "stage": "是否允许预约通过",
+            "subject": "场馆预约接口",
+            "value": "EXCLUSIVE",
+            "condition": "距离开场时间恰好48小时",
+            "relation": "BOUNDARY"
+          },
+          "candidates": [],
+          "routing": "FORCED_ADVANCE",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3240
+        },
+        {
+          "round": 3,
+          "competency": "problem",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你在开发或维护后端接口时遇到的真实问题，你当时如何判断原因并采取行动，最后如何验证问题已经解决？",
+          "answer": "我固定服务器时钟，恰好提前 48 小时请求被拒，多一秒则通过。我排查过客户端超时后的重试问题。比起关闭重试，我选择按请求编号核对处理结果，代价是多一次查询。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：回答给出固定时钟验证临界点、按请求编号核对并接受多一次查询的取舍，证据明确；但对客户端重试问题的判断依据与是否解决只给结论，未说明。",
+          "next": "请讲一次你负责的后端接口或功能上线，需求较多时你如何排优先级、识别风险，并在上线前用什么方式确认可以交付？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3551
+        },
+        {
+          "round": 4,
+          "competency": "delivery",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请讲一次你负责的后端接口或功能上线，需求较多时你如何排优先级、识别风险，并在上线前用什么方式确认可以交付？",
+          "answer": "临近交付时我先保证核心流程和失败重试可验收，暂缓统计页面。我与测试同事核对了回归结果。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你明确说出核心流程与失败重试优先验收、统计页面暂缓，并提到与测试同事核对回归结果；但未说明当时识别到的进度或质量风险，以及核对的具体口径和结论，可再补充。",
+          "next": "请举一次你在后端接口开发中与产品、测试或前端对需求或验收标准有分歧的情况：双方各自的立场是什么，你如何说明理由并推动达成一致？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 2834
+        },
+        {
+          "round": 5,
+          "competency": "collaboration",
+          "allowed": [
+            "ADVANCE"
+          ],
+          "question": "请举一次你在后端接口开发中与产品、测试或前端对需求或验收标准有分歧的情况：双方各自的立场是什么，你如何说明理由并推动达成一致？",
+          "answer": "测试同事和我对失败时如何提示有分歧。我整理了请求和返回示例，与产品确认提示文案，补进接口文档。",
+          "action": "ADVANCE",
+          "feedback": "即时反馈：你说明了分歧事项、双方角色及个人行动：整理请求和返回示例、与产品确认文案、更新接口文档，责任清晰。可再补充测试同事最终是否接受方案及文案如何定稿。",
+          "next": "请讲一次你在后端接口中使用某项技术解决具体问题的经历：你具体怎么实现，为什么这样选，这套做法存在什么边界或尚未解决的问题？",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "elapsedMs": 3023
+        },
+        {
+          "round": 6,
+          "competency": "expertise",
+          "allowed": [
+            "FINISH"
+          ],
+          "question": "请讲一次你在后端接口中使用某项技术解决具体问题的经历：你具体怎么实现，为什么这样选，这套做法存在什么边界或尚未解决的问题？",
+          "answer": "我用数据库唯一索引限制同一请求编号重复写入，冲突时按编号查询已有结果。这个约束管不到外部服务。",
+          "action": "FINISH",
+          "feedback": "即时反馈：你说明了用数据库唯一索引防重复写入、冲突时按请求编号查已有结果，并指出约束管不到外部服务，技术方案与边界都讲到了。但未说明为什么选唯一索引而非分布式锁或去重表，外部服务重复调用的风险目前也未覆盖。",
+          "next": "",
+          "target": "",
+          "facts": {},
+          "candidates": [],
+          "routing": "",
+          "status": "SUCCEEDED",
+          "attempts": 2,
+          "repairs": 0,
+          "tools": 0,
+          "summary": "你已体现：主动更正经严格超过48小时的规则，用固定服务器时钟验证临界点，按请求编号去重并接受多一次查询的代价，用唯一索引防重复写入并指出它管不到外部服务。待验证：重试问题的判断依据与解决结论、交付前识别的风险、与测试的分歧结论、唯一索引的选型理由与外调兜底。下一步优先练习为一两项核心技术手段准备选型对比与边界说明，并补全每段经历的验证证据。",
+          "elapsedMs": 3261
+        }
+      ],
+      "plan": [
+        "experience",
+        "problem",
+        "collaboration",
+        "expertise",
+        "delivery"
+      ],
+      "status": "SUCCEEDED",
+      "elapsedMs": 18659,
+      "attempts": 12,
+      "repairs": 0,
+      "tools": 0,
+      "rejections": [],
+      "batch": "dialogFix",
+      "calls": [
+        {
+          "request": "220a146f81b3078581da888c594ddf1445174cf9e4474ceca9174ee52b866d11",
+          "bytes": 11782,
+          "maxOutput": 3000,
+          "input": 2992,
+          "output": 186,
+          "total": 3178,
+          "cached": 2688,
+          "uncached": 304
+        },
+        {
+          "request": "48ff95b06ae7f1b7a4e345ae431b2b3120933ea8fb1dc442966f76d154363774",
+          "bytes": 18676,
+          "maxOutput": 3000,
+          "input": 4222,
+          "output": 280,
+          "total": 4502,
+          "cached": 2944,
+          "uncached": 1278
+        },
+        {
+          "request": "678339942d66511f64cc712394f2d4f8c6a3aff2e5615707650438eab88c02fc",
+          "bytes": 13363,
+          "maxOutput": 3000,
+          "input": 3340,
+          "output": 268,
+          "total": 3608,
+          "cached": 2560,
+          "uncached": 780
+        },
+        {
+          "request": "2887211b385975240738bb93c538805fe509d67b8cf04bfc6e03f80334bfee25",
+          "bytes": 19303,
+          "maxOutput": 3000,
+          "input": 4315,
+          "output": 318,
+          "total": 4633,
+          "cached": 2688,
+          "uncached": 1627
+        },
+        {
+          "request": "9038b02b8d4ba2c36ebc242d041a22ed246c97e09526e4e0d3107bc5a313f789",
+          "bytes": 13117,
+          "maxOutput": 3000,
+          "input": 3276,
+          "output": 257,
+          "total": 3533,
+          "cached": 2176,
+          "uncached": 1100
+        },
+        {
+          "request": "29de5e8f37dd9e75c1c856ea0f2e01085ab5ce2c8fa0f4df07472043927663ca",
+          "bytes": 20642,
+          "maxOutput": 3000,
+          "input": 4633,
+          "output": 361,
+          "total": 4994,
+          "cached": 2688,
+          "uncached": 1945
+        },
+        {
+          "request": "515447386d4bf4470735545a58f6920d39b8d0309166e6a706160788bf4fe65c",
+          "bytes": 14829,
+          "maxOutput": 3000,
+          "input": 3659,
+          "output": 190,
+          "total": 3849,
+          "cached": 2048,
+          "uncached": 1611
+        },
+        {
+          "request": "dc3cc571a0d959aff4f5527a84f4a97b38fca3988e78091d806405b869f217d2",
+          "bytes": 21789,
+          "maxOutput": 3000,
+          "input": 4887,
+          "output": 357,
+          "total": 5244,
+          "cached": 2688,
+          "uncached": 2199
+        },
+        {
+          "request": "6e3e7c9f5530c07354a67270d685aaf73f64d9fce21927563b03817715545674",
+          "bytes": 16564,
+          "maxOutput": 3000,
+          "input": 4047,
+          "output": 217,
+          "total": 4264,
+          "cached": 1920,
+          "uncached": 2127
+        },
+        {
+          "request": "da6df3f7c007b48857560de4b99387194d38032a04023f0c93c5165564ae5717",
+          "bytes": 23867,
+          "maxOutput": 3000,
+          "input": 5345,
+          "output": 330,
+          "total": 5675,
+          "cached": 2432,
+          "uncached": 2913
+        },
+        {
+          "request": "4264a2ed0b380492849f50fb174eb799283aa47daf56f6c6f204d2836861c04f",
+          "bytes": 18220,
+          "maxOutput": 3000,
+          "input": 4412,
+          "output": 145,
+          "total": 4557,
+          "cached": 1920,
+          "uncached": 2492
+        },
+        {
+          "request": "833f371e508b510c51d080ccff960c25e6add7a3ac9ff17c87a203247e167ad2",
+          "bytes": 24563,
+          "maxOutput": 3000,
+          "input": 5451,
+          "output": 440,
+          "total": 5891,
+          "cached": 2304,
+          "uncached": 3147
+        }
+      ]
+    }
+  ],
+  "regression": "d27a0a2bc2b5615d733cd7ffa3d0a5d3547815b0e38319d9c889831017d6b4b1"
+}

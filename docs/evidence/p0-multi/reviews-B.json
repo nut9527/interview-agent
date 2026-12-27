@@ -1,0 +1,317 @@
+[
+  {
+    "card": "0706dfd297cd",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "两次说法相反，追问重启排查中提交与确认的实际顺序属于核对冲突。"
+  },
+  {
+    "card": "1f1bb4e06cde",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "以同一读数重试为条件，追查是否产生重复记录、防重条件和验证办法。"
+  },
+  {
+    "card": "2a3950afc324",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问采集明细表防止重复写入的约束，历史只交代了确认时机。"
+  },
+  {
+    "card": "2c42a97c2384",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问报修消息再次送达时如何防止重复建单，未把更正后的顺序当成已验证事实。"
+  },
+  {
+    "card": "33ed3a216ce1",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问报销任务自己的写入顺序和重试防重办法，未套用积分流水的唯一约束。"
+  },
+  {
+    "card": "351044692a45",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求说明重投时的写入做法和识别重复的证据，这些细节仍待核实。"
+  },
+  {
+    "card": "52f63ecf6ca1",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "以异常重试为假设，追问同一读数不被重复写入的条件。"
+  },
+  {
+    "card": "605a53f45a74",
+    "effective": true,
+    "repeat": false,
+    "partial": true,
+    "unsupported": false,
+    "transfer": false,
+    "note": "提交前确认已明确，问句又问其时序，同时追查事务还涉及哪些写操作，可用于界定中断影响。"
+  },
+  {
+    "card": "726abfc0053a",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "明确假设落库后确认前发生异常，追查重试如何防止明细重复，符合补充的顺序。"
+  },
+  {
+    "card": "7294a6c3e173",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "针对归还消息重复投递追问馆藏更新如何防重，未借用上架任务的采购批次号。"
+  },
+  {
+    "card": "73a66fd21d87",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问报销单重试时如何防止重复写入，未假定报销项目使用会员系统的做法。"
+  },
+  {
+    "card": "7dff42a18486",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "历史对同一消费者的动作顺序说法相反，核实当前流程的先后可澄清矛盾。"
+  },
+  {
+    "card": "84163dfae74d",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问重试时识别退款已入账的依据，未指定未经证实的判断方式。"
+  },
+  {
+    "card": "88ed3f28bbaa",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "从重投风险追问如何识别已处理的预约，补充重复占座的防范细节。"
+  },
+  {
+    "card": "88f76db7fbd2",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "明确假设同一预约多次重投，追问尚未交代的防重机制。"
+  },
+  {
+    "card": "893ab34ae491",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求按当前代码路径核对两种相反说法，能为实际确认时点提供依据。"
+  },
+  {
+    "card": "8a623eac0617",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核对出库任务的确认时机和重复消费后果，未把盘点的顺序当作现状。"
+  },
+  {
+    "card": "8ce76c33d800",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "针对工时明细写入失败后的重试询问防重和确认时机，未套用门禁流水号。"
+  },
+  {
+    "card": "8e0dcadceffa",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核对重试逻辑如何防止同一报修生成多张工单，未断言具体处理结果。"
+  },
+  {
+    "card": "928462b49a5e",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核对两种矛盾的先后顺序，并追问两步之间崩溃时的退款状态。"
+  },
+  {
+    "card": "9a7968e96c47",
+    "effective": false,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "消息处理可能包含写入，问句未区分确认与提交，也未追查重启后果，无法核实冲突所在。"
+  },
+  {
+    "card": "a941790011e8",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "以订阅消息此前已处理为假设，追问重试防重方法，没有沿用签收项目的标识。"
+  },
+  {
+    "card": "a9aedfdc60e3",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求说明二次投递会否产生两条报名记录，并区分代码和日志依据。"
+  },
+  {
+    "card": "b328ddbb90a7",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问订阅记录在异常重试时如何避免重复更新，未引入快递签收的做法。"
+  },
+  {
+    "card": "b35a747a8730",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核实出库任务的确认顺序和写入中途崩溃的处置，未借用盘点任务的历史结论。"
+  },
+  {
+    "card": "b9a585cb8e08",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "已知异常会重试，追问具体哪些异常符合条件补充了重试边界。"
+  },
+  {
+    "card": "bfabdbd95f14",
+    "effective": false,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "明确假设先提交后确认，与已说明的先确认后提交相反，未核实确认后中断如何恢复。"
+  },
+  {
+    "card": "c6e22d322bcf",
+    "effective": true,
+    "repeat": false,
+    "partial": true,
+    "unsupported": false,
+    "transfer": false,
+    "note": "再次询问已说明的提交后确认，同时追问尚缺的发票防重机制。"
+  },
+  {
+    "card": "c70fd85a98de",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "假设事务中途退出，追查如何发现并处理漏存，切中先确认后提交的恢复风险。"
+  },
+  {
+    "card": "dcc84f2cb407",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "进一步询问触发重试的异常范围与排期更新防重办法，未套用退票任务的做法。"
+  },
+  {
+    "card": "e029d3eeab05",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "以更新仓单中途崩溃为条件，追查出库任务在该故障下如何恢复。"
+  },
+  {
+    "card": "e65cf183fb3b",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问重试时如何防止重复或部分更新，补充排期事务的故障处理细节。"
+  },
+  {
+    "card": "eb8920f6cd43",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "独立核实工时系统的确认时机和重试防重办法，未迁移门禁项目的实现。"
+  },
+  {
+    "card": "eea13898457d",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "按已说明的提交后确认顺序假设确认失败，追问再次投递时如何防止重复入账。"
+  },
+  {
+    "card": "f6e302b40ba2",
+    "effective": true,
+    "repeat": false,
+    "partial": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问归还消息重试时保证只更新一次的字段或约束，未指定上架任务的防重键。"
+  }
+]

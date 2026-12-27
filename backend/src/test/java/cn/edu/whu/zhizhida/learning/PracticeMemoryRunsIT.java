@@ -890,6 +890,18 @@ class PracticeMemoryRunsIT extends IntegrationTestBase {
         assertThat(v1.at("/pair/link")).isEqualTo(receipt.at("/pair/link"));
         assertThat(v1.path("pair").has("followUp")).isFalse();
         tx.executeWithoutResult(status -> memory.lockForCommit(owner, legacy));
+        var v2 =
+                new PracticeMemoryAccess.Selection(
+                        PracticeMemoryAccess.PAIRED_HINT_VERSION,
+                        selection.executionMode(),
+                        selection.since(),
+                        selection.competencies(),
+                        selection.references(),
+                        pair);
+        var previous = tools.history(v2, memory.read(owner, v2), "find_practice_evidence", args);
+        assertThat(previous.path("pair")).isEqualTo(receipt.path("pair"));
+        assertThat(previous.path("items")).isEqualTo(receipt.path("items"));
+        tx.executeWithoutResult(status -> memory.lockForCommit(owner, v2));
         reply(n -> n == 1 ? call("find_practice_evidence", args.toString()) : finalOutput());
         execute(id);
         assertThat(runs.get(owner, id).status()).isEqualTo("SUCCEEDED");

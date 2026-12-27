@@ -516,10 +516,19 @@ class FactPlanningIT extends InterviewRunScenario {
             assertThat(goals.goals())
                     .singleElement()
                     .satisfies(g -> assertThat(g.quote()).isEqualTo(second));
-            var plan = plan(last);
+            var plan = objectMapper.readTree(run.checkpoint()).path("factPlan");
             assertThat(plan.path("routing").asString()).isEqualTo(routing);
             assertThat(plan.path("candidates").isEmpty())
                     .isEqualTo(routing.equals("FORCED_ADVANCE"));
+            if (routing.equals("FORCED_ADVANCE")) {
+                assertThat(last.messages().getFirst().path("content").asString())
+                        .doesNotContain("\"targetId\":");
+                assertThat(last.messages().getLast().path("content").asString())
+                        .contains("省略 targetId")
+                        .doesNotContain("factPlan=", "\"targetId\":");
+            } else {
+                assertThat(plan(last)).isEqualTo(plan);
+            }
         }
     }
 

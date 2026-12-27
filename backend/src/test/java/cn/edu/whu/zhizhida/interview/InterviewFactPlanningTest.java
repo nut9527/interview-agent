@@ -38,10 +38,54 @@ class InterviewFactPlanningTest {
     }
 
     @Test
+    void reserveFactExtractionForActionableOrContinuedTopics() {
+        assertThat(InterviewFactPlanning.applies(CHOICE, List.of())).isTrue();
+        var earlier = saved(plan(fact("NEW"), CHOICE), "CHECK_MIGRATION");
+        for (var action : List.of(Action.FINISH, Action.ADVANCE)) {
+            assertThat(InterviewFactPlanning.applies(route(action), List.of())).isFalse();
+            assertThat(InterviewFactPlanning.applies(route(action), List.of(earlier))).isTrue();
+        }
+    }
+
+    @Test
+    void forcedAdvanceHidesTargetExampleInFirstAndRepairPrompts() {
+        var fixture = new InterviewPromptLayoutTest();
+        var round = fixture.rounds(InterviewPromptLayoutTest.ANSWER, "尚未验证。").getFirst();
+        var model = fixture.model(InterviewPromptBuilder.Layout.QUALITY);
+        for (boolean forced : List.of(true, false)) {
+            var cp = fixture.action(model, round);
+            var plan = plan(fact("NEW"), forced ? route(Action.ADVANCE) : CHOICE);
+            cp.set("factPlan", JSON.valueToTree(plan));
+            model.enterFinal(
+                    cp, round.session(), round.pending(), round.context(), round.binding());
+            String system = cp.at("/messages/0/content").asString();
+            if (forced) {
+                assertThat(system).doesNotContain("\"targetId\":\"候选键\"");
+                assertThat(cp.path("messages").get(2).path("content").asString())
+                        .endsWith(InterviewFactPlanning.NO_FOLLOW_UP)
+                        .doesNotContain("factPlan=");
+                assertThat(plan.repairPrompt()).isEqualTo(InterviewFactPlanning.NO_FOLLOW_UP);
+                assertThat(cp.at("/factPlan/fact/condition").asString()).endsWith("｜NEW");
+                assertThatThrownBy(
+                                () ->
+                                        plan.select(
+                                                JSON.createObjectNode()
+                                                        .put("targetId", "CHECK_MIGRATION"),
+                                                Action.ADVANCE))
+                        .isInstanceOf(InterviewReviewRejected.class);
+            } else {
+                assertThat(system).contains(InterviewFactPlanning.FINAL);
+                assertThat(plan.repairPrompt()).contains("CHECK_MIGRATION");
+            }
+        }
+    }
+
+    @Test
     void pairedTaskRequiresAnExactFrozenV2ReceiptAndNeverInlinesHistory() {
         var cp = JSON.createObjectNode();
         var selection =
-                cp.putObject("practiceMemory").put("version", PracticeMemoryAccess.PAIRED_VERSION);
+                cp.putObject("practiceMemory")
+                        .put("version", PracticeMemoryAccess.PAIRED_HINT_VERSION);
         var pair =
                 selection
                         .putObject("pair")

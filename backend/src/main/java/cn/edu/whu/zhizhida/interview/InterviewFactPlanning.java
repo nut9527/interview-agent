@@ -19,7 +19,7 @@ import tools.jackson.databind.JsonNode;
 public final class InterviewFactPlanning {
     private InterviewFactPlanning() {}
 
-    static final String VERSION = "fact-plan-v2";
+    static final String VERSION = "fact-plan-v3";
     static final String FACT_EXAMPLE =
             """
             "fact":{"relation":"ORDER","subject":"主体","stage":"要判断先后的动作","condition":"相对哪个操作",
@@ -51,10 +51,12 @@ public final class InterviewFactPlanning {
             """;
 
     static final String PREFERRED = "\n本轮若追问，优先使用根层 \"targetId\":\"%s\"。任务：%s。仅提出该问题，不附加其他要求。";
-    static final String NO_FOLLOW_UP = "\n本轮没有可选追问目标，按路由换题或结束，根层省略 targetId。";
+    static final String NO_FOLLOW_UP =
+            "\n本轮没有可选追问目标，按路由换题或结束。FINAL 根层只有 version、phase、result，省略 targetId。";
 
     static String finalTask(JsonNode plan) {
         var candidates = plan.path("candidates");
+        if (candidates.isEmpty()) return NO_FOLLOW_UP;
         String task = NO_FOLLOW_UP;
         for (var key : candidates.propertyNames()) {
             task = PREFERRED.formatted(key, candidates.path(key).asString());
@@ -84,6 +86,12 @@ public final class InterviewFactPlanning {
                     "evidenceId",
                     "quote",
                     "correction");
+
+    // 已无追问机会的新能力无需为下一问提取事实。追问后的补充与改口仍须保存。
+    static boolean applies(Routing route, List<Evaluation> history) {
+        if (route.allowedActions().contains(Action.FOLLOW_UP)) return true;
+        return !history.isEmpty() && history.getLast().competencyId().equals(route.current().id());
+    }
 
     static List<Map<String, String>> priorFacts(List<Evaluation> history, String competencyId) {
         return history.reversed().stream()
@@ -139,12 +147,11 @@ public final class InterviewFactPlanning {
 
         /** 修正只重申服务端重建的候选键，不反射模型给出的无效目标或用户自述。 */
         public String repairPrompt() {
+            if (candidates.isEmpty()) return NO_FOLLOW_UP;
             return FINAL
-                    + (candidates.isEmpty()
-                            ? "当前无候选，不能 FOLLOW_UP，不写 targetId。"
-                            : "若选 FOLLOW_UP，根层 targetId 本轮只可选 "
-                                    + candidates.keySet()
-                                    + " 中的一个字符串。probe 仍从 allowedProbes 中选，不使用目标编号。");
+                    + "若选 FOLLOW_UP，根层 targetId 本轮只可选 "
+                    + candidates.keySet()
+                    + " 中的一个字符串。probe 仍从 allowedProbes 中选，不使用目标编号。";
         }
     }
 

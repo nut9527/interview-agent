@@ -109,7 +109,7 @@ public final class PracticeEvidenceToolProvider implements InterviewToolProvider
                                 && fits(result, json.valueToTree(linked))) {
                             linked.forEach(row -> items.add((JsonNode) json.valueToTree(row)));
                             // 两侧原文优先。先放入完整引文，再视回执余量附加只读追问提示。
-                            if (PracticeMemoryAccess.PAIRED_VERSION.equals(memory.version())) {
+                            if (PracticeMemoryAccess.providesPairHints(memory.version())) {
                                 var followUp = followUp(pair.relation());
                                 if (followUp != null && fits(result, json.valueToTree(followUp)))
                                     marker.put("followUp", followUp);
@@ -206,7 +206,7 @@ public final class PracticeEvidenceToolProvider implements InterviewToolProvider
         var pair = selection.pair();
         if (!"find_practice_evidence".equals(name)
                 || pair == null
-                || !PracticeMemoryAccess.PAIRED_VERSION.equals(selection.version())
+                || !PracticeMemoryAccess.providesPairHints(selection.version())
                 || !selection.version().equals(result.path("version").asString())
                 || !"FOUND".equals(result.path("status").asString())
                 || !"COMPLETE".equals(result.at("/pair/status").asString())

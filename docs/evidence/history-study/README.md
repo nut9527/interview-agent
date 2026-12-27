@@ -115,6 +115,8 @@ node --test scripts/history-guard.test.mjs scripts/history-study.test.mjs
 
 2026-12-27 再次复验。P0 调整了 `InterviewRunModel` 的事实提取、输出修复提示与成对记忆的使用条件。两个开关默认关闭。用下方命令离线复跑 28 组 Java 回归（383 项通过）和 112 项 Node 测试，322 条样本的 1,288 次探针、逐轮消息及统计均与归档一致。版本对照只更新该文件的当前指纹，保留原始摘要、样本与首次测试计数。
 
+同日完成多轮追问和跨场记忆调整后，`InterviewRunModel` 在强制换题时不再给出选择追问目标的示例，在生成和修复历史追问时使用相同约束。基于最终版本在隔离副本中离线复跑消息构造、历史投影和提示布局 4 组 Java 测试（61 项通过）及 112 项 Node 测试。1,288 次分支探针、逐轮消息和统计均与原归档一致。仅更新该文件的当前指纹，未改动历史样本和结果。
+
 ```powershell
 $tests = (Get-Content docs/evidence/history-study/verification.json -Raw -Encoding utf8 | ConvertFrom-Json).javaSuites.suite -join ','
 Push-Location backend
