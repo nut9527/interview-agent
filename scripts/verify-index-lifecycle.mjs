@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import {readFile,writeFile,stat,readdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -38,7 +39,7 @@ else {
     ...suites.map(s=>`backend/src/test/java/cn/edu/whu/zhizhida/${s.name.replaceAll('.','/')}.java`),
     'scripts/verify-index-lifecycle.mjs','scripts/maven-test-report.mjs','scripts/verify-pgvector.mjs','scripts/verify-provider-business.mjs','scripts/provider-business-metrics.mjs'])
     sourceSha256[path]=createHash('sha256').update(await readFile(join(PROJECT_ROOT,path))).digest('hex');
-  await writeFile(join(PROJECT_ROOT,'docs/evidence/index-lifecycle.json'),JSON.stringify({schemaVersion:1,
+  await writeFile(evidenceOutput('index-lifecycle.json'),JSON.stringify({schemaVersion:1,
     command:`node scripts/verify-index-lifecycle.mjs${args.includes('--offline')?' --offline':''}`,paidCalls:0,realPgvectorTested:false,
     tests:suites.reduce((n,s)=>n+s.tests,0),suites,sourceSha256,
     scope:'isolated MySQL job lifecycle, synthetic vector adapter contracts and business acceptance harness',

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { evidenceOutput } from './evidence-output.mjs';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
 import { batches, retest, model, reserve, settle, sha } from './p0-design.mjs';
@@ -219,10 +220,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2);
   const v2 = args[0] === '--retest';
   if (v2) args.shift();
+  const local = args.at(-1) === '--local';
+  if (local) args.pop();
   const [mode = '--check', ...extra] = args;
   assert(!extra.length && ['--collect','--check','--cards'].includes(mode));
-  const folder = join(PROJECT_ROOT, directory(v2));
-  const archive = join(folder, 'runs.json');
+  const file = name => local || mode === '--collect'
+    ? evidenceOutput(v2 ? 'p0-retest' : 'p0-live', name) : join(PROJECT_ROOT, directory(v2), name);
+  const archive = file('runs.json');
   if (mode === '--collect') {
     const data = collect(v2);
     audit(data, v2);
@@ -230,6 +234,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else if (mode === '--cards') {
     console.log(JSON.stringify(cards(comparison(read(archive), v2)), null, 2));
   } else {
-    console.log(JSON.stringify(report(read(archive), read(join(folder, 'reviews.json')), v2), null, 2));
+    console.log(JSON.stringify(report(read(archive), read(file('reviews.json')), v2), null, 2));
   }
 }

@@ -1,6 +1,5 @@
 // 生产界面回放隔离 MySQL 测试导出，不调用模型或业务数据库。
 import assert from 'node:assert/strict';
-import { join } from 'node:path';
 import { verifyGoalScenario } from './verify-goals-browser.mjs';
 
 function setupCompletion(goal, checks) {
@@ -59,13 +58,13 @@ async function checkCompletion({ page, goal, evidence, checks }) {
   await page.getByRole('textbox', { name: '逐场复核记录' }).fill('逐场检查了原回答、反例与限制；本次仅确认训练目标完成。');
   assert.equal(await complete.isEnabled(), false);
   await page.getByRole('checkbox', { name: '我已核对各场原回答及结论，确认本次训练目标完成；这不是独立专业认证。' }).check();
-  await page.screenshot({ path: join(evidence, 'goal-completion-desktop.png'), fullPage: true });
+  await page.screenshot({ path: evidence('goal-completion-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForSelector('.ant-layout-sider-collapsed');
   await page.waitForFunction(() => document.querySelector('.ant-layout-sider').getBoundingClientRect().width <= 65);
   assert.equal(await page.getByLabel('训练目标与确认计划', { exact: true }).evaluate(element => element.scrollWidth <= element.clientWidth), true);
   await page.getByText('有效场景 2 / 2 · 等待本人核对').evaluate(element => element.scrollIntoView({ block: 'start' }));
-  await page.screenshot({ path: join(evidence, 'goal-completion-mobile.png'), fullPage: true });
+  await page.screenshot({ path: evidence('goal-completion-mobile.png'), fullPage: true });
   checks.push('390px viewport has no horizontal overflow');
   await complete.click(); await page.getByText('已达成', { exact: true }).waitFor();
   await page.reload(); await page.getByText('已达成', { exact: true }).waitFor();

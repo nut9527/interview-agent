@@ -1,4 +1,5 @@
 // 生产界面使用本地合成 API，不调用后端或模型。
+import { browserEvidenceOutput } from './browser-evidence.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { mkdir, mkdtemp, readFile, writeFile, rm, realpath } from 'node:fs/promises';
@@ -9,8 +10,7 @@ import { loadChromium, browserLaunchOptions } from './browser-runtime.mjs';
 const chromium = await loadChromium();
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dist = resolve(root, process.env.DIST_DIR || 'frontend/dist');
-const evidence = resolve(root, process.env.EVIDENCE_DIR || 'docs/evidence');
-await mkdir(evidence, { recursive: true });
+const evidence = browserEvidenceOutput();
 await mkdir(join(root, '.runtime'), { recursive: true });
 const temporary = await mkdtemp(join(root, '.runtime/practice-library-browser-'));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
@@ -119,7 +119,7 @@ try {
       assert.ok(box.x >= 0 && box.x + box.width <= viewport.width + 1);
     }
     assert.equal(await importDialog.locator('.ant-modal-body').evaluate(el => el.scrollWidth > el.clientWidth), false);
-    await page.screenshot({ path: join(evidence, `import-review-${viewport.width}x${viewport.height}.png`) });
+    await page.screenshot({ path: evidence(`import-review-${viewport.width}x${viewport.height}.png`) });
   }
   await page.setViewportSize({ width: 1366, height: 768 });
   const editor = importDialog.getByRole('textbox', { name: '确认正文', exact: true });
@@ -148,7 +148,7 @@ try {
   await page.goto(origin + '/knowledge?document=doc-1&version=1&chunk=chunk-47');
   await page.locator('[id="source-chunk-47"]').waitFor();
   assert.ok((await page.locator('[id="source-chunk-47"]').innerText()).includes('id = 47'));
-  await page.getByRole('region', { name: '资料原文' }).screenshot({ path: join(evidence, 'structured-reader-desktop.png') });
+  await page.getByRole('region', { name: '资料原文' }).screenshot({ path: evidence('structured-reader-desktop.png') });
   await page.getByRole('button', { name: '查看当前版本', exact: true }).click();
   checks.push('Existing document directory filters and jumps to late chapters; Markdown lists/code render safely, raw text is available, archived citations select the correct section.');
 
@@ -158,7 +158,7 @@ try {
   await generation.getByText('综合面试 · 场景、原理与取舍', { exact: true }).click();
   await page.getByText('实战应用 · 设计、排错与验证', { exact: true }).click();
   await generation.getByRole('textbox', { name: '考察重点' }).fill('索引场景中的读写权衡');
-  await generation.screenshot({ path: join(evidence, 'assessment-settings.png') });
+  await generation.screenshot({ path: evidence('assessment-settings.png') });
   await generation.getByRole('button', { name: '生成候选题', exact: true }).click();
   await generation.getByText('生成暂时不可用，请重试', { exact: true }).waitFor();
   await generation.getByRole('button', { name: '生成候选题', exact: true }).click();
@@ -197,15 +197,15 @@ try {
   checks.push('Confirmed question links to archived source; explicit snippet generation sends the selected chunk.');
 
   await page.getByRole('heading', { name: '从资料生成面试练习题', exact: true }).scrollIntoViewIfNeeded();
-  await page.screenshot({ path: join(evidence, 'library-desktop.png'), fullPage: true });
+  await page.screenshot({ path: evidence('library-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(() => document.querySelector('.ant-layout-sider')?.getBoundingClientRect().width === 64);
   await page.getByRole('heading', { name: '从资料生成面试练习题', exact: true }).scrollIntoViewIfNeeded();
   await tabs.scrollIntoViewIfNeeded();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
   assert.equal(await page.locator('.ant-layout-content').evaluate(el => el.scrollWidth > el.clientWidth), false);
-  await page.screenshot({ path: join(evidence, 'library-mobile.png'), fullPage: true });
-  await page.getByRole('region', { name: '资料原文' }).screenshot({ path: join(evidence, 'structured-reader-mobile.png') });
+  await page.screenshot({ path: evidence('library-mobile.png'), fullPage: true });
+  await page.getByRole('region', { name: '资料原文' }).screenshot({ path: evidence('structured-reader-mobile.png') });
   await tabs.getByRole('link', { name: '我的题目', exact: true }).click();
   await page.getByRole('heading', { name: '什么时候不应继续增加索引？', exact: true }).waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
@@ -219,7 +219,7 @@ try {
   checks.push('390px document and personal-question pages have no overflow; imported document starts specialized interview without a resume.');
   assert.deepEqual(errors, []);
   const report = { checks, errors, api: 'synthetic', realDatabaseVerified: false, externalModelVerified: false };
-  await writeFile(join(evidence, 'practice-library-browser.json'), JSON.stringify(report, null, 2) + '\n');
+  await writeFile(evidence('practice-library-browser.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
 } finally {
   await context?.close(); await new Promise(done => server.close(done));

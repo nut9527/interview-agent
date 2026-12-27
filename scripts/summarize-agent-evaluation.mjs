@@ -1,6 +1,7 @@
 // 汇总各执行路线的运行证据，并生成独立的盲评材料与身份对照表。
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { evidenceOutput } from './evidence-output.mjs';
 const base = new URL('../docs/evidence/', import.meta.url);
 const rows = [];
 for (const route of ['legacy', 'fixed', 'tool']) {
@@ -33,10 +34,10 @@ const blinded = rows.filter(r => r.status === 'SUCCEEDED').map(row => ({
   nextQuestion: row.nextQuestion, evaluation: row.evaluation,
   review: { questionRelevantToGap: null, evidenceSupportsConclusion: null, unnecessaryToolUse: null, unsupportedCorrection: null, notes: '' },
 })).sort((a, b) => a.blindId.localeCompare(b.blindId));
-await writeFile(new URL('agent-blind-review.jsonl', base), blinded.map(r => JSON.stringify(r)).join('\n') + '\n');
-await writeFile(new URL('agent-blind-key.json', base), JSON.stringify(rows.map(r => ({ blindId: createHash('sha256').update(r.runId).digest('hex').slice(0, 16), route: r.route, caseId: r.caseId })), null, 2) + '\n');
+await writeFile(evidenceOutput('agent-blind-review.jsonl'), blinded.map(r => JSON.stringify(r)).join('\n') + '\n');
+await writeFile(evidenceOutput('agent-blind-key.json'), JSON.stringify(rows.map(r => ({ blindId: createHash('sha256').update(r.runId).digest('hex').slice(0, 16), route: r.route, caseId: r.caseId })), null, 2) + '\n');
 const report = { groups, sameSourcesAndConfiguration: sameInputs,
   quality: 'Unscored: blinded human review required. JSON validity and HTTP success are not semantic quality scores.',
   interpretation: 'Protocol smoke samples only; p50/p95 show observed samples, not production performance or pricing.' };
-await writeFile(new URL('agent-evaluation-summary.json', base), JSON.stringify(report, null, 2) + '\n');
+await writeFile(evidenceOutput('agent-evaluation-summary.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify(report, null, 2));

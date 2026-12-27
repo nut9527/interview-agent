@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { awaitInterviewRun } from './interview-run-client.mjs';
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
@@ -40,6 +41,6 @@ try {
     if(rounds===3) await page.getByRole('heading',{name:'回答证据与练习建议'}).waitFor();
     samples.push({id,topic:question.topic,difficulty:question.difficulty,question:question.question,answer,session});
   }
-  await page.screenshot({path:new URL('../docs/evidence/question-bank-live.png',import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/,'')});
-  await writeFile(new URL('../docs/evidence/question-bank-live.json',import.meta.url),JSON.stringify({stack:'React/Vite → Spring Boot HTTP → disposable MySQL → configured DeepSeek; no API interception',samples},null,2));
+  await page.screenshot({path:evidenceOutput('question-bank-live.png')});
+  await writeFile(evidenceOutput('question-bank-live.json'),JSON.stringify({stack:'React/Vite → Spring Boot HTTP → disposable MySQL → configured DeepSeek; no API interception',samples},null,2));
 } finally { await browser?.close(); await stack.cleanup(); }

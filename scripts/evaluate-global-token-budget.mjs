@@ -4,13 +4,15 @@ import { createHash, randomUUID } from 'node:crypto';
 import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { basename, delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { PROJECT_ROOT as root, capture, findExecutable } from './dev.mjs';
+import { evidenceOutput } from './evidence-output.mjs';
 
 const command = 'node scripts/evaluate-global-token-budget.mjs';
 const image = 'maven:3.9-eclipse-temurin-21';
 if (process.argv[2] === '--help') {
   console.log(`Usage: ${command} [--phase3|--phase4-search|--live-search|--source-check|--source-recovery|--source-support|--source-precision]
-Requires JDK 21, offline Maven dependencies in .m2/repository and the original date/ corpus and local Docker images ${image} and pgvector/pgvector:pg17. Writes docs/evidence/global-token-budget-<runId>.json by default.
---live-search also requires public.ecr.aws/docker/library/node:22.14.0-alpine and writes docs/evidence/live-search-<runId>.json.
+Requires JDK 21, offline Maven dependencies in .m2/repository and the original date/ corpus and local Docker images ${image} and pgvector/pgvector:pg17. Writes outputs/evidence/global-token-budget-<runId>.json by default.
+--live-search also requires public.ecr.aws/docker/library/node:22.14.0-alpine and writes outputs/evidence/live-search-<runId>.json.
+--phase4-search writes outputs/evidence/phase4/search-<runId>.json. --phase3 keeps its private pool under .runtime for phase3-report.mjs.
 The --source-* options keep an isolated index for source comparisons with the same images. See the corresponding docs/evidence/source-*.md. Use close or Ctrl-C to clean up.`);
   process.exit(0);
 }
@@ -226,7 +228,7 @@ try {
     const { measureLive } = await import('./live-search.mjs');
     const report = await measureLive({root, work, java, exec, start, docker, stage, corpus, counts});
     assert.deepEqual(await fingerprint(), sourceSha256, 'Live search source changed during run');
-    const output = join(root, 'docs', 'evidence', 'live-search-' + runId + '.json');
+    const output = evidenceOutput('live-search-' + runId + '.json');
     await writeFile(output, JSON.stringify({runId, command: command+' --live-search', corpus, counts, imageId,
       platform, pgImage, javaVersion, modelArtifact, sourceSha256, stages, ...report},null,2)+'\n',{flag:'wx'});
     console.log('[global-budget] ' + output);
@@ -234,8 +236,7 @@ try {
     const { measureSearch } = await import('./phase4-search.mjs');
     const report = await measureSearch({root, work, test, java, exec, pg, docker, stage, corpus, counts});
     assert.deepEqual(await fingerprint(), sourceSha256, 'Search benchmark source changed during run');
-    const output = join(root, 'docs', 'evidence', 'phase4', 'search-' + runId + '.json');
-    await mkdir(join(root, 'docs', 'evidence', 'phase4'), { recursive: true });
+    const output = evidenceOutput('phase4', 'search-' + runId + '.json');
     await writeFile(output, JSON.stringify({runId, command: command+' --phase4-search', corpus, counts, imageId,
       platform, pgImage, javaVersion, modelArtifact, sourceSha256, stages, ...report},null,2)+'\n',{flag:'wx'});
     console.log('[global-budget] ' + output);
@@ -261,7 +262,7 @@ try {
   const { measure } = await import('./global-token-budget-run.mjs');
   const report = await measure({ root, work, test, exec, java, counts, corpus });
   assert.deepEqual(await fingerprint(), sourceSha256, 'Evaluation source changed during run');
-  const output = join(root, 'docs', 'evidence', 'global-token-budget-' + runId + '.json');
+  const output = evidenceOutput('global-token-budget-' + runId + '.json');
   await writeFile(output, JSON.stringify({ schemaVersion: 1, runId, command, corpus,
     environment: { image, imageId, platform, pgImage, javaVersion, network: 'internal', activeProcessorCount: 4 },
     modelArtifact, tokenizerArtifact, sourceSha256, stages, ...report }) + '\n', { flag: 'wx' });

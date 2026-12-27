@@ -1,15 +1,16 @@
 // 2x2 retrieval ablation. Only loopback synthetic inputs; no .env, DB or answer-model calls.
 import { spawn } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, writeFile, realpath, rm, open } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { dirname, join, resolve, sep, delimiter } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertPortFree, capture, findExecutable, stopChild } from './dev.mjs';
+import { evidenceOutput } from './evidence-output.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
-  console.log('Usage: node scripts/evaluate-retrieval-ablation.mjs\nOffline Maven cache required. Starts a private local BGE service on port 18093, runs four controlled ranking variants, writes docs/evidence/retrieval-ablation.json and cleans its temporary files/process.');
+  console.log('Usage: node scripts/evaluate-retrieval-ablation.mjs\nOffline Maven cache required. Starts a private local BGE service on port 18093, runs four controlled ranking variants, writes outputs/evidence/retrieval-ablation-<runId>.json and cleans its temporary files/process.');
   process.exit(0);
 }
 if (args.length) throw new Error('Use --help; this evaluator always uses offline Maven and local BGE.');
@@ -92,8 +93,10 @@ try {
   if (!modelJar) throw new Error('Cannot identify the BGE model artifact in the runtime classpath.');
   report.embeddingArtifact = { file: modelJar.split(/[\\/]/).at(-1), sha256: hash(await readFile(modelJar)) };
   report.validation = result.output.split(/\r?\n/).filter(line => /Tests run:|BUILD SUCCESS/.test(line));
-  await writeFile(join(root, 'docs/evidence/retrieval-ablation.json'), JSON.stringify(report, null, 2) + '\n');
-  console.log(JSON.stringify({ pairedEffects: report.pairedEffects, corpus: report.corpus, validation: report.validation }, null, 2));
+  report.runId = randomUUID();
+  const output = evidenceOutput('retrieval-ablation-' + report.runId + '.json');
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify({ output, pairedEffects: report.pairedEffects, corpus: report.corpus, validation: report.validation }, null, 2));
 } finally {
   await stopChild(server);
   await serverLog?.close();

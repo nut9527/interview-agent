@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { startInterview } from './interview-run-client.mjs';
 // 使用合成文件和隔离 MySQL 执行真实 HTTP 与浏览器验收。
 import assert from 'node:assert/strict';
@@ -8,7 +9,7 @@ import { splitKnowledgeText } from '../frontend/src/pages/Knowledge/textPages.ts
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const stack = await liveStack(false);
 const fixture = name => fileURLToPath(new URL('../backend/target/knowledge-import-fixtures/' + name, import.meta.url));
-const evidence = name => fileURLToPath(new URL('../docs/evidence/large-import-' + name, import.meta.url));
+const evidence = name => evidenceOutput('large-import-' + name);
 const checks = [], metrics = [], runtimeErrors = [];
 let browser;
 try {

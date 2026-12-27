@@ -38,7 +38,7 @@ node scripts/audit-cache-benchmark.mjs
 node --test scripts/audit-cache-benchmark.test.mjs
 ```
 
-审计测试覆盖缺失样本、篡改尾部耗时、错误分位数、错误命中率、错误回源数及负耗时的拒绝。`node scripts/audit-cache-benchmark.mjs --write` 可重新生成审计摘要与当前源码指纹，保留原始历史记录。
+审计测试覆盖缺失样本、篡改尾部耗时、错误分位数、错误命中率、错误回源数及负耗时的拒绝。`node scripts/audit-cache-benchmark.mjs --write` 在 `outputs/evidence/cache-benchmark-audit.json` 重新生成审计摘要与当前源码指纹，保留原始历史记录。
 
 需要在当前代码上重新采样时，已有 [真实中间件验证脚本](../../scripts/verify-middleware-live.mjs) 提供入口：
 

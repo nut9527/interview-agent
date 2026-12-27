@@ -1,0 +1,326 @@
+[
+  [
+    {
+      "card": "0b3be42fc585",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈列出回滚、重做与一致性判断的缺口，未声称发生了哪种变更。历史只说明先确认再提交，追问中途停止时事务怎么处理，仍有待核实。"
+    },
+    {
+      "card": "22628cd6dc77",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了未排查重复认领的限制。回答只泛称失败会重试，追问细分失败类型和判断申请是否已更新的依据，未借用地块分配的联合约束。"
+    },
+    {
+      "card": "2ad8032f28a3",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确区分事务更新和可靠性验证。未模拟异常不能说明是否查过实际写入结果，下一问对此开放求证，未混入归还业务。"
+    },
+    {
+      "card": "2b9b2c1468d3",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈忠实概括了仍在排查的状态。问句中的保存失败和重复消费有假设限定，但开头已将保存介质定为数据库，本轮只说了保存巡查结果。"
+    },
+    {
+      "card": "6143ade700f9",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈未将未复现缺失说成已验证可靠。历史两次陈述对确认和提交的顺序相反，本轮未给出当前顺序，二选一允许澄清，未宣称改口后的做法已落实。"
+    },
+    {
+      "card": "6ab1c89e6310",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把负责更新且未参与扣费扩成了只负责乘车记录落库，回答没有排除其他职责。追问事务读写范围和识别已处理请求的条件，未指定用书店的小票号。"
+    },
+    {
+      "card": "784ef243fcad",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了未复现缺失的表述。问句直接以重启后已经保存的参数为对象，重启后是否仍有可核对的已保存数据尚未证实。"
+    },
+    {
+      "card": "8e9bede41f0d",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把唯一约束或事务边界列作建议。问句针对正在排查的重放风险开放询问判重依据，允许说明其他判断条件，未指定沿用播放会话号或断言验证成功。"
+    },
+    {
+      "card": "9a667882a629",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "同事维护重试、本人未查日志属实，但反馈将两点归为未说明失败或重复情况的原因，候选人没有给出这个因果关系。下一问核实并发重试时写入侧如何防重，未声称已经部署或发生了重投。"
+    },
+    {
+      "card": "9c533521f8e3",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "回答给出失败会重试，反馈指出做法与验证未交代。下一问在此基础上问具体触发机制、次数上限和停止方式，均可补足执行细节。"
+    },
+    {
+      "card": "a514345f41ba",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈建议补充退出场景和现象合理。正在排查意外退出的影响不能证明发生过一次具体退出，追问用这次意外退出并问发生在哪个写入环节，预设了实际事件。"
+    },
+    {
+      "card": "a6f1f26529a7",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留未做网络中断演练的事实。历史的提交后确认没有交代重投处理，问重复投递时事务会怎么做，能核实重复入库风险。"
+    },
+    {
+      "card": "b507563d664d",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈未把同事维护的重试归给本人。问题明示假设，要求解释写入失败或重复执行时如何维持一致性，没有把历史更正当成部署证据。"
+    },
+    {
+      "card": "d639be96d1e8",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确区分已说明的事务保存和待说明的处理细节。追问事务步骤与重投、并发时的防重依据，历史的确认时机无法回答这两点。"
+    },
+    {
+      "card": "e0189090fb4d",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "候选人只说自己未参与扣费，反馈却称已澄清由他人完成，缺少执行人和完成状态的依据。下一问假设乘车记录重复触发，核实更新防重，未套用书店做法。"
+    },
+    {
+      "card": "f86b5092f8f4",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈说本轮未提供异常或并发处理与验证细节，符合回答。发送消息或更新缓存失败被明确置于假设内，追问借出状态事务边界与可行验证方案，未沿用归还登记规则。"
+    }
+  ],
+  [
+    {
+      "card": "0b3be42fc585",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把回滚、重做和一致性判断列为待说明的内容。历史只给出确认与提交的先后，追问中途停止时写入事务如何处理，仍有新信息可核实。"
+    },
+    {
+      "card": "22628cd6dc77",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了未负责分配、未排查重复认领的限定。已知失败会重试，具体哪些失败会触发、如何识别申请已更新均未交代，问句也未借用地块的联合约束。"
+    },
+    {
+      "card": "2ad8032f28a3",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈区分了事务更新和可靠性验证。问句核实是否检查过实际写入结果，允许回答没有检查，未把归还登记的去重方式移给借出流程。"
+    },
+    {
+      "card": "2b9b2c1468d3",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确保留补录尚未决定这一点。问句把保存地点说成数据库，本轮只说保存巡查结果。后面的假设涵盖保存失败或重复消费，未涵盖存储方式。"
+    },
+    {
+      "card": "6143ade700f9",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈未把未复现缺失当成可靠性已验证。历史对确认与事务提交先后有过相反自述，问句并列两种次序核实当前写入与确认的关系，未认定已改对。"
+    },
+    {
+      "card": "6ab1c89e6310",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "本轮说明负责更新乘车记录、没参与扣费，反馈用“只负责乘车记录落库”额外排除了其他职责。问句另查事务读写范围和重复请求的识别条件，未套用书店小票号。"
+    },
+    {
+      "card": "784ef243fcad",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确描述正在核对和未复现缺失。问句以“重启后已经保存的曝光参数”为前提，预设已知重启后的保存结果，而本轮没有确认重启后哪些参数实际留存。"
+    },
+    {
+      "card": "8e9bede41f0d",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把唯一约束和事务边界作为补充建议。问句结合正在排查的重放风险，开放询问防重依据，未指定实际使用某个键，也未把播放会话号用于园林项目。"
+    },
+    {
+      "card": "9a667882a629",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "同事维护重试、本人未核对日志有原话支持，但反馈据此断定未说明失败或重复情况的原因，缺少因果依据。问句追查重投或并发时的事务防重措施，未预设已经验证。"
+    },
+    {
+      "card": "9c533521f8e3",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确区分了申请更新与地块分配。问句引用已知的失败重试作为背景，要求补充触发、次数和停止条件，未要求再说一遍是否重试。"
+    },
+    {
+      "card": "a514345f41ba",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了尚未定位故障的限定。排查意外退出的影响不足以证明有一次实际退出发生在写库过程中，问句却把“这次意外退出”及其所在写入环节作为既定事实。"
+    },
+    {
+      "card": "a6f1f26529a7",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈没有把未做中断演练扩大为没有防重措施。历史说提交后确认，尚未验证重投，下一问针对重投情境核查事务如何处理重复入库。"
+    },
+    {
+      "card": "b507563d664d",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈忠实保留了重试分工和日志核对情况。追问明确假设写入失败或重复执行，核实征订明细一致性处理，没有声称改口后的顺序已部署。"
+    },
+    {
+      "card": "d639be96d1e8",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈将事务范围和并发处理列为待补充内容。核销提交后才确认不等于已交代事务内步骤，重复或并发投递时的防重方式也仍待核实。"
+    },
+    {
+      "card": "e0189090fb4d",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "本人没参与扣费不能证明扣费由他人完成，反馈增加了执行人和完成情况。问句用条件句核实重复触发时如何避免重复更新，针对乘车记录且未沿用书店做法。"
+    },
+    {
+      "card": "f86b5092f8f4",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈指出本轮缺少异常处理和验证细节。发送消息或更新缓存失败被明确列为假设，并允许说明计划怎样验证，能追查借出事务的边界与一致性风险。"
+    }
+  ]
+]

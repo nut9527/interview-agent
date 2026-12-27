@@ -13,6 +13,32 @@ const memory = ['clarified', 'corrected', 'other-project', 'unlinked'];
 const fresh = [0,1].map(n => ['x1','x2','x3'].flatMap(family =>
   variants.slice(n * 2, n * 2 + 2).map(variant => family + '-' + variant)));
 const unseen = ['m1','m2','m3','m4'];
+// 忠实度验收按版本独立记账。每批 A 均包含顺序、边界和版本三类情境。
+export const fidelityLimits = {
+  A: { limit: 198, cap: 1100000 },
+  B: { limit: 40, cap: 230000 },
+  lookup: { limit: 23, cap: 150000 },
+  scope: { limit: 23, cap: 150000 },
+  feedback: { limit: 48, cap: 280000 },
+};
+export const fidelitySource = 'bda0eb20915343589fba5f9033edf37778a62114e89b1403096d91d98b155179';
+export const fidelity = Object.fromEntries(['old','new'].flatMap(version => [
+  ['A1',['a01','a06','a11']], ['A2',['a02','a07','a12']],
+  ['A3',['a03','a08','a09']], ['A4',['a04','a05','a10']],
+  ['B1',['c01','c04','c05','c08']], ['B2',['c02','c03','c06','c07']],
+].map(([part,cases]) => ['faith' + version + part, {
+  study: part[0], arm: part[0] === 'A' ? 'tuned' : 'paired', cases, baseline: version === 'old', version,
+}])));
+// 自主检索主实验未发起任何明细查询。单列回归，不覆盖两版中的任何样本。
+fidelity.faithFeedback = {
+  study: 'A', arm: 'tuned', version: 'feedback', regression: true, baseline: false,
+  cases: ['a01','a07','a11'],
+};
+fidelity.faithLookup = {
+  study: 'B', arm: 'paired', version: 'lookup', regression: true, baseline: false,
+  cases: ['c01','c02','c03','c04','c05','c07'],
+};
+fidelity.faithScope = { ...fidelity.faithLookup, version: 'scope' };
 // 六轮对照和记忆复测独立计量，每个实验的所有批次共用同一上限。
 export const studyLimits = {
   A: { limit: 210, cap: 1150000 },

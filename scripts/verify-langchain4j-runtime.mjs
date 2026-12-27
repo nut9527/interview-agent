@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { readFile, writeFile, stat, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -78,6 +79,6 @@ if (args.includes('--help')) {
     fullCoverageGateRun: false,
     excluded: ['real-provider quality comparison', 'running service restart']
   };
-  await writeFile(join(PROJECT_ROOT, 'docs/evidence/agent-langchain4j-runtime.json'), JSON.stringify(evidence, null, 2) + '\n');
+  await writeFile(evidenceOutput('agent-langchain4j-runtime.json'), JSON.stringify(evidence, null, 2) + '\n');
   console.log(`[langchain4j-runtime] ${totals.tests} passed.`);
 }

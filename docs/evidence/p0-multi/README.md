@@ -69,4 +69,4 @@ return RULE + (task.isEmpty() ? CURRENT : "仅对同项目、同任务、同条�
 
 已按上述差异核对 B 首次新版源码指纹 `84685246…`，补丁版本为 `bda0eb20…`。每次运行前核对 plans 中的完整指纹，避免混用。新输出需要重新盲评。
 
-[运行器](../../../scripts/p0-live.mjs)使用 `node --experimental-strip-types scripts/p0-live.mjs --probe dialogOn1` 模拟拒绝。显式改为 `--real` 后才会发送合成输入。A 依次运行 dialogOff1、dialogOn1、dialogOn2、dialogOff2、dialogOff3、dialogOn3，补丁用 dialogFix。B 依次运行 memoryOld、memoryNext、replayNext、replayOld，补丁用 memoryOrder。各实验的追加回归共用本组账本。只在新实验目录使用 `node scripts/p0-multi.mjs --collect A` 和 `--collect B`，归档文件独占创建，拒绝覆盖。
+[运行器](../../../scripts/p0-live.mjs)使用 `node --experimental-strip-types scripts/p0-live.mjs --probe dialogOn1` 模拟拒绝。显式改为 `--real` 后才会发送合成输入。A 依次运行 dialogOff1、dialogOn1、dialogOn2、dialogOff2、dialogOff3、dialogOn3，补丁用 dialogFix。B 依次运行 memoryOld、memoryNext、replayNext、replayOld，补丁用 memoryOrder。各实验的追加回归共用本组账本。只在新实验目录使用 `node scripts/p0-multi.mjs --collect A` 和 `--collect B`，结果在 `outputs/evidence/p0-multi/` 独占创建，拒绝覆盖。新评分放在相同目录，导出盲卡与复算时在命令末尾加 `--local`。

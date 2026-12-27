@@ -172,6 +172,7 @@ node scripts/phase3-answers.mjs $pool --check --rerank
 node --use-system-ca scripts/phase3-answers.mjs $pool --real
 node --use-system-ca scripts/phase3-answers.mjs $pool --real --rerank
 node scripts/phase3-report.mjs $pool
+# 脱敏报告位于 outputs/evidence/phase3-<runId>/，原始候选池与模型回复留在 Private pool。
 ```
 
 关键实现包括[检索与定位](../../../backend/src/test/java/cn/edu/whu/zhizhida/knowledge/GlobalTokenBudget.java)、[逐句扩展](../../../backend/src/test/java/cn/edu/whu/zhizhida/knowledge/EvidenceWindow.java)、[段落选择](../../../backend/src/test/java/cn/edu/whu/zhizhida/knowledge/ParagraphWindow.java)、[配对打包](../../../scripts/phase3-pack.mjs)、[模型验证](../../../scripts/phase3-answers.mjs)和[指标计算](../../../scripts/phase3-metrics.mjs)。后端 6 个相关测试类共 28 项通过，第三阶段 Node 离线检查 10 项通过。

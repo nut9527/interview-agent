@@ -37,5 +37,5 @@
 ## 复核
 
 - 归档对照无需模型或原文，运行 `node --test scripts/phase4-search.test.mjs` 可从逐次记录重算吞吐、P50、P95，检查两轮的镜像、题序、响应摘要、降级与计数是否一致。每个版本各有 168 条计时请求，另有 18 条预热请求。
-- 用 JDK 21、项目离线 Maven 缓存、原始 `date/` 及本机镜像 `maven:3.9-eclipse-temurin-21` 和 `pgvector/pgvector:pg17` 运行 `node scripts/evaluate-global-token-budget.mjs --phase4-search`。只测当前源码，在此目录新建 `search-<runId>.json`，不覆盖归档。两次归档均记录源码摘要、镜像 ID、模型工件和分步耗时，Docker 网络与容器按独立运行标签回收。
+- 用 JDK 21、项目离线 Maven 缓存、原始 `date/` 及本机镜像 `maven:3.9-eclipse-temurin-21` 和 `pgvector/pgvector:pg17` 运行 `node scripts/evaluate-global-token-budget.mjs --phase4-search`。只测当前源码，新建 `outputs/evidence/phase4/search-<runId>.json`，不覆盖归档。两次归档均记录源码摘要、镜像 ID、模型工件和分步耗时，Docker 网络与容器按独立运行标签回收。
 - [公共检索回归](../../../backend/src/test/java/cn/edu/whu/zhizhida/knowledge/PublicFallbackTest.java) 覆盖重排次数、降级等价、同实例恢复、候选深度和个人路径错误语义。[嵌入服务回归](../../../services/embedding/src/test/java/cn/edu/whu/zhizhida/embedding/EmbeddingServerTest.java) 以阻塞推理模拟持续拥塞，验证超时拒绝、推理串行、连续超时后释放名额。两处均保留过载保护，未扩大公共 HTTP 线程池。

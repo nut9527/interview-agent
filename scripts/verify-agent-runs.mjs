@@ -1,4 +1,5 @@
 // 在独立环境中验证异步面试命令、事件回放及浏览器提交行为。
+import { evidenceOutput } from './evidence-output.mjs';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile, mkdir, open } from 'node:fs/promises';
@@ -9,7 +10,7 @@ const root = resolve(new URL('../', import.meta.url).pathname.replace(/^\/(?=[A-
 const nginx = process.env.NGINX_EXE || findExecutable('nginx');
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const checks = [], timings = {}, browserErrors = [];
-const report = join(root, 'docs/evidence/agent-runs-live.json');
+const report = evidenceOutput('agent-runs-live.json');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // 心跳场景关闭工作器，让任务保持待执行状态，便于观察代理是否及时转发心跳。
 for (const mode of ['normal', 'heartbeat']) {
@@ -83,8 +84,8 @@ for (const mode of ['normal', 'heartbeat']) {
     await page.waitForFunction(() => document.querySelector('textarea[aria-label="面试回答"]')?.value === '');
     assert.equal(posts, 1);assert.equal(await page.getByText(/即时反馈：/).count(), 0);assert.equal(await page.getByLabel('面试 Agent 考察计划').count(), 0);
     await page.reload();await page.getByLabel('面试回答').waitFor();assert.equal(posts, 1);
-    await page.screenshot({ path: join(root, 'docs/evidence/agent-runs-desktop.png'), fullPage: true });
-    await page.setViewportSize({ width: 390, height: 844 });await page.screenshot({ path: join(root, 'docs/evidence/agent-runs-mobile.png'), fullPage: true });
+    await page.screenshot({ path: evidenceOutput('agent-runs-desktop.png'), fullPage: true });
+    await page.setViewportSize({ width: 390, height: 844 });await page.screenshot({ path: evidenceOutput('agent-runs-mobile.png'), fullPage: true });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
     checks.push('browser sends one command; draft clears after committed receipt; formal mode and reload remain safe at desktop/mobile widths');
     assert.deepEqual(browserErrors, []);

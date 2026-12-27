@@ -8,27 +8,32 @@ import { budgetProxy } from './closeout-budget.mjs';
 import { capture, findExecutable, parseEnv, PROJECT_ROOT as root } from './dev.mjs';
 import { replayProvider, replayRequestGate } from './generate-branch-replay.mjs';
 import { acceptance, batches as original, retest, studyLimits, model, limit, reserve, settle, sha } from './p0-design.mjs';
+import { fidelity, fidelityLimits, fidelitySource } from './p0-design.mjs';
 import { parseRejection } from './behavior-diagnostics.mjs';
 
 const [flag, name, ...extra] = process.argv.slice(2);
 const real = flag === '--real';
 const v2 = Object.hasOwn(retest, name);
 const multi = Object.hasOwn(acceptance, name);
-const batches = multi ? acceptance : v2 ? retest : original;
+const faith = Object.hasOwn(fidelity, name);
+const batches = faith ? fidelity : multi ? acceptance : v2 ? retest : original;
 assert(!extra.length && (real || flag === '--probe') && Object.hasOwn(batches, name),
   'node --experimental-strip-types scripts/p0-live.mjs --probe|--real ' + Object.keys(batches).join('|'));
 const { study, arm, cases, baseline } = batches[name];
-const limits = multi ? studyLimits[study] : undefined;
+const limits = faith ? fidelityLimits[batches[name].regression ? batches[name].version : study]
+  : multi ? studyLimits[study] : undefined;
 const runtime = join(root, '.runtime');
 mkdirSync(runtime, { recursive: true });
 assert.equal(realpathSync(runtime), join(realpathSync(root), '.runtime'));
-const folder = multi ? 'p0-live-multi-' + study : v2 ? 'p0-live-v2' : 'p0-live-v1';
+const folder = faith ? 'p0-live-faith-' + study + '-' + batches[name].version
+  : multi ? 'p0-live-multi-' + study : v2 ? 'p0-live-v2' : 'p0-live-v1';
 const dir = real ? join(runtime, folder) : mkdtempSync(join(runtime, 'p0-live-probe-'));
 if (real) mkdirSync(dir, { recursive: true });
 assert.equal(realpathSync(dir), dir);
 const file = key => join(dir, key);
 const lines = key => readFileSync(file(key), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
-const project = baseline ? join(runtime, multi ? 'p0-origin-33d68d3' : 'p0-origin-32622fa') : root;
+const project = baseline ? join(runtime, faith ? 'p0-origin-f1cb3bd'
+  : multi ? 'p0-origin-33d68d3' : 'p0-origin-32622fa') : root;
 assert.equal(realpathSync(join(project, 'backend')), join(project, 'backend'));
 const stage = baseline ? join(project, '.runtime', real ? folder : relative(runtime, dir)) : dir;
 mkdirSync(stage, {recursive:true});
@@ -74,7 +79,14 @@ function append(event) {
   fsyncSync(log);
 }
 const guidance = [];
+const answerSources = [];
+const lookupHints = [];
 async function send(body) {
+  if (faith) {
+    const content = JSON.parse(body.toString('utf8')).messages.at(-1)?.content;
+    if (faith && study === 'B' && batches[name].regression) lookupHints.push(typeof content === 'string' && content.includes('"pairedLookup"'));
+    answerSources.push(typeof content === 'string' && content.includes('answerSources='));
+  }
   if (multi && study === 'B') {
     // 只记录末条控制消息中服务端给出的任务类别，含修复请求。
     const content = JSON.parse(body.toString('utf8')).messages.at(-1)?.content ?? '';
@@ -151,17 +163,20 @@ async function execute() {
     try { return await gate.exchange(...args); }
     catch (error) { halted = true; throw error; }
   } }, token, send);
-  const test = study === 'B' ? 'PracticeMemoryLiveIT' : multi ? 'FactDialogueLiveIT' : 'FactPlanningLiveIT';
+  const test = study === 'B' ? 'PracticeMemoryLiveIT' : faith ? 'FidelityDialogueLiveIT'
+    : multi ? 'FactDialogueLiveIT' : 'FactPlanningLiveIT';
   const java = join(project, 'backend', 'src', 'test', 'java', 'cn', 'edu', 'whu', 'zhizhida');
   const digest = source => sha(readFileSync(join(java, source + '.java'), 'utf8').replaceAll('\r\n', '\n'));
   const plan = { study, arm, model, run, real, started: new Date().toISOString(),
     fixture: digest((study === 'A' ? 'interview/' : 'learning/') + test), config: digest('P0Study') };
-  if (multi) {
+  if (faith && study === 'A') plan.driver = digest('interview/FactDialogueLiveIT');
+  if (multi || faith) {
     const main = join(project, 'backend/src/main/java');
     const files = readdirSync(main, { recursive: true }).filter(f => f.endsWith('.java'))
       .map(f => f.replaceAll('\\', '/')).sort();
     plan.source = sha(JSON.stringify(files.map(f => [f, sha(readFileSync(join(main, f), 'utf8').replaceAll('\r\n', '\n'))])));
-    if (baseline) assert.equal(plan.source, 'e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea');
+    if (baseline) assert.equal(plan.source, faith ? fidelitySource : 'e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea');
+    if (faith && !baseline) assert.notEqual(plan.source, fidelitySource);
   }
   writeFileSync(file(name + '.json'), JSON.stringify(plan), { flag: 'wx' });
   Object.assign(env, { RUN_REAL_AGENT_EVAL: 'true', P0_DIR: stage, P0_STUDY: study, P0_ARM: arm,
@@ -173,7 +188,7 @@ async function execute() {
   const result = await capture(findExecutable('mvn'), ['-o', '-B', '-ntp', '-Djacoco.skip=true',
     '-Dmaven.repo.local=' + join(root, '.m2', 'repository'),
     '-Dit.test=' + test, 'test-compile', 'failsafe:integration-test', 'failsafe:verify'],
-    { cwd: join(project, 'backend'), env, timeout: multi && study === 'A' ? 270000 : 230000,
+    { cwd: join(project, 'backend'), env, timeout: faith || (multi && study === 'A') ? 270000 : 230000,
       onOutput: data => {
         const parts = (partial + data).split(/\r?\n/);
         partial = parts.pop();
@@ -188,12 +203,14 @@ async function execute() {
   const events = lines(progress).slice(offset);
   assert.deepEqual(events.map(e => e.kind + ':' + e.id), run.flatMap(id => ['BEGIN:' + id, 'RESULT:' + id]));
   const rows = events.filter(e => e.kind === 'RESULT').map(e => ({ id: e.id, ...e.row }));
-  if (v2 || multi) {
+  if (v2 || multi || faith) {
     const calls = lines(usage).filter(e => e.name === name && e.kind === 'RESERVED');
     for (const row of rows) {
       const ids = calls.filter(c => c.caseId === row.id).map(c => c.attempt);
       row.rejections = rejections.filter(r => ids.includes(r.attemptId))
         .map(({attemptId, ...reason}) => ({call:ids.indexOf(attemptId) + 1, ...reason}));
+      if (faith && study === 'B' && batches[name].regression) row.lookupHint = lookupHints.splice(0, ids.length)[0];
+      if (faith) row.answerSources = answerSources.splice(0, ids.length);
       if (multi && study === 'B') {
         row.guidance = guidance.splice(0, ids.length);
         if (row.repairs) row.beforeRepair = questions.get(ids[0]) ?? null;

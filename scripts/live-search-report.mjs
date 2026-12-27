@@ -1,6 +1,6 @@
 // 复算只读取脱敏题号、计数及单次计时，不需要原始资料或 Docker。
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const sum = (rows, key) => rows.reduce((n, row) => n + row[key], 0);
@@ -73,5 +73,7 @@ export function report({ samples }) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = process.argv[2] ?? 'live-search.json';
   assert(/^live-search(?:-[a-f0-9-]{36})?\.json$/.test(file));
-  console.log(JSON.stringify(report(JSON.parse(readFileSync(new URL('../docs/evidence/' + file, import.meta.url), 'utf8'))), null, 2));
+  const local = new URL('../outputs/evidence/' + file, import.meta.url);
+  const input = file !== 'live-search.json' && existsSync(local) ? local : new URL('../docs/evidence/' + file, import.meta.url);
+  console.log(JSON.stringify(report(JSON.parse(readFileSync(input, 'utf8'))), null, 2));
 }

@@ -298,7 +298,7 @@ public class InterviewRunModel {
             InterviewSession session,
             InterviewTransitions.PendingAnswer pending,
             String context) {
-        if (!PracticeMemoryAccess.PAIRED_VERSION.equals(
+        if (!PracticeMemoryAccess.providesQuestionTask(
                         cp.at("/practiceMemory/version").asString(""))
                 || !cp.has("evidenceDirectory")
                 || cp.has("factPlan")
@@ -311,6 +311,26 @@ public class InterviewRunModel {
                 cp,
                 InterviewAgentContext.decode(context).routing().current().id(),
                 pending.answeredCount());
+    }
+
+    /** 不能用本轮是否有可选追问目标来判断整场策略，强制换题和总结也需约束。 */
+    public String answerSources(
+            JsonNode cp, InterviewSession session, InterviewTransitions.PendingAnswer pending) {
+        if (pending == null || !cp.has("evidenceDirectory") || !"A1".equals(loopPolicy)) return "";
+        boolean paired =
+                PracticeMemoryAccess.PAIRED_VERSION.equals(
+                        cp.at("/practiceMemory/version").asString(""));
+        if (session.agent() == null
+                || (!paired
+                        && !(factPlanningEnabled && InterviewAgentPolicy.planning(session.agent())))
+                || tracksProjectGoals(session)
+                || cp.has("materialAnalysis")
+                || cp.has("followUpGoals")
+                || cp.has("followUpTarget")) return "";
+        var training = session.agent().training();
+        if (training != null && training.knowledge() != null && !training.knowledge().isEmpty())
+            return "";
+        return InterviewAnswerSources.render(json, pending);
     }
 
     private static final String MATERIAL_ANALYSIS =
@@ -664,6 +684,7 @@ public class InterviewRunModel {
                             .put("action", InterviewFactPlanning.ACTION)
                             .put("final", InterviewFactPlanning.FINAL);
             facts.set("rules", json.valueToTree(InterviewFactPlanning.RULES));
+            facts.set("answerSources", json.valueToTree(InterviewAnswerSources.configuration()));
             config.put("factPlanningSha256", JsonFingerprint.sha(facts));
         }
         if (followUpGoalsEnabled)
@@ -909,6 +930,16 @@ public class InterviewRunModel {
                                     "\"phase\":\"FINAL\",\"result\":{}",
                                     "\"phase\":\"FINAL\",\"targetId\":\"候选键\",\"result\":{}")
                             + InterviewFactPlanning.FINAL;
+        if (phase.equals("ACTION")
+                && binding != null
+                && manifest.has("pairedLookup")
+                && PracticeMemoryAccess.PAIRED_VERSION.equals(
+                        manifest.path("historyVersion").asString("")))
+            guidance +=
+                    "\n选择下一问前，另行判断本题是否延续原任务。这与资料检索、评价证据是否充分无关。"
+                            + "当前能力有授权的原答和复练。若题目或回答延续上次练习且尚未查过，先用原生 tool_calls 调用一次 "
+                            + "find_practice_evidence，参数照用目录的 pairedLookup，本次只调工具，不写 ACTION JSON。"
+                            + "新任务或已查过则跳过。仅用完整且适用的回执避免复问或澄清分歧，历史不用于评分。";
         system.put("content", guidance);
         return result;
     }
@@ -1057,6 +1088,9 @@ public class InterviewRunModel {
                                                 + (project && !pending.finalRound()
                                                         ? InterviewProjectGoals.PRIORITY
                                                         : "")
+                                                + (binding == null
+                                                        ? ""
+                                                        : answerSources(cp, s, pending))
                                                 + (cp.has("factPlan")
                                                         ? InterviewFactPlanning.finalTask(
                                                                 cp.path("factPlan"))

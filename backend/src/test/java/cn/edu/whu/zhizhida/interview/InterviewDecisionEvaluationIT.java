@@ -1518,6 +1518,11 @@ class InterviewDecisionEvaluationIT {
                                     "RUN_EVAL_REPORT",
                                     "agent-evaluation-" + UUID.randomUUID() + ".jsonl");
             assertThat(name).matches("[A-Za-z0-9_-]+\\.jsonl");
+            // 独立评测的 Node 入口已创建本地目录。配对评测与正式预算账本沿用各自的目录。
+            if (!PAIRED && Boolean.parseBoolean(System.getenv("RUN_EVAL_LOCAL"))) {
+                directory = Path.of("..").toRealPath().resolve("outputs/evidence");
+                assertThat(directory.toRealPath()).isEqualTo(directory);
+            }
             Path report = directory.resolve(name);
             Files.writeString(report, "", java.nio.file.StandardOpenOption.CREATE_NEW);
             String defaultRoute = System.getenv().getOrDefault("RUN_EVAL_ROUTE", "TOOL");

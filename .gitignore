@@ -54,3 +54,5 @@ __pycache__/
 
 # 本机压测的原始工作目录
 /docs/evidence/resume-retest-????????/
+# 首次迁移前的本机副本。正式基线仅从受校验的 .json.gz 读取。
+/docs/evidence/p0-fidelity/runs-*.json

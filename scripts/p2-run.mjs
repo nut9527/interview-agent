@@ -1,5 +1,6 @@
 // 仅 --real 允许访问官方接口。每一波内先预留全部在途用量，结清后才发下一波。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { closeSync, fsyncSync, openSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -159,7 +160,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       const rows = reconcile(events);
       const data = { design, at: events[0].at, rows: validate(rows) };
       console.log(report(data).all);
-      writeFileSync(archive, JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
+      writeFileSync(evidenceOutput('p2-calls.json'), JSON.stringify(data, null, 2) + '\n', { flag: 'wx' });
     } else {
       assert.equal(arg, '--check-java');
       const data = JSON.parse(readFileSync(archive, 'utf8'));

@@ -1,5 +1,6 @@
 // 上轮实际 MCP 响应作为 151 题基线。本轮重建的两套旧排序必须先逐条复现全部响应摘要。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -221,7 +222,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   else {
     const data=tag?collect(tag):load(file('source-recovery'));
     const summary=summarize(data);
-    if (tag && option==='--archive') writeFileSync(file('source-recovery'),JSON.stringify(data)+'\n',{flag:'wx'});
+    if (tag && option==='--archive') writeFileSync(evidenceOutput(tag, 'source-recovery.json'),JSON.stringify(data)+'\n',{flag:'wx'});
     console.log(JSON.stringify(summary,null,2));
   }
 }

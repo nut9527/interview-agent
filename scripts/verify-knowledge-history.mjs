@@ -1,3 +1,4 @@
+import { evidenceOutput as evidence } from './evidence-output.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { liveStack } from './live-stack.mjs';
@@ -7,7 +8,6 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const stack = await liveStack(false);
 let browser;
 const checks = [];
-const evidence = name => new URL('../docs/evidence/' + name, import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/, '');
 try {
   const api = async (path, body, token, method = body ? 'POST' : 'GET', expected = 200) => {
     const response = await fetch(stack.origin + '/api' + path, {

@@ -1,5 +1,6 @@
 // 各轮共用选块和实收校验。只有重新构建的旧版响应与上次实收摘要一致，才追加双段重复统计。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -205,7 +206,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   } else {
     const data=tag?collect(tag):load(archive('precision'));
     const result=summarize(data);
-    if(tag && option==='--archive') writeFileSync(archive('precision'),JSON.stringify(data)+'\n',{flag:'wx'});
+    if(tag && option==='--archive') writeFileSync(evidenceOutput(tag, 'source-precision.json'),JSON.stringify(data)+'\n',{flag:'wx'});
     console.log(JSON.stringify(result,null,2));
   }
 }

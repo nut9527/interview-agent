@@ -1,5 +1,6 @@
 // 只复算已经归档的执行事实。候选检查、校验结果、最终入选主张分别统计，不替代评分。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import {existsSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -117,9 +118,9 @@ if (mode==='--preview') console.log(report);
 else {
   assert(summary.batches.length && !summary.pending.length,'Incomplete batches: use --preview');
   const files=[['trace.json',report],['trace.jsonl',traces.map(t=>JSON.stringify(t)).join('\n')+'\n']];
-  if (mode==='--write') assert(files.every(([name])=>!existsSync(join(home,name))),'Trace already archived');
+  if (mode==='--write') assert(files.every(([name])=>!existsSync(evidenceOutput('quality-study', name))),'Trace already archived');
   for (const [name,data] of files) {
-    if (mode==='--write') writeFileSync(join(home,name),data,{flag:'wx'});
+    if (mode==='--write') writeFileSync(evidenceOutput('quality-study', name),data,{flag:'wx'});
     else assert(read(join(home,name))===data,name+' differs from the archived runs');
   }
   console.log(mode,summary.batches.length,'batches,',traces.length,'commands');

@@ -3,6 +3,7 @@ import { readFile, writeFile, readdir, lstat, mkdir, realpath } from 'node:fs/pr
 import { resolve, dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { localOnly } from './evidence-archive.mjs';
 
 export const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const files = new Set(['README.md', 'LICENSE', '.gitignore', '.dockerignore', '.gitattributes', '.editorconfig', '.nvmrc', '.env.example', 'start.cmd',
@@ -27,7 +28,7 @@ export function safePath(path) {
 export function allowed(path) {
   safePath(path);
   const parts = path.split('/');
-  if (/^docs\/evidence\/resume-retest-[^/]{8}\//i.test(path) || parts.some(part => forbidden.test(part))
+  if ((/^docs\/evidence\//i.test(path) && localOnly(path.slice('docs/evidence/'.length))) || parts.some(part => forbidden.test(part))
       || /(?:^|\/)\.env(?:\.|$)/i.test(path) && path !== '.env.example'
       || /(?:\.pem|\.key|\.p12|\.pfx|\.jks|\.log|\.class|\.tsbuildinfo|\.py[cod]|\.swp|\.swo)$/i.test(path)
       || /(?:^|\/)(?:application-local\.[^/]+|_tmp_[^/]+|.*~)$/i.test(path)) return false;

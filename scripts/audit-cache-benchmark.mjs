@@ -1,6 +1,7 @@
 // 从归档的冷、热缓存样本重算耗时分布和命中率。
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { evidenceOutput } from './evidence-output.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -86,6 +87,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const args = process.argv.slice(2);
   assert.ok(args.length === 0 || (args.length === 1 && args[0] === '--write'), 'Usage: node scripts/audit-cache-benchmark.mjs [--write]');
   const result = await auditHistoricalCacheEvidence();
-  if (args.includes('--write')) await writeFile(new URL('docs/evidence/cache-benchmark-audit.json', root), JSON.stringify(result, null, 2) + '\n');
+  if (args.includes('--write')) await writeFile(evidenceOutput('cache-benchmark-audit.json'), JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify(result, null, 2));
 }

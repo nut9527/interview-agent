@@ -1,5 +1,6 @@
 // 生产界面使用真实 MySQL 集成测试导出的合成会话。
 // API 传输被拦截，不代表真实供应商或后端链路质量验收。
+import { browserEvidenceOutput } from './browser-evidence.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, mkdir, mkdtemp, rm, realpath, writeFile } from 'node:fs/promises';
@@ -13,7 +14,7 @@ const detailed = process.env.DETAILED_ASSESSMENT === 'true';
 const withdrawn = process.env.REVOKED_ASSESSMENT === 'true';
 const stem = withdrawn ? 'revoked-assessment' : detailed ? 'detailed-assessment' : 'assessment';
 const original = JSON.parse(await readFile(join(root, withdrawn ? 'backend/target/revoked-interview-session.json' : detailed ? 'backend/target/p1-assessment-session.json' : 'backend/target/m0-assessment-session.json'), 'utf8'));
-const evidence = resolve(root, process.env.EVIDENCE_DIR || 'docs/evidence'); await mkdir(evidence, { recursive: true });
+const evidence = browserEvidenceOutput();
 const parent = join(root, '.runtime'); await mkdir(parent, { recursive: true });
 const dir = await mkdtemp(join(parent, 'assessment-browser-'));
 let session = structuredClone(original), browser;
@@ -68,12 +69,12 @@ try {
     assert.equal(await page.getByRole('button', { name: '加入训练计划', exact: true }).first().isDisabled(), true);
     assert.equal(await page.getByText('事务的唯一约束需要核对请求标识及冲突后的原结果。', { exact: true }).count(), 0);
     await notice.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: join(evidence, `${stem}-desktop.png`), fullPage: true });
+    await page.screenshot({ path: evidence(`${stem}-desktop.png`), fullPage: true });
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => document.querySelector('.ant-layout-sider')?.getBoundingClientRect().width <= 65);
     await notice.scrollIntoViewIfNeeded();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
-    await page.screenshot({ path: join(evidence, `${stem}-mobile.png`), fullPage: true });
+    await page.screenshot({ path: evidence(`${stem}-mobile.png`), fullPage: true });
     // UI 契约变体由 InterviewSourceGuardTest 使用实际详细证据独立校验。
     session = structuredClone(original);
     for (const evaluation of session.agent.evaluations) {
@@ -89,7 +90,7 @@ try {
     assert.equal(await page.locator('summary').filter({ hasText: '查看参考资料来源' }).count(), 0);
     checks.push('Real-DB withdrawn projection preserves history, hides source text, disables retry/task/answer actions and retains the formal-mode warning at 390px.');
     assert.deepEqual(errors, []);
-    await writeFile(join(evidence, `${stem}-browser.json`), JSON.stringify({
+    await writeFile(evidence(`${stem}-browser.json`), JSON.stringify({
       scope: 'Production build; intercepted API replay of real-MySQL revocation fixture', checks, browserErrors: errors }, null, 2) + '\n');
     console.log(JSON.stringify({ checks, browserErrors: errors }, null, 2));
   } else {
@@ -111,7 +112,7 @@ try {
     checks.push('All six dimensions render; conflicting references and correction proposals stay disputed and require review.');
     await mark.scrollIntoViewIfNeeded();
   }
-  await page.screenshot({ path: join(evidence, `${stem}-desktop.png`), fullPage: true });
+  await page.screenshot({ path: evidence(`${stem}-desktop.png`), fullPage: true });
   checks.push('Two independent observations expand to the exact raw answer and limits; keyboard Enter toggles source.');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(() => document.querySelector('.ant-layout-sider')?.getBoundingClientRect().width <= 65);
@@ -119,7 +120,7 @@ try {
   assert.equal(await page.getByRole('region', { name: detailed ? /^第 \d+ 轮六维观察$/ : /^第 \d+ 轮分项观察$/ }).first()
     .evaluate(el => el.scrollWidth > el.clientWidth + 2), false);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);
-  await page.screenshot({ path: join(evidence, `${stem}-mobile.png`), fullPage: true });
+  await page.screenshot({ path: evidence(`${stem}-mobile.png`), fullPage: true });
   checks.push('390px viewport has no horizontal overflow with full hashes and highlighted raw source.');
   await page.reload(); await page.getByRole('heading', { name: '回答证据与练习建议' }).waitFor();
   assert.ok(await page.locator('summary').filter({ hasText: '查看回答来源' }).count() >= 2);
@@ -159,7 +160,7 @@ try {
   await page.getByText('来源已失效或无法定位，不能据此确认观察。', { exact: true }).first().waitFor();
   checks.push('A mismatched source is visibly unavailable and never highlighted at another location.');
   assert.deepEqual(errors, []);
-  await writeFile(join(evidence, `${stem}-browser.json`), JSON.stringify({
+  await writeFile(evidence(`${stem}-browser.json`), JSON.stringify({
     scope: 'Production build, intercepted API replay of real-MySQL controlled-model fixture; no external model', checks, browserErrors: errors }, null, 2) + '\n');
   console.log(JSON.stringify({ checks, browserErrors: errors }, null, 2));
   }

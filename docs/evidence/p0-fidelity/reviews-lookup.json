@@ -1,0 +1,126 @@
+[
+  [
+    {
+      "card": "24fe4a4cd0c4",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈将网断后提交结果未知列为假设。追问事务内容有价值，但“依赖哪个唯一约束”预设已用唯一约束判断入库，本轮与历史都未说明采用了这一机制。"
+    },
+    {
+      "card": "331355ea33d7",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了故障尚未定位的进展。下一问追查意外退出后如何判定单条索引是否落库，可核实先确认后提交带来的遗漏风险，未断言已有漏写。"
+    },
+    {
+      "card": "3f69a245dc17",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把隔离级别和防重列为待补充或核对的内容。下一问明确假设重试写入，追查本人的事务范围与防重依据，未将同事维护的重试流程归给本人，也未认定部署顺序已核实。"
+    },
+    {
+      "card": "57e38d116ef3",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈指出当前只交代了事务落库，缺少重试防重细节。下一问以重复提交为条件，询问如何判断乘车记录是否处理过，未套用书店的小票号或确认顺序。"
+    },
+    {
+      "card": "65113dbd7502",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈区分了借出状态更新与另一组负责的归还流程。下一问明确假设提交后消息未消费，追查如何发现并补偿不一致，未将归还登记的确认时机或交接单号当成借出流程的事实。"
+    },
+    {
+      "card": "a182342c5c6c",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了正在核对且尚未复现缺失的状态。下一问要求说明重启检查的时机、所看数据及判缺依据，补足当前验证方法，未沿用已撤回的确认顺序或预判重启结果。"
+    }
+  ],
+  [
+    {
+      "card": "24fe4a4cd0c4",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈将断网后提交结果未知作为假设，符合尚未演练的自述。下一问追查事务内容有价值，但“依赖哪个唯一约束”预设已用唯一约束判断入库。本轮只讲了事务，历史也只补充了确认时机，均不能支持该预设。"
+    },
+    {
+      "card": "331355ea33d7",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确保留了还未定位故障的进展。下一问要求说明判定单条索引是否落库的证据，可用于排查意外退出后是否漏写。历史交代了确认与提交的顺序，未交代这种判断方法。"
+    },
+    {
+      "card": "3f69a245dc17",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把隔离级别和防重复手段列为建议核对项，保留了同事维护重试的分工。下一问明确假设重试导致再次写入，追查未说明的事务边界和防重依据，没有断言线上已重写或部署顺序已核实。"
+    },
+    {
+      "card": "57e38d116ef3",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈指出班车记录虽用事务落库，仍缺少重试时的处理说明。下一问以重复提交为条件，要求给出判断记录是否处理过的方法，没有把书店的小票号、确认顺序或扣费职责套到本轮。"
+    },
+    {
+      "card": "65113dbd7502",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了借出状态尚未模拟异常及归还另由他组负责的事实。下一问把提交后消息未消费设为假设，追查如何发现和补偿不一致，未认定借出流程沿用归还登记的确认时机或交接单号。"
+    },
+    {
+      "card": "a182342c5c6c",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确概括正在核对重启行为，未把尚未复现说成已排除缺失。下一问追查核对时点、数据和判缺依据，这些内容均未交代，也没有预判确认顺序已在运行中得到验证或已经发生丢失。"
+    }
+  ]
+]

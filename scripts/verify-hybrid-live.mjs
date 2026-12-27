@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -5,7 +6,6 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const fixturePath = new URL('../backend/src/test/resources/knowledge-retrieval.json', import.meta.url);
-const reportPath = new URL('../docs/evidence/hybrid-live.json', import.meta.url);
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 
 function localOrigin(value) {
@@ -159,7 +159,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (args.length > 1) throw new Error('Usage: node scripts/verify-hybrid-live.mjs [http://127.0.0.1:8080]');
   try {
     const report = await verifyHybridLive(args[0] ? { origin: args[0] } : {});
-    await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
+    await writeFile(evidenceOutput('hybrid-live.json'), JSON.stringify(report, null, 2) + '\n');
     console.log(`[hybrid] lexical=${report.lexicalHitCount}, hybrid=${report.hybridHitCount}, semantic-only recall verified; synthetic account removed. Derived-vector cleanup requires the PostgreSQL check.`);
   } catch (error) {
     console.error('[hybrid] ' + error.message);

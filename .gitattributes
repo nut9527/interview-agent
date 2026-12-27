@@ -11,6 +11,8 @@ backend/src/main/resources/reference-library/books/*.md text eol=lf
 backend/src/main/resources/reference-library/xiaolin/*.md text eol=lf
 backend/src/test/resources/rag-corpus/**/*.json text eol=lf
 docs/evidence/cache-baseline.json text eol=lf
+docs/evidence/**/*.gz binary
+docs/evidence/archive-index.json text eol=lf
 
 # 发布校验按原始字节比对录制、冻结输入与登记文件。
 docs/evidence/*.jsonl -text

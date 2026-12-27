@@ -15,4 +15,4 @@
 
 ## 复现与范围
 
-在根目录运行 `node scripts/evaluate-retrieval-ablation.mjs`。需要离线 Maven 依赖和空闲的本机端口 18093。脚本启动本地 BGE，在内存中使用生产排序器，写入[逐题结果](retrieval-ablation.json)。原回归共 8 项通过。计量范围限于检索排序，不评价数据库、端到端 HTTP 性能或回答生成质量。
+在根目录运行 `node scripts/evaluate-retrieval-ablation.mjs`。需要离线 Maven 依赖和空闲的本机端口 18093。脚本启动本地 BGE，在内存中使用生产排序器。新报告写入 `outputs/evidence/retrieval-ablation-<runId>.json`，保留[历史逐题结果](retrieval-ablation.json)。原回归共 8 项通过。计量范围限于检索排序，不评价数据库、端到端 HTTP 性能或回答生成质量。

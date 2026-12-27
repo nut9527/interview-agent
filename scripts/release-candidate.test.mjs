@@ -31,7 +31,8 @@ test('candidate copies only allowed bytes and refuses to overwrite', async t => 
   const { root, put } = await fixture(t);
   for (const path of ['.env', '.runtime/data.db', '1/private.md', 'date/private.md', 'backend/target/classes/x.class',
     'docs/.ENV.local', 'scripts/probe.pyc', 'backend/src/main/resources/APPLICATION-LOCAL.yaml',
-    'frontend/node_modules/module.js', 'docs/local.key', 'docs/evidence/resume-retest-20261120/raw.json']) await put(path, 'MUST_NOT_SHIP');
+    'frontend/node_modules/module.js', 'docs/local.key', 'docs/evidence/resume-retest-20261120/raw.json',
+    'docs/evidence/p0-fidelity/runs-A.json', 'outputs/evidence/example.json']) await put(path, 'MUST_NOT_SHIP');
   await put('.env.example', 'DEEPSEEK_API_KEY=\r\n');
   await put('backend/src/main/java/例.java', '中文😀\r\n');
   const result = await createCandidate('s0-test', root);
@@ -68,6 +69,7 @@ for (const corruption of ['extra', 'missing', 'same-size', 'size', 'manifest', '
 
 test('local settings and build artifacts stay private across filename case changes', () => {
   assert.equal(allowed('.env.example'), true);
+  assert.equal(allowed('docs/evidence/p0-fidelity/runs-A.json.gz'), true);
   for (const path of ['docs/.ENV', 'docs/.ENV.example', 'docs/.Env.test', 'docs/LOGS/out.txt',
     'backend/src/main/resources/Application-Local.properties', 'scripts/tool.PYC', 'scripts/.draft.SWP',
     'docs/evidence/RESUME-RETEST-20261225/private.json']) assert.equal(allowed(path), false, path);

@@ -1,4 +1,5 @@
 // 生产界面使用本地合成 API 验收，不产生外部流量。
+import { browserEvidenceOutput } from './browser-evidence.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { mkdir, mkdtemp, readFile, writeFile, rm, realpath } from 'node:fs/promises';
@@ -9,8 +10,7 @@ import { loadChromium, browserLaunchOptions } from './browser-runtime.mjs';
 const chromium = await loadChromium();
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const dist = resolve(root, process.env.DIST_DIR || 'frontend/dist');
-const evidence = resolve(root, process.env.EVIDENCE_DIR || 'docs/evidence');
-await mkdir(evidence, { recursive: true });
+const evidence = browserEvidenceOutput();
 await mkdir(join(root, '.runtime'), { recursive: true });
 const temporary = await mkdtemp(join(root, '.runtime/interview-browser-'));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
@@ -101,7 +101,7 @@ try {
   await page.waitForFunction(() => document.querySelector('input[value="ADVANCED"]')?.closest('.ant-radio')?.classList.contains('ant-radio-checked')); 
   await page.waitForFunction(() => !document.querySelector('input[value="STANDARD"]')?.closest('.ant-radio')?.classList.contains('ant-radio-checked'));
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(button => button.textContent === '开始模拟面试' && !button.disabled));
-  await page.screenshot({ path: join(evidence, 'interview-settings.png'), fullPage: true });
+  await page.screenshot({ path: evidence('interview-settings.png'), fullPage: true });
   await page.getByRole('button', { name: '开始模拟面试', exact: true }).click();
   await page.waitForURL('**/interview?sessionId=session-1');
   await page.getByText('挑战难度', { exact: false }).waitFor();
@@ -172,7 +172,7 @@ try {
   assert.equal(await page.locator('#root').isVisible(), false);
   const printBounds = await page.locator('[data-resume-preview]').boundingBox();
   assert.ok(printBounds.x < 2 && printBounds.width > 1000, 'Print layout must fill the page rather than shrink to a centered modal');
-  await page.screenshot({ path: join(evidence, 'resume-print.png'), fullPage: true });
+  await page.screenshot({ path: evidence('resume-print.png'), fullPage: true });
   await page.emulateMedia({ media: 'screen' });
   await page.getByRole('button', { name: '关闭预览', exact: true }).click();
   await page.getByRole('button', { name: /编辑/ }).click();
@@ -191,10 +191,10 @@ try {
   await page.locator('#custom-role').fill('移动端验收');
   await page.locator('#custom-jd').fill(jd);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-  await page.screenshot({ path: join(evidence, 'interview-mobile.png'), fullPage: true });
+  await page.screenshot({ path: evidence('interview-mobile.png'), fullPage: true });
   checks.push('Retired URLs return to interview; mobile form stays within viewport.');
   assert.deepEqual(errors, []);
-  await writeFile(join(evidence, 'interview-browser.json'), JSON.stringify({ checks, requests: writes, errors }, null, 2));
+  await writeFile(evidence('interview-browser.json'), JSON.stringify({ checks, requests: writes, errors }, null, 2));
   console.log(JSON.stringify({ checks, errors }, null, 2));
 } catch (error) {
   console.error(JSON.stringify({ error: String(error), errors, text: await page?.locator('body').innerText() }));

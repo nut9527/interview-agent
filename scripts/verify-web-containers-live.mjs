@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { randomBytes } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -7,7 +8,7 @@ import { capture, findExecutable } from './dev.mjs';
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const run = randomBytes(8).toString('hex');
 const output = join(root, 'outputs', 'web-container-acceptance', run);
-const reportPath = join(root, 'docs', 'evidence', `web-container-smoke-${run}.json`);
+const reportPath = evidenceOutput(`web-container-smoke-${run}.json`);
 const docker = findExecutable('docker');
 const label = 'zhizhida.web.acceptance';
 const owned = [];

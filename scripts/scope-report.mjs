@@ -1,5 +1,6 @@
 // 离线复算。盲评未运行，不将程序通过标作综合通过。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { readFileSync,writeFileSync,existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { cases as previous } from './quality-holdout.mjs';
@@ -134,6 +135,6 @@ Object.assign(result,{usage:costs(events.filter(e=>e.kind==='REPORTED')),version
 const content=JSON.stringify(result,null,2)+'\n';
 const [mode,...extra]=process.argv.slice(2);
 assert(!extra.length&&['--preview','--write','--check'].includes(mode));
-if(mode==='--write')writeFileSync(new URL('summary.json',home),content,{flag:'wx'});
+if(mode==='--write')writeFileSync(evidenceOutput('scope-study', 'summary.json'),content,{flag:'wx'});
 if(mode==='--check')assert.equal(read('summary.json'),content);
 console.log(JSON.stringify({usage:result.usage,quality:versions.quality.summary,scoped:versions.scoped.summary,pairedFinal}));

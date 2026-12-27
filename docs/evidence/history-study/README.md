@@ -117,6 +117,10 @@ node --test scripts/history-guard.test.mjs scripts/history-study.test.mjs
 
 同日完成多轮追问和跨场记忆调整后，`InterviewRunModel` 在强制换题时不再给出选择追问目标的示例，在生成和修复历史追问时使用相同约束。基于最终版本在隔离副本中离线复跑消息构造、历史投影和提示布局 4 组 Java 测试（61 项通过）及 112 项 Node 测试。1,288 次分支探针、逐轮消息和统计均与原归档一致。仅更新该文件的当前指纹，未改动历史样本和结果。
 
+2026-12-27 在两次改动后分别用隔离副本离线复验。第一次通过 `InterviewAnswerSources` 为整场反馈和总结补充回答来源。第二次在 `ACTION` 阶段增加取证提示，只有当前能力存在获准访问的原答和复练记录对时，才提示模型判断是否延续原任务并按需查询。
+
+两次复验均通过 4 组 Java 回归共 61 项和 112 项 Node 测试。每次 `history-study --check` 都对同一批 322 条样本执行 1,288 次分支探针，逐题结果、消息和统计与原归档一致。离线归档、证据范围审计和报告校验均通过。版本对照仅更新 `InterviewRunModel` 的当前指纹。这两次复验只检查历史行为兼容性，不计入真实模型的多轮验收。
+
 ```powershell
 $tests = (Get-Content docs/evidence/history-study/verification.json -Raw -Encoding utf8 | ConvertFrom-Json).javaSuites.suite -join ','
 Push-Location backend

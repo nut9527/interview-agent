@@ -1,3 +1,4 @@
+import { evidenceOutput as output } from './evidence-output.mjs';
 import { startInterview, answerInterview, startTrainingTask, awaitInterviewRun } from './interview-run-client.mjs';
 // 本地 Mock AI 配合真实 HTTP、React 和一次性 MySQL，只使用合成面试数据。
 import assert from 'node:assert/strict';
@@ -8,7 +9,6 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const stack = await liveStack(false);
 const checks = [], errors = [];
 let browser;
-const output = name => new URL('../docs/evidence/' + name, import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/, '');
 try {
   const api = async (path, body, token, method = body ? 'POST' : 'GET', expected = 200) => {
     const response = await fetch(stack.origin + '/api' + path, { method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });

@@ -1,5 +1,6 @@
 // 在本机把实收指纹与原文、实际候选和补查核对。只保存题号、题内编号和计数。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -337,7 +338,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   } else {
     const data=tag?collect(tag):load(archive('source-support'));
     const report=summarize(data);
-    if(tag && option==='--archive') writeFileSync(archive('source-support'),JSON.stringify(data)+'\n',{flag:'wx'});
+    if(tag && option==='--archive') writeFileSync(evidenceOutput(tag, 'source-support.json'),JSON.stringify(data)+'\n',{flag:'wx'});
     console.log(JSON.stringify(report,null,2));
   }
 }

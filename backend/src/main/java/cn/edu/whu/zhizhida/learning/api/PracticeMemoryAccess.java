@@ -10,7 +10,8 @@ public interface PracticeMemoryAccess {
     String VERSION = "practice-memory-v1";
     String LEGACY_PAIRED_VERSION = "practice-memory-paired-v1";
     String PAIRED_HINT_VERSION = "practice-memory-paired-v2";
-    String PAIRED_VERSION = "practice-memory-paired-v3";
+    String PAIRED_QUESTION_VERSION = "practice-memory-paired-v3";
+    String PAIRED_VERSION = "practice-memory-paired-v4";
 
     record Reference(String id, long revision, String sourceSessionId, String sourceVersion) {}
 
@@ -51,7 +52,11 @@ public interface PracticeMemoryAccess {
     }
 
     static boolean providesPairHints(String version) {
-        return PAIRED_VERSION.equals(version) || PAIRED_HINT_VERSION.equals(version);
+        return providesQuestionTask(version) || PAIRED_HINT_VERSION.equals(version);
+    }
+
+    static boolean providesQuestionTask(String version) {
+        return PAIRED_VERSION.equals(version) || PAIRED_QUESTION_VERSION.equals(version);
     }
 
     /** 按能力与执行模式固定可用引用，并排除当前会话；功能或个性化未开启、无匹配记录时返回空选择。 */

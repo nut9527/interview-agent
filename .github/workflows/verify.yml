@@ -74,6 +74,15 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
+      - name: Verify offline evidence, integrity and growth budget
+        env:
+          BASE: ${{ steps.base.outputs.ref }}
+        run: |
+          node scripts/evidence-archive.mjs check --base "$BASE"
+          node scripts/p0-evidence.mjs --check
+          node scripts/p0-evidence.mjs --retest --check
+          node scripts/p0-multi.mjs --check
+          node scripts/p0-fidelity.mjs --check
       - name: Check guide links and documented API operations
         if: steps.changes.outputs.docs_only == 'true'
         run: node --test scripts/documentation.test.mjs

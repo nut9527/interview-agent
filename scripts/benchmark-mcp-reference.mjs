@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { fork } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { availableParallelism, cpus, platform, release, totalmem } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { referenceServer } from '../services/mcp-reference/server.mjs';
 import { workload, regressionQueries, negativeQueries } from './mcp-reference-cases.mjs';
+import { evidenceOutput } from './evidence-output.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const catalogPath = 'backend/src/main/resources/reference-library/catalog.json';
@@ -149,11 +150,9 @@ if (process.argv.includes('--server')) {
     catch { child.kill(); await once(child, 'exit'); }
     if (childError) report.serverStderr = childError;
   }
-  const evidenceDirectory = join(root, 'docs/evidence');
-  await mkdir(evidenceDirectory, { recursive: true });
-  const name = 'mcp-http-' + runId + '.json';
-  await writeFile(join(evidenceDirectory, name), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  console.log(JSON.stringify({ status: report.status, evidence: relative(root, join(evidenceDirectory, name)), summary: report.summary,
+  const output = evidenceOutput('mcp-http-' + runId + '.json');
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify({ status: report.status, evidence: relative(root, output), summary: report.summary,
     error: report.error, modes: report.method.modes, top1: relevance.filter(row => row.top1).length + '/' + workload.length,
     top3: relevance.filter(row => row.top3).length + '/' + workload.length,
     regressionTop1: regressions.filter(row => row.top1).length + '/' + regressionQueries.length,

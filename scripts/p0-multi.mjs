@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { evidenceOutput } from './evidence-output.mjs';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
 import { acceptance, model, reserve, settle, sha, studyLimits } from './p0-design.mjs';
@@ -49,10 +50,14 @@ const firstGoals = ['DEDUP_AFTER','CLARIFY_FACT','TEST_INCLUDED','CLARIFY_FACT',
 const updates = ['BEFORE','AFTER','EXCLUSIVE','INCLUSIVE','NEW','OLD'];
 
 function checkDialogue(row, arm) {
-  const { rounds, plan } = row;
   const idx = Number(row.id.slice(1)) - 1;
   assert.equal(row.expected, firstGoals[idx]);
   assert.equal(row.secondValue, updates[idx]);
+  validateDialogue(row, arm);
+}
+
+export function validateDialogue(row, arm) {
+  const { rounds, plan } = row;
   assert(nonempty(row.secondAnswer));
   assert.equal(new Set(plan).size, 5);
   assert.equal(plan.length, 5);
@@ -291,17 +296,21 @@ export function studyReport(data, labels) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [mode = '--check', which, ...extra] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const local = args.at(-1) === '--local';
+  if (local) args.pop();
+  const [mode = '--check', which, ...extra] = args;
+  const file = name => local || mode === '--collect' ? evidenceOutput('p0-multi', name) : join(home, name);
   assert(!extra.length && ['--check','--cards','--collect'].includes(mode));
   assert(!which || studies.includes(which));
   for (const key of which ? [which] : studies) {
-    const path = join(home, 'runs-' + key + '.json');
+    const path = file('runs-' + key + '.json');
     if (mode === '--collect') {
       writeFileSync(path, JSON.stringify(collectStudy(key), null, 2) + '\n', { flag: 'wx' });
     } else if (mode === '--cards') {
       console.log(JSON.stringify(cardsFor(json(path)), null, 2));
     } else {
-      console.log(JSON.stringify(studyReport(json(path), json(join(home, 'reviews-' + key + '.json'))), null, 2));
+      console.log(JSON.stringify(studyReport(json(path), json(file('reviews-' + key + '.json'))), null, 2));
     }
   }
 }

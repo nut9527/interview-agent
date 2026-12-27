@@ -1,4 +1,5 @@
 // 生产界面回放隔离 MySQL 测试导出，不调用模型或业务数据库。
+import { evidenceOutput as evidence } from '../../scripts/evidence-output.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, mkdir, mkdtemp, rm, realpath, writeFile } from 'node:fs/promises';
@@ -12,9 +13,9 @@ export async function verifyGoalScenario({ setup, run, report, transport }) {
   const goal = JSON.parse(await readFile(join(root, 'backend/target/goal-plan-fixture.json'), 'utf8'));
   goal.plans[0].status = 'PENDING_CONFIRMATION'; goal.plans[0].taskIds = [];
   let tasks = [], browser;
-  const errors = [], checks = [], evidence = join(root, 'docs/evidence'), parent = join(root, '.runtime');
+  const errors = [], checks = [], parent = join(root, '.runtime');
   const respond = setup(goal, checks);
-  await mkdir(evidence, { recursive: true });
+  await mkdir(parent, { recursive: true });
   const temporary = await mkdtemp(join(parent, 'goals-browser-'));
   const server = createServer(async (req, res) => {
     try {
@@ -68,7 +69,7 @@ export async function verifyGoalScenario({ setup, run, report, transport }) {
     await page.goto(origin + '/learning/goals');
     await run({ page, goal, evidence, checks, taskCount: () => tasks.length });
     assert.deepEqual(errors, []);
-    if (report) await writeFile(join(evidence, report), JSON.stringify({ transport, checks, errors, realProviderCalls: 0 }, null, 2) + '\n');
+    if (report) await writeFile(evidence(report), JSON.stringify({ transport, checks, errors, realProviderCalls: 0 }, null, 2) + '\n');
     console.log(JSON.stringify({ checks, errors }));
   } finally {
     await browser?.close(); server.closeAllConnections(); await new Promise(done => server.close(done));
@@ -103,7 +104,7 @@ async function checkDrafts({ page, goal, evidence, checks, taskCount }) {
   await page.getByRole('button', { name: '确认并建立 1 项任务' }).click();
   await page.getByText('已按本次修订建立 1 项任务。').waitFor();
   assert.equal(taskCount(), 1);
-  await page.screenshot({ path: join(evidence, 'goals-desktop.png'), fullPage: true });
+  await page.screenshot({ path: evidence('goals-desktop.png'), fullPage: true });
   await page.reload(); await page.getByText('已按本次修订建立 1 项任务。').waitFor();
   checks.push('reload preserves applied plan and actual task entry');
   await page.getByRole('button', { name: '提出训练草稿' }).click();
@@ -119,7 +120,7 @@ async function checkDrafts({ page, goal, evidence, checks, taskCount }) {
     assert.equal(await page.getByLabel('训练目标与确认计划', { exact: true }).evaluate(element => element.scrollWidth <= element.clientWidth), true);
     await page.getByRole('heading', { name: goal.title, exact: true }).evaluate(element => element.scrollIntoView({ block: 'start' }));
   } finally {
-    await page.screenshot({ path: join(evidence, 'goals-mobile.png'), fullPage: true });
+    await page.screenshot({ path: evidence('goals-mobile.png'), fullPage: true });
   }
   checks.push('390px viewport has no horizontal overflow');
 }

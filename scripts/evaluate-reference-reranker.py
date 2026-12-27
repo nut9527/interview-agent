@@ -1,4 +1,4 @@
-"""Paired reranker experiment on frozen retrieval candidates; no application API changes."""
+"""Evaluate frozen candidates and save a new report under outputs/evidence/."""
 import argparse
 from collections import Counter
 import hashlib
@@ -28,6 +28,16 @@ SCOPES = ("selected", "all")
 def digest(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def output_directory():
+    directory = ROOT
+    for part in ("outputs", "evidence"):
+        directory /= part
+        directory.mkdir(exist_ok=True)
+        if directory.is_symlink() or directory.resolve() != directory:
+            raise ValueError(f"Unsafe evidence directory: {directory}")
+    return directory
 
 
 def diversify(ordered, chunks):
@@ -279,7 +289,7 @@ def run(args, data):
                                     "scripts/prepare-reference-reranker.py", "scripts/reranker-requirements.txt",
                                     "scripts/test_reference_reranker.py")},
                   "summary": summary, "details": rows}
-        output = ROOT / "docs/evidence" / ("reference-reranker-" + run_id + ".json")
+        output = output_directory() / ("reference-reranker-" + run_id + ".json")
         with output.open("x", encoding="utf-8") as stream:
             json.dump(report, stream, ensure_ascii=False, indent=2)
             stream.write("\n")

@@ -1,5 +1,6 @@
 // 只读取本地测试产物，Java 子进程不启动 Spring，不接收题号或预标。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -167,7 +168,7 @@ export function study(mode) {
     'final.json':JSON.stringify(final,null,2)+'\n','summary.json':JSON.stringify(report,null,2)+'\n'};
   assert.equal(realpathSync(home),home);
   for (const [name,content] of Object.entries(artifacts)) {
-    if (mode === '--write') writeFileSync(join(home,name),content,{flag:'wx'});
+    if (mode === '--write') writeFileSync(evidenceOutput('offline-study', name),content,{flag:'wx'});
     else if (mode !== '--preview') assert.equal(sha(read(join(home,name))),sha(content),name);
   }
   return report;

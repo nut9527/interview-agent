@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -44,7 +45,7 @@ if (args.includes('--help')) {
     ...(await readdir(join(PROJECT_ROOT, ai))).filter(p => p.endsWith('.java')).map(p => `${ai}/${p}`),
     ...suites.map(s => `backend/src/test/java/${s.name.split('$')[0].replaceAll('.', '/')}.java`)])
     hashes[path] = createHash('sha256').update(await readFile(join(PROJECT_ROOT, path))).digest('hex');
-  await writeFile(join(PROJECT_ROOT, 'docs/evidence/agent-ecosystem.json'), JSON.stringify({
+  await writeFile(evidenceOutput('agent-ecosystem.json'), JSON.stringify({
     schemaVersion: 1, command: `node scripts/verify-agent-ecosystem.mjs${args.includes('--offline') ? ' --offline' : ''}`,
     paidCalls: 0, realPgvectorTested: false, modelSdk: 'langchain4j', mcpServiceUnderTest: 'synthetic-fixture', vectorEnabledByDefault: false,
     tests: suites.reduce((n, s) => n + s.tests, 0), suites, sourceSha256: hashes,

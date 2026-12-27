@@ -1,4 +1,5 @@
 // 使用真实 React、HTTP 和一次性 MySQL，仅输入合成笔记并调用本地 Mock AI。
+import { evidenceOutput as evidence } from './evidence-output.mjs';
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
 import { liveStack } from './live-stack.mjs';
@@ -6,7 +7,6 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const stack = await liveStack(false);
 const checks = [], errors = [];
 let browser;
-const evidence = name => new URL('../docs/evidence/' + name, import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/, '');
 try {
   const api = async (path, body, token, method = body ? 'POST' : 'GET', expected = 200) => {
     const response = await fetch(stack.origin + '/api' + path, { method, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });

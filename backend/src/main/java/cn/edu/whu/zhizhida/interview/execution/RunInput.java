@@ -6,9 +6,9 @@ import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
 import tools.jackson.databind.JsonNode;
 
 record RunInput(
-                JsonNode payload,
-                InterviewSession session,
-                InterviewTransitions.PendingAnswer pending,
-                boolean opening,
-                PracticeMemoryAccess.Selection memorySelection) {
-}
+        JsonNode payload,
+        InterviewSession session,
+        InterviewTransitions.PendingAnswer pending,
+        boolean opening,
+        PracticeMemoryAccess.Selection memorySelection,
+        boolean currentPair) {}

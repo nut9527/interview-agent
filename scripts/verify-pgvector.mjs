@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import {mkdir,mkdtemp,readFile,writeFile,stat,realpath,rm} from 'node:fs/promises';
 import {join,sep} from 'node:path';
 import {randomBytes,createHash} from 'node:crypto';
@@ -43,7 +44,7 @@ else {
       for(const file of ['scripts/verify-pgvector.mjs','backend/src/test/java/cn/edu/whu/zhizhida/ai/PgvectorAcceptanceTest.java',
         'backend/src/main/java/cn/edu/whu/zhizhida/ai/LangChain4jKnowledgeVectors.java','backend/pom.xml'])
         report.sourceSha256[file]=createHash('sha256').update(await readFile(join(PROJECT_ROOT,file))).digest('hex');
-      await writeFile(join(PROJECT_ROOT,'docs/evidence/pgvector-acceptance.json'),JSON.stringify(report,null,2)+'\n');
+      await writeFile(evidenceOutput('pgvector-acceptance.json'),JSON.stringify(report,null,2)+'\n');
     }
     if(result.code!==0)throw new Error('pgvector test failed; inspect local Surefire report.');
     console.log('[pgvector] Real storage acceptance passed; embedding is a synthetic HTTP fixture.');

@@ -9,4 +9,4 @@
 | 1 | 9300 | 117.71 | 6.27 | 16.15 | 17.90 |
 | 8 | 9300 | 1846.45 | 1.98 | 15.25 | 17.45 |
 
-当前版运行 `node scripts/benchmark-mcp-reference.mjs` 前需要先启动本机公共检索服务，默认连接 `http://127.0.0.1:18094/internal/public-rag/search`。
+当前版运行 `node scripts/benchmark-mcp-reference.mjs` 前需要先启动本机公共检索服务，默认连接 `http://127.0.0.1:18094/internal/public-rag/search`。每次报告写入 `outputs/evidence/mcp-http-<runId>.json`。

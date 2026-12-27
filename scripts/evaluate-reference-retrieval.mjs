@@ -7,9 +7,10 @@ import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { delimiter, join, resolve, sep } from 'node:path';
 import { PROJECT_ROOT as root, assertPortFree, capture, findExecutable, stopChild, waitForHttp } from './dev.mjs';
 import { loadCorpus, validateCorpus } from './rag-corpus.mjs';
+import { evidenceOutput } from './evidence-output.mjs';
 
 if (process.argv.includes('--help')) {
-  console.log('Usage: node scripts/evaluate-reference-retrieval.mjs [--diagnostics | --chunking]\nUses offline Maven, a private BGE process on 18093 and independent build directories. Default: three performance runs. --diagnostics: selected/full-library Top-30 comparison. --chunking: frozen old/current chunks, both routes and scopes with timing. Writes JSON with a random run ID under docs/evidence.');
+  console.log('Usage: node scripts/evaluate-reference-retrieval.mjs [--diagnostics | --chunking]\nUses offline Maven, a private BGE process on 18093 and independent build directories. Default: three performance runs. --diagnostics: selected/full-library Top-30 comparison. --chunking: frozen old/current chunks, both routes and scopes with timing. Writes JSON with a random run ID under outputs/evidence.');
   process.exit(0);
 }
 const chunkingMode = process.argv[2] === '--chunking';
@@ -246,7 +247,7 @@ public class ReferenceCorpusStats {
     sourceSha256: Object.fromEntries(await Promise.all(sourcePaths.map(async path => [path, sha256(await readFile(join(root, path)))]))),
     ...(chunkingMode ? { chunking } : diagnosticMode ? { diagnostics } : { modes }), stages };
   const name = chunkingMode ? 'reference-chunking' : diagnosticMode ? 'reference-retrieval-diagnostics' : 'reference-retrieval-bge';
-  const output = join(root, `docs/evidence/${name}-${report.runId}.json`);
+  const output = evidenceOutput(`${name}-${report.runId}.json`);
   await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ output, corpus: corpusSummary, chunks: chunkStats.chunks,
     ...(chunkingMode ? { variants: Object.keys(chunking) } : diagnosticMode ? { diagnosticCases: diagnostics.cases, scopes: Object.keys(diagnostics.summary) }

@@ -3,12 +3,14 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { PROJECT_ROOT, parseEnv, capture, findExecutable } from './dev.mjs';
 import { checkWorkerEvidence, verifiedKnowledgeCitations } from './agent-evaluation-metrics.mjs';
+import { evidenceOutput } from './evidence-output.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help')) {
   console.log('node scripts/verify-langchain4j-provider.mjs --real --max-requests=8 --max-output-tokens=24000 [--windows-root]');
   console.log('Two synthetic cases through the durable Worker and disposable MySQL. Each case requires four requests of remaining budget before it starts; caps below eight may stop before case two.');
   console.log('With --retrieval-probe, choose 1–4 requests and 3000 output tokens per request to run redis-order with initial document excerpts withheld.');
+  console.log('The summary, JSONL reports and attempt audits are written to outputs/evidence/.');
 } else {
   const requests = Number(args.find(arg => arg.startsWith('--max-requests='))?.split('=')[1]);
   const outputTokens = Number(args.find(arg => arg.startsWith('--max-output-tokens='))?.split('=')[1]);
@@ -18,6 +20,7 @@ if (args.includes('--help')) {
       || new Set(args).size !== args.length || !Number.isInteger(requests)
       || requests < (retrievalProbe ? 1 : 4) || requests > (retrievalProbe ? 4 : 8) || outputTokens !== requests * 3000)
     throw new Error('Use --help for the bounded real-provider command.');
+  if (process.env.AGENT_PAIR_OUTPUT != null) throw new Error('Worker verification cannot run in paired evaluation mode.');
   const local = parseEnv(await readFile(join(PROJECT_ROOT, '.env'), 'utf8'));
   const config = { ...local, ...process.env };
   const key = config.AI_API_KEY || config.DEEPSEEK_API_KEY;
@@ -44,8 +47,9 @@ if (args.includes('--help')) {
   const registration = JSON.parse(await readFile(join(PROJECT_ROOT, 'contracts/release-v1.0.json'), 'utf8'));
   const summary = { model, maxRequests: requests, maxOutputTokens: outputTokens,
     cases, initialKnowledgeExcerpts: retrievalProbe ? 'WITHHELD' : 'FIXTURE', runs: [], result: 'RUNNING' };
-  const destination = join(PROJECT_ROOT, `docs/evidence/langchain4j-worker-${batch}.json`);
-  const save = () => writeFile(destination, JSON.stringify(summary, null, 2) + '\n');
+  const filename = `langchain4j-worker-${batch}.json`;
+  const destination = evidenceOutput(filename);
+  const save = () => writeFile(evidenceOutput(filename), JSON.stringify(summary, null, 2) + '\n');
   await writeFile(destination, JSON.stringify(summary, null, 2) + '\n', { flag: 'wx' });
   try {
     for (const caseId of cases) {
@@ -66,7 +70,7 @@ if (args.includes('--help')) {
         const result = await capture(process.execPath, [join(PROJECT_ROOT, 'scripts/evaluate-agent-runs.mjs'), 'TOOL'],
           { cwd: PROJECT_ROOT, env, timeout: 300000 });
         run.exitCode = result.code;
-        const rows = (await readFile(join(PROJECT_ROOT, 'docs/evidence', report), 'utf8')).trim().split('\n').filter(Boolean).map(JSON.parse);
+        const rows = (await readFile(evidenceOutput(report), 'utf8')).trim().split('\n').filter(Boolean).map(JSON.parse);
         const row = rows[0];
         if (rows.length !== 1 || row.caseId !== caseId
             || row.config.model.protocolVersion !== 'deepseek-langchain4j-v1' || row.config.model.model !== model
@@ -83,7 +87,7 @@ if (args.includes('--help')) {
         console.log(`[worker-provider] ${caseId}: ${run.status}, attempts=${run.attempts}, tools=${run.tools}`);
       } finally {
         if (run.status === 'RUNNING') run.status = 'INCOMPLETE';
-        const audit = await readFile(join(PROJECT_ROOT, 'docs/evidence', report + '.audit.json'), 'utf8').then(JSON.parse).catch(() => null);
+        const audit = await readFile(evidenceOutput(report + '.audit.json'), 'utf8').then(JSON.parse).catch(() => null);
         if (Number.isInteger(audit?.totalAttempts) && audit.totalAttempts >= 0 && audit.totalAttempts <= caseLimit)
           run.retainedRequests = audit.totalAttempts;
         await save();

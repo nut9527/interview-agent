@@ -56,8 +56,8 @@
 
 ## 复跑
 
-在项目根目录运行 `node scripts/evaluate-global-token-budget.mjs --live-search`，需原始资料、JDK 21、Node、项目内 Maven 缓存、Docker 本地镜像 `maven:3.9-eclipse-temurin-21`、`pgvector/pgvector:pg17`、`public.ecr.aws/docker/library/node:22.14.0-alpine`。脚本仅使用本机镜像，清理带本轮随机标签的容器、网络和本轮临时目录。新的测量写入独立 `live-search-<UUID>.json`。
+在项目根目录运行 `node scripts/evaluate-global-token-budget.mjs --live-search`，需原始资料、JDK 21、Node、项目内 Maven 缓存、Docker 本地镜像 `maven:3.9-eclipse-temurin-21`、`pgvector/pgvector:pg17`、`public.ecr.aws/docker/library/node:22.14.0-alpine`。脚本仅使用本机镜像，清理带本轮随机标签的容器、网络和本轮临时目录。新的测量写入`outputs/evidence/live-search-<UUID>.json`。
 
-`node scripts/live-search-report.mjs` 复算本页归档，文件名参数可选择新测量。`node --test scripts/live-search-report.test.mjs` 校验失败与误返的分母、题序和来源守恒。
+`node scripts/live-search-report.mjs` 复算本页归档，传入文件名 `live-search-<UUID>.json` 可复算本地新测量，仍支持旧目录中的同名报告。`node --test scripts/live-search-report.test.mjs` 校验失败与误返的分母、题序和来源守恒。
 
 生产接线后在 `backend` 运行 `mvn -o -Dtest=PgGlobalVectorsTest,PgGlobalVectorsBoundaryTest,HybridKnowledgeSearchTest,PublicFallbackTest,PublicReferenceSearchTest test`，26 项通过。另有 2 项汇总测试通过。按本轮标签复查，临时容器和内网均已清理。

@@ -16,7 +16,7 @@ Windows 首次运行因类路径过长触发 `spawn ENAMETOOLONG`。脚本改用
 
 ## 复核
 
-使用离线 Maven 缓存和空闲的 18093 端口，在独立副本顺序执行下列命令。第一条会覆盖同名消融报告。
+使用离线 Maven 缓存和空闲的 18093 端口，在独立副本顺序执行下列命令。两条命令均按运行编号在 `outputs/evidence/` 生成新报告。
 
 ```powershell
 node scripts/evaluate-retrieval-ablation.mjs

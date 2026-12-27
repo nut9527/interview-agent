@@ -1,8 +1,9 @@
 // 仅本地复核。导入模块只读取题库，执行 CLI 才扫描原始资料，不导出正文、文件名和磁盘路径。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -107,8 +108,7 @@ function scan() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const report = scan();
   if (process.argv[2] === '--write') {
-    mkdirSync(dirname(output), {recursive:true});
-    writeFileSync(output, JSON.stringify(report, null, 2) + '\n', {flag:'wx'});
+    writeFileSync(evidenceOutput('phase3', 'negatives.json'), JSON.stringify(report, null, 2) + '\n', {flag:'wx'});
   } else {
     assert.deepEqual(process.argv.slice(2), []);
     assert.deepEqual(report, json(output), 'Corpus, labels or search results changed. Recheck before reusing negative labels.');

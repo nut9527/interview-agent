@@ -396,6 +396,8 @@ final class InterviewValidateStage {
                                                                     cp.has("evidenceDirectory"),
                                                                     cp.get("followUpTarget"),
                                                                     factPlan != null)
+                                                            + model.answerSources(
+                                                                    cp, session, pending)
                                                             + (factPlan == null
                                                                     ? model.practiceTask(
                                                                             cp, session, pending,

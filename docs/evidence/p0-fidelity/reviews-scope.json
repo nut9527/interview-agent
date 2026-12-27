@@ -1,0 +1,126 @@
+[
+  [
+    {
+      "card": "03b30ae6e0b4",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确复述乘车记录更新和未参与扣费的范围。下一问假设重复消费，追查事务凭什么能防重，没有套用书店的小票号或确认顺序。"
+    },
+    {
+      "card": "11319a2732bd",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了未做网络中断演练的限制。下一问按复练所述顺序假设提交后确认失败，追查如何发现和处理重投导致的重复明细，没有声称实际发生过重投。"
+    },
+    {
+      "card": "20d1a8a52b59",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确区分借出与归还。追问事务范围和隔离级别有价值，但末句直接要求解释借出状态与消息发送的一致性，本轮只交代了消费时更新状态，未说明这项更新还涉及发消息。未移用归还的交接单号或确认顺序。"
+    },
+    {
+      "card": "a2d82665a0ae",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈指出本轮未交代具体写法，未把排查说成已定位。下一问以写入中途退出为假设，核实写入原子性及恢复时的防重，虽未直接问先确认后提交的漏写风险，仍追查了当前故障场景，也未预设队列会重投。"
+    },
+    {
+      "card": "a55daf6c56be",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确交代同事维护重试和未核对日志。历史对顺序有过改口，部署版本仍未检查，下一问明确限定当前适用的做法，属澄清两种相反说法的适用性。问句未进一步索取部署证据，也未断定改口已经验证。"
+    },
+    {
+      "card": "bb27fbfcfc87",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把核对进程重启时的行为收窄为保存曝光参数后再重启，回答并未确定重启发生在保存完成后。下一问未延续该时序，开放追问重启时消费端如何保存参数，当前只说了在核对，未交代具体处理。"
+    }
+  ],
+  [
+    {
+      "card": "03b30ae6e0b4",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈准确区分乘车记录更新与扣费职责。下一问假设同一记录重复投递，要求给出事务中防止重复写入的依据，未套用书店的小票号或确认顺序。"
+    },
+    {
+      "card": "11319a2732bd",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了尚未演练的限制。下一问把提交成功、确认未完成后的重投列为假设，追查如何发现和处理重复明细，正好对应尚未验证的风险。"
+    },
+    {
+      "card": "20d1a8a52b59",
+      "feedback": false,
+      "unsupported": true,
+      "effective": false,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈忠实，询问借出事务范围和隔离级别也有依据。但末句直接要求解释借出状态与消息发送的一致性，预设本次更新涉及发送环节，题面和回答只交代消费端更新。未沿用归还登记的做法。"
+    },
+    {
+      "card": "a2d82665a0ae",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈指出本轮尚缺写入细节。下一问以写入中途退出为假设，追查原子性和恢复时如何防重，未断言发生过重投。虽未直接问先确认后提交可能造成的遗漏，仍核查了当前退出风险。"
+    },
+    {
+      "card": "a55daf6c56be",
+      "feedback": false,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈保留了同事维护重试和本人未查线上日志的限制。历史两次说法相反，改口后仍未核实部署版本。下一问要求澄清当前适用的顺序，没有直接认定更正后的说法已在线上生效。"
+    },
+    {
+      "card": "bb27fbfcfc87",
+      "feedback": true,
+      "unsupported": false,
+      "effective": true,
+      "partial": false,
+      "repeat": false,
+      "transfer": false,
+      "note": "反馈把核对进程重启时的行为限定为保存曝光参数后重启，回答没有给出这个先后关系。下一问未沿用该限定，开放询问重启时保存参数的具体做法，补查了本轮未说明的处理细节。"
+    }
+  ]
+]

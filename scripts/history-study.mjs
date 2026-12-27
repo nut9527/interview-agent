@@ -1,5 +1,6 @@
 // 只用本地编译的 Java 消息构造器与证据探针。题号、分组和适用节保留在统计端。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -212,7 +213,7 @@ export function study(mode) {
     'final.json':JSON.stringify(final,null,2)+'\n','summary.json':JSON.stringify(summary,null,2)+'\n'};
   assert.equal(realpathSync(home),home);
   for (const [file,value] of Object.entries(filesToCheck)) {
-    if (mode==='--write') writeFileSync(join(home,file),value,{flag:'wx'});
+    if (mode==='--write') writeFileSync(evidenceOutput('history-study', file),value,{flag:'wx'});
     else if (mode!=='--preview') assert.equal(sha(read(join(home,file))),sha(value),file);
   }
   return report;

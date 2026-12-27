@@ -11,7 +11,7 @@
 
 ## 复跑
 
-在项目根目录生成诊断，将输出路径传给第二条命令或[固定候选池重排实验](reranker-experiment.md)。
+在项目根目录生成诊断，将输出路径传给第二条命令或[固定候选池重排实验](reranker-experiment.md)。诊断、候选扩展和重排报告都按运行编号写到 `outputs/evidence/`。省略 `--diagnostics <诊断报告.json>` 时，后两项默认读取仓库中的冻结诊断。
 
 ```text
 node scripts/evaluate-reference-retrieval.mjs --diagnostics

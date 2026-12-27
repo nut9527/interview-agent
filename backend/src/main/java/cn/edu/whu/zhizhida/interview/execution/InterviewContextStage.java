@@ -13,6 +13,7 @@ import cn.edu.whu.zhizhida.interview.api.InterviewSession.InterviewTurn;
 import cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot;
 import cn.edu.whu.zhizhida.interview.api.QuestionCatalog;
 import cn.edu.whu.zhizhida.interview.domain.InterviewTransitions;
+import cn.edu.whu.zhizhida.learning.api.LearningMemory.Observation;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
 import java.util.List;
 import tools.jackson.core.type.TypeReference;
@@ -71,9 +72,31 @@ final class InterviewContextStage {
         sourceGuard.require(c.owner(), session);
 
         if (opening) requireOpeningQuestion(c.owner(), session);
-        memory.read(c.owner(), memorySelection);
+        var verified = memory.read(c.owner(), memorySelection);
         var pending = opening ? null : pendingAnswer(session, input.path("answer"));
-        return new RunInput(input, session, pending, opening, memorySelection);
+        boolean currentPair =
+                pending != null
+                        && session.agent() != null
+                        && currentPair(
+                                memorySelection, session.agent().activeCompetencyId(), verified);
+        return new RunInput(input, session, pending, opening, memorySelection, currentPair);
+    }
+
+    // 授权目录覆盖整份能力计划。只传递两侧是否与当前能力一致，不把历史明细带入提示。
+    static boolean currentPair(
+            PracticeMemoryAccess.Selection selection, String current, List<Observation> verified) {
+        var pair = selection.pair();
+        if (!PracticeMemoryAccess.PAIRED_VERSION.equals(selection.version())
+                || pair == null
+                || current == null
+                || !selection.competencies().contains(current)) return false;
+        boolean gap = false, retry = false;
+        for (var row : verified) {
+            if (!current.equals(row.competencyId())) continue;
+            gap |= row.id().equals(pair.gapId());
+            retry |= row.id().equals(pair.retryId());
+        }
+        return gap && retry;
     }
 
     private void requireOpeningQuestion(long owner, InterviewSession session) {
@@ -149,7 +172,9 @@ final class InterviewContextStage {
                         context,
                         cp);
         // 只为新任务构造初始消息；恢复任务沿用已持久化的模型响应、工具回执和修正次数。
-        if (!cp.has("stage")) initializeCheckpoint(execution, row.route(), fixedSources, prefetch);
+        if (!cp.has("stage"))
+            initializeCheckpoint(
+                    execution, row.route(), fixedSources, prefetch, input.currentPair());
         if (model.bindsClaims(row.route(), session, pending) != cp.has("evidenceDirectory"))
             throw new RunFailureException("RUN_CHECKPOINT_INVALID");
         return execution;
@@ -159,7 +184,8 @@ final class InterviewContextStage {
             RunContext execution,
             String route,
             List<KnowledgeSnapshot.Reference> fixedSources,
-            boolean prefetch) {
+            boolean prefetch,
+            boolean currentPair) {
         var cp = execution.checkpoint();
         var memorySelection = execution.memorySelection();
         String stage = route.equals("FIXED") ? "FIXED" : "MODEL";
@@ -200,6 +226,7 @@ final class InterviewContextStage {
         if (model.bindsClaims(route, execution.session(), execution.pending())) {
             cp.putObject("evidenceDirectory");
             cp.putObject("approvedClaims");
+            if (currentPair) suggestPairedLookup(execution, manifest);
         }
         var binding = RunEvidence.binding(execution, List.of());
         if (binding != null) cp.set("evidenceDirectory", binding.directory());
@@ -220,6 +247,17 @@ final class InterviewContextStage {
                                         phase,
                                         binding)));
         store.checkpoint(execution.claim(), cp.toString(), "CONTEXT", "context.ready", "面试材料已固定");
+    }
+
+    private void suggestPairedLookup(RunContext execution, ObjectNode manifest) {
+        if (model.practiceTask(
+                        execution.checkpoint(),
+                        execution.session(),
+                        execution.pending(),
+                        execution.context())
+                .isEmpty()) return;
+        String current = execution.session().agent().activeCompetencyId();
+        manifest.putObject("pairedLookup").put("competencyId", current).put("limit", 2);
     }
 
     static boolean needsKnowledgePrefetch(List<KnowledgeSnapshot> selected) {

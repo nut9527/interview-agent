@@ -83,7 +83,7 @@ node scripts/evaluate-global-token-budget.mjs
 node --test scripts/global-token-budget-report.test.mjs scripts/global-token-budget-evidence.test.mjs
 ```
 
-- 需保留本机原始 `date/`、项目 Maven 缓存、JDK 21、Node.js、Docker 及 `maven:3.9-eclipse-temurin-21` 和 `pgvector/pgvector:pg17` 本地镜像。复跑会写入带随机运行 ID 的新 JSON，保留现有归档。检查 `corpus.sha256` 和 `fixtureSha256` 是否和本次一致。归档测试不依赖本地原文。
+- 需保留本机原始 `date/`、项目 Maven 缓存、JDK 21、Node.js、Docker 及 `maven:3.9-eclipse-temurin-21` 和 `pgvector/pgvector:pg17` 本地镜像。复跑会写入 `outputs/evidence/global-token-budget-<runId>.json`，保留现有归档。检查 `corpus.sha256` 和 `fixtureSha256` 是否和本次一致。归档测试不依赖本地原文。
 - 在 Docker 内部网络运行，目录只读挂载。使用[实际扫描逻辑](../../backend/src/main/java/cn/edu/whu/zhizhida/knowledge/GlobalLibraryScanner.java)和与全局库相同的去重顺序，479 个本地文件加 35 个内置来源，减去 6 个重复来源，得到 508 篇、5,378,225 个 UTF-16 码元。原始快照仅保留在临时容器内。两版共用同一份快照和摘要字段。
 - [冻结旧分块](../../backend/src/test/resources/rag-corpus/baseline/KnowledgeText.java)与[当前分块](../../backend/src/main/java/cn/edu/whu/zhizhida/knowledge/domain/KnowledgeText.java)分别在 pgvector 建立独立代际，BGE-small-zh-v1.5-q，512 维，最低分 0.55。实查两套索引均发布 508 篇，向量数量与候选块数完全一致。
 - [检索与评分](../../backend/src/test/java/cn/edu/whu/zhizhida/knowledge/GlobalTokenBudget.java)每题只计算一次词项和向量前 100 排名，分别截到 30、100 后重算 RRF，常数 60，每章节第一轮最多 2 块，按需回填。每批首题用实际混合服务对两种深度逐块校验，共 16 次。这里测量检索层，不包含 MCP 最终三条来源的聚合排序、模型生成或拒答。

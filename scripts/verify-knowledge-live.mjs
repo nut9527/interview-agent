@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { awaitInterviewRun, answerInterview } from './interview-run-client.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -50,7 +51,7 @@ try {
   const panel=page.getByRole('region',{name:'基于资料问答'});
   await panel.getByRole('link').first().waitFor({timeout:120000});await panel.getByRole('link').first().click();
   assert.ok(new URL(page.url()).searchParams.get('chunk'));
-  await page.screenshot({path:new URL('../docs/evidence/knowledge-desktop.png',import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/,'')});
+  await page.screenshot({path:evidenceOutput('knowledge-desktop.png')});
   await page.getByRole('button',{name:'使用这份资料进入专项训练'}).click();
   await page.getByRole('button',{name:'开始专项训练',exact:true}).waitFor();
   const started=page.waitForResponse(r=>r.url().endsWith('/api/interviews/start-commands')&&r.request().method()==='POST',{timeout:120000});
@@ -67,14 +68,14 @@ try {
     console.log('knowledge training round',round);
   }
   await page.reload();await page.getByText('本场知识库版本快照（1 份）').click();
-  await page.screenshot({path:new URL('../docs/evidence/knowledge-training.png',import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/,'')});
+  await page.screenshot({path:evidenceOutput('knowledge-training.png')});
   checks.push('资料问答展示引用并定位原文；从资料进入真实模型专项训练并完成全部轮次');
   await page.goto(stack.origin+'/knowledge?document='+doc.id);
   await page.setViewportSize({width:390,height:844});
   await page.waitForFunction(() => document.querySelector('.ant-layout-sider')?.getBoundingClientRect().width === 64);
   await page.getByRole('heading',{name:'星桥实验',exact:true}).waitFor();
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
-  await page.screenshot({path:new URL('../docs/evidence/knowledge-mobile.png',import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/,'')});
+  await page.screenshot({path:evidenceOutput('knowledge-mobile.png')});
   await page.getByRole('button',{name:'删除资料',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'确认删除',exact:true}).click();
   await page.getByRole('heading',{name:'星桥实验',exact:true}).waitFor({state:'hidden'});
   assert.equal((await api('/knowledge/search?query='+encodeURIComponent('随机抖动'),null,auth.token)).length,0);
@@ -87,7 +88,7 @@ try {
   await page.getByText('资料不存在',{exact:true}).waitFor();
   assert.equal(await page.getByRole('heading',{name:'其他实验',exact:true}).count(),0);
   checks.push('删除后搜索与直接读取消失，历史训练快照仍可核对；切换账号无法读取他人文档或训练');
-  await writeFile(new URL('../docs/evidence/knowledge-live.json',import.meta.url),JSON.stringify({stack:'React/Vite → Spring Boot HTTP → disposable MySQL → configured DeepSeek; no synthetic API',checks,questions,training:completed},null,2));
+  await writeFile(evidenceOutput('knowledge-live.json'),JSON.stringify({stack:'React/Vite → Spring Boot HTTP → disposable MySQL → configured DeepSeek; no synthetic API',checks,questions,training:completed},null,2));
 } catch (error) {
   console.error((await readFile(stack.dir+'/backend.log','utf8')).split('\n').slice(-18).join('\n'));
   throw error;

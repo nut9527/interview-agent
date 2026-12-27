@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { randomBytes } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import { finished } from 'node:stream/promises';
@@ -60,7 +61,6 @@ async function ready(name, args) {
 }
 try {
   await mkdir(build, { recursive: true });
-  await mkdir(join(root, 'docs', 'evidence'), { recursive: true });
   await assertPortFree(13317);
   report.images = await command(['image', 'inspect', '--format', '{{.RepoTags}} {{.Id}}', 'mysql:8.4', 'redis:7.4.2', 'apache/rocketmq:5.3.2']);
   // 匿名卷保留故障测试中 stop/start 之间的数据，随本次容器一起删除，避免在宿主机写入 mysql 用户的文件。
@@ -181,7 +181,7 @@ try {
   }
   const serialized = JSON.stringify(report, null, 2) + '\n';
   await writeFile(reportPath, serialized);
-  // 专项复跑保留独立报告，只有全套验收通过且清理成功才更新仓库中的验收记录。
-  if (!phase4 && fullSuite && report.passed && !process.exitCode) await writeFile(join(root, 'docs', 'evidence', 'rocketmq-acceptance.json'), serialized);
+  // 专项复跑保留独立报告，只有全套验收通过且清理成功才更新本地汇总。
+  if (!phase4 && fullSuite && report.passed && !process.exitCode) await writeFile(evidenceOutput('rocketmq-acceptance.json'), serialized);
   console.log(`[mq-acceptance] Report: ${reportPath}`);
 }

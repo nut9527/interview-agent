@@ -1,3 +1,4 @@
+import { evidenceOutput as evidence } from '../../scripts/evidence-output.mjs';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, mkdtemp, realpath, rm } from 'node:fs/promises';
@@ -6,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { loadChromium, browserLaunchOptions } from './browser-runtime.mjs';
 const chromium = await loadChromium();
 const root = fileURLToPath(new URL('../../', import.meta.url)), dist = join(root, 'frontend/dist');
-const parent = join(root, '.runtime'), evidence = join(root, 'docs/evidence');
+const parent = join(root, '.runtime');
 await mkdir(parent, { recursive: true });
 const temporary = await mkdtemp(join(parent, 'training-sources-browser-'));
 const q = { id: 'source-question', title: '幂等写入与失败恢复', version: 2, topic: 'DATABASE', competencyId: 'storage', difficulty: 'STANDARD', tags: [], question: '并发重复请求如何保证结果一致？', referenceAnswer: '使用唯一请求号与事务。', keyPoints: [], commonMistakes: [], followUps: [], sourceType: 'ORIGINAL', updatedAt: '2026-10-31T00:00:00Z' };
@@ -88,13 +89,13 @@ try {
   await page.getByRole('button', { name: '继续任务', exact: true }).click();
   await page.reload(); await page.getByRole('link', { name: '题库 · v2', exact: true }).waitFor();
   checks.push('refresh preserves source links and pause/resume actions');
-  await page.getByLabel('个人训练计划', { exact: true }).screenshot({ path: join(evidence, 'training-sources-desktop.png') });
+  await page.getByLabel('个人训练计划', { exact: true }).screenshot({ path: evidence('training-sources-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(() => document.querySelector('.ant-layout-sider')?.getBoundingClientRect().width <= 65);
   assert.equal(await page.getByLabel('个人训练计划', { exact: true }).evaluate(el => el.scrollWidth <= el.clientWidth), true);
-  await page.getByLabel('个人训练计划', { exact: true }).screenshot({ path: join(evidence, 'training-sources-mobile.png') });
+  await page.getByLabel('个人训练计划', { exact: true }).screenshot({ path: evidence('training-sources-mobile.png') });
   checks.push('390px training plan has no horizontal overflow'); assert.deepEqual(errors, []);
-  await writeFile(join(evidence, 'training-sources-browser.json'), JSON.stringify({ transport: 'production UI with synthetic intercepted API; database behavior separately verified by TrainingSourcesIT', checks, errors, realProviderCalls: 0 }, null, 2) + '\n');
+  await writeFile(evidence('training-sources-browser.json'), JSON.stringify({ transport: 'production UI with synthetic intercepted API; database behavior separately verified by TrainingSourcesIT', checks, errors, realProviderCalls: 0 }, null, 2) + '\n');
   console.log(JSON.stringify({ checks, errors }));
 } finally {
   await browser?.close(); server.closeAllConnections(); await new Promise(done => server.close(done));

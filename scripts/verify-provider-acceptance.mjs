@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { readFile, writeFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -35,7 +36,7 @@ if (args.includes('--help')) {
     evidence.result = result.code === 0 ? 'PASSED' : 'FAILED';
     evidence.testSha256 = createHash('sha256').update(await readFile(join(PROJECT_ROOT,
       'backend/src/test/java/cn/edu/whu/zhizhida/ai/ProviderAcceptanceTest.java'))).digest('hex');
-    await writeFile(join(PROJECT_ROOT, 'docs/evidence/provider-acceptance.json'), JSON.stringify(evidence, null, 2) + '\n');
+    await writeFile(evidenceOutput('provider-acceptance.json'), JSON.stringify(evidence, null, 2) + '\n');
   }
   if (result.code !== 0) throw new Error('Provider acceptance failed or timed out; no automatic paid retry. Inspect sanitized evidence if produced.');
   console.log('[provider] Synthetic protocol acceptance passed. Business quality and production release remain pending.');

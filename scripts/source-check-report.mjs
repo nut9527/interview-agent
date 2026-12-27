@@ -1,5 +1,6 @@
 // 只用脱敏题号和阶段计数复算。候选正文、查询、摘要、资料散列均不进报告。
 import assert from 'node:assert/strict';
+import { evidenceOutput } from './evidence-output.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -154,6 +155,6 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [tag, option] = process.argv.slice(2);
   const data = tag ? collect(tag) : read(evidence);
   const report = compare(data);
-  if (tag && option==='--archive') writeFileSync(evidence,JSON.stringify(data)+'\n',{flag:'wx'});
+  if (tag && option==='--archive') writeFileSync(evidenceOutput(tag, 'source-check.json'),JSON.stringify(data)+'\n',{flag:'wx'});
   console.log(JSON.stringify(report,null,2));
 }

@@ -54,4 +54,4 @@ node --experimental-strip-types scripts/p0-live.mjs --probe base1
 node --experimental-strip-types scripts/p0-live.mjs --probe paired
 ```
 
-**重新调用会产生费用。** 显式用 `--real` 替换 `--probe` 后，依次传入 `base1`、`tuned1`、`tuned2`、`base2`、`rotation`、`paired`、`off`。每批单独运行，使用项目 .env 中的官方模型配置，真实凭据只交给本机代理。批次在 `.runtime/p0-live-v1` 共用账本，已有批次、超限或回执未知会阻止重复调用。只在新的实验副本中收集新归档。`node scripts/p0-evidence.mjs --collect` 校验用量、样本与源码指纹并以独占方式创建 runs.json，拒绝覆盖本次结果。新问句需要重新盲评，不能沿用旧评分。
+**重新调用会产生费用。** 显式用 `--real` 替换 `--probe` 后，依次传入 `base1`、`tuned1`、`tuned2`、`base2`、`rotation`、`paired`、`off`。每批单独运行，使用项目 .env 中的官方模型配置，真实凭据只交给本机代理。批次在 `.runtime/p0-live-v1` 共用账本，已有批次、超限或回执未知会阻止重复调用。只在新的实验副本中收集新归档。`node scripts/p0-evidence.mjs --collect` 校验用量、样本与源码指纹并以独占方式创建 `outputs/evidence/p0-live/runs.json`，拒绝覆盖。复算新数据请在 `--cards`、`--check` 后追加 `--local`，将新评分放在同一目录。新问句需要重新盲评，不能沿用旧评分。

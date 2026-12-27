@@ -1,3 +1,4 @@
+import { evidenceOutput as evidence } from './evidence-output.mjs';
 import { startInterview, answerInterview } from './interview-run-client.mjs';
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -11,7 +12,6 @@ const checks = [];
 const original = '# 缓存笔记\r\n\r\n缓存 TTL 90 秒，旧标记 amber。🙂\r\n';
 const updated = '# 缓存笔记\n\n缓存 TTL 180 秒，新标记 cobalt。🙂\n';
 const merged = updated + '\n本地补充：合并后需要测量命中率。\n';
-const evidence = name => new URL('../docs/evidence/' + name, import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/, '');
 try {
   const api = async (path, body, token, method = body ? 'POST' : 'GET') => {
     const response = await fetch(stack.origin + '/api' + path, {

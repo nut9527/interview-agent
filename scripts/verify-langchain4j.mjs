@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
@@ -89,7 +90,7 @@ if (args.includes('--help')) {
     excluded: ['application Worker and persistence', 'real provider quality and cost'],
     paidCalls: 0, databaseAccess: false
   };
-  const output = join(PROJECT_ROOT, 'docs/evidence/agent-langchain4j-compatibility.json');
+  const output = evidenceOutput('agent-langchain4j-compatibility.json');
   await writeFile(output, JSON.stringify(evidence, null, 2) + '\n');
   console.log(`[langchain4j] ${totals.tests} isolated compatibility tests passed; evidence: ${output}`);
 }

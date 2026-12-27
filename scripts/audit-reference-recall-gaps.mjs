@@ -4,9 +4,14 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, relative } from 'node:path';
+import { evidenceOutput } from './evidence-output.mjs';
 
 const root = new URL('../', import.meta.url);
 const args = process.argv.slice(2);
+if (args.length === 1 && args[0] === '--help') {
+  console.log('Usage: node scripts/audit-reference-recall-gaps.mjs [--diagnostics <report.json>]\nReads frozen diagnostics by default. Writes outputs/evidence/reference-recall-gaps-<runId>.json.');
+  process.exit(0);
+}
 if (args.length && (args.length !== 2 || args[0] !== '--diagnostics'))
   throw new Error('Usage: node scripts/audit-reference-recall-gaps.mjs [--diagnostics <report.json>]');
 const inputPath = args.length ? resolve(args[1]) : fileURLToPath(new URL('docs/evidence/reference-retrieval-diagnostics.json', root));
@@ -65,11 +70,11 @@ const evidence = missingCases.map(item => ({ id: item.id, question: item.questio
     .map(g => ({ ...g, chunks: g.chunkIds.map(id => ({ id, ...data.chunks[id],
       neighbors: neighbors.get(id).filter(n => n !== id).map(n => ({ id: n, ...data.chunks[n] })) })) })) }));
 const runId = randomUUID();
-const output = new URL(`docs/evidence/reference-recall-gaps-${runId}.json`, root);
+const output = evidenceOutput(`reference-recall-gaps-${runId}.json`);
 await writeFile(output, JSON.stringify({ schemaVersion: 1, runId,
   input: { path: input, sha256: hash(bytes) },
   sourceSha256: hash(await readFile(fileURLToPath(import.meta.url))),
   method: 'At most one previous and next evidence chunk within the same document and heading, ordered by source offset. Original chunks and labels remain unchanged.',
   interpretation: 'Candidate coverage only. Expanded pools have not been reranked, timed, or deployed.',
   summary, evidence, details }, null, 2) + '\n', { flag: 'wx' });
-console.log(JSON.stringify({ output: fileURLToPath(output), summary }, null, 2));
+console.log(JSON.stringify({ output, summary }, null, 2));

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync,readFileSync,writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PROJECT_ROOT as root } from './dev.mjs';
+import { evidenceOutput } from './evidence-output.mjs';
 import { hash,historical,json,loadPool,verifyWindow,visible } from './phase3-pool.mjs';
 import { summarizeAnswers,summarizeWindows } from './phase3-metrics.mjs';
 import { grade } from './phase3-rubric.mjs';
@@ -66,7 +67,7 @@ const files=['scripts/phase3-pack.mjs','scripts/phase3-pool.mjs','scripts/phase3
   'scripts/phase3-report.mjs','scripts/phase3-negative.mjs','scripts/phase3-rubric.mjs','scripts/phase3-rerank.py',
   'scripts/phase3-rerank-negative.py'];
 const digests=Object.fromEntries(files.map(k=>[k,hash(readFileSync(join(root,k)))]));
-const output=join(root,'docs/evidence', 'phase3-'+env.runId);
+const output=evidenceOutput('phase3-'+env.runId);
 const summary={retrieval:summarizeWindows(windows),answers:summarizeAnswers(checked)};
 mkdirSync(output);
 const save=(name,data)=>writeFileSync(join(output,name+'.json'),JSON.stringify(data)+'\n',{flag:'wx'});

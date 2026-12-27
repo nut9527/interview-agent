@@ -26,15 +26,21 @@ import cn.edu.whu.zhizhida.interview.InterviewRunModel;
 import cn.edu.whu.zhizhida.interview.InterviewSessionRepository;
 import cn.edu.whu.zhizhida.interview.InterviewSourceGuard;
 import cn.edu.whu.zhizhida.interview.InterviewStateMachine;
+import cn.edu.whu.zhizhida.interview.api.InterviewAgentState;
 import cn.edu.whu.zhizhida.interview.api.InterviewSession;
 import cn.edu.whu.zhizhida.interview.api.InterviewState;
 import cn.edu.whu.zhizhida.interview.api.QuestionCatalog;
+import cn.edu.whu.zhizhida.interview.domain.InterviewTransitions;
+import cn.edu.whu.zhizhida.learning.api.LearningMemory.Observation;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
+import java.time.Instant;
+import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.slf4j.LoggerFactory;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 class InterviewRunWorkerTest {
@@ -271,6 +277,95 @@ class InterviewRunWorkerTest {
                         "fieldPath=stage")
                 .doesNotContain("secret-token", "private material", "Bearer");
         assertThat(logs.list.getFirst().getThrowableProxy()).isNull();
+    }
+
+    @Test
+    void pairedLookupOnlySuggestsAnAuthorizedActionWithoutDisclosingThePair() {
+        var pair =
+                new PracticeMemoryAccess.Pair("first-id", "retry-id", "private-goal", "CONFLICT");
+        String version = PracticeMemoryAccess.PAIRED_VERSION;
+        var action = actionManifest(version, pair, "storage", true, "可追问");
+        var lookup = action.path("pairedLookup");
+        assertThat(lookup.size()).isEqualTo(2);
+        assertThat(lookup.path("competencyId").asString()).isEqualTo("storage");
+        assertThat(lookup.path("limit").asInt()).isEqualTo(2);
+        assertThat(action.toString())
+                .doesNotContain("first-id", "retry-id", "private-goal", "CONFLICT", "session-id");
+        for (var other :
+                List.of(
+                        actionManifest(
+                                PracticeMemoryAccess.PAIRED_QUESTION_VERSION,
+                                pair,
+                                "storage",
+                                true,
+                                "可追问"),
+                        actionManifest(version, null, "storage", true, "可追问"),
+                        actionManifest(version, pair, "other", true, "可追问"),
+                        actionManifest(version, pair, "storage", false, "可追问"),
+                        actionManifest(version, pair, "storage", true, "")))
+            assertThat(other.has("pairedLookup")).isFalse();
+    }
+
+    private JsonNode actionManifest(
+            String version,
+            PracticeMemoryAccess.Pair pair,
+            String current,
+            boolean claims,
+            String task) {
+        var json = new JsonMapper();
+        var session = mock(InterviewSession.class);
+        var agent = mock(InterviewAgentState.class);
+        when(session.agent()).thenReturn(agent);
+        when(agent.activeCompetencyId()).thenReturn(current);
+        var pending = mock(InterviewTransitions.PendingAnswer.class);
+        var turns = List.of(new InterviewSession.InterviewTurn("user", "先确认写入。"));
+        when(pending.turns()).thenReturn(turns);
+        var selection =
+                new PracticeMemoryAccess.Selection(
+                        version,
+                        "real",
+                        Instant.EPOCH,
+                        List.of("storage", "other"),
+                        List.of(
+                                new PracticeMemoryAccess.Reference(
+                                        "first-id", 1, "session-id", "v1"),
+                                new PracticeMemoryAccess.Reference(
+                                        "retry-id", 1, "retry-session", "v1")),
+                        pair);
+        var cp = json.createObjectNode();
+        var context =
+                new RunContext(
+                        claim, session, pending, false, selection, List.of(), turns, "", null,
+                        "context", cp);
+        var manifest = json.createObjectNode();
+        when(evidence.manifest(session, turns, List.of())).thenReturn(manifest);
+        when(model.bindsClaims("TOOL", session, pending)).thenReturn(claims);
+        when(model.practiceTask(cp, session, pending, "context")).thenReturn(task);
+        var stage =
+                new InterviewContextStage(
+                        store,
+                        null,
+                        machine,
+                        model,
+                        evidence,
+                        json,
+                        sourceGuard,
+                        memory,
+                        null,
+                        mock(MaterialDecisionHandoff.class));
+        var gap = mock(Observation.class);
+        var retry = mock(Observation.class);
+        when(gap.id()).thenReturn("first-id");
+        when(retry.id()).thenReturn("retry-id");
+        when(gap.competencyId()).thenReturn("storage");
+        when(retry.competencyId()).thenReturn("storage");
+        assertThat(InterviewContextStage.currentPair(selection, current, List.of(gap))).isFalse();
+        var eligible = InterviewContextStage.currentPair(selection, current, List.of(gap, retry));
+        stage.initializeCheckpoint(context, "TOOL", List.of(), false, eligible);
+        verify(model)
+                .phaseMessages(
+                        eq(session), eq(pending), eq("context"), eq(manifest), eq("ACTION"), any());
+        return manifest;
     }
 
     @Test

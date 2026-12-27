@@ -1,3 +1,4 @@
+import { evidenceOutput } from './evidence-output.mjs';
 import {readFile,writeFile,stat,mkdir,mkdtemp,rm,realpath} from 'node:fs/promises';
 import {join,sep} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
@@ -42,7 +43,7 @@ if(args.includes('--help')) {
     if(await fresh(discoveryPath,discoveryStarted)) {
       preflight=JSON.parse(await readFile(discoveryPath,'utf8'));
       delete preflight.recordedAt;
-      await writeFile(join(PROJECT_ROOT,`docs/evidence/provider-model-preflight-${batch}.json`),JSON.stringify(preflight,null,2)+'\n',{flag:'wx'});
+      await writeFile(evidenceOutput(`provider-model-preflight-${batch}.json`),JSON.stringify(preflight,null,2)+'\n',{flag:'wx'});
     }
     if(discovery.code!==0 || preflight?.result!=='PASSED')throw new Error('Model preflight failed; zero inference requests sent. Inspect the new preflight evidence.');
     if(preflightOnly) {
@@ -68,8 +69,8 @@ if(args.includes('--help')) {
         'backend/src/main/java/cn/edu/whu/zhizhida/ai/LangChain4jExchange.java','backend/pom.xml',
         'scripts/verify-provider-business.mjs','scripts/provider-business-metrics.mjs'])
         report.sourceSha256[path]=createHash('sha256').update(await readFile(join(PROJECT_ROOT,path))).digest('hex');
-      const destination=`docs/evidence/provider-business-acceptance-${batch}.json`;
-      await writeFile(join(PROJECT_ROOT,destination),JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+      const destination=evidenceOutput(`provider-business-acceptance-${batch}.json`);
+      await writeFile(destination,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
       console.log('[business] Evidence: '+destination);
       if(report.result!=='COMPLETED')throw new Error('Acceptance failed or is partial; failure evidence retained. No automatic paid retry.');
     } else throw new Error('No fresh complete evidence; possible sends/usage remain UNKNOWN; do not automatically retry.');
