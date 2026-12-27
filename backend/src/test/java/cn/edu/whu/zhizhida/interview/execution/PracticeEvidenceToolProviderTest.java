@@ -10,7 +10,9 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 class PracticeEvidenceToolProviderTest {
     final JsonMapper json = new JsonMapper();
@@ -63,6 +65,7 @@ class PracticeEvidenceToolProviderTest {
         var newer = observation("ordinary", "third", 1, Instant.EPOCH.plusSeconds(20));
         var result = details(List.of(newer, retry, gap), 2);
         assertThat(result.path("pair").path("status").asString()).isEqualTo("COMPLETE");
+        assertThat(result.at("/pair/followUp").asString()).contains("中性核对", "不预设");
         assertThat(result.path("items").size()).isEqualTo(2);
         assertThat(result.path("items").get(0).path("id").asString()).isEqualTo("gap");
         assertThat(result.path("items").get(1).path("id").asString()).isEqualTo("retry");
@@ -71,6 +74,7 @@ class PracticeEvidenceToolProviderTest {
         var one = details(List.of(gap, newer, retry), 1);
         assertThat(one.path("pair").path("status").asString()).isEqualTo("INCOMPLETE");
         assertThat(one.path("pair").has("link")).isFalse();
+        assertThat(one.path("pair").has("followUp")).isFalse();
         assertThat(one.path("items").get(0).path("id").asString()).isEqualTo("retry");
         assertThat(one.path("truncated").asBoolean()).isTrue();
     }
@@ -92,8 +96,51 @@ class PracticeEvidenceToolProviderTest {
         assertThat(none.toString()).hasSizeLessThanOrEqualTo(6000);
     }
 
-    private tools.jackson.databind.JsonNode details(
-            List<LearningMemory.Observation> rows, int limit) {
+    @Test
+    void frozenPairRequiresBothOriginalDetailsAndMatchingRelation() {
+        var rows =
+                List.of(
+                        observation("gap", "first", 1, Instant.EPOCH),
+                        observation("retry", "second", 1, Instant.EPOCH.plusSeconds(1)));
+        var selection = selection(rows);
+        var details = details(rows, 2);
+        JsonNode expected = json.valueToTree(selection.pair());
+        String name = "find_practice_evidence";
+        assertThat(PracticeEvidenceToolProvider.verifiedPair(json, selection, name, details))
+                .isEqualTo(expected);
+        assertThat(
+                        PracticeEvidenceToolProvider.verifiedPair(
+                                json, selection, name, details(rows, 1)))
+                .isNull();
+        assertThat(
+                        PracticeEvidenceToolProvider.verifiedPair(
+                                json, selection, "get_learning_progress", details))
+                .isNull();
+        var wrong = details.deepCopy();
+        ((ObjectNode) wrong.at("/pair/link")).put("relation", "CLARIFICATION_CANDIDATE");
+        assertThat(PracticeEvidenceToolProvider.verifiedPair(json, selection, name, wrong))
+                .isNull();
+        ((ObjectNode) details.at("/items/0")).put("id", "retry");
+        assertThat(PracticeEvidenceToolProvider.verifiedPair(json, selection, name, details))
+                .isNull();
+    }
+
+    @Test
+    void aTightReceiptKeepsBothQuotesBeforeAnyExtraGuidance() {
+        var retry = observation("retry", "second", 1, Instant.EPOCH.plusSeconds(1));
+        var gap = observation("gap", "x", 1, Instant.EPOCH);
+        var current = details(List.of(gap, retry), 2);
+        ((ObjectNode) current.path("pair")).remove("followUp");
+        int padding = 5960 - current.toString().length();
+        var padded = observation("gap", "x".repeat(1 + padding), 1, Instant.EPOCH);
+        var tight = details(List.of(padded, retry), 2);
+        assertThat(tight.at("/pair/status").asString()).isEqualTo("COMPLETE");
+        assertThat(tight.path("items").size()).isEqualTo(2);
+        assertThat(tight.path("pair").has("followUp")).isFalse();
+        assertThat(tight.toString()).hasSizeLessThanOrEqualTo(6000);
+    }
+
+    private PracticeMemoryAccess.Selection selection(List<LearningMemory.Observation> rows) {
         var refs =
                 rows.stream()
                         .map(
@@ -104,14 +151,17 @@ class PracticeEvidenceToolProviderTest {
                                                 row.sourceSessionId(),
                                                 row.sourceVersion()))
                         .toList();
-        var selection =
-                new PracticeMemoryAccess.Selection(
-                        PracticeMemoryAccess.PAIRED_VERSION,
-                        "real",
-                        Instant.EPOCH,
-                        List.of("storage"),
-                        refs,
-                        new PracticeMemoryAccess.Pair("gap", "retry", "FACT_ORDER", "DISPUTED"));
+        return new PracticeMemoryAccess.Selection(
+                PracticeMemoryAccess.PAIRED_VERSION,
+                "real",
+                Instant.EPOCH,
+                List.of("storage"),
+                refs,
+                new PracticeMemoryAccess.Pair("gap", "retry", "FACT_ORDER", "DISPUTED"));
+    }
+
+    private JsonNode details(List<LearningMemory.Observation> rows, int limit) {
+        var selection = selection(rows);
         var context =
                 new InterviewToolProvider.Context(List.of(), List.of(), List.of(), selection, rows);
         var registry = new ToolRegistry<>(new PracticeEvidenceToolProvider(json).tools());

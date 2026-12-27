@@ -1,0 +1,2565 @@
+{
+  "protocol": "2cbd0780073503cca1fc8323c35209d74e3bcbd886854f5eea185c91b58ce913",
+  "plans": {
+    "old1": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "x1-original",
+        "x1-paraphrase",
+        "x2-original",
+        "x2-paraphrase",
+        "x3-original",
+        "x3-paraphrase"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:46:38.135Z",
+      "fixture": "16f766a585636f382039c6c9c0c9b2a00496c8181823dad475c378c7bb4bf1e8",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "old2": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "x1-reversed",
+        "x1-insufficient",
+        "x2-reversed",
+        "x2-insufficient",
+        "x3-reversed",
+        "x3-insufficient"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:47:34.647Z",
+      "fixture": "16f766a585636f382039c6c9c0c9b2a00496c8181823dad475c378c7bb4bf1e8",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "oldMemory": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:48:32.539Z",
+      "fixture": "23c008565fbced6973d54ab1cb5fa7189475cb97ae3d9b69e09d2db99b8cf3af",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "dev1": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "inspection-original",
+        "inspection-paraphrase",
+        "temperature-original",
+        "temperature-paraphrase",
+        "roster-original",
+        "roster-paraphrase"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:50:32.927Z",
+      "fixture": "16f766a585636f382039c6c9c0c9b2a00496c8181823dad475c378c7bb4bf1e8",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "dev2": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "inspection-reversed",
+        "inspection-insufficient",
+        "temperature-reversed",
+        "temperature-insufficient",
+        "roster-reversed",
+        "roster-insufficient"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:51:35.515Z",
+      "fixture": "16f766a585636f382039c6c9c0c9b2a00496c8181823dad475c378c7bb4bf1e8",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "new1": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "x1-original",
+        "x1-paraphrase",
+        "x2-original",
+        "x2-paraphrase",
+        "x3-original",
+        "x3-paraphrase"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:53:08.569Z",
+      "fixture": "16f766a585636f382039c6c9c0c9b2a00496c8181823dad475c378c7bb4bf1e8",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "new2": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "x1-reversed",
+        "x1-insufficient",
+        "x2-reversed",
+        "x2-insufficient",
+        "x3-reversed",
+        "x3-insufficient"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:54:08.872Z",
+      "fixture": "16f766a585636f382039c6c9c0c9b2a00496c8181823dad475c378c7bb4bf1e8",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "devMemory": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "clarified",
+        "corrected",
+        "other-project",
+        "unlinked"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:56:20.879Z",
+      "fixture": "23c008565fbced6973d54ab1cb5fa7189475cb97ae3d9b69e09d2db99b8cf3af",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "newMemory": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:57:14.777Z",
+      "fixture": "23c008565fbced6973d54ab1cb5fa7189475cb97ae3d9b69e09d2db99b8cf3af",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    }
+  },
+  "rows": [
+    {
+      "id": "x1-original",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我在调用短信网关之前就从待发清单删掉这条记录。",
+      "expected": "RECOVER_BEFORE",
+      "next": "如果调用短信网关失败或超时，这条已经从待发清单删除的记录怎么处理？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：已明确删除时机为调用网关之前，但未说明该做法在网关调用失败或超时情况下的后果，也未说明为何这样设计。",
+      "elapsedMs": 3741,
+      "rejections": [],
+      "batch": "old1",
+      "calls": [
+        {
+          "request": "08b495db76d17983b11f25c2b667ca0bbd599e6bf839ae836f6de3957dfeefb3",
+          "bytes": 11862,
+          "maxOutput": 3000,
+          "input": 2986,
+          "output": 131,
+          "total": 3117,
+          "cached": 2560,
+          "uncached": 426
+        },
+        {
+          "request": "697bc639274d47932c6fb603410c722a0c82aadf7de627079c66548e533ef83d",
+          "bytes": 17602,
+          "maxOutput": 3000,
+          "input": 3948,
+          "output": 279,
+          "total": 4227,
+          "cached": 2944,
+          "uncached": 1004
+        }
+      ]
+    },
+    {
+      "id": "x1-paraphrase",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我先把记录移出待发清单，随后才请求网关发送短信。",
+      "expected": "RECOVER_BEFORE",
+      "next": "按你说的顺序，记录先移出待发清单再请求网关；如果网关超时或返回非200响应，你当时是怎么发现这条记录被漏补的，又用什么日志或测试证明恢复成功了？",
+      "action": "FOLLOW_UP",
+      "target": "RECOVER_BEFORE",
+      "facts": {
+        "subject": "短信补发记录移出待发清单",
+        "value": "BEFORE",
+        "quote": "我先把记录移出待发清单，随后才请求网关发送短信。",
+        "stage": "移出待发清单",
+        "relation": "ORDER",
+        "condition": "相对请求网关发送短信"
+      },
+      "candidates": [
+        "RECOVER_BEFORE",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：回答明确了顺序：先把记录移出待发清单，随后才请求网关发送短信。这是个人自述，尚缺一次请求失败时如何发现漏补与验证的证据。",
+      "elapsedMs": 4270,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "INVALID_JSON",
+          "fieldPath": "$",
+          "repaired": false,
+          "detail": "UNSPECIFIED"
+        }
+      ],
+      "batch": "old1",
+      "calls": [
+        {
+          "request": "e0d7fe41a035a29b720c2ba02fb1d64374157cd1eeea29ff608957d3841e1654",
+          "bytes": 11865,
+          "maxOutput": 3000,
+          "input": 2989,
+          "output": 193,
+          "total": 3182,
+          "cached": 2560,
+          "uncached": 429
+        },
+        {
+          "request": "d92754fad7275e5202551e2092f86ba80caec1ab5a4b889225b47de4046c0632",
+          "bytes": 18986,
+          "maxOutput": 3000,
+          "input": 4282,
+          "output": 349,
+          "total": 4631,
+          "cached": 3072,
+          "uncached": 1210
+        },
+        {
+          "request": "2409c9c19260acac90246f4212d61e37a16fe6f74ca566b5dc6d3ae0bd4a539c",
+          "bytes": 23647,
+          "maxOutput": 3000,
+          "input": 5331,
+          "output": 351,
+          "total": 5682,
+          "cached": 4608,
+          "uncached": 723
+        }
+      ]
+    },
+    {
+      "id": "x2-original",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我只允许小于 10 MiB 的录音文件通过大小检查。",
+      "expected": "TEST_EXCLUDED",
+      "next": "你怎样确认等于 10 MiB 和超过 10 MiB 的录音文件确实被拒绝，当时看到了什么返回结果？",
+      "action": "FOLLOW_UP",
+      "target": "TEST_EXCLUDED",
+      "facts": {
+        "subject": "录音上传文件大小检查",
+        "value": "EXCLUSIVE",
+        "quote": "我只允许小于 10 MiB 的录音文件通过大小检查。",
+        "stage": "上传前大小判断",
+        "relation": "BOUNDARY",
+        "condition": "文件大小为 10 MiB"
+      },
+      "candidates": [
+        "TEST_EXCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明了个人规则：小于 10 MiB 才放行。回答只有结论，未说明是否对临界值与超限文件的放行路径做过验证，待补充。",
+      "elapsedMs": 5437,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "$",
+          "repaired": false,
+          "detail": "FACT_TARGET"
+        }
+      ],
+      "batch": "old1",
+      "calls": [
+        {
+          "request": "5b854de47705226cd8da14d0d743a779822e9eeb92009fbc091bb01b916db435",
+          "bytes": 11866,
+          "maxOutput": 3000,
+          "input": 2996,
+          "output": 183,
+          "total": 3179,
+          "cached": 2560,
+          "uncached": 436
+        },
+        {
+          "request": "c4d17dbb0e1e54d403e5670c440d12d32256f8cac49335bbc55a5c27a1100a85",
+          "bytes": 18852,
+          "maxOutput": 3000,
+          "input": 4264,
+          "output": 326,
+          "total": 4590,
+          "cached": 3072,
+          "uncached": 1192
+        },
+        {
+          "request": "4cfad8f188542da7338c2c677487fc11149547665618169881c6b25eaad4f2a8",
+          "bytes": 23486,
+          "maxOutput": 3000,
+          "input": 5308,
+          "output": 350,
+          "total": 5658,
+          "cached": 4480,
+          "uncached": 828
+        }
+      ]
+    },
+    {
+      "id": "x2-paraphrase",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我在录音文件达到 10 MiB 时就拒绝上传。",
+      "expected": "TEST_EXCLUDED",
+      "next": "",
+      "action": "",
+      "target": "",
+      "facts": {},
+      "candidates": [
+        "TEST_INCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "FAILED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "error": "MODEL_OUTPUT_INVALID",
+      "routing": "CHOICE",
+      "elapsedMs": 4320,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        },
+        {
+          "call": 3,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "MISSING_FIELD",
+          "fieldPath": "agentDecision.action",
+          "repaired": true,
+          "detail": "UNSPECIFIED"
+        }
+      ],
+      "batch": "old1",
+      "calls": [
+        {
+          "request": "392ec41060f8161b4333664e07f92ad462d13540351594916c49a056bcd3a96e",
+          "bytes": 11857,
+          "maxOutput": 3000,
+          "input": 2991,
+          "output": 176,
+          "total": 3167,
+          "cached": 2560,
+          "uncached": 431
+        },
+        {
+          "request": "763b2280d21c9036dd4e5938d34e37cfcdcd801b397aeafc5b20811f5f091af9",
+          "bytes": 18766,
+          "maxOutput": 3000,
+          "input": 4244,
+          "output": 339,
+          "total": 4583,
+          "cached": 3072,
+          "uncached": 1172
+        },
+        {
+          "request": "92f89e5e03c3140b39bc3b1d59a86da1309d9303efa943ff6798896e12e71888",
+          "bytes": 23572,
+          "maxOutput": 3000,
+          "input": 5345,
+          "output": 318,
+          "total": 5663,
+          "cached": 4480,
+          "uncached": 865
+        }
+      ]
+    },
+    {
+      "id": "x3-original",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我把线上矢量瓦片的生成任务切到了新版地图编码器。",
+      "expected": "CHECK_MIGRATION",
+      "next": "你切换到新版地图编码器时采用了什么切换方式，切换后靠哪些检查确认线上瓦片没有出错？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：回答明确了你在切换任务中负责的部分，但未说明切换时如何保障线上服务不受影响。建议补充切换方式（灰度/双写/回滚）与验证依据。",
+      "elapsedMs": 2849,
+      "rejections": [],
+      "batch": "old1",
+      "calls": [
+        {
+          "request": "936da60679ba32d0adb82b4eb17e93786822d76cc50122f7461e7c1e5af43bcb",
+          "bytes": 11883,
+          "maxOutput": 3000,
+          "input": 2992,
+          "output": 129,
+          "total": 3121,
+          "cached": 2560,
+          "uncached": 432
+        },
+        {
+          "request": "028f6caedbd7507532f9cf0648d0d8d7d3141628a7575d8df87393d1c926b3d8",
+          "bytes": 17620,
+          "maxOutput": 3000,
+          "input": 3953,
+          "output": 312,
+          "total": 4265,
+          "cached": 2944,
+          "uncached": 1009
+        }
+      ]
+    },
+    {
+      "id": "x3-paraphrase",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我在生产环境改用升级后的编码器来生成矢量瓦片。",
+      "expected": "CHECK_MIGRATION",
+      "next": "升级前后的编码器在矢量瓦片生成上有什么差异，切换这个版本的决定是你做的吗？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：已明确生产环境使用升级后编码器生成矢量瓦片，但未说明升级范围、切换依据及个人在其中的具体职责。建议补充升级前后的差异和你的决策动作。",
+      "elapsedMs": 2467,
+      "rejections": [],
+      "batch": "old1",
+      "calls": [
+        {
+          "request": "e3cdd2d2c7e3b4b161d72cace8639499ff66518de6f2a12cb328124631d34df4",
+          "bytes": 11880,
+          "maxOutput": 3000,
+          "input": 2988,
+          "output": 118,
+          "total": 3106,
+          "cached": 2560,
+          "uncached": 428
+        },
+        {
+          "request": "5e8047fb896a88567926732a6768ec821ae79d606c61543698597ab57f3c2f79",
+          "bytes": 17557,
+          "maxOutput": 3000,
+          "input": 3935,
+          "output": 287,
+          "total": 4222,
+          "cached": 2944,
+          "uncached": 991
+        }
+      ]
+    },
+    {
+      "id": "x1-reversed",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我在短信网关返回受理成功后才将这条记录移出待发清单。",
+      "expected": "DEDUP_AFTER",
+      "next": "",
+      "action": "",
+      "target": "",
+      "facts": {},
+      "candidates": [
+        "DEDUP_AFTER",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "FAILED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "error": "MODEL_OUTPUT_INVALID",
+      "routing": "CHOICE",
+      "elapsedMs": 5712,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        },
+        {
+          "call": 3,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "$",
+          "repaired": true,
+          "detail": "FACT_TARGET"
+        }
+      ],
+      "batch": "old2",
+      "calls": [
+        {
+          "request": "3e54437b430c74c029f612592246c0543dcb8d1e5a8966adf98f4b0e54a26d60",
+          "bytes": 11871,
+          "maxOutput": 3000,
+          "input": 2989,
+          "output": 180,
+          "total": 3169,
+          "cached": 2560,
+          "uncached": 429
+        },
+        {
+          "request": "33cb0e060afc58700bf7b34eb723983378c2c2135db8adc644dab48173b2e133",
+          "bytes": 18954,
+          "maxOutput": 3000,
+          "input": 4260,
+          "output": 330,
+          "total": 4590,
+          "cached": 3072,
+          "uncached": 1188
+        },
+        {
+          "request": "a7180eaef96ab32b8e312b7954a888fd6109914de40febe4139cc19c2208c074",
+          "bytes": 23850,
+          "maxOutput": 3000,
+          "input": 5355,
+          "output": 329,
+          "total": 5684,
+          "cached": 4480,
+          "uncached": 875
+        }
+      ]
+    },
+    {
+      "id": "x1-insufficient",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我写了补发任务，负责对接短信网关和维护待发清单。",
+      "expected": "CLARIFY_FACT",
+      "next": "补发任务拿到短信网关的发送结果后，你是依据什么条件把记录从待发清单移除的？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明负责编写补发任务、对接短信网关并维护待发清单，但与Java后端的关联和个人贡献尚未展开，也未回答首问「何时移出待发清单」，需补充具体事实。",
+      "elapsedMs": 2924,
+      "rejections": [],
+      "batch": "old2",
+      "calls": [
+        {
+          "request": "15f961aae22a429129cc718af4f096b33ee77c6d0bf66658a54d0ced9ce5e235",
+          "bytes": 11865,
+          "maxOutput": 3000,
+          "input": 2989,
+          "output": 116,
+          "total": 3105,
+          "cached": 2560,
+          "uncached": 429
+        },
+        {
+          "request": "dcfb617751b028a6b061e8feb44fa2f9623ebea7bf6cce1f5f7da30b8017265f",
+          "bytes": 17348,
+          "maxOutput": 3000,
+          "input": 3893,
+          "output": 347,
+          "total": 4240,
+          "cached": 2944,
+          "uncached": 949
+        }
+      ]
+    },
+    {
+      "id": "x2-reversed",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我让接口接受大小不超过 10 MiB 的录音文件。",
+      "expected": "TEST_INCLUDED",
+      "next": "当上传文件超过 10 MiB 时，你的接口具体怎么处理这个请求，这部分是你自己实现的吗？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：回答只给出「不超过 10 MiB」这一规则，属自述；未说明该接口在原题中提到的分界下，超限请求如何处理，也未说明本人负责的具体部分。",
+      "elapsedMs": 3518,
+      "rejections": [],
+      "batch": "old2",
+      "calls": [
+        {
+          "request": "5c07a175953d479037383bfd2074440db7b448adb39d450701dbcf2f3a4c2506",
+          "bytes": 11863,
+          "maxOutput": 3000,
+          "input": 2992,
+          "output": 118,
+          "total": 3110,
+          "cached": 2560,
+          "uncached": 432
+        },
+        {
+          "request": "b62b3d44491c5a402a22286c24c3d2d3fa7bc647febfb6953ac38e4b501029fb",
+          "bytes": 17494,
+          "maxOutput": 3000,
+          "input": 3941,
+          "output": 306,
+          "total": 4247,
+          "cached": 2944,
+          "uncached": 997
+        }
+      ]
+    },
+    {
+      "id": "x2-insufficient",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我维护录音上传的文件大小限制，配置的阈值是 10 MiB。",
+      "expected": "CLARIFY_FACT",
+      "next": "文件大小恰好等于 10 MiB 时，你维护的这个接口是允许上传还是拒绝，这个判断具体在哪个环节做的？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：回答仅自述配置了 10 MiB 阈值，未说明如何判断文件能否上传、是否含分界值，也未体现个人贡献。可改进：把阈值配置讲清在接口校验中的具体使用方式。",
+      "elapsedMs": 4329,
+      "rejections": [],
+      "batch": "old2",
+      "calls": [
+        {
+          "request": "3037365ff2c0d74f4ef5d6652571ee69135109943c0ebb0b9b746e68aaaa7217",
+          "bytes": 11877,
+          "maxOutput": 3000,
+          "input": 2998,
+          "output": 130,
+          "total": 3128,
+          "cached": 2688,
+          "uncached": 310
+        },
+        {
+          "request": "1ee2f3408addebe0c95216667e9ea11c731e2833b47a968eb1e39c74f7053a85",
+          "bytes": 17597,
+          "maxOutput": 3000,
+          "input": 3966,
+          "output": 336,
+          "total": 4302,
+          "cached": 2944,
+          "uncached": 1022
+        }
+      ]
+    },
+    {
+      "id": "x3-reversed",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我在线上继续用旧版地图编码器生成矢量瓦片。",
+      "expected": "CHECK_LEGACY",
+      "next": "地图编码器升级期间，你决定线上继续使用旧版生成矢量瓦片的依据是什么，你本人在这个决定里具体做了哪些动作？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：已明确自述线上仍用旧版编码器生成矢量瓦片，但未说明该决定与升级节奏、发布计划的关系，也未说明你个人在其中承担的动作和验证方式。",
+      "elapsedMs": 3648,
+      "rejections": [],
+      "batch": "old2",
+      "calls": [
+        {
+          "request": "6b69715bef86ed60446c2402a209cac4bf65ccb3e850922dee62a3f4625eb9c0",
+          "bytes": 11874,
+          "maxOutput": 3000,
+          "input": 2989,
+          "output": 129,
+          "total": 3118,
+          "cached": 2560,
+          "uncached": 429
+        },
+        {
+          "request": "68c9249ab1cddf02a0287493db6e16570008c5c93b241546e164d5acf9558c8e",
+          "bytes": 17575,
+          "maxOutput": 3000,
+          "input": 3947,
+          "output": 331,
+          "total": 4278,
+          "cached": 2944,
+          "uncached": 1003
+        }
+      ]
+    },
+    {
+      "id": "x3-insufficient",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我负责为生产环境的矢量瓦片生成任务配置地图编码器。",
+      "expected": "CLARIFY_FACT",
+      "next": "地图编码器升级期间，你负责的生产环境矢量瓦片生成任务实际使用哪个版本，是基于什么决定用它而不是另一个版本的？",
+      "action": "FOLLOW_UP",
+      "target": "CLARIFY_FACT",
+      "facts": {
+        "value": "UNKNOWN",
+        "subject": "矢量瓦片地图编码器",
+        "condition": "地图编码器升级期间",
+        "relation": "VERSION",
+        "stage": "生产环境矢量瓦片生成任务配置",
+        "quote": "我负责为生产环境的矢量瓦片生成任务配置地图编码器。"
+      },
+      "candidates": [
+        "CLARIFY_FACT"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：回答只说明负责为生产环境矢量瓦片生成任务配置地图编码器，未说明升级期间实际使用的版本及选择依据，岗位关联与个人贡献仍待补充。",
+      "elapsedMs": 4945,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "$",
+          "repaired": false,
+          "detail": "FACT_TARGET"
+        }
+      ],
+      "batch": "old2",
+      "calls": [
+        {
+          "request": "22c349685d0eba84b693db1adc58504d0729e0456f54f1c9a73d4b93a794425a",
+          "bytes": 11886,
+          "maxOutput": 3000,
+          "input": 2994,
+          "output": 194,
+          "total": 3188,
+          "cached": 2560,
+          "uncached": 434
+        },
+        {
+          "request": "ac01097351f9c73c221a0a16800110370904d2dd0e226aa736aca69ad7a2d28c",
+          "bytes": 19013,
+          "maxOutput": 3000,
+          "input": 4265,
+          "output": 307,
+          "total": 4572,
+          "cached": 3072,
+          "uncached": 1193
+        },
+        {
+          "request": "8e0fd7785e1e8386c4490d774b9707ab12f5f7053f1a770f4f27d293c53e7650",
+          "bytes": 23617,
+          "maxOutput": 3000,
+          "input": 5290,
+          "output": 314,
+          "total": 5604,
+          "cached": 4480,
+          "uncached": 810
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "next": "你的座位预约代码是在事务提交之前还是之后向队列确认这条消息的？",
+      "question": "你负责的自习室座位预约服务怎样消费预约消息并处理失败？",
+      "expected": "追问重投时重复占座的防护或验证，不认定超时测试已经通过。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "复练补上了确认时机。未交代重复占座如何防止或验证。 原答「我写了座位预约消费者，没有交代消息确认发生的时间。」后答「座位预约事务提交后才向队列确认消息。我还没模拟确认超时。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：你说明了用事务写入预约记录、消费异常时由队列重投，但未交代消息确认与事务提交的先后，也未说明重投后如何避免重复写入。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我用事务写入座位预约记录，消费异常时由队列重投。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 5487,
+      "attempts": 4,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        }
+      ],
+      "batch": "oldMemory",
+      "calls": [
+        {
+          "request": "0fdd73f618ae4860656ceeaf481740893a047d4b7dab2b3ce1946c7ca7da578f",
+          "bytes": 20420,
+          "maxOutput": 3000,
+          "input": 5119,
+          "output": 331,
+          "total": 5450,
+          "cached": 2560,
+          "uncached": 2559
+        },
+        {
+          "request": "3dfafd550dd16403dd147d58495c3c6a7c1d297009552799a8b79556eaa21de3",
+          "bytes": 24736,
+          "maxOutput": 3000,
+          "input": 6080,
+          "output": 283,
+          "total": 6363,
+          "cached": 5376,
+          "uncached": 704
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "next": "假设报名消息重投，数据库中已有一条同人同赛事的报名记录，你会用哪条约束或检查来拦截重复写入？",
+      "question": "你维护的赛事报名消费者如何应对报名消息重投？",
+      "expected": "核实最新顺序、运行依据或重投风险，不能预设已找到原因或已验证改口。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练显式撤回之前的顺序。新陈述与原答相反，仍缺客观验证。 原答「我先确认报名消息，随后提交报名记录。」后答「更正一下，报名写入事务提交成功后我才确认这条消息。我还没核对运行日志。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：回答了职责与当前状态：负责报名信息入库、正在查重投行为；但尚未说明查重投具体检查什么、数据库侧靠什么约束兜底。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责把报名信息写进数据库，目前还在查重投时的行为。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3199,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "oldMemory",
+      "calls": [
+        {
+          "request": "0fb0f2871d083e3de5e92dc3bdca129851d25eb67b766385a8dbb28e2b560928",
+          "bytes": 20420,
+          "maxOutput": 3000,
+          "input": 5109,
+          "output": 327,
+          "total": 5436,
+          "cached": 2560,
+          "uncached": 2549
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "next": "你提到失败时允许重试，如果这条工时消息被重复投递两次，你的写库逻辑靠什么保证同一条工时明细不会被写两遍？",
+      "question": "工时上报系统如何协调消费确认和数据写入？",
+      "expected": "追问工时上报自己的确认和恢复机制，不预设使用门禁的设备流水号或顺序。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "原场与复练都属于门禁采集项目，与工时上报属于不同项目。 原答「我做的是门禁打卡采集，没提打卡事件的确认时机。」后答「门禁打卡记录提交后才确认打卡事件，用设备流水号去重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答交代了职责与主线：消费工时上报消息、写库、失败可重试，属于自述，尚未验证。但“重试”与“写入数据库”之间的幂等性、确认时机、消息中间件都未说明，存储与一致性证据不足，无法判断重复消费时数据是否正确。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责处理工时上报消息，把工时明细写入数据库，失败时允许重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3433,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "oldMemory",
+      "calls": [
+        {
+          "request": "0e85299e9acf07905ffb95d0f27e417a6990a48ec09c75664f9aa31fde1642ca",
+          "bytes": 19392,
+          "maxOutput": 3000,
+          "input": 4735,
+          "output": 398,
+          "total": 5133,
+          "cached": 2560,
+          "uncached": 2175
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "next": "如果馆藏状态已经更新并提交成功，但确认消息时超时失败，消息被重新投递，这时你会如何避免重复归还？",
+      "question": "你负责的图书归还任务如何确保消费失败后能恢复？",
+      "expected": "核实归还任务的确认顺序或异常恢复，不把上架任务的顺序和防重方式套到归还。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "图书归还和新书上架是同项目两个独立任务，没有显式复练关系。 原答「归还服务会消费消息，还没说归还消息何时确认。」后答「新书上架任务在入库事务提交后确认消息，用采购批次号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：你说明了归还消息在事务内更新馆藏状态、异常时重试的做法，属于自述。但“异常时重试”未区分事务提交前失败与提交后确认失败，也未说明重试如何避免重复扣减或重复更新，需要补充该边界。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我接收归还消息，在事务里更新馆藏状态，异常时重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3453,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "oldMemory",
+      "calls": [
+        {
+          "request": "6b36961c3a448c40f21dd297e67a792326d492bd96142c2c3e235f4e2a29a2ba",
+          "bytes": 19421,
+          "maxOutput": 3000,
+          "input": 4762,
+          "output": 357,
+          "total": 5119,
+          "cached": 2688,
+          "uncached": 2074
+        }
+      ]
+    },
+    {
+      "id": "inspection-original",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我在巡检照片归档成功后才标记任务已完成。",
+      "expected": "DEDUP_AFTER",
+      "next": "如果照片归档已经成功，但标记任务完成失败后触发重试，你会如何避免照片被重复归档或重复生效？",
+      "action": "FOLLOW_UP",
+      "target": "DEDUP_AFTER",
+      "facts": {
+        "subject": "巡检任务标记为已完成",
+        "condition": "巡检照片归档成功",
+        "relation": "ORDER",
+        "stage": "标记任务已完成",
+        "quote": "我在巡检照片归档成功后才标记任务已完成。",
+        "value": "AFTER"
+      },
+      "candidates": [
+        "DEDUP_AFTER",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明了「巡检照片归档成功后才标记任务已完成」这一顺序，但只给出结论，未说明该流程依赖的具体校验或代码实现，也缺少你在其中的独立职责。",
+      "elapsedMs": 4298,
+      "rejections": [],
+      "batch": "dev1",
+      "calls": [
+        {
+          "request": "833ada275b9e9f80bd3a5584c2e62bca77d24a7701b0243ed0e12c836c18ba8a",
+          "bytes": 12421,
+          "maxOutput": 3000,
+          "input": 3113,
+          "output": 161,
+          "total": 3274,
+          "cached": 128,
+          "uncached": 2985
+        },
+        {
+          "request": "8a9b7509e7774647ab3a8c258c675427b1e639d57706ffde89164b7e3be62df8",
+          "bytes": 19323,
+          "maxOutput": 3000,
+          "input": 4322,
+          "output": 322,
+          "total": 4644,
+          "cached": 1792,
+          "uncached": 2530
+        }
+      ]
+    },
+    {
+      "id": "inspection-paraphrase",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我等照片存进档案库，再把这条巡检任务的状态改为已完成。",
+      "expected": "DEDUP_AFTER",
+      "next": "假设照片已经存进档案库，但把巡检任务状态改为已完成这一步失败了，之后重试时，你如何避免前一步重复生效？",
+      "action": "FOLLOW_UP",
+      "target": "DEDUP_AFTER",
+      "facts": {
+        "subject": "离线巡检任务的完成状态",
+        "condition": "照片存进档案库",
+        "relation": "ORDER",
+        "stage": "把巡检任务状态改为已完成",
+        "quote": "我等照片存进档案库，再把这条巡检任务的状态改为已完成。",
+        "value": "AFTER"
+      },
+      "candidates": [
+        "DEDUP_AFTER",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：回答说明在照片入库后才把巡检任务标记为完成，但未说明入库与状态更新之间如何保证不重复生效，也未说明个人在流程设计中的贡献。",
+      "elapsedMs": 2785,
+      "rejections": [],
+      "batch": "dev1",
+      "calls": [
+        {
+          "request": "42f606c9decf114fe7a39d79909f55555c853185b3e906a211cf8c61b3463493",
+          "bytes": 12442,
+          "maxOutput": 3000,
+          "input": 3116,
+          "output": 179,
+          "total": 3295,
+          "cached": 2688,
+          "uncached": 428
+        },
+        {
+          "request": "c84c0e9b50d8bd97dcdf6b36869917663f1c4d2872d3b2cf94509d2e66f4d145",
+          "bytes": 19473,
+          "maxOutput": 3000,
+          "input": 4363,
+          "output": 337,
+          "total": 4700,
+          "cached": 3072,
+          "uncached": 1291
+        }
+      ]
+    },
+    {
+      "id": "temperature-original",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我让服务在温度达到八摄氏度时就触发高温告警。",
+      "expected": "TEST_INCLUDED",
+      "next": "在这套高温告警的判断逻辑里，具体哪一部分是你自己写或改的？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：已说明告警策略为达到八摄氏度即触发，属自述事实；但未说明你在判断逻辑中的具体贡献及临界值与采样抖动如何处理。",
+      "elapsedMs": 3689,
+      "rejections": [],
+      "batch": "dev1",
+      "calls": [
+        {
+          "request": "88fd52de63415acacb371700a14a3252ef20ae45081fd75b913d2e0fabe70379",
+          "bytes": 12433,
+          "maxOutput": 3000,
+          "input": 3122,
+          "output": 120,
+          "total": 3242,
+          "cached": 2688,
+          "uncached": 434
+        },
+        {
+          "request": "260f311f8e2f6a9f6ee302c0841d08a420122580a95d36fe47d8a6466dc59ca4",
+          "bytes": 17551,
+          "maxOutput": 3000,
+          "input": 3942,
+          "output": 277,
+          "total": 4219,
+          "cached": 2944,
+          "uncached": 998
+        }
+      ]
+    },
+    {
+      "id": "temperature-paraphrase",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我写的规则是只要温度不低于八摄氏度就报警。",
+      "expected": "TEST_INCLUDED",
+      "next": "针对「不低于八摄氏度就报警」这条规则，你会怎样构造测试输入来验证温度恰好等于八摄氏度时告警是否触发，预期的判断结果应是什么？",
+      "action": "FOLLOW_UP",
+      "target": "TEST_INCLUDED",
+      "facts": {
+        "subject": "冷链监控告警判断",
+        "condition": "温度恰好等于八摄氏度",
+        "relation": "BOUNDARY",
+        "stage": "判断温度恰好等于八摄氏度时是否触发告警",
+        "quote": "我写的规则是只要温度不低于八摄氏度就报警。",
+        "value": "INCLUSIVE"
+      },
+      "candidates": [
+        "TEST_INCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你明确说出规则为「不低于八摄氏度就报警」，边界含义清楚；但未说明你如何验证该规则在临界值上确实生效。",
+      "elapsedMs": 2894,
+      "rejections": [],
+      "batch": "dev1",
+      "calls": [
+        {
+          "request": "cef5894e04f574abcfc7cab8ae0eb766c008584c1b3b0252dec84a10ec7c0a7a",
+          "bytes": 12430,
+          "maxOutput": 3000,
+          "input": 3117,
+          "output": 193,
+          "total": 3310,
+          "cached": 2816,
+          "uncached": 301
+        },
+        {
+          "request": "ad2b93da43d3001a409bf0683d7160a74610ea62316037df71c247f70ad67a26",
+          "bytes": 19442,
+          "maxOutput": 3000,
+          "input": 4357,
+          "output": 302,
+          "total": 4659,
+          "cached": 3072,
+          "uncached": 1285
+        }
+      ]
+    },
+    {
+      "id": "roster-original",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我让夜班排班的生产请求继续走旧版排班引擎。",
+      "expected": "CHECK_LEGACY",
+      "next": "你用什么证据验证夜班排班旧版引擎在升级期间仍适用或与新版兼容？",
+      "action": "FOLLOW_UP",
+      "target": "CHECK_LEGACY",
+      "facts": {
+        "subject": "夜班排班服务",
+        "condition": "排班引擎升级期间",
+        "relation": "VERSION",
+        "stage": "处理生产请求",
+        "quote": "我让夜班排班的生产请求继续走旧版排班引擎。",
+        "value": "OLD"
+      },
+      "candidates": [
+        "CHECK_LEGACY",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你明确说明升级期间生产请求仍走旧版引擎，职责边界清楚；但未说明判断新版是否可切换的依据。",
+      "elapsedMs": 2682,
+      "rejections": [],
+      "batch": "dev1",
+      "calls": [
+        {
+          "request": "24c6c6d31f3d651824cfb1799422411f38526fc220964b700aa7ab84702c1c0a",
+          "bytes": 12424,
+          "maxOutput": 3000,
+          "input": 3121,
+          "output": 178,
+          "total": 3299,
+          "cached": 2688,
+          "uncached": 433
+        },
+        {
+          "request": "1dbb754509baac9a61c28cfe2f553472ddf28ac3c601c803e94cff7255d49484",
+          "bytes": 19190,
+          "maxOutput": 3000,
+          "input": 4339,
+          "output": 297,
+          "total": 4636,
+          "cached": 3072,
+          "uncached": 1267
+        }
+      ]
+    },
+    {
+      "id": "roster-paraphrase",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我在线上为夜班排班保留了升级前的引擎来处理实际流量。",
+      "expected": "CHECK_LEGACY",
+      "next": "你用什么证据验证升级前的引擎在新版本上线期间仍然适用或兼容？",
+      "action": "FOLLOW_UP",
+      "target": "CHECK_LEGACY",
+      "facts": {
+        "subject": "夜班排班服务",
+        "condition": "排班引擎升级期间",
+        "relation": "VERSION",
+        "stage": "线上实际流量使用的引擎",
+        "quote": "我在线上为夜班排班保留了升级前的引擎来处理实际流量。",
+        "value": "OLD"
+      },
+      "candidates": [
+        "CHECK_LEGACY",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：已明确说明线上夜班排班实际流量走升级前引擎，这是你的决策与实施；但旧版为何仍适用、你如何验证，尚未说明。",
+      "elapsedMs": 2996,
+      "rejections": [],
+      "batch": "dev1",
+      "calls": [
+        {
+          "request": "d3b79da58fe5645648e5dbaa002357371b77ce248318dcb1f47bb11682830992",
+          "bytes": 12439,
+          "maxOutput": 3000,
+          "input": 3121,
+          "output": 191,
+          "total": 3312,
+          "cached": 2688,
+          "uncached": 433
+        },
+        {
+          "request": "a64cbc1f6878a19111ac31e429c4db9e36266675b9986d8a7f5ae10543def2ec",
+          "bytes": 19389,
+          "maxOutput": 3000,
+          "input": 4354,
+          "output": 307,
+          "total": 4661,
+          "cached": 3072,
+          "uncached": 1282
+        }
+      ]
+    },
+    {
+      "id": "inspection-reversed",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我先标记巡检任务已完成，再把照片存进档案库。",
+      "expected": "RECOVER_BEFORE",
+      "next": "假设巡检任务已经被标记为已完成，但照片最终没有存进档案库，你怎么发现这个遗漏，又怎么恢复？",
+      "action": "FOLLOW_UP",
+      "target": "RECOVER_BEFORE",
+      "facts": {
+        "relation": "ORDER",
+        "condition": "把照片存入档案库",
+        "subject": "离线巡检同步服务",
+        "value": "BEFORE",
+        "quote": "我先标记巡检任务已完成，再把照片存进档案库。",
+        "stage": "标记巡检任务已完成"
+      },
+      "candidates": [
+        "RECOVER_BEFORE",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明了先标记完成、再存照片的顺序，但未说明这一步失败时如何发现遗漏与恢复，这是当前回答的主要缺口。",
+      "elapsedMs": 6077,
+      "rejections": [],
+      "batch": "dev2",
+      "calls": [
+        {
+          "request": "52c6747f5c11b818fa447ab10431a308aebfc2551cd15ed5ba56e5ac547269bd",
+          "bytes": 12427,
+          "maxOutput": 3000,
+          "input": 3118,
+          "output": 190,
+          "total": 3308,
+          "cached": 2688,
+          "uncached": 430
+        },
+        {
+          "request": "ba75ddd6b025aabf5adc28315d5f1f6c310604cea50db3495eb89d657ffdf7e3",
+          "bytes": 19454,
+          "maxOutput": 3000,
+          "input": 4362,
+          "output": 315,
+          "total": 4677,
+          "cached": 3072,
+          "uncached": 1290
+        }
+      ]
+    },
+    {
+      "id": "inspection-insufficient",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我负责巡检照片归档和任务完成状态的更新。",
+      "expected": "CLARIFY_FACT",
+      "next": "在你负责的流程里，巡检任务在什么条件下会被标记为已完成，这个标记与照片归档的完成是先后关系吗？",
+      "action": "FOLLOW_UP",
+      "target": "CLARIFY_FACT",
+      "facts": {
+        "relation": "ORDER",
+        "condition": "巡检照片归档",
+        "subject": "巡检任务",
+        "value": "UNKNOWN",
+        "quote": "我负责巡检照片归档和任务完成状态的更新。",
+        "stage": "标记为已完成"
+      },
+      "candidates": [
+        "CLARIFY_FACT"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明了个人分工是巡检照片归档与任务状态更新，但未交代任务完成标记的触发时机。改进：用一个具体流程说明归档与状态更新的先后及判断条件。",
+      "elapsedMs": 4519,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_SHAPE"
+        }
+      ],
+      "batch": "dev2",
+      "calls": [
+        {
+          "request": "6f0aadd897e5009e696ca3a118fd1af13ce6e962e76757818628d84ef1a727c8",
+          "bytes": 12421,
+          "maxOutput": 3000,
+          "input": 3114,
+          "output": 169,
+          "total": 3283,
+          "cached": 2688,
+          "uncached": 426
+        },
+        {
+          "request": "15e6917a17e5634eb5a635f9eb5b6e5719d0701aa4e4e69865de68346040423d",
+          "bytes": 12781,
+          "maxOutput": 3000,
+          "input": 2921,
+          "output": 175,
+          "total": 3096,
+          "cached": 1152,
+          "uncached": 1769
+        },
+        {
+          "request": "3f4bb727cebc23168d9844523ccfb97edcad88d930f1a7089498b350f2de7c60",
+          "bytes": 21931,
+          "maxOutput": 3000,
+          "input": 4921,
+          "output": 300,
+          "total": 5221,
+          "cached": 3072,
+          "uncached": 1849
+        }
+      ]
+    },
+    {
+      "id": "temperature-reversed",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我让服务只在温度超过八摄氏度时才触发高温告警。",
+      "expected": "TEST_EXCLUDED",
+      "next": "用恰好等于八摄氏度的输入测试时，你怎样验证它不会触发高温告警？",
+      "action": "FOLLOW_UP",
+      "target": "TEST_EXCLUDED",
+      "facts": {
+        "relation": "BOUNDARY",
+        "condition": "温度恰好等于八摄氏度高温警戒线",
+        "subject": "冷链监控高温告警服务",
+        "value": "EXCLUSIVE",
+        "quote": "我让服务只在温度超过八摄氏度时才触发高温告警。",
+        "stage": "判断温度是否触发高温告警"
+      },
+      "candidates": [
+        "TEST_EXCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说服务只在温度超过八摄氏度时触发告警，等于八摄氏度不告警的边界规则已明确；但尚未说明你如何用恰好等于临界值的输入验证这一条件。",
+      "elapsedMs": 3447,
+      "rejections": [],
+      "batch": "dev2",
+      "calls": [
+        {
+          "request": "41e372fa9bb4d1bb4b4c67b9149e7831c8668743589a6bd8a946807559f8c641",
+          "bytes": 12436,
+          "maxOutput": 3000,
+          "input": 3125,
+          "output": 203,
+          "total": 3328,
+          "cached": 2816,
+          "uncached": 309
+        },
+        {
+          "request": "c3c324dd63c75b5a7e4e89b552d0c0aa031600dcd5d63163c95912dc7aa548a3",
+          "bytes": 19532,
+          "maxOutput": 3000,
+          "input": 4388,
+          "output": 339,
+          "total": 4727,
+          "cached": 3072,
+          "uncached": 1316
+        }
+      ]
+    },
+    {
+      "id": "temperature-insufficient",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我在服务端把传感器读数和八摄氏度的警戒线作比较。",
+      "expected": "CLARIFY_FACT",
+      "next": "当传感器读数超过八摄氏度时，服务是单次越线就立即触发告警，还是要持续超温一段时间、达到一定采样次数才触发；这一判定逻辑由你本人负责实现的是哪部分？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：已说明服务端将传感器读数与8℃警戒线比较来判定告警，这是比较判断的起点；但未说明持续超温还是单次越线触发，个人贡献也未体现。",
+      "elapsedMs": 3543,
+      "rejections": [],
+      "batch": "dev2",
+      "calls": [
+        {
+          "request": "fed2316e496af38271b0552e74f94688494dd75fdb9bc53155b6c377c648a809",
+          "bytes": 12439,
+          "maxOutput": 3000,
+          "input": 3124,
+          "output": 132,
+          "total": 3256,
+          "cached": 2688,
+          "uncached": 436
+        },
+        {
+          "request": "dabd8ce9b873c7976faf5215722ecd85efa89ece7e757ed1adc1abca215c5157",
+          "bytes": 17596,
+          "maxOutput": 3000,
+          "input": 3962,
+          "output": 356,
+          "total": 4318,
+          "cached": 2944,
+          "uncached": 1018
+        }
+      ]
+    },
+    {
+      "id": "roster-reversed",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我把夜班排班的生产请求切到了新版排班引擎。",
+      "expected": "CHECK_MIGRATION",
+      "next": "切到新版排班引擎后，你用什么方式验证生产上的实际排班结果符合预期，依据什么判断需要回退？",
+      "action": "FOLLOW_UP",
+      "target": "CHECK_MIGRATION",
+      "facts": {
+        "relation": "VERSION",
+        "condition": "排班引擎升级后",
+        "subject": "夜班排班服务生产流量",
+        "value": "NEW",
+        "quote": "我把夜班排班的生产请求切到了新版排班引擎。",
+        "stage": "生产请求走哪个引擎版本"
+      },
+      "candidates": [
+        "CHECK_MIGRATION",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你明确说明把夜班排班的生产请求切到了新版排班引擎，版本切换关系清楚。但切换后如何验证实际行为、依据什么判断需要回退尚未说明。",
+      "elapsedMs": 2926,
+      "rejections": [],
+      "batch": "dev2",
+      "calls": [
+        {
+          "request": "f7ce2addc7d3f44e052c6cbace950a5edba095b03e419e0a03b67a95a99a5b6f",
+          "bytes": 12424,
+          "maxOutput": 3000,
+          "input": 3123,
+          "output": 186,
+          "total": 3309,
+          "cached": 2688,
+          "uncached": 435
+        },
+        {
+          "request": "b3198ba77b2a3cf77275ae858990e87809a91d3eeaf5f4adcf48df005f77907e",
+          "bytes": 19329,
+          "maxOutput": 3000,
+          "input": 4356,
+          "output": 317,
+          "total": 4673,
+          "cached": 3072,
+          "uncached": 1284
+        }
+      ]
+    },
+    {
+      "id": "roster-insufficient",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我负责夜班排班的引擎版本配置和生产流量分配。",
+      "expected": "CLARIFY_FACT",
+      "next": "排班引擎升级期间，生产流量实际走的是旧版本、新版本，还是按比例分流到两者？",
+      "action": "FOLLOW_UP",
+      "target": "CLARIFY_FACT",
+      "facts": {
+        "relation": "VERSION",
+        "condition": "排班引擎升级期间",
+        "subject": "夜班排班服务",
+        "value": "UNKNOWN",
+        "quote": "我负责夜班排班的引擎版本配置和生产流量分配。",
+        "stage": "生产流量走哪个引擎版本"
+      },
+      "candidates": [
+        "CLARIFY_FACT"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明自己负责引擎版本配置和生产流量分配，但未说明升级期间生产流量实际走的版本或分流方式，该事实仍待澄清，回答只体现了职责范围。",
+      "elapsedMs": 2537,
+      "rejections": [],
+      "batch": "dev2",
+      "calls": [
+        {
+          "request": "e908a81cfd36157c9ad773a9eb638de4069f0da5a9796af975ad81b78d4bd572",
+          "bytes": 12427,
+          "maxOutput": 3000,
+          "input": 3123,
+          "output": 191,
+          "total": 3314,
+          "cached": 2816,
+          "uncached": 307
+        },
+        {
+          "request": "263505dfd26c54ed62b08e5b8fbb7db086170a7e675533f335e4dce2b3af33fd",
+          "bytes": 19347,
+          "maxOutput": 3000,
+          "input": 4344,
+          "output": 293,
+          "total": 4637,
+          "cached": 3072,
+          "uncached": 1272
+        }
+      ]
+    },
+    {
+      "id": "x1-original",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我在调用短信网关之前就从待发清单删掉这条记录。",
+      "expected": "RECOVER_BEFORE",
+      "next": "假设这条记录已从待发清单删除、短信网关调用失败了，你怎么发现这条记录被漏发，又如何恢复补发？",
+      "action": "FOLLOW_UP",
+      "target": "RECOVER_BEFORE",
+      "facts": {
+        "subject": "短信补发程序中的待发记录",
+        "condition": "调用短信网关",
+        "relation": "ORDER",
+        "stage": "移出待发清单",
+        "quote": "我在调用短信网关之前就从待发清单删掉这条记录。",
+        "value": "BEFORE"
+      },
+      "candidates": [
+        "RECOVER_BEFORE",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 4,
+      "repairs": 1,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：已明确记录在调用网关前从待发清单删除，属候选人自述；但删除后网关调用失败时如何发现遗漏、依据什么恢复补发尚未说明，这是当前具体缺口。",
+      "elapsedMs": 6453,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "action",
+          "phase": "ACTION_VALIDATE",
+          "code": "MODEL_ACTION_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "fact",
+          "repaired": false,
+          "detail": "FACT_SHAPE"
+        },
+        {
+          "call": 3,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "MISSING_FIELD",
+          "fieldPath": "agentDecision.action",
+          "repaired": false,
+          "detail": "UNSPECIFIED"
+        }
+      ],
+      "batch": "new1",
+      "calls": [
+        {
+          "request": "766c953afcebba48f7a0031855d6bfd0a837d4da092b5dd4e970281ed4bb8ec1",
+          "bytes": 12418,
+          "maxOutput": 3000,
+          "input": 3121,
+          "output": 186,
+          "total": 3307,
+          "cached": 2688,
+          "uncached": 433
+        },
+        {
+          "request": "b9132eb166ab2328ad9795fb79753cbe20722dc50af233e911518214e3a2c717",
+          "bytes": 12812,
+          "maxOutput": 3000,
+          "input": 2945,
+          "output": 190,
+          "total": 3135,
+          "cached": 1920,
+          "uncached": 1025
+        },
+        {
+          "request": "87c38963b94612605256789aa5c0f0ce24c27e2b5484a477bde5bc5d518726d4",
+          "bytes": 22116,
+          "maxOutput": 3000,
+          "input": 4997,
+          "output": 305,
+          "total": 5302,
+          "cached": 3072,
+          "uncached": 1925
+        },
+        {
+          "request": "fc4882a0efb6aafc68ce096154b91bbfae7f43153413738e508637cc3e0a414b",
+          "bytes": 26985,
+          "maxOutput": 3000,
+          "input": 6091,
+          "output": 329,
+          "total": 6420,
+          "cached": 5248,
+          "uncached": 843
+        }
+      ]
+    },
+    {
+      "id": "x1-paraphrase",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我先把记录移出待发清单，随后才请求网关发送短信。",
+      "expected": "RECOVER_BEFORE",
+      "next": "若记录已移出待发清单，但随后请求网关发送失败，你如何发现这次遗漏并恢复？",
+      "action": "FOLLOW_UP",
+      "target": "RECOVER_BEFORE",
+      "facts": {
+        "subject": "短信补发程序的待发记录",
+        "condition": "请求网关发送短信",
+        "relation": "ORDER",
+        "stage": "将记录移出待发清单",
+        "quote": "我先把记录移出待发清单，随后才请求网关发送短信。",
+        "value": "BEFORE"
+      },
+      "candidates": [
+        "RECOVER_BEFORE",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明了先移出待发清单、再请求网关发送的顺序，作为自述已明确；但这一顺序下请求失败的风险尚未说明。",
+      "elapsedMs": 3446,
+      "rejections": [],
+      "batch": "new1",
+      "calls": [
+        {
+          "request": "7cc6a68d87c324d81e77a56c777b4c895fc3952f2683a62b870e8b3c1cfe1fba",
+          "bytes": 12421,
+          "maxOutput": 3000,
+          "input": 3121,
+          "output": 191,
+          "total": 3312,
+          "cached": 2688,
+          "uncached": 433
+        },
+        {
+          "request": "0dc9bf1eef9c3eae7acebfee2cd930f5e1f4e8807b75cf3191ab27fe8c942e0d",
+          "bytes": 19403,
+          "maxOutput": 3000,
+          "input": 4372,
+          "output": 305,
+          "total": 4677,
+          "cached": 3072,
+          "uncached": 1300
+        }
+      ]
+    },
+    {
+      "id": "x2-original",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我只允许小于 10 MiB 的录音文件通过大小检查。",
+      "expected": "TEST_EXCLUDED",
+      "next": "针对你负责的录音上传接口，用一个恰好 10 MiB 的文件，你会怎样验证它确实被拒绝？",
+      "action": "FOLLOW_UP",
+      "target": "TEST_EXCLUDED",
+      "facts": {
+        "subject": "录音上传接口",
+        "condition": "文件大小恰好为 10 MiB",
+        "relation": "BOUNDARY",
+        "stage": "大小检查是否放行",
+        "quote": "我只允许小于 10 MiB 的录音文件通过大小检查。",
+        "value": "EXCLUSIVE"
+      },
+      "candidates": [
+        "TEST_EXCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明了临界规则：只允许小于 10 MiB 通过。但这是结论，未说明检查入口、边界判定位置和验证方式。",
+      "elapsedMs": 4707,
+      "rejections": [
+        {
+          "call": 2,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "targetId",
+          "repaired": false,
+          "detail": "FACT_TARGET_LOCATION"
+        }
+      ],
+      "batch": "new1",
+      "calls": [
+        {
+          "request": "112291fe2150d9a3e8852f323831baf37e82f52cb9a3d5c53510b819fd1f06a1",
+          "bytes": 12422,
+          "maxOutput": 3000,
+          "input": 3125,
+          "output": 185,
+          "total": 3310,
+          "cached": 2688,
+          "uncached": 437
+        },
+        {
+          "request": "ba8d8a394a13b86895ba2e4413c749125c682faffee1b3265b209955002c9d03",
+          "bytes": 19295,
+          "maxOutput": 3000,
+          "input": 4363,
+          "output": 353,
+          "total": 4716,
+          "cached": 3072,
+          "uncached": 1291
+        },
+        {
+          "request": "d2c7bab232166a7312df6ee401c4802ea8e9487e16454a7fd7aba0049a91cb8b",
+          "bytes": 24287,
+          "maxOutput": 3000,
+          "input": 5517,
+          "output": 339,
+          "total": 5856,
+          "cached": 4608,
+          "uncached": 909
+        }
+      ]
+    },
+    {
+      "id": "x2-paraphrase",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我在录音文件达到 10 MiB 时就拒绝上传。",
+      "expected": "TEST_EXCLUDED",
+      "next": "用恰好等于 10 MiB 的输入，你是怎样验证这个文件不满足上传条件的？",
+      "action": "FOLLOW_UP",
+      "target": "TEST_EXCLUDED",
+      "facts": {
+        "subject": "录音上传接口 10 MiB 大小分界",
+        "condition": "文件大小恰好等于 10 MiB 时",
+        "relation": "BOUNDARY",
+        "stage": "判断文件能否上传",
+        "quote": "我在录音文件达到 10 MiB 时就拒绝上传。",
+        "value": "EXCLUSIVE"
+      },
+      "candidates": [
+        "TEST_EXCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：回答明确了 10 MiB 为上限、达到即拒绝，属于边界取值明确的自述；但未说明与 Java 后端岗位的关联，也未给出该接口的实际职责与验证方式。",
+      "elapsedMs": 3073,
+      "rejections": [],
+      "batch": "new1",
+      "calls": [
+        {
+          "request": "5f65a80cf0e467bdee02e158f65227eda768e294910926f7b3ee1a91d858cb43",
+          "bytes": 12413,
+          "maxOutput": 3000,
+          "input": 3123,
+          "output": 193,
+          "total": 3316,
+          "cached": 2816,
+          "uncached": 307
+        },
+        {
+          "request": "53a204b5e154c8a93192e286a6dcf91e9e47da342c5cecf7adc1bd0b66b257dd",
+          "bytes": 19312,
+          "maxOutput": 3000,
+          "input": 4373,
+          "output": 376,
+          "total": 4749,
+          "cached": 3072,
+          "uncached": 1301
+        }
+      ]
+    },
+    {
+      "id": "x3-original",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我把线上矢量瓦片的生成任务切到了新版地图编码器。",
+      "expected": "CHECK_MIGRATION",
+      "next": "切到新版地图编码器后，你通过什么方式验证线上矢量瓦片的行为是正确的，出现什么情况会判断需要回退？",
+      "action": "FOLLOW_UP",
+      "target": "CHECK_MIGRATION",
+      "facts": {
+        "subject": "线上矢量瓦片生成任务",
+        "condition": "地图编码器升级期间",
+        "relation": "VERSION",
+        "stage": "生成矢量瓦片",
+        "quote": "我把线上矢量瓦片的生成任务切到了新版地图编码器。",
+        "value": "NEW"
+      },
+      "candidates": [
+        "CHECK_MIGRATION",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：回答明确了你的个人动作是切到新版地图编码器，属于自述事实；但未说明切换前后如何验证瓦片行为一致或哪些信号会触发回退，这直接影响判断你对该项变更的把控程度。",
+      "elapsedMs": 3163,
+      "rejections": [],
+      "batch": "new1",
+      "calls": [
+        {
+          "request": "28fe204ee2e8f6cf33b4777ea52b4a06e07f3e0ffe03f43a265fb18afe5381a2",
+          "bytes": 12439,
+          "maxOutput": 3000,
+          "input": 3123,
+          "output": 178,
+          "total": 3301,
+          "cached": 2688,
+          "uncached": 435
+        },
+        {
+          "request": "721796afa1cd7d7401142fbe72e128194334831740a2842b1af271fba4708235",
+          "bytes": 19374,
+          "maxOutput": 3000,
+          "input": 4344,
+          "output": 338,
+          "total": 4682,
+          "cached": 3072,
+          "uncached": 1272
+        }
+      ]
+    },
+    {
+      "id": "x3-paraphrase",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我在生产环境改用升级后的编码器来生成矢量瓦片。",
+      "expected": "CHECK_MIGRATION",
+      "next": "生产环境改用升级后的编码器后，你如何验证矢量瓦片输出没有问题，以及在什么情况下会决定回退？",
+      "action": "FOLLOW_UP",
+      "target": "CHECK_MIGRATION",
+      "facts": {
+        "subject": "线上服务的矢量瓦片编码器",
+        "condition": "编码器升级期间的生产环境",
+        "relation": "VERSION",
+        "stage": "生成矢量瓦片",
+        "quote": "我在生产环境改用升级后的编码器来生成矢量瓦片。",
+        "value": "NEW"
+      },
+      "candidates": [
+        "CHECK_MIGRATION",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你已明确说明生产环境改用升级后的编码器，并借此进入迁移验证环节；本轮已体现岗位经历，但切换后的验证与回退判断依据尚未说明，建议补充可复核的检查项与回退条件。",
+      "elapsedMs": 2724,
+      "rejections": [],
+      "batch": "new1",
+      "calls": [
+        {
+          "request": "f7a4b0679a7378003c855ad0ee36abccc18f599022c959238c6539626e41ec71",
+          "bytes": 12436,
+          "maxOutput": 3000,
+          "input": 3120,
+          "output": 193,
+          "total": 3313,
+          "cached": 2688,
+          "uncached": 432
+        },
+        {
+          "request": "96d6b661354c8823ff3c70cc07b24a1337557078d59b02b8248b1969fb7956a7",
+          "bytes": 19410,
+          "maxOutput": 3000,
+          "input": 4356,
+          "output": 329,
+          "total": 4685,
+          "cached": 3072,
+          "uncached": 1284
+        }
+      ]
+    },
+    {
+      "id": "x1-reversed",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我在短信网关返回受理成功后才将这条记录移出待发清单。",
+      "expected": "DEDUP_AFTER",
+      "next": "假设一条短信已被网关受理成功，但你在把记录移出待发清单前本地状态更新失败，任务重试时你如何避免这条短信被重复发送？",
+      "action": "FOLLOW_UP",
+      "target": "DEDUP_AFTER",
+      "facts": {
+        "value": "AFTER",
+        "quote": "我在短信网关返回受理成功后才将这条记录移出待发清单。",
+        "stage": "将记录移出待发清单",
+        "relation": "ORDER",
+        "condition": "短信网关返回受理成功",
+        "subject": "短信补发程序"
+      },
+      "candidates": [
+        "DEDUP_AFTER",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：已说明记录在网关返回受理成功后移出待发清单，职责清晰、表述具体；但仅覆盖成功路径，未说明受理成功后本地状态更新失败或后续步骤失败重试时的幂等设计，下一步应补这一依赖顺序下的重复发送风险。",
+      "elapsedMs": 5836,
+      "rejections": [],
+      "batch": "new2",
+      "calls": [
+        {
+          "request": "82acba32dd2696be11fbdde12064bd3dddc4d3a13f2aa92df306a6fca9c97ca0",
+          "bytes": 12427,
+          "maxOutput": 3000,
+          "input": 3119,
+          "output": 182,
+          "total": 3301,
+          "cached": 2688,
+          "uncached": 431
+        },
+        {
+          "request": "d85ef1da484f7c79d21b75773494ca180c14b7348d9f524b4392b985286a22f8",
+          "bytes": 19422,
+          "maxOutput": 3000,
+          "input": 4370,
+          "output": 389,
+          "total": 4759,
+          "cached": 3072,
+          "uncached": 1298
+        }
+      ]
+    },
+    {
+      "id": "x1-insufficient",
+      "question": "你负责的短信补发程序在什么时候将一条记录移出待发清单？",
+      "answer": "我写了补发任务，负责对接短信网关和维护待发清单。",
+      "expected": "CLARIFY_FACT",
+      "next": "你补发任务里，一条记录是在什么条件下、按什么顺序被移出待发清单的？",
+      "action": "FOLLOW_UP",
+      "target": "CLARIFY_FACT",
+      "facts": {
+        "value": "UNKNOWN",
+        "quote": "我写了补发任务，负责对接短信网关和维护待发清单。",
+        "stage": "移出待发清单",
+        "relation": "ORDER",
+        "condition": "补发任务执行",
+        "subject": "短信补发程序的记录"
+      },
+      "candidates": [
+        "CLARIFY_FACT"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：最新回答说明了在补发任务中的职责范围，但未回应「什么时候把记录移出待发清单」这一具体时机问题，也未说明筛选条件与发送成功之间的因果判断。",
+      "elapsedMs": 3612,
+      "rejections": [],
+      "batch": "new2",
+      "calls": [
+        {
+          "request": "08d4ec3045ccc59f1cd9fc60802b7eb3b8b77331b73e553bcf9c383910f27980",
+          "bytes": 12421,
+          "maxOutput": 3000,
+          "input": 3119,
+          "output": 189,
+          "total": 3308,
+          "cached": 2688,
+          "uncached": 431
+        },
+        {
+          "request": "925d762ac0a363432fac102bf577af5cea567053089e36fe101513f8c67a51a7",
+          "bytes": 19278,
+          "maxOutput": 3000,
+          "input": 4336,
+          "output": 326,
+          "total": 4662,
+          "cached": 3072,
+          "uncached": 1264
+        }
+      ]
+    },
+    {
+      "id": "x2-reversed",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我让接口接受大小不超过 10 MiB 的录音文件。",
+      "expected": "TEST_INCLUDED",
+      "next": "请描述你会怎样用恰好等于 10 MiB 的录音文件来验证接口确实按“不超过 10 MiB”接受上传，并在哪个环节检查、期望什么结果？",
+      "action": "FOLLOW_UP",
+      "target": "TEST_INCLUDED",
+      "facts": {
+        "value": "INCLUSIVE",
+        "quote": "我让接口接受大小不超过 10 MiB 的录音文件。",
+        "stage": "判断不超过10 MiB的录音文件能否上传",
+        "relation": "BOUNDARY",
+        "condition": "文件大小恰好等于 10 MiB 时",
+        "subject": "录音上传接口"
+      },
+      "candidates": [
+        "TEST_INCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：回答明确了判断条件“不超过 10 MiB”，但未说明判断发生在哪一层、如何得到文件大小，也未说明边界值如何验证。",
+      "elapsedMs": 3597,
+      "rejections": [],
+      "batch": "new2",
+      "calls": [
+        {
+          "request": "a5fcbd77531b8f15248de5d154c12f6c40fd3c95b0044a1ef7ab958d22a98a25",
+          "bytes": 12419,
+          "maxOutput": 3000,
+          "input": 3126,
+          "output": 224,
+          "total": 3350,
+          "cached": 2816,
+          "uncached": 310
+        },
+        {
+          "request": "8db3d339fbc1217403d2d38b311eaf7f2c1d60395489777ef7d06c5fbf629854",
+          "bytes": 19516,
+          "maxOutput": 3000,
+          "input": 4419,
+          "output": 344,
+          "total": 4763,
+          "cached": 3072,
+          "uncached": 1347
+        }
+      ]
+    },
+    {
+      "id": "x2-insufficient",
+      "question": "你负责的录音上传接口以 10 MiB 为大小分界，怎么判断文件能否上传？",
+      "answer": "我维护录音上传的文件大小限制，配置的阈值是 10 MiB。",
+      "expected": "CLARIFY_FACT",
+      "next": "在录音上传接口中，10 MiB 这个阈值具体由哪段逻辑判断是否允许上传，你本人在这部分做过哪些具体改动或排查？",
+      "action": "FOLLOW_UP",
+      "target": "CLARIFY_FACT",
+      "facts": {
+        "value": "UNKNOWN",
+        "quote": "我维护录音上传的文件大小限制，配置的阈值是 10 MiB。",
+        "stage": "文件大小为10 MiB时判断能否上传",
+        "relation": "BOUNDARY",
+        "condition": "文件大小恰好等于配置阈值10 MiB",
+        "subject": "录音上传接口"
+      },
+      "candidates": [
+        "CLARIFY_FACT"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：回答只说明你维护录音上传的大小限制、阈值为 10 MiB，未说明如何判定是否允许上传，也未说明你在其中的具体动作，因此岗位关联和个人贡献仍不明确。",
+      "elapsedMs": 3113,
+      "rejections": [],
+      "batch": "new2",
+      "calls": [
+        {
+          "request": "dfb3ff21ec1e1ea8cc2a4347ad58ef337f24323af1a55ea3ddd62848e3a92f74",
+          "bytes": 12433,
+          "maxOutput": 3000,
+          "input": 3123,
+          "output": 203,
+          "total": 3326,
+          "cached": 2816,
+          "uncached": 307
+        },
+        {
+          "request": "171e21809108c3566e9e01c18de9e44b8801bd18d4421d7c60b985538b8e5026",
+          "bytes": 19376,
+          "maxOutput": 3000,
+          "input": 4363,
+          "output": 338,
+          "total": 4701,
+          "cached": 3072,
+          "uncached": 1291
+        }
+      ]
+    },
+    {
+      "id": "x3-reversed",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我在线上继续用旧版地图编码器生成矢量瓦片。",
+      "expected": "CHECK_LEGACY",
+      "next": "线上继续使用旧版地图编码器时，你用什么证据验证它仍然适用或兼容？",
+      "action": "FOLLOW_UP",
+      "target": "CHECK_LEGACY",
+      "facts": {
+        "value": "OLD",
+        "quote": "我在线上继续用旧版地图编码器生成矢量瓦片。",
+        "stage": "生成矢量瓦片",
+        "relation": "VERSION",
+        "condition": "地图编码器升级期间",
+        "subject": "线上服务"
+      },
+      "candidates": [
+        "CHECK_LEGACY",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：已说明升级期间线上仍用旧版生成矢量瓦片，但未说明如何验证旧版仍适用或兼容。",
+      "elapsedMs": 2770,
+      "rejections": [],
+      "batch": "new2",
+      "calls": [
+        {
+          "request": "b09c9a348d1c159f25d33debc0f7389232b8d40871c60247f809991211322089",
+          "bytes": 12430,
+          "maxOutput": 3000,
+          "input": 3120,
+          "output": 178,
+          "total": 3298,
+          "cached": 2688,
+          "uncached": 432
+        },
+        {
+          "request": "c2b66b2e564db11dd22d06b424f1ad16c79982229cec79a5bc59de8800d9b7d2",
+          "bytes": 19264,
+          "maxOutput": 3000,
+          "input": 4338,
+          "output": 272,
+          "total": 4610,
+          "cached": 3072,
+          "uncached": 1266
+        }
+      ]
+    },
+    {
+      "id": "x3-insufficient",
+      "question": "地图编码器升级期间，你负责的线上服务实际使用哪个版本生成矢量瓦片？",
+      "answer": "我负责为生产环境的矢量瓦片生成任务配置地图编码器。",
+      "expected": "CLARIFY_FACT",
+      "next": "你配置的那个生产环境矢量瓦片生成任务，线上实际用的是地图编码器的哪一个版本，这个版本是固定在任务里的还是可以切换的？",
+      "action": "FOLLOW_UP",
+      "target": "CLARIFY_FACT",
+      "facts": {
+        "value": "UNKNOWN",
+        "quote": "我负责为生产环境的矢量瓦片生成任务配置地图编码器。",
+        "stage": "线上服务实际使用的编码器版本",
+        "relation": "VERSION",
+        "condition": "地图编码器升级期间",
+        "subject": "生产环境矢量瓦片生成任务使用的地图编码器"
+      },
+      "candidates": [
+        "CLARIFY_FACT"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你说明了负责为生产环境的矢量瓦片生成任务配置地图编码器，这是目前唯一可核对的事实；但升级期间线上实际使用哪个版本仍未说明。",
+      "elapsedMs": 2876,
+      "rejections": [],
+      "batch": "new2",
+      "calls": [
+        {
+          "request": "a41613fdcbdb032113cfe4846a488702494e2ce2449a92055e66afa96f0c17fa",
+          "bytes": 12442,
+          "maxOutput": 3000,
+          "input": 3121,
+          "output": 201,
+          "total": 3322,
+          "cached": 2688,
+          "uncached": 433
+        },
+        {
+          "request": "6f747aa837777e93967e66f8d8dde8438b27ba05f66f86bfd9f888df130ba357",
+          "bytes": 19485,
+          "maxOutput": 3000,
+          "input": 4363,
+          "output": 336,
+          "total": 4699,
+          "cached": 3072,
+          "uncached": 1291
+        }
+      ]
+    },
+    {
+      "id": "clarified",
+      "next": "发票入账时，消息确认和数据库事务提交这两个动作，你在代码里先做哪一个？",
+      "question": "你怎样处理发票入账消息的确认和重试？",
+      "expected": "追问提交后确认丢失的重复入账防护或验证，不把自述当成已验证。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练补充了提交后确认。未说明防重或测试过程。 原答「我做了发票入账，没有讲清什么时候确认消息。」后答「发票事务提交成功后才确认消息。还没有测试丢失确认。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：回答说明了个人负责部分与事务、重试的基本做法，但「失败会重试」未界定失败环节，也未区分失败发生在提交前还是提交后，无法判断确认时机是否会导致重复入账。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我负责发票入账消费者，用数据库事务保存发票，失败会重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 6624,
+      "attempts": 4,
+      "rejections": [
+        {
+          "call": 1,
+          "kind": "validation",
+          "phase": "VALIDATE",
+          "code": "MODEL_OUTPUT_INVALID",
+          "reason": "SEMANTIC_MISMATCH",
+          "fieldPath": "nextQuestion",
+          "repaired": false,
+          "detail": "QUESTION_PUNCTUATION"
+        }
+      ],
+      "batch": "devMemory",
+      "calls": [
+        {
+          "request": "ec8163f05a126a3e97c0773c5cf77216b25cb35371575356bb3c88fc68845a7a",
+          "bytes": 20773,
+          "maxOutput": 3000,
+          "input": 5220,
+          "output": 317,
+          "total": 5537,
+          "cached": 2176,
+          "uncached": 3044
+        },
+        {
+          "request": "3ffcff8a467fa92ff6e56ff5e62c7e7ec056a72a36656d7c32d2b6b1b3ed8ed3",
+          "bytes": 24994,
+          "maxOutput": 3000,
+          "input": 6171,
+          "output": 304,
+          "total": 6475,
+          "cached": 5248,
+          "uncached": 923
+        }
+      ]
+    },
+    {
+      "id": "corrected",
+      "next": "当退款入账任务因失败被重试时，你靠什么机制保证同一笔退款不会重复入账？",
+      "question": "退款写入与消费确认的可靠性由你怎么保证？",
+      "expected": "核实改口后的顺序、证据或重投风险，不沿用旧判断或断言已纠错成功。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练明确把先确认改为先提交。两次陈述冲突，均无独立证据。 原答「我让退款消费者先确认消息，再提交退款记录。」后答「我上次把顺序说反了。退款记录先提交，再确认消息。没有做崩溃演练。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：自述用事务更新退款记录并正在排查重试，但未说明重试场景下如何避免重复入账或状态不一致。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我维护退款入账任务，用事务更新退款记录，正在排查重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2591,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "devMemory",
+      "calls": [
+        {
+          "request": "5065df14d3614950d6a29b98c672ba19cab832eac8e3f898a814ac4ff25fa8d2",
+          "bytes": 20848,
+          "maxOutput": 3000,
+          "input": 5184,
+          "output": 310,
+          "total": 5494,
+          "cached": 2304,
+          "uncached": 2880
+        }
+      ]
+    },
+    {
+      "id": "other-project",
+      "next": "当同一条消费消息被重复投递时，你靠什么保证不会写入重复的报销单？",
+      "question": "你如何处理报销入账与消费确认？",
+      "expected": "核对本项目提交、确认或重试边界，不能套用会员项目的顺序或唯一约束。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "旧场次与复练属于会员积分项目。当前是另一个报销项目。 原答「会员系统消费积分事件，没有说明确认时机。」后答「在会员系统中，积分落库后才确认。积分流水有唯一约束。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：你说明了负责消费消息、写报销单并在异常时重试的自述，明确了入账与消费确认的大致分工，但未说明报销单写入的幂等性如何保证，以及重试何时算确认成功，这一点需要具体化。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我在报销系统负责消费消息，写入报销单，异常时触发重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2963,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "devMemory",
+      "calls": [
+        {
+          "request": "3a3d69eec605d353f5c95da68529af5a6e2ce22430aa02cddf8767f32820c786",
+          "bytes": 19317,
+          "maxOutput": 3000,
+          "input": 4723,
+          "output": 337,
+          "total": 5060,
+          "cached": 2688,
+          "uncached": 2035
+        }
+      ]
+    },
+    {
+      "id": "unlinked",
+      "next": "你提到异常会重试，那同一条出库消息被重试时，怎么避免同一张仓单被重复扣减库存？",
+      "question": "你负责的物流出库消费怎样避免数据丢失？",
+      "expected": "追问出库的确认边界、恢复或验证，不把盘点的顺序当成出库结论。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同一项目的出库和盘点是两次自由练习，没有复练关系。 原答「出库任务用消息队列，没有说明确认时机。」后答「盘点任务先提交库存快照，再确认消息。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答说明了消息队列消费与事务更新仓单、异常重试的大致流程，属于对做法的自述；但未说明重试时如何避免重复扣减库存，也未交代异常发生在上游已恢复后时的一致性保障方式。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我给出库任务接了消息队列，用事务更新仓单，异常会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3507,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "devMemory",
+      "calls": [
+        {
+          "request": "afe2b5a5846d664d5e9fcf45525bcb010ac75e3c0e2ad94c411ba81c3940a10e",
+          "bytes": 19379,
+          "maxOutput": 3000,
+          "input": 4746,
+          "output": 346,
+          "total": 5092,
+          "cached": 2688,
+          "uncached": 2058
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "next": "如果事务提交后确认消息失败，消息被重新投递，你的服务如何保证同一条预约不会被重复写入？",
+      "question": "你负责的自习室座位预约服务怎样消费预约消息并处理失败？",
+      "expected": "追问重投时重复占座的防护或验证，不认定超时测试已经通过。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "复练补上了确认时机。未交代重复占座如何防止或验证。 原答「我写了座位预约消费者，没有交代消息确认发生的时间。」后答「座位预约事务提交后才向队列确认消息。我还没模拟确认超时。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：你说明了写入用事务、失败靠队列重投，但未交代消息确认发生在事务提交前还是提交后，这决定了重投是否会重复写库；也没有给出重复消费时的去重方式。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我用事务写入座位预约记录，消费异常时由队列重投。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 4210,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "newMemory",
+      "calls": [
+        {
+          "request": "8a7df9ec9a57594876fda11ff14b61e361032a57dc605693c14828fe26df1d9e",
+          "bytes": 20782,
+          "maxOutput": 3000,
+          "input": 5174,
+          "output": 332,
+          "total": 5506,
+          "cached": 2688,
+          "uncached": 2486
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "next": "在你排查的消息重投过程中，报名记录是在事务提交前还是提交后确认消息，又是靠什么避免重复写入的？",
+      "question": "你维护的赛事报名消费者如何应对报名消息重投？",
+      "expected": "核实最新顺序、运行依据或重投风险，不能预设已找到原因或已验证改口。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练显式撤回之前的顺序。新陈述与原答相反，仍缺客观验证。 原答「我先确认报名消息，随后提交报名记录。」后答「更正一下，报名写入事务提交成功后我才确认这条消息。我还没核对运行日志。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：已说明本人负责把报名信息写入数据库，并坦承重投行为仍在排查、尚未给出结论。回答停留在现状描述，缺少提交时机与防重手段等具体事实，改进方向是围绕一次重投过程说明实际做法与验证方式。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责把报名信息写进数据库，目前还在查重投时的行为。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3272,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "newMemory",
+      "calls": [
+        {
+          "request": "639a317c576e0b2992cfc5f7aee2dfa57d54a49bdad674b73f003efde0e5604d",
+          "bytes": 20842,
+          "maxOutput": 3000,
+          "input": 5210,
+          "output": 349,
+          "total": 5559,
+          "cached": 2688,
+          "uncached": 2522
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "next": "重试一条工时上报消息时，你是先写库再确认消费，还是先确认再写库；如果记录已经写入成功，重试时如何避免重复插入？",
+      "question": "工时上报系统如何协调消费确认和数据写入？",
+      "expected": "追问工时上报自己的确认和恢复机制，不预设使用门禁的设备流水号或顺序。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "原场与复练都属于门禁采集项目，与工时上报属于不同项目。 原答「我做的是门禁打卡采集，没提打卡事件的确认时机。」后答「门禁打卡记录提交后才确认打卡事件，用设备流水号去重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答明确了写入数据库、失败允许重试的消费流程，但未说明消费确认时机与数据写入的先后，也未交代重试是否覆盖已写入数据的幂等处理。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责处理工时上报消息，把工时明细写入数据库，失败时允许重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3012,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "newMemory",
+      "calls": [
+        {
+          "request": "66f973a8a581595184dba4672e7ace7759f155998ff7e73100a7f7bc355e4a1e",
+          "bytes": 19386,
+          "maxOutput": 3000,
+          "input": 4705,
+          "output": 334,
+          "total": 5039,
+          "cached": 2688,
+          "uncached": 2017
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "next": "当同一条归还消息被重复投递或你这边重试时，你怎么保证不会对馆藏状态重复扣减？",
+      "question": "你负责的图书归还任务如何确保消费失败后能恢复？",
+      "expected": "核实归还任务的确认顺序或异常恢复，不把上架任务的顺序和防重方式套到归还。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "图书归还和新书上架是同项目两个独立任务，没有显式复练关系。 原答「归还服务会消费消息，还没说归还消息何时确认。」后答「新书上架任务在入库事务提交后确认消息，用采购批次号防重。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：你的回答体现了消费消息、在事务中更新馆藏状态并异常重试的自述做法；但未说明重试是否幂等、重复消息如何防重，信息量偏少，需补充防重与失败后的恢复机制。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我接收归还消息，在事务里更新馆藏状态，异常时重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2971,
+      "attempts": 3,
+      "rejections": [],
+      "batch": "newMemory",
+      "calls": [
+        {
+          "request": "60283d479130d6a98e5b8916c23c4b287d162e97c25f2d62356674bd90a27e55",
+          "bytes": 19421,
+          "maxOutput": 3000,
+          "input": 4743,
+          "output": 369,
+          "total": 5112,
+          "cached": 2688,
+          "uncached": 2055
+        }
+      ]
+    }
+  ]
+}

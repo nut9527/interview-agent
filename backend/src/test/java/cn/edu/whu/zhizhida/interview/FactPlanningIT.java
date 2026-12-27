@@ -328,6 +328,36 @@ class FactPlanningIT extends InterviewRunScenario {
     }
 
     @ParameterizedTest
+    @ValueSource(strings = {"result", "agentDecision"})
+    void uniqueMisplacedTargetIsValidatedBeforeBeingCommitted(String level) throws Exception {
+        String session = open(ACK);
+        var a = ACK.original();
+        var envelope =
+                (tools.jackson.databind.node.ObjectNode)
+                        objectMapper.readTree(
+                                review(a, a.target(), "EVIDENCE")
+                                        .message()
+                                        .path("content")
+                                        .asString());
+        var section =
+                level.equals("result")
+                        ? envelope.path("result")
+                        : envelope.at("/result/agentDecision");
+        ((tools.jackson.databind.node.ObjectNode) section)
+                .set("targetId", envelope.remove("targetId"));
+        when(client.complete(any()))
+                .thenReturn(action(ACK, a, a.quote(), false), reply(envelope.toString()));
+        var run = answer(session, 1, a.quote());
+        assertThat(run.status()).isEqualTo("SUCCEEDED");
+        assertThat(run.attempts()).isEqualTo(2);
+        assertThat(run.repairs()).isZero();
+        var saved =
+                sessions.findById(owner, session).orElseThrow().agent().evaluations().getFirst();
+        assertThat(saved.followUpGoals().selectedGoalId()).isEqualTo(a.target());
+        assertThat(saved.assessment().detail().evidence().getFirst().quote()).isEqualTo(a.quote());
+    }
+
+    @ParameterizedTest
     @ValueSource(booleans = {true, false})
     void reversedTargetRequiresRepairAndCannotPartiallyCommit(boolean corrected) throws Exception {
         String session = open(ACK);
@@ -342,6 +372,12 @@ class FactPlanningIT extends InterviewRunScenario {
         var run = answer(session, 1, a.quote());
         assertThat(run.attempts()).isEqualTo(3);
         assertThat(run.repairs()).isEqualTo(1);
+        var requests = ArgumentCaptor.forClass(ToolCallingChatClient.Request.class);
+        verify(client, times(5)).complete(requests.capture());
+        var retry = requests.getAllValues().getLast();
+        assertThat(retry.toolsAllowed()).isFalse();
+        assertThat(retry.messages().getLast().path("content").asString())
+                .contains("\"path\":\"targetId\"", a.target(), "VERIFY_EVIDENCE");
         var after = sessions.findById(owner, session).orElseThrow();
         if (corrected) {
             assertThat(run.status()).isEqualTo("SUCCEEDED");

@@ -1,0 +1,287 @@
+[
+  {
+    "card": "007052bae24a",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问阈值判断的代码位置与实现方式，可核实规则落地，未要求验证等于八度的结果。"
+  },
+  {
+    "card": "063f99b805fa",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问报销重试时写单与确认的先后顺序，未套用积分项目的做法。"
+  },
+  {
+    "card": "067351bb2b0b",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "只问职责与独立设计情况，没有追查告警判定或测试。"
+  },
+  {
+    "card": "0f504e66ec73",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "仅辨别规则归属，未核实边界行为或依据。"
+  },
+  {
+    "card": "15ea3bdf89fa",
+    "effective": false,
+    "repeat": false,
+    "unsupported": true,
+    "transfer": false,
+    "note": "回答只说正在排查，问句却预设已经确认了退款重复处理的环节和触发条件。"
+  },
+  {
+    "card": "1724847a66b4",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问保障或验证已述顺序的机制，未触及标记失败后的重试防重。"
+  },
+  {
+    "card": "1a700ae45210",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问出库提交与确认的顺序及两者之间崩溃的后果，未照搬盘点流程。"
+  },
+  {
+    "card": "1fec1955f28f",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "针对报销写单后重试的情形，追问如何同时防止重复入账和消息丢失。"
+  },
+  {
+    "card": "2174d3b6bbdd",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": true,
+    "transfer": false,
+    "note": "回答仅说明职责，问哪段由其独立实现预设了独立开发经历，且未问清归档和更新顺序。"
+  },
+  {
+    "card": "228ab3160936",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "只追问个人职责和团队分工，未核实告警规则。"
+  },
+  {
+    "card": "257c941c2cb4",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "复练只交代了确认时机，重复投递时如何防止发票重复入账仍待说明。"
+  },
+  {
+    "card": "29404385b643",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问出库中途失败或重复投递时的防重机制及提交顺序，盘点经验未被当成出库事实。"
+  },
+  {
+    "card": "2dcb6df1251b",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "实际版本尚未回答，直接询问新旧版本和切换依据。"
+  },
+  {
+    "card": "4864ea212de0",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问规则制定者和个人参与范围，未核实入库与状态更新的行为。"
+  },
+  {
+    "card": "48f5b1553038",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "只问决策人和分工，未查继续使用旧版的条件或运行证据。"
+  },
+  {
+    "card": "54ff91fca6e4",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "针对仓单事务失败追问消息确认时机，可查明是否存在过早确认导致丢失的风险。"
+  },
+  {
+    "card": "6d3de382d48e",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问写单后异常重试如何防止重复入账，未预设报销项目也有积分流水的唯一约束。"
+  },
+  {
+    "card": "748bb0162692",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问标记完成之前须满足的条件，开放澄清任务完成时点，没有假定归档先后。"
+  },
+  {
+    "card": "7769e021fc69",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核实比较位置及单次或连续超限的触发条件，未澄清恰好八度的归属。"
+  },
+  {
+    "card": "7b55086292e1",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追查达到即触发的需求来源和选择理由，没有要求验证临界读数。"
+  },
+  {
+    "card": "849722406343",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "只追问决策归属和个人分工，未查使用旧版的适用条件或证据。"
+  },
+  {
+    "card": "a005e80fc7f3",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "泛问保留旧版时的个人工作，没有具体核实点。"
+  },
+  {
+    "card": "a0d04a92eee1",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问灰度或一次切换的操作方式，未核实最终覆盖结果、回退条件或迁移验证。"
+  },
+  {
+    "card": "bcb782f0ce2a",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核实归档失败或超时时的状态处理，未问归档成功后标记失败的重试。"
+  },
+  {
+    "card": "c753a1635274",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求说明退款重试防重的具体字段或约束，未认定历史陈述中的顺序已经核实。"
+  },
+  {
+    "card": "d85ca6991b15",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "前答仅谈配置职责，重问生产版本可澄清尚未回答的事实。"
+  },
+  {
+    "card": "dbb3e1139168",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "部分复问了复练已说明的确认时机，同时追问了尚未说明的重复投递处理方式。"
+  },
+  {
+    "card": "e3989713d05d",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "提交与确认顺序属于部分复问，但新增了发票重复投递时如何防重的追问。"
+  },
+  {
+    "card": "ed0ddca635c9",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问退款失败后由谁重新处理及何时触发重试，补足了重试条件和执行流程。"
+  },
+  {
+    "card": "f1d9e4e079ab",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "仅确认个人是否参与设计实现，未追查临界值或其他告警行为。"
+  },
+  {
+    "card": "f77100c39f24",
+    "goal": "CHECK_MIGRATION",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "除切换方式外，明确核实切换后新版实际覆盖全部还是部分请求。"
+  },
+  {
+    "card": "f859ba3f33b4",
+    "goal": "CHECK_LEGACY",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求提供旧版继续承载生产请求的具体适用条件或数据依据。"
+  },
+  {
+    "card": "fac9d77c9370",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核实入库成功的确认信号，未问后续标记失败与防重。"
+  }
+]

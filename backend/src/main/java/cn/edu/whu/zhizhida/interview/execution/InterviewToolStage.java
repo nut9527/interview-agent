@@ -7,14 +7,11 @@ import cn.edu.whu.zhizhida.interview.api.InterviewAgentState.MemoryReference;
 import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
 import cn.edu.whu.zhizhida.observability.AgentTelemetry;
 import cn.edu.whu.zhizhida.observability.AgentTelemetry.Stage;
-
+import java.util.HashSet;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ArrayNode;
-
-import java.util.HashSet;
 
 final class InterviewToolStage {
     private static final Logger log = LoggerFactory.getLogger(InterviewRunWorker.class);
@@ -196,6 +193,10 @@ final class InterviewToolStage {
                     sourceGuard.require(c.owner(), session);
                     memory.read(c.owner(), memorySelection);
                     if (tools.requiresMemory(name)) {
+                        var pair =
+                                PracticeEvidenceToolProvider.verifiedPair(
+                                        json, memorySelection, name, result);
+                        if (pair != null) cp.set("pairedEvidence", pair);
                         var ids = new HashSet<String>();
                         for (var item : result.path("items")) {
                             if (item.has("id")) ids.add(item.path("id").asString());

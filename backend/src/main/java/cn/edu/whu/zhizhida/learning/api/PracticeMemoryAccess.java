@@ -8,7 +8,8 @@ import java.util.function.Supplier;
 /** 供可信业务调用方按账号读取历史观察；命令只固定标识和修订号，不额外复制个人证据正文。 */
 public interface PracticeMemoryAccess {
     String VERSION = "practice-memory-v1";
-    String PAIRED_VERSION = "practice-memory-paired-v1";
+    String LEGACY_PAIRED_VERSION = "practice-memory-paired-v1";
+    String PAIRED_VERSION = "practice-memory-paired-v2";
 
     record Reference(String id, long revision, String sourceSessionId, String sourceVersion) {}
 
@@ -41,6 +42,10 @@ public interface PracticeMemoryAccess {
 
         public boolean available() {
             return !references.isEmpty();
+        }
+
+        public boolean usesPairs() {
+            return PAIRED_VERSION.equals(version) || LEGACY_PAIRED_VERSION.equals(version);
         }
     }
 

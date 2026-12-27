@@ -790,6 +790,7 @@ class PracticeMemoryRunsIT extends IntegrationTestBase {
                         objectMapper.readTree("{\"competencyId\":\"storage\",\"limit\":2}"));
         assertThat(receipt.path("pair").path("link").path("relation").asString())
                 .isEqualTo("CLARIFICATION_CANDIDATE");
+        assertThat(receipt.at("/pair/followUp").asString()).contains("跳过已补充的事实");
         assertThat(receipt.toString()).contains(original, retry, "提交后才确认消息");
         runs.cancel(owner, run);
         // 撤回目标后，即使观察投影尚未消费新的来源版本也必须拒绝旧引用。
@@ -870,13 +871,30 @@ class PracticeMemoryRunsIT extends IntegrationTestBase {
         assertThat(rows.subList(0, 2)).allMatch(row -> row.sourceRound() == 1);
         var receipt = tools.history(selection, rows, "find_practice_evidence", args);
         assertThat(receipt.path("pair").path("status").asString()).isEqualTo("COMPLETE");
+        assertThat(receipt.at("/pair/followUp").asString()).contains("不认定原问题已解决");
         assertThat(receipt.path("items").size()).isEqualTo(2);
         assertThat(receipt.toString())
                 .contains(history, retry, "同一个事务")
                 .hasSizeLessThanOrEqualTo(6000);
+        // 发布前已受理的配对命令保留原回执，不把新策略注入旧命令。
+        var legacy =
+                new PracticeMemoryAccess.Selection(
+                        PracticeMemoryAccess.LEGACY_PAIRED_VERSION,
+                        selection.executionMode(),
+                        selection.since(),
+                        selection.competencies(),
+                        selection.references(),
+                        pair);
+        var v1 = tools.history(legacy, memory.read(owner, legacy), "find_practice_evidence", args);
+        assertThat(v1.path("items")).isEqualTo(receipt.path("items"));
+        assertThat(v1.at("/pair/link")).isEqualTo(receipt.at("/pair/link"));
+        assertThat(v1.path("pair").has("followUp")).isFalse();
+        tx.executeWithoutResult(status -> memory.lockForCommit(owner, legacy));
         reply(n -> n == 1 ? call("find_practice_evidence", args.toString()) : finalOutput());
         execute(id);
         assertThat(runs.get(owner, id).status()).isEqualTo("SUCCEEDED");
+        assertThat(objectMapper.readTree(runs.get(owner, id).checkpoint()).path("pairedEvidence"))
+                .isEqualTo(receipt.at("/pair/link"));
         var committed = sessions.findById(owner, runs.get(owner, id).sessionId()).orElseThrow();
         assertThat(committed.agent().memoryReferences())
                 .extracting(r -> r.observationId())

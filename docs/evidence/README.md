@@ -80,6 +80,8 @@ node scripts/phase4-report.mjs
 | 模型根据回答改变下一步 | [同题改变回答](material-agent/deep-dive.md) · [自主检索](tool-choice/active/README.md) · [规则适用范围](tool-choice/scoped/README.md) | 比对新回答、模型发起的调用、工具回执和最终问句。已有资料足够时允许零调用，预取不计为模型主动调用。 |
 | 证据约束与复核 | [证据编号和主张绑定](material-agent/evidence-claims.md) · [独立复核](evidence-review/README.md) | 逐字定位、允许使用某条主张、语义上支持结论分别核对。提交后的复核保留原评价。 |
 | 追问策略是否值得采用 | [评测方法与分母](agent-quality.md) · [第六批配对对照](project-followup-v6/README.md) | 对照分类、动作、实际提交、问句双评和总用量。每批只和本批对照组比较。 |
+| 两项 P0 优化复测 | [独立新题与原题回归](p0-retest/README.md) · [逐句盲评](p0-retest/reviews.json) | 新题两版均开启功能。事实追问严格命中 6/12 → 11/12，整组全中 0/3 → 2/3。记忆有效追问 3/4 → 3/4，原题回归有退步。 |
+| 事实规划和跨场记忆改变了什么 | [真实首答与记忆对照](p0-live/README.md) · [评审规则](p0-live/protocol.md) | 36 条首答包含 3 条未提交。分开看候选生成、两侧召回、最终问句盲评和实际用量。两项仍默认关闭。 |
 | 技术资料能否找到完整引文 | [分块对照](chunking-comparison.md) · [候选排名](retrieval-candidate-diagnostics.md) | 同步核对资料范围、标注粒度、候选排名和前六块，单列资料不足的题。 |
 | Worker 中断或消息重投 | [接管前后快照](phase4/split.jsonl) · [数据库专项](phase4/recovery.json) · [RocketMQ 故障记录](phase4/faults.json) | 对照任务 ID、执行代次、检查点、未知调用和最终提交次数。页面进度续读与后台任务恢复是两个独立过程。 |
 

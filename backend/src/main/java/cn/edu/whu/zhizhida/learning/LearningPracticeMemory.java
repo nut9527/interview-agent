@@ -124,7 +124,7 @@ public class LearningPracticeMemory implements PracticeMemoryAccess {
     private List<Observation> qualify(long owner, Selection selection) {
         if (!selection.available()) return List.of();
         if (!(VERSION.equals(selection.version()) && selection.pair() == null
-                        || PAIRED_VERSION.equals(selection.version()))
+                        || selection.usesPairs())
                 || selection.references().size() > MAX_REFERENCES
                 || selection.references().stream().map(Reference::id).distinct().count()
                         != selection.references().size()) throw new MemoryRevokedException();

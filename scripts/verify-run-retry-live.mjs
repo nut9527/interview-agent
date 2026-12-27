@@ -1,8 +1,8 @@
 import { randomBytes } from 'node:crypto';
 import { createWriteStream } from 'node:fs';
 import { finished } from 'node:stream/promises';
-import { mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
-import { resolve, join, sep } from 'node:path';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { testCluster } from './rocketmq-test-cluster.mjs';
 import { capture, findExecutable, assertPortFree } from './dev.mjs';
@@ -11,7 +11,6 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const run = randomBytes(8).toString('hex');
 const phase4 = process.argv[2] === '--phase4';
 const build = join(root, 'backend', 'target', 'mq-acceptance', run);
-const runtime = join(build, 'runtime', run);
 const docker = findExecutable('docker');
 const owned = [];
 const cluster = testCluster(run);
@@ -60,13 +59,13 @@ async function ready(name, args) {
   throw new Error(`${name} did not become ready`);
 }
 try {
-  await mkdir(runtime, { recursive: true });
+  await mkdir(build, { recursive: true });
   await mkdir(join(root, 'docs', 'evidence'), { recursive: true });
   await assertPortFree(13317);
   report.images = await command(['image', 'inspect', '--format', '{{.RepoTags}} {{.Id}}', 'mysql:8.4', 'redis:7.4.2', 'apache/rocketmq:5.3.2']);
-  await mkdir(join(runtime, 'mysql'));
+  // 匿名卷保留故障测试中 stop/start 之间的数据，随本次容器一起删除，避免在宿主机写入 mysql 用户的文件。
   env.MYSQL_TEST_CONTAINER = await create('mysql', 'mysql:8.4', ['--publish', '127.0.0.1:13317:3306',
-    '--mount', `type=bind,source=${join(runtime, 'mysql')},target=/var/lib/mysql`,
+    '--mount', 'type=volume,target=/var/lib/mysql',
     ...['MYSQL_ROOT_PASSWORD', 'MYSQL_DATABASE', 'MYSQL_USER', 'MYSQL_PASSWORD'].flatMap(key => ['--env', key])]);
   Object.assign(env, await cluster.start());
   if (phase4 || !process.argv.slice(2).length) report.containerClient = await cluster.verifyContainerClient();
@@ -115,6 +114,8 @@ try {
   if (compiled.code !== 0) throw new Error(`Compilation failed; see ${join(build, 'compile.log')}`);
   let passed = true;
   const reports = join(build, 'failsafe-reports');
+  // Maven 可能在生成报告前失败，仍需保存原始日志并生成本次验收结果。
+  await mkdir(reports, { recursive: true });
   const log = createWriteStream(join(build, 'acceptance.log'));
   try {
     for (const [suite, methods] of groups) {
@@ -177,11 +178,6 @@ try {
       await command(['rm', '--force', '--volumes', name]);
       report.cleanup.push({ container: name, removed: true });
     } catch (error) { report.cleanup.push({ container: name, error: error.message }); process.exitCode = 1; }
-  }
-  if (report.cleanup.every(item => item.removed)) {
-    const actual = await realpath(runtime), allowed = await realpath(join(build, 'runtime'));
-    if (!actual.startsWith(allowed + sep) || !actual.startsWith(root + sep)) throw new Error('Cleanup escaped project');
-    await rm(actual, { recursive: true });
   }
   const serialized = JSON.stringify(report, null, 2) + '\n';
   await writeFile(reportPath, serialized);

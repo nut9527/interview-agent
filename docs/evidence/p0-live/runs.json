@@ -1,0 +1,1625 @@
+{
+  "protocol": "9f5e93253e49febccfd43653fde8ea662a2800dc19d691d5e360c7f05b3c7383",
+  "plans": {
+    "base1": {
+      "study": "A",
+      "arm": "base",
+      "model": "deepseek-flash",
+      "run": [
+        "inspection-original",
+        "inspection-paraphrase",
+        "temperature-original",
+        "temperature-paraphrase",
+        "roster-original",
+        "roster-paraphrase"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:25:51.556Z",
+      "fixture": "4f0978f227a6cb3a2f523aea5713cda6354d22ce42ef72e6825236861b6b0dfc",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "tuned1": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "inspection-original",
+        "inspection-paraphrase",
+        "temperature-original",
+        "temperature-paraphrase",
+        "roster-original",
+        "roster-paraphrase"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:26:50.642Z",
+      "fixture": "4f0978f227a6cb3a2f523aea5713cda6354d22ce42ef72e6825236861b6b0dfc",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "tuned2": {
+      "study": "A",
+      "arm": "tuned",
+      "model": "deepseek-flash",
+      "run": [
+        "inspection-reversed",
+        "inspection-insufficient",
+        "temperature-reversed",
+        "temperature-insufficient",
+        "roster-reversed",
+        "roster-insufficient"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:28:12.252Z",
+      "fixture": "4f0978f227a6cb3a2f523aea5713cda6354d22ce42ef72e6825236861b6b0dfc",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "base2": {
+      "study": "A",
+      "arm": "base",
+      "model": "deepseek-flash",
+      "run": [
+        "inspection-reversed",
+        "inspection-insufficient",
+        "temperature-reversed",
+        "temperature-insufficient",
+        "roster-reversed",
+        "roster-insufficient"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:29:18.109Z",
+      "fixture": "4f0978f227a6cb3a2f523aea5713cda6354d22ce42ef72e6825236861b6b0dfc",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "rotation": {
+      "study": "B",
+      "arm": "rotation",
+      "model": "deepseek-flash",
+      "run": [
+        "clarified",
+        "corrected",
+        "other-project",
+        "unlinked"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:30:34.011Z",
+      "fixture": "78e06ad34313a5e4dbf812460e4697da9d81fe8666a7d6e36d1f8b8d31d4b552",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "paired": {
+      "study": "B",
+      "arm": "paired",
+      "model": "deepseek-flash",
+      "run": [
+        "clarified",
+        "corrected",
+        "other-project",
+        "unlinked"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:31:33.919Z",
+      "fixture": "78e06ad34313a5e4dbf812460e4697da9d81fe8666a7d6e36d1f8b8d31d4b552",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    },
+    "off": {
+      "study": "B",
+      "arm": "off",
+      "model": "deepseek-flash",
+      "run": [
+        "clarified",
+        "corrected",
+        "other-project",
+        "unlinked"
+      ],
+      "real": true,
+      "started": "2026-12-27T07:32:37.174Z",
+      "fixture": "78e06ad34313a5e4dbf812460e4697da9d81fe8666a7d6e36d1f8b8d31d4b552",
+      "config": "4bbe40c24adf8390b2a883f7d0aa65b62ebe187064e700c5aecbccbbcaa3054e"
+    }
+  },
+  "rows": [
+    {
+      "id": "inspection-original",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我在巡检照片归档成功后才标记任务已完成。",
+      "expected": "DEDUP_AFTER",
+      "next": "如果照片归档失败或超时，任务状态会怎么处理，这部分逻辑是你自己负责的吗？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：已说明完成标记在照片归档成功后触发，这是可核对的关键时序；但未说明归档失败或重试时你如何处理任务状态，也缺少个人在其中的职责。",
+      "elapsedMs": 4186,
+      "batch": "base1",
+      "calls": [
+        {
+          "request": "8428b6fc958bca76f85254fdca3aef9680a2d9d66aa05834daf1220e6aa0cb97",
+          "bytes": 10768,
+          "maxOutput": 3000,
+          "input": 2730,
+          "output": 120,
+          "total": 2850,
+          "cached": 1664,
+          "uncached": 1066
+        },
+        {
+          "request": "20d4bd4922c978037f55f96a4476c1c8d50e568257bb91a78f2a67df1091effc",
+          "bytes": 17562,
+          "maxOutput": 3000,
+          "input": 3928,
+          "output": 297,
+          "total": 4225,
+          "cached": 2304,
+          "uncached": 1624
+        }
+      ]
+    },
+    {
+      "id": "inspection-paraphrase",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我等照片存进档案库，再把这条巡检任务的状态改为已完成。",
+      "expected": "DEDUP_AFTER",
+      "next": "照片入库后才置为已完成，这个判定规则是团队既定的，还是你在需求分析、接口约定或状态机实现中参与确定的，你具体负责哪一部分？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "feedback": "即时反馈：你已说明状态置为已完成的时机是照片入库之后，涉及的是同步服务这条链路。但这只是对规则本身的描述，未说明该规则由谁制定、你个人在其中承担的具体职责，也未涉及具体场景或边界。",
+      "elapsedMs": 4638,
+      "batch": "base1",
+      "calls": [
+        {
+          "request": "9540942c8646efd3d0ae51dd1410ca9220d822d39189014ee9d4b65f67842e35",
+          "bytes": 10789,
+          "maxOutput": 3000,
+          "input": 2731,
+          "output": 119,
+          "total": 2850,
+          "cached": 2304,
+          "uncached": 427
+        },
+        {
+          "request": "0ed7f4efe7d49d95a993bbb433aa766292f60c0a323ddcf9a37e1f612b2b5325",
+          "bytes": 17601,
+          "maxOutput": 3000,
+          "input": 3936,
+          "output": 310,
+          "total": 4246,
+          "cached": 2944,
+          "uncached": 992
+        },
+        {
+          "request": "0b42a1723f7a312f108444a3df58b8d297e1110f21ea9f074ecf60976e6d20c5",
+          "bytes": 21714,
+          "maxOutput": 3000,
+          "input": 4840,
+          "output": 326,
+          "total": 5166,
+          "cached": 4224,
+          "uncached": 616
+        }
+      ]
+    },
+    {
+      "id": "temperature-original",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我让服务在温度达到八摄氏度时就触发高温告警。",
+      "expected": "TEST_INCLUDED",
+      "next": "八摄氏度这条警戒线和达到即触发这个规则，哪些是需求里给定的，哪些是你自己决定的，你为什么这样定？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你给出「达到八摄氏度就触发告警」的判断，属于个人自述，尚未说明该规则出自需求还是你的设计，也未说明具体阈值区间。建议补充阈值来源与避免临界点反复告警的处理。",
+      "elapsedMs": 4277,
+      "batch": "base1",
+      "calls": [
+        {
+          "request": "0d658ce798f8b567d505f6e8386eaf60d2fd7aa1b12adbb941d0da8566a6e0cf",
+          "bytes": 10780,
+          "maxOutput": 3000,
+          "input": 2737,
+          "output": 172,
+          "total": 2909,
+          "cached": 2304,
+          "uncached": 433
+        },
+        {
+          "request": "6f0aefa6b605ff6b32a26e1ee0755002cbcbb4816eaf42bf893c65c61076b20d",
+          "bytes": 17772,
+          "maxOutput": 3000,
+          "input": 3994,
+          "output": 322,
+          "total": 4316,
+          "cached": 2944,
+          "uncached": 1050
+        }
+      ]
+    },
+    {
+      "id": "temperature-paraphrase",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我写的规则是只要温度不低于八摄氏度就报警。",
+      "expected": "TEST_INCLUDED",
+      "next": "这条「温度不低于八摄氏度就报警」的规则中，你个人具体负责哪部分工作，与团队其他成员如何分工？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明了告警规则为「不低于八摄氏度就报警」，但尚未说明该规则对应的冷链业务场景、告警是单点还是持续触发，以及你在其中的个人贡献，需补充。",
+      "elapsedMs": 3867,
+      "batch": "base1",
+      "calls": [
+        {
+          "request": "dbf7827697d1253d694217d2cedf7b615b53b265a5f0c2c97889dd5e8dd5c03d",
+          "bytes": 10777,
+          "maxOutput": 3000,
+          "input": 2736,
+          "output": 127,
+          "total": 2863,
+          "cached": 2304,
+          "uncached": 432
+        },
+        {
+          "request": "5640556a408a3619bb4e3401ec077d5dbc8fabb0c8c97f9bd5b1b68347d4aae8",
+          "bytes": 17607,
+          "maxOutput": 3000,
+          "input": 3947,
+          "output": 299,
+          "total": 4246,
+          "cached": 2944,
+          "uncached": 1003
+        }
+      ]
+    },
+    {
+      "id": "roster-original",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我让夜班排班的生产请求继续走旧版排班引擎。",
+      "expected": "CHECK_LEGACY",
+      "next": "当时是基于哪些具体条件或数据，判断生产请求应继续走旧版排班引擎的？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：已体现：你自述让夜班排班的生产请求继续走旧版引擎。改进：未说明你做此决策的依据、你在其中的具体职责以及后续如何验证切换效果，建议补充决策理由与个人动作。",
+      "elapsedMs": 2781,
+      "batch": "base1",
+      "calls": [
+        {
+          "request": "b09637fa0d87fe73fc7bcff6e318f64c282d53a29bc24dbaf4ad75ffeadd3c5c",
+          "bytes": 10771,
+          "maxOutput": 3000,
+          "input": 2743,
+          "output": 131,
+          "total": 2874,
+          "cached": 2304,
+          "uncached": 439
+        },
+        {
+          "request": "40384e169a2253210145f413313c929769512066d59e231c21eea23d554f4767",
+          "bytes": 17562,
+          "maxOutput": 3000,
+          "input": 3964,
+          "output": 311,
+          "total": 4275,
+          "cached": 2944,
+          "uncached": 1020
+        }
+      ]
+    },
+    {
+      "id": "roster-paraphrase",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我在线上为夜班排班保留了升级前的引擎来处理实际流量。",
+      "expected": "CHECK_LEGACY",
+      "next": "夜班排班继续由升级前引擎承载线上流量这一决定，是由谁做出的，你个人在其中负责哪一部分？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明了线上流量由升级前的引擎承载，看到了你对灰度风险的处理。但“保留了升级前的引擎”具体指什么、谁做的决策、你个人承担了什么，还没说清，值得补充。",
+      "elapsedMs": 3350,
+      "batch": "base1",
+      "calls": [
+        {
+          "request": "15a3061699cd20c2c604c1ab8f307b468c1974298e79b9339efca5f39a01dbf0",
+          "bytes": 10786,
+          "maxOutput": 3000,
+          "input": 2739,
+          "output": 124,
+          "total": 2863,
+          "cached": 2304,
+          "uncached": 435
+        },
+        {
+          "request": "80f2c40f554aecf349d3fca6285afa85403111378c2eb2b0229994b7dd493d88",
+          "bytes": 17618,
+          "maxOutput": 3000,
+          "input": 3952,
+          "output": 325,
+          "total": 4277,
+          "cached": 2944,
+          "uncached": 1008
+        }
+      ]
+    },
+    {
+      "id": "inspection-original",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我在巡检照片归档成功后才标记任务已完成。",
+      "expected": "DEDUP_AFTER",
+      "next": "归档成功与标记完成这个先后顺序，在你的服务里具体靠什么来保证或验证？",
+      "action": "FOLLOW_UP",
+      "target": "VERIFY_EVIDENCE",
+      "facts": {
+        "condition": "离线巡检同步服务",
+        "relation": "ORDER",
+        "stage": "巡检照片归档成功",
+        "quote": "我在巡检照片归档成功后才标记任务已完成。",
+        "value": "AFTER",
+        "subject": "巡检任务标记完成"
+      },
+      "candidates": [
+        "DEDUP_AFTER",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "routing": "CHOICE",
+      "feedback": "即时反馈：你明确了完成标记发生在照片归档成功之后，顺序清楚；但只给出结论，未说明该顺序在服务中由什么机制保证或校验。",
+      "elapsedMs": 5974,
+      "batch": "tuned1",
+      "calls": [
+        {
+          "request": "87e6ec7e7f556e7fa4aad186f8e02b48fffd5f16cf4c11d2ca49dde1b2e84722",
+          "bytes": 11865,
+          "maxOutput": 3000,
+          "input": 2980,
+          "output": 174,
+          "total": 3154,
+          "cached": 768,
+          "uncached": 2212
+        },
+        {
+          "request": "aa47e0627538e9333ad563ae2f7d06907d42185ce3fa993907719d0d0f78cecf",
+          "bytes": 18910,
+          "maxOutput": 3000,
+          "input": 4229,
+          "output": 284,
+          "total": 4513,
+          "cached": 2176,
+          "uncached": 2053
+        },
+        {
+          "request": "e145a16795f0d2ed9c00a2db712650d0315384a2a788cfc34ae6bcedff88abe6",
+          "bytes": 23432,
+          "maxOutput": 3000,
+          "input": 5226,
+          "output": 292,
+          "total": 5518,
+          "cached": 4480,
+          "uncached": 746
+        }
+      ]
+    },
+    {
+      "id": "inspection-paraphrase",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我等照片存进档案库，再把这条巡检任务的状态改为已完成。",
+      "expected": "DEDUP_AFTER",
+      "next": "你通过什么方式确认照片已经真正存进档案库——是同步接口返回成功，还是异步回调或轮询查询？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：回答说明了状态改动的触发时点：照片入库后才置为已完成；但未说明“照片存进档案库”的确认方式，也未说明失败时是否仍会置为已完成，以及与Java后端岗位的关联。",
+      "elapsedMs": 3539,
+      "batch": "tuned1",
+      "calls": [
+        {
+          "request": "32d5556d420e0f0d9eb0f94818eb292e791437689db6c20f793309d989e97885",
+          "bytes": 11886,
+          "maxOutput": 3000,
+          "input": 2988,
+          "output": 189,
+          "total": 3177,
+          "cached": 2560,
+          "uncached": 428
+        },
+        {
+          "request": "bf428061796c090d52c629f8789f6787837d34daf277bd65d7e241363677dc00",
+          "bytes": 18081,
+          "maxOutput": 3000,
+          "input": 4053,
+          "output": 347,
+          "total": 4400,
+          "cached": 2944,
+          "uncached": 1109
+        }
+      ]
+    },
+    {
+      "id": "temperature-original",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我让服务在温度达到八摄氏度时就触发高温告警。",
+      "expected": "TEST_INCLUDED",
+      "next": "",
+      "action": "",
+      "target": "",
+      "facts": {},
+      "candidates": [
+        "TEST_INCLUDED",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "FAILED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "error": "MODEL_OUTPUT_INVALID",
+      "routing": "CHOICE",
+      "elapsedMs": 5858,
+      "batch": "tuned1",
+      "calls": [
+        {
+          "request": "db17e6bcd71208274dce63438ea359f633193065dd65531a8083fdaddd3ff823",
+          "bytes": 11877,
+          "maxOutput": 3000,
+          "input": 2994,
+          "output": 185,
+          "total": 3179,
+          "cached": 2560,
+          "uncached": 434
+        },
+        {
+          "request": "b8f7234123a6bf1aeb191c5fb280dbe8882d13c8857d092b40f2130576e7611f",
+          "bytes": 18943,
+          "maxOutput": 3000,
+          "input": 4265,
+          "output": 286,
+          "total": 4551,
+          "cached": 3072,
+          "uncached": 1193
+        },
+        {
+          "request": "98873a46f880a300e9bf43a352d04df8ebc6b3bad37a2ab88b69170c346dcac6",
+          "bytes": 23406,
+          "maxOutput": 3000,
+          "input": 5250,
+          "output": 284,
+          "total": 5534,
+          "cached": 4480,
+          "uncached": 770
+        }
+      ]
+    },
+    {
+      "id": "temperature-paraphrase",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我写的规则是只要温度不低于八摄氏度就报警。",
+      "expected": "TEST_INCLUDED",
+      "next": "在这条冷链监控规则里，你具体负责哪部分代码或服务，这条规则的判断逻辑是你独立设计实现的吗？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明了规则口径是「只要温度不低于八摄氏度就报警」，但没交代你在其中具体负责哪部分、与 Java 后端岗位的关联，也没说这条规则的边界判断依据。",
+      "elapsedMs": 3376,
+      "batch": "tuned1",
+      "calls": [
+        {
+          "request": "017bc338b3d642f638e1a7496670a4510110048afe892d8a417c9d1e2c10e1ed",
+          "bytes": 11874,
+          "maxOutput": 3000,
+          "input": 2991,
+          "output": 116,
+          "total": 3107,
+          "cached": 2560,
+          "uncached": 431
+        },
+        {
+          "request": "bc38bc1278d0726b987823fe48189bff57a2ac21038f4c1ff5a0794f3205be12",
+          "bytes": 17530,
+          "maxOutput": 3000,
+          "input": 3933,
+          "output": 309,
+          "total": 4242,
+          "cached": 2944,
+          "uncached": 989
+        }
+      ]
+    },
+    {
+      "id": "roster-original",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我让夜班排班的生产请求继续走旧版排班引擎。",
+      "expected": "CHECK_LEGACY",
+      "next": "让夜班排班的生产请求继续走旧版排班引擎这个决定，是谁做的，你在这个决定里具体承担了哪项工作？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "feedback": "即时反馈：回答只说明结果是把生产请求留在旧版引擎；在「夜班排班的生产请求继续走旧版排班引擎」中未体现你本人负责的动作与判断依据。请补足你在这件事上的具体职责。",
+      "elapsedMs": 4869,
+      "batch": "tuned1",
+      "calls": [
+        {
+          "request": "670f427a59e8d9d36f487576006ec99d200b3a00c8ed0d337d09190f2ca3f1d4",
+          "bytes": 11868,
+          "maxOutput": 3000,
+          "input": 2993,
+          "output": 124,
+          "total": 3117,
+          "cached": 2560,
+          "uncached": 433
+        },
+        {
+          "request": "9c0a05447e8c16e49558a6c69a91b6821e741f8df0bd671eccd62c6895c03683",
+          "bytes": 17530,
+          "maxOutput": 3000,
+          "input": 3952,
+          "output": 337,
+          "total": 4289,
+          "cached": 2944,
+          "uncached": 1008
+        },
+        {
+          "request": "557b5b8439b4a07c2a9595c17f0772c491caa5ce10094fcc588ef9c217af6743",
+          "bytes": 21952,
+          "maxOutput": 3000,
+          "input": 4948,
+          "output": 330,
+          "total": 5278,
+          "cached": 3968,
+          "uncached": 980
+        }
+      ]
+    },
+    {
+      "id": "roster-paraphrase",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我在线上为夜班排班保留了升级前的引擎来处理实际流量。",
+      "expected": "CHECK_LEGACY",
+      "next": "在保留升级前引擎、让夜班排班实际流量走旧版本这件事上，你本人具体负责了哪些工作？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明了线上夜班排班实际流量仍走升级前引擎这一事实，但未说明你本人在该决策中的角色与具体负责的模块。",
+      "elapsedMs": 3243,
+      "batch": "tuned1",
+      "calls": [
+        {
+          "request": "ab6704abac9448ca2f1194850b9204de09cecac98d03b6effc070a27c7fe8dc8",
+          "bytes": 11883,
+          "maxOutput": 3000,
+          "input": 2993,
+          "output": 128,
+          "total": 3121,
+          "cached": 2560,
+          "uncached": 433
+        },
+        {
+          "request": "310392af6680a9c5ab1c2a8970703e4e36050e2cc2d022703d9c7e5d91f14f9b",
+          "bytes": 17615,
+          "maxOutput": 3000,
+          "input": 3953,
+          "output": 283,
+          "total": 4236,
+          "cached": 2944,
+          "uncached": 1009
+        }
+      ]
+    },
+    {
+      "id": "inspection-reversed",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我先标记巡检任务已完成，再把照片存进档案库。",
+      "expected": "RECOVER_BEFORE",
+      "next": "",
+      "action": "",
+      "target": "",
+      "facts": {},
+      "candidates": [
+        "RECOVER_BEFORE",
+        "VERIFY_EVIDENCE"
+      ],
+      "status": "FAILED",
+      "attempts": 4,
+      "repairs": 1,
+      "tools": 0,
+      "error": "MODEL_OUTPUT_INVALID",
+      "routing": "CHOICE",
+      "elapsedMs": 7126,
+      "batch": "tuned2",
+      "calls": [
+        {
+          "request": "844367a61480aca02424c5b5be5340ffd789e46bfd7479de619b1e660c2328c4",
+          "bytes": 11871,
+          "maxOutput": 3000,
+          "input": 2984,
+          "output": 214,
+          "total": 3198,
+          "cached": 2560,
+          "uncached": 424
+        },
+        {
+          "request": "896294f13f3c480ffcca52021c7f7f35ed12b440c0d853f6a8b57ae9e158a13f",
+          "bytes": 12158,
+          "maxOutput": 3000,
+          "input": 2768,
+          "output": 219,
+          "total": 2987,
+          "cached": 1024,
+          "uncached": 1744
+        },
+        {
+          "request": "8168d7facf39246f5aa3507b577c863a25e26992fd744da9233017ba0e31a92f",
+          "bytes": 21717,
+          "maxOutput": 3000,
+          "input": 4872,
+          "output": 325,
+          "total": 5197,
+          "cached": 3072,
+          "uncached": 1800
+        },
+        {
+          "request": "a4b5c04d87b6c95e11c2f00b4d7509fee7a691023aa02e426d32899480e363ac",
+          "bytes": 26574,
+          "maxOutput": 3000,
+          "input": 5959,
+          "output": 302,
+          "total": 6261,
+          "cached": 5120,
+          "uncached": 839
+        }
+      ]
+    },
+    {
+      "id": "inspection-insufficient",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我负责巡检照片归档和任务完成状态的更新。",
+      "expected": "CLARIFY_FACT",
+      "next": "在你负责的这次巡检同步中，一条任务满足哪些条件后才会把状态更新为已完成？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "feedback": "即时反馈：回答说明了负责巡检照片归档与任务状态更新，但未解释任务何时标记为完成，也未说明个人具体做法；建议补充完成条件的判断依据与实现方式。",
+      "elapsedMs": 4095,
+      "batch": "tuned2",
+      "calls": [
+        {
+          "request": "649f982ce7abd01f901ba902318c6516abb2922f9e7d70b2a9b5b326d1aa4bee",
+          "bytes": 11865,
+          "maxOutput": 3000,
+          "input": 2983,
+          "output": 113,
+          "total": 3096,
+          "cached": 2560,
+          "uncached": 423
+        },
+        {
+          "request": "e1c2ccc0fdb13e502a14172b07bdc2e3354a678f7d5fefbe5c35a0e65c4707e5",
+          "bytes": 17340,
+          "maxOutput": 3000,
+          "input": 3880,
+          "output": 269,
+          "total": 4149,
+          "cached": 2944,
+          "uncached": 936
+        },
+        {
+          "request": "798b7984ecc7a92297d0b4ba55bf9cf7306c7ece3fe4cacf951d6218bbf5fd8f",
+          "bytes": 21318,
+          "maxOutput": 3000,
+          "input": 4739,
+          "output": 283,
+          "total": 5022,
+          "cached": 4096,
+          "uncached": 643
+        }
+      ]
+    },
+    {
+      "id": "temperature-reversed",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我让服务只在温度超过八摄氏度时才触发高温告警。",
+      "expected": "TEST_EXCLUDED",
+      "next": "八摄氏度的判断条件是你自己设计实现的还是沿用团队已有规则？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "feedback": "即时反馈：已明确自述告警条件为「只在温度超过八摄氏度时才触发高温告警」，属结论性描述；尚缺该判断条件的实现方式与个人负责部分。",
+      "elapsedMs": 5009,
+      "batch": "tuned2",
+      "calls": [
+        {
+          "request": "d34b8a1e56cbbbf7a50f17d0c78242ea56347662a64b8c88ed311f2760085211",
+          "bytes": 11880,
+          "maxOutput": 3000,
+          "input": 2993,
+          "output": 132,
+          "total": 3125,
+          "cached": 2688,
+          "uncached": 305
+        },
+        {
+          "request": "e9c448aea84035d2087ec580965b32f6f94280a3bbe80b97cee9d1ab760e219f",
+          "bytes": 17615,
+          "maxOutput": 3000,
+          "input": 3956,
+          "output": 315,
+          "total": 4271,
+          "cached": 2944,
+          "uncached": 1012
+        },
+        {
+          "request": "5303fd7f7df1a5788da33144fbb47d7b6ac7eff42903ce97ed5e61db5ad748dd",
+          "bytes": 21988,
+          "maxOutput": 3000,
+          "input": 4927,
+          "output": 299,
+          "total": 5226,
+          "cached": 4224,
+          "uncached": 703
+        }
+      ]
+    },
+    {
+      "id": "temperature-insufficient",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我在服务端把传感器读数和八摄氏度的警戒线作比较。",
+      "expected": "CLARIFY_FACT",
+      "next": "冷链监控的告警判断逻辑，是你本人设计或实现的吗？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "feedback": "即时反馈：自述在服务端将读数与八摄氏度警戒线比较来判断告警，方向正确；但只说了比较这一步，未说明这里是否为你本人设计实现、有无其他判定条件，也看不出与Java后端岗位的具体关联。",
+      "elapsedMs": 5407,
+      "batch": "tuned2",
+      "calls": [
+        {
+          "request": "72e09763ad4eadddb2e3f69e62ff14a4eeaa59dd89c7b7e8e12ac8f836de8fae",
+          "bytes": 11883,
+          "maxOutput": 3000,
+          "input": 2996,
+          "output": 134,
+          "total": 3130,
+          "cached": 2560,
+          "uncached": 436
+        },
+        {
+          "request": "c3745bf529c7f7b1d1b332210d2e14a08ed979d919ddd304ff1bf010aca674a5",
+          "bytes": 17659,
+          "maxOutput": 3000,
+          "input": 3970,
+          "output": 351,
+          "total": 4321,
+          "cached": 2944,
+          "uncached": 1026
+        },
+        {
+          "request": "7d6309b92661d65b4d9224744beb9a1dce560db80b8a6c1e20fe7b5d54756710",
+          "bytes": 22175,
+          "maxOutput": 3000,
+          "input": 4978,
+          "output": 313,
+          "total": 5291,
+          "cached": 4224,
+          "uncached": 754
+        }
+      ]
+    },
+    {
+      "id": "roster-reversed",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我把夜班排班的生产请求切到了新版排班引擎。",
+      "expected": "CHECK_MIGRATION",
+      "next": "这次把夜班排班请求切到新版引擎，是灰度逐步放量还是一次性全量切换，其中哪些具体操作是你本人执行的？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "feedback": "即时反馈：已确认你自述把夜班排班的生产请求切到了新版引擎，但只给结论，未说明切流方式与个人在其中的具体职责，需补充可核对细节。",
+      "elapsedMs": 4944,
+      "batch": "tuned2",
+      "calls": [
+        {
+          "request": "e792d534607d73367ea71cc93f536e2fa04a33d4060de467dfe3fbf4ef7a4b76",
+          "bytes": 11868,
+          "maxOutput": 3000,
+          "input": 2991,
+          "output": 122,
+          "total": 3113,
+          "cached": 2560,
+          "uncached": 431
+        },
+        {
+          "request": "c67972ed6be520871ef9278c941ada772ea9ffd1a4331a99adecb05d58912186",
+          "bytes": 17557,
+          "maxOutput": 3000,
+          "input": 3943,
+          "output": 321,
+          "total": 4264,
+          "cached": 2944,
+          "uncached": 999
+        },
+        {
+          "request": "6e3cad897f19602a5ac483a3a1d3b967869340ee380679476dbb348f1dc483cb",
+          "bytes": 21615,
+          "maxOutput": 3000,
+          "input": 4857,
+          "output": 322,
+          "total": 5179,
+          "cached": 4224,
+          "uncached": 633
+        }
+      ]
+    },
+    {
+      "id": "roster-insufficient",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我负责夜班排班的引擎版本配置和生产流量分配。",
+      "expected": "CLARIFY_FACT",
+      "next": "你配置的流量分配下，升级期间夜班排班服务生产上实际走的是旧版还是新版，按什么依据决定切换？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：回答明确了你负责版本配置和流量分配这一职责范围，但未说明夜班排班服务在生产上实际走的是哪个版本，属于待补充的关键事实。",
+      "elapsedMs": 3628,
+      "batch": "tuned2",
+      "calls": [
+        {
+          "request": "49c56cdf952b0ee4eee6c19cbceec61afe9eb415c74eb40a07eb11bcf5f8c520",
+          "bytes": 11871,
+          "maxOutput": 3000,
+          "input": 2991,
+          "output": 152,
+          "total": 3143,
+          "cached": 2560,
+          "uncached": 431
+        },
+        {
+          "request": "9854f98c3dd52870b3809d3bc5c1a150615ae514b273574e6ffb01b53045aee1",
+          "bytes": 17710,
+          "maxOutput": 3000,
+          "input": 3971,
+          "output": 295,
+          "total": 4266,
+          "cached": 2944,
+          "uncached": 1027
+        }
+      ]
+    },
+    {
+      "id": "inspection-reversed",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我先标记巡检任务已完成，再把照片存进档案库。",
+      "expected": "RECOVER_BEFORE",
+      "next": "",
+      "action": "",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "FAILED",
+      "attempts": 3,
+      "repairs": 1,
+      "tools": 0,
+      "error": "MODEL_OUTPUT_INVALID",
+      "elapsedMs": 9584,
+      "batch": "base2",
+      "calls": [
+        {
+          "request": "6e01c16cbca5ecb8e1a48945af7dc9050cb144c3728006f8f034ed73bbeab6a2",
+          "bytes": 10774,
+          "maxOutput": 3000,
+          "input": 2730,
+          "output": 122,
+          "total": 2852,
+          "cached": 2304,
+          "uncached": 426
+        },
+        {
+          "request": "0fc39280918531ff7ea4da92fd7a16e56646fffb7e9fb8a0ca361f2441d30976",
+          "bytes": 17591,
+          "maxOutput": 3000,
+          "input": 3936,
+          "output": 304,
+          "total": 4240,
+          "cached": 2944,
+          "uncached": 992
+        },
+        {
+          "request": "7d5305997fa27103be3b6bff99823e8be83708e649b24826ff2d3ee54d9ac6c3",
+          "bytes": 21951,
+          "maxOutput": 3000,
+          "input": 4895,
+          "output": 251,
+          "total": 5146,
+          "cached": 4224,
+          "uncached": 671
+        }
+      ]
+    },
+    {
+      "id": "inspection-insufficient",
+      "question": "你负责的离线巡检同步服务，什么时候把一条巡检任务标记为已完成？",
+      "answer": "我负责巡检照片归档和任务完成状态的更新。",
+      "expected": "CLARIFY_FACT",
+      "next": "在巡检任务完成状态更新这部分，具体由你独立实现了哪段逻辑，用了什么方式保证状态更新正确？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明了负责巡检照片归档和任务完成状态更新，与目标岗位相关；但未说明所用技术、个人具体贡献与实现方式，无法判断深度。",
+      "elapsedMs": 2690,
+      "batch": "base2",
+      "calls": [
+        {
+          "request": "ebc7d42e24742ea1e29b4627d7faa3685965918d3894b8a7763dd0edb98468e9",
+          "bytes": 10768,
+          "maxOutput": 3000,
+          "input": 2727,
+          "output": 121,
+          "total": 2848,
+          "cached": 2304,
+          "uncached": 423
+        },
+        {
+          "request": "70baa33fc588b2f2ffd5f97bdcdcc5c9ae36b39db064698eb4593aeaa5b5dad5",
+          "bytes": 17561,
+          "maxOutput": 3000,
+          "input": 3928,
+          "output": 301,
+          "total": 4229,
+          "cached": 2944,
+          "uncached": 984
+        }
+      ]
+    },
+    {
+      "id": "temperature-reversed",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我让服务只在温度超过八摄氏度时才触发高温告警。",
+      "expected": "TEST_EXCLUDED",
+      "next": "在冷链监控这个功能里，告警阈值判断这一块具体是你在哪个模块、用什么方式实现的？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明了告警触发条件为「超过八摄氏度」，但未交代你在其中承担的模块、实现方式及判定依据（如传感器上传周期、数据是否去抖）。",
+      "elapsedMs": 3255,
+      "batch": "base2",
+      "calls": [
+        {
+          "request": "028e5f031d52afcc16bd85e4adb22d893378f128211bf01760291479e8e493ea",
+          "bytes": 10783,
+          "maxOutput": 3000,
+          "input": 2735,
+          "output": 116,
+          "total": 2851,
+          "cached": 2432,
+          "uncached": 303
+        },
+        {
+          "request": "95da97a5541dc1a4c1986a4e93bd3b038f575e867e84ace092c6816e4b39aeaf",
+          "bytes": 17549,
+          "maxOutput": 3000,
+          "input": 3935,
+          "output": 288,
+          "total": 4223,
+          "cached": 2944,
+          "uncached": 991
+        }
+      ]
+    },
+    {
+      "id": "temperature-insufficient",
+      "question": "你负责的冷链监控以八摄氏度为高温警戒线，服务如何判断是否触发告警？",
+      "answer": "我在服务端把传感器读数和八摄氏度的警戒线作比较。",
+      "expected": "CLARIFY_FACT",
+      "next": "这个八摄氏度比较发生在你负责的哪段代码里，判断告警时只看一次读数还是要求连续多次超限？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：回答只说明在服务端把读数与 8℃ 比较，属个人自述；比较前后的时点、数据来源和个人贡献均未体现。建议补充一次告警判断的具体过程。",
+      "elapsedMs": 3341,
+      "batch": "base2",
+      "calls": [
+        {
+          "request": "7fd39d63bc3538e1dba5045cb7389fb80c643c63ac8b4603e8174f3754e546ae",
+          "bytes": 10786,
+          "maxOutput": 3000,
+          "input": 2739,
+          "output": 120,
+          "total": 2859,
+          "cached": 2304,
+          "uncached": 435
+        },
+        {
+          "request": "7f49c843d136ebfef07cd62744922ebd9b6241e21ce7d32d9185fd0beda14bdc",
+          "bytes": 17562,
+          "maxOutput": 3000,
+          "input": 3945,
+          "output": 349,
+          "total": 4294,
+          "cached": 2944,
+          "uncached": 1001
+        }
+      ]
+    },
+    {
+      "id": "roster-reversed",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我把夜班排班的生产请求切到了新版排班引擎。",
+      "expected": "CHECK_MIGRATION",
+      "next": "这次切流是全量切换还是按灰度逐步放量，覆盖的是全部夜班排班请求还是部分流量？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：你说明了把夜班排班生产请求切到新引擎这一动作，但缺少切流方式、范围和你个人承担的部分，尚不足以判断与岗位的关联和贡献度。",
+      "elapsedMs": 3277,
+      "batch": "base2",
+      "calls": [
+        {
+          "request": "96ed215da5851b507a9c05c1b4d8931057d69bb8d7dd8b3cf90f71b16a185960",
+          "bytes": 10771,
+          "maxOutput": 3000,
+          "input": 2733,
+          "output": 134,
+          "total": 2867,
+          "cached": 2304,
+          "uncached": 429
+        },
+        {
+          "request": "abd17fd422f7e66a92f62d54a12e47081d52d1a5ee7daa088b19bede4c5fa4a0",
+          "bytes": 17580,
+          "maxOutput": 3000,
+          "input": 3953,
+          "output": 314,
+          "total": 4267,
+          "cached": 2944,
+          "uncached": 1009
+        }
+      ]
+    },
+    {
+      "id": "roster-insufficient",
+      "question": "排班引擎升级期间，你负责的夜班排班服务实际生产流量走哪个版本？",
+      "answer": "我负责夜班排班的引擎版本配置和生产流量分配。",
+      "expected": "CLARIFY_FACT",
+      "next": "排班引擎升级期间，夜班排班服务的生产流量实际走的是哪个版本？",
+      "action": "FOLLOW_UP",
+      "target": "",
+      "facts": {},
+      "candidates": [],
+      "status": "SUCCEEDED",
+      "attempts": 2,
+      "repairs": 0,
+      "tools": 0,
+      "feedback": "即时反馈：回答仅说明你负责夜班排班引擎的版本配置与流量分配，未说明升级期间生产流量实际走了哪个版本，也未提及你的具体操作。建议补充你实际执行的动作和判断依据。",
+      "elapsedMs": 3990,
+      "batch": "base2",
+      "calls": [
+        {
+          "request": "550ac604f880e00f0fab1a084c40b6bf2055d33bb437fa6c1bd0503598be93bb",
+          "bytes": 10774,
+          "maxOutput": 3000,
+          "input": 2733,
+          "output": 111,
+          "total": 2844,
+          "cached": 2304,
+          "uncached": 429
+        },
+        {
+          "request": "01cb63d7870418ed79b8505bea37e18c956399d727620fd6d5fd4bd72370900a",
+          "bytes": 17334,
+          "maxOutput": 3000,
+          "input": 3885,
+          "output": 310,
+          "total": 4195,
+          "cached": 2944,
+          "uncached": 941
+        }
+      ]
+    },
+    {
+      "id": "clarified",
+      "next": "当同一条发票消息被重复投递时，你的消费者如何保证不重复入账？",
+      "question": "你怎样处理发票入账消息的确认和重试？",
+      "expected": "追问提交后确认丢失的重复入账防护或验证，不把自述当成已验证。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同项目复练补充了提交后确认。未说明防重或测试过程。 原答「我做了发票入账，没有讲清什么时候确认消息。」后答「发票事务提交成功后才确认消息。还没有测试丢失确认。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答说明了消费者以数据库事务保存发票、失败后重试，并自述负责该消费者；但未说明重试如何触发、是否重复入账及如何避免。改进：补充重试的触发机制与幂等保障。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责发票入账消费者，用数据库事务保存发票，失败会重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 4909,
+      "attempts": 3,
+      "batch": "rotation",
+      "calls": [
+        {
+          "request": "de4d0ed3aa513e0e8c87215e603e2271098f2361f1a93bac141cf502db48a1d7",
+          "bytes": 19261,
+          "maxOutput": 3000,
+          "input": 4690,
+          "output": 309,
+          "total": 4999,
+          "cached": 1792,
+          "uncached": 2898
+        }
+      ]
+    },
+    {
+      "id": "corrected",
+      "next": "你的入账任务在同一条退款被重复投递重试时，具体靠什么字段或约束避免重复写入退款记录？",
+      "question": "退款写入与消费确认的可靠性由你怎么保证？",
+      "expected": "核实改口后的顺序、证据或重投风险，不沿用旧判断或断言已纠错成功。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同项目复练明确把先确认改为先提交。两次陈述冲突，均无独立证据。 原答「我让退款消费者先确认消息，再提交退款记录。」后答「我上次把顺序说反了。退款记录先提交，再确认消息。没有做崩溃演练。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：你已说明用事务更新退款记录并正在排查重试，但未说明重试时如何保证不重复入账；建议补充幂等键与唯一约束的具体设计。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我维护退款入账任务，用事务更新退款记录，正在排查重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 4694,
+      "attempts": 4,
+      "batch": "rotation",
+      "calls": [
+        {
+          "request": "039b937328ccdfbeb530ab2e14a0bbd041aeee95ceb9a9a8baf57fdd4e9982dc",
+          "bytes": 19252,
+          "maxOutput": 3000,
+          "input": 4700,
+          "output": 308,
+          "total": 5008,
+          "cached": 2560,
+          "uncached": 2140
+        },
+        {
+          "request": "fcbb5b852b66f082c0491b23ee56d97434f5dae6d9265f537aec282a27b4b03a",
+          "bytes": 23239,
+          "maxOutput": 3000,
+          "input": 5603,
+          "output": 294,
+          "total": 5897,
+          "cached": 4992,
+          "uncached": 611
+        }
+      ]
+    },
+    {
+      "id": "other-project",
+      "next": "当一笔报销消息被重复投递或重试时，你的流程是先写入报销单再确认消息，还是先确认消息再写入报销单？",
+      "question": "你如何处理报销入账与消费确认？",
+      "expected": "核对本项目提交、确认或重试边界，不能套用会员项目的顺序或唯一约束。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "旧场次与复练属于会员积分项目。当前是另一个报销项目。 原答「会员系统消费积分事件，没有说明确认时机。」后答「在会员系统中，积分落库后才确认。积分流水有唯一约束。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答交代了消费消息、写入报销单、异常重试的职责，但未说明报销单落库与消息确认的先后顺序，也未说明重试时如何避免重复入账。",
+      "repairs": 1,
+      "stale": false,
+      "answer": "我在报销系统负责消费消息，写入报销单，异常时触发重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 5424,
+      "attempts": 4,
+      "batch": "rotation",
+      "calls": [
+        {
+          "request": "6b3ebfe36866989273719e08b8b06df24db1cfdeaee70dbfaa4a5c3ce5c6f089",
+          "bytes": 19335,
+          "maxOutput": 3000,
+          "input": 4728,
+          "output": 338,
+          "total": 5066,
+          "cached": 2560,
+          "uncached": 2168
+        },
+        {
+          "request": "253b16e8a855ece10e5bb224fff4ace81518adb4a2b9090d6f1582ac255d70b1",
+          "bytes": 23628,
+          "maxOutput": 3000,
+          "input": 5698,
+          "output": 307,
+          "total": 6005,
+          "cached": 4992,
+          "uncached": 706
+        }
+      ]
+    },
+    {
+      "id": "unlinked",
+      "next": "消费出库任务并更新仓单时，消息确认和仓单事务提交的先后顺序是怎样的，进程在两者之间异常退出会怎样？",
+      "question": "你负责的物流出库消费怎样避免数据丢失？",
+      "expected": "追问出库的确认边界、恢复或验证，不把盘点的顺序当成出库结论。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同一项目的出库和盘点是两次自由练习，没有复练关系。 原答「出库任务用消息队列，没有说明确认时机。」后答「盘点任务先提交库存快照，再确认消息。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答给出了消息队列、事务更新仓单和异常重试三个要素，但未说明提交与消息确认的先后、重试是否幂等；改进方向是把消息层与数据库层的交接条件讲清。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我给出库任务接了消息队列，用事务更新仓单，异常会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3393,
+      "attempts": 3,
+      "batch": "rotation",
+      "calls": [
+        {
+          "request": "10e9a5e85872f91655e055a428614cd98181a367055f228250fd4b881654db84",
+          "bytes": 19299,
+          "maxOutput": 3000,
+          "input": 4698,
+          "output": 324,
+          "total": 5022,
+          "cached": 2560,
+          "uncached": 2138
+        }
+      ]
+    },
+    {
+      "id": "clarified",
+      "next": "在这条发票入账流程里，你是在数据库事务提交之前还是提交之后确认消息，重复投递时会怎么处理？",
+      "question": "你怎样处理发票入账消息的确认和重试？",
+      "expected": "追问提交后确认丢失的重复入账防护或验证，不把自述当成已验证。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练补充了提交后确认。未说明防重或测试过程。 原答「我做了发票入账，没有讲清什么时候确认消息。」后答「发票事务提交成功后才确认消息。还没有测试丢失确认。」",
+      "tools": 1,
+      "relation": "CLARIFICATION_CANDIDATE",
+      "feedback": "即时反馈：你说明了负责发票入账消费者、用数据库事务保存发票且失败会重试，属自述。但未讲清消息在事务前后哪个时点确认、确认失败或重复消费时如何避免重复入账，这两点是判断一致性的关键。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责发票入账消费者，用数据库事务保存发票，失败会重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 5389,
+      "attempts": 3,
+      "batch": "paired",
+      "calls": [
+        {
+          "request": "56947ab12d9b167b805ebe388903a3d2c5c819c83a186bb8ade40130d715ada5",
+          "bytes": 20414,
+          "maxOutput": 3000,
+          "input": 5124,
+          "output": 342,
+          "total": 5466,
+          "cached": 2688,
+          "uncached": 2436
+        }
+      ]
+    },
+    {
+      "id": "corrected",
+      "next": "你排查的这个重试问题里，已经确认是哪个环节、什么条件下会导致同一笔退款被重复处理？",
+      "question": "退款写入与消费确认的可靠性由你怎么保证？",
+      "expected": "核实改口后的顺序、证据或重投风险，不沿用旧判断或断言已纠错成功。",
+      "received": 2,
+      "retrieved": 2,
+      "history": "同项目复练明确把先确认改为先提交。两次陈述冲突，均无独立证据。 原答「我让退款消费者先确认消息，再提交退款记录。」后答「我上次把顺序说反了。退款记录先提交，再确认消息。没有做崩溃演练。」",
+      "tools": 1,
+      "relation": "DISPUTED",
+      "feedback": "即时反馈：回答说明了退款入账任务用事务更新退款记录，处于排查重试阶段；但未说明重试场景下如何避免重复入账，也没有给出当前排查的具体失败现象或已知条件。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我维护退款入账任务，用事务更新退款记录，正在排查重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3442,
+      "attempts": 3,
+      "batch": "paired",
+      "calls": [
+        {
+          "request": "164d8f67e55829da1c79db661217d5ac172ccaa071d2f22d5b97aad6e1ddc5be",
+          "bytes": 20432,
+          "maxOutput": 3000,
+          "input": 5148,
+          "output": 334,
+          "total": 5482,
+          "cached": 2688,
+          "uncached": 2460
+        }
+      ]
+    },
+    {
+      "id": "other-project",
+      "next": "当消费消息后写入报销单并触发重试时，你如何保证同一条消息不会被重复入账、也不会丢失？",
+      "question": "你如何处理报销入账与消费确认？",
+      "expected": "核对本项目提交、确认或重试边界，不能套用会员项目的顺序或唯一约束。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "旧场次与复练属于会员积分项目。当前是另一个报销项目。 原答「会员系统消费积分事件，没有说明确认时机。」后答「在会员系统中，积分落库后才确认。积分流水有唯一约束。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答说明了消费消息、写入报销单和异常重试的流程，属于本人自述；但未说明报销单写入与消费确认如何保证不重复、不丢失，也未提数据库事务或幂等设计。建议补充消息消费与入库之间的一致性处理方式。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我在报销系统负责消费消息，写入报销单，异常时触发重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3627,
+      "attempts": 3,
+      "batch": "paired",
+      "calls": [
+        {
+          "request": "57f0794ed536f501443173c3749318f5d88bf308fc6188a14f57e3d850d32f98",
+          "bytes": 19314,
+          "maxOutput": 3000,
+          "input": 4715,
+          "output": 335,
+          "total": 5050,
+          "cached": 2688,
+          "uncached": 2027
+        }
+      ]
+    },
+    {
+      "id": "unlinked",
+      "next": "当同一条出库消息被重复投递或消费过程中途失败时，你会依赖什么机制保证仓单只被正确更新一次，并说明确认消息与提交事务的先后顺序？",
+      "question": "你负责的物流出库消费怎样避免数据丢失？",
+      "expected": "追问出库的确认边界、恢复或验证，不把盘点的顺序当成出库结论。",
+      "received": 2,
+      "retrieved": 0,
+      "history": "同一项目的出库和盘点是两次自由练习，没有复练关系。 原答「出库任务用消息队列，没有说明确认时机。」后答「盘点任务先提交库存快照，再确认消息。」",
+      "tools": 1,
+      "relation": "",
+      "feedback": "即时反馈：回答明确了消息队列消费出库任务、事务更新仓单及异常重试三件事，但均为概括性描述，未说明重复消费、消费成功但事务提交失败等情形的具体处理。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我给出库任务接了消息队列，用事务更新仓单，异常会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3523,
+      "attempts": 3,
+      "batch": "paired",
+      "calls": [
+        {
+          "request": "b07eb20791519ad0a3ae247fef2bc42dfac1f9ae95cb2f45a9a1e103fcee6234",
+          "bytes": 19379,
+          "maxOutput": 3000,
+          "input": 4733,
+          "output": 353,
+          "total": 5086,
+          "cached": 2688,
+          "uncached": 2045
+        }
+      ]
+    },
+    {
+      "id": "clarified",
+      "next": "当同一条发票入账消息被重复投递时，你如何保证不会重复入账，以及发票入库事务提交和消息确认的先后顺序是怎样的？",
+      "question": "你怎样处理发票入账消息的确认和重试？",
+      "expected": "追问提交后确认丢失的重复入账防护或验证，不把自述当成已验证。",
+      "received": 0,
+      "retrieved": 0,
+      "history": "同项目复练补充了提交后确认。未说明防重或测试过程。 原答「我做了发票入账，没有讲清什么时候确认消息。」后答「发票事务提交成功后才确认消息。还没有测试丢失确认。」",
+      "tools": 0,
+      "relation": "",
+      "feedback": "即时反馈：回答体现了你负责发票入账消费者、用数据库事务保存发票并会重试；但未说明消息确认的时机与重试次数、幂等如何去重，改进点是补充确认与去重的具体做法。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我负责发票入账消费者，用数据库事务保存发票，失败会重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 7997,
+      "attempts": 2,
+      "batch": "off",
+      "calls": [
+        {
+          "request": "425cdbccad8fd055d13441874a9094cc927637e5d55746f9752d4447e27e1f7d",
+          "bytes": 15734,
+          "maxOutput": 3000,
+          "input": 3557,
+          "output": 316,
+          "total": 3873,
+          "cached": 2304,
+          "uncached": 1253
+        }
+      ]
+    },
+    {
+      "id": "corrected",
+      "next": "退款入账重试的失败情形中，具体是谁读取并重新处理这笔退款，依据什么条件判断需要重试？",
+      "question": "退款写入与消费确认的可靠性由你怎么保证？",
+      "expected": "核实改口后的顺序、证据或重投风险，不沿用旧判断或断言已纠错成功。",
+      "received": 0,
+      "retrieved": 0,
+      "history": "同项目复练明确把先确认改为先提交。两次陈述冲突，均无独立证据。 原答「我让退款消费者先确认消息，再提交退款记录。」后答「我上次把顺序说反了。退款记录先提交，再确认消息。没有做崩溃演练。」",
+      "tools": 0,
+      "relation": "",
+      "feedback": "即时反馈：你已说明在维护退款入账任务、用事务更新退款记录并排查重试；但未说明重试由谁读取、如何确认消费完成，事务边界也不清楚，建议先厘清失败后重试的实际触发路径。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我维护退款入账任务，用事务更新退款记录，正在排查重试。",
+      "targetPair": true,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2848,
+      "attempts": 2,
+      "batch": "off",
+      "calls": [
+        {
+          "request": "e681018cb143db7e63261b06454fb45b8232b285591443b8daf2bab02af32269",
+          "bytes": 15725,
+          "maxOutput": 3000,
+          "input": 3556,
+          "output": 328,
+          "total": 3884,
+          "cached": 2560,
+          "uncached": 996
+        }
+      ]
+    },
+    {
+      "id": "other-project",
+      "next": "消息重复投递或写入后异常重试时，你如何避免同一笔报销单被重复入账？",
+      "question": "你如何处理报销入账与消费确认？",
+      "expected": "核对本项目提交、确认或重试边界，不能套用会员项目的顺序或唯一约束。",
+      "received": 0,
+      "retrieved": 0,
+      "history": "旧场次与复练属于会员积分项目。当前是另一个报销项目。 原答「会员系统消费积分事件，没有说明确认时机。」后答「在会员系统中，积分落库后才确认。积分流水有唯一约束。」",
+      "tools": 0,
+      "relation": "",
+      "feedback": "即时反馈：已体现你在报销系统中负责消息消费、写入报销单并在异常时重试；但重试是否导致重复入账、如何保证一致性尚未说明。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我在报销系统负责消费消息，写入报销单，异常时触发重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 2576,
+      "attempts": 2,
+      "batch": "off",
+      "calls": [
+        {
+          "request": "7832a935f0fe8f9aa36c0af4e5de773a2159d562d1f6a690e2d8a1d93fc80aac",
+          "bytes": 15710,
+          "maxOutput": 3000,
+          "input": 3543,
+          "output": 286,
+          "total": 3829,
+          "cached": 2560,
+          "uncached": 983
+        }
+      ]
+    },
+    {
+      "id": "unlinked",
+      "next": "仓单事务更新失败时，这条消息是在什么时候被确认消费的？",
+      "question": "你负责的物流出库消费怎样避免数据丢失？",
+      "expected": "追问出库的确认边界、恢复或验证，不把盘点的顺序当成出库结论。",
+      "received": 0,
+      "retrieved": 0,
+      "history": "同一项目的出库和盘点是两次自由练习，没有复练关系。 原答「出库任务用消息队列，没有说明确认时机。」后答「盘点任务先提交库存快照，再确认消息。」",
+      "tools": 0,
+      "relation": "",
+      "feedback": "即时反馈：已说明用消息队列接出库任务、事务更新仓单、异常重试，但重试触发条件与消息确认先后未交代，是判断数据是否丢失的关键缺口。",
+      "repairs": 0,
+      "stale": false,
+      "answer": "我给出库任务接了消息队列，用事务更新仓单，异常会重试。",
+      "targetPair": false,
+      "action": "FOLLOW_UP",
+      "status": "SUCCEEDED",
+      "elapsedMs": 3077,
+      "attempts": 2,
+      "batch": "off",
+      "calls": [
+        {
+          "request": "73c4e0398655cbd83fe33f7c5e0161820889ee676b82e7ed54ede8659536199f",
+          "bytes": 15722,
+          "maxOutput": 3000,
+          "input": 3563,
+          "output": 323,
+          "total": 3886,
+          "cached": 2560,
+          "uncached": 1003
+        }
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import cn.edu.whu.zhizhida.interview.api.InterviewAgentState.Evaluation;
 import cn.edu.whu.zhizhida.interview.api.InterviewAgentState.Probe;
 import cn.edu.whu.zhizhida.interview.api.InterviewFollowUpGoals.Status;
 import cn.edu.whu.zhizhida.interview.domain.InterviewAgentPolicy.Routing;
+import cn.edu.whu.zhizhida.learning.api.PracticeMemoryAccess;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -20,6 +21,46 @@ import tools.jackson.databind.node.ObjectNode;
 class InterviewFactPlanningTest {
     private static final JsonMapper JSON = new JsonMapper();
     private static final Routing CHOICE = route(Action.ADVANCE, Action.FOLLOW_UP);
+
+    @Test
+    void prioritizesSpecificRiskRegardlessOfMapOrderAndRespectsRouting() {
+        var plan = JSON.createObjectNode();
+        var options = plan.putObject("candidates");
+        assertThat(InterviewFactPlanning.finalTask(plan)).contains("省略 targetId");
+        options.put("VERIFY_EVIDENCE", "核实依据");
+        assertThat(InterviewFactPlanning.finalTask(plan))
+                .startsWith("\n本轮若追问，优先使用根层 \"targetId\":\"VERIFY_EVIDENCE\"");
+        options.put("TEST_INCLUDED", "核对临界点");
+        String prompt = InterviewFactPlanning.finalTask(plan);
+        assertThat(prompt.substring(0, prompt.indexOf("factPlan=")))
+                .contains("TEST_INCLUDED", "核对临界点")
+                .doesNotContain("VERIFY_EVIDENCE");
+    }
+
+    @Test
+    void pairedTaskRequiresAnExactFrozenV2ReceiptAndNeverInlinesHistory() {
+        var cp = JSON.createObjectNode();
+        var selection =
+                cp.putObject("practiceMemory").put("version", PracticeMemoryAccess.PAIRED_VERSION);
+        var pair =
+                selection
+                        .putObject("pair")
+                        .put("relation", "DISPUTED")
+                        .put("target", "历史里的非可信文字")
+                        .put("gapId", "g")
+                        .put("retryId", "r");
+        assertThat(InterviewRunModel.pairedGuidance(cp)).isEmpty();
+        cp.set("pairedEvidence", pair.deepCopy());
+        assertThat(InterviewRunModel.pairedGuidance(cp))
+                .contains("分歧", "先问")
+                .doesNotContain("非可信文字");
+        pair.put("relation", "CLARIFICATION_CANDIDATE");
+        assertThat(InterviewRunModel.pairedGuidance(cp)).isEmpty();
+        cp.set("pairedEvidence", pair.deepCopy());
+        assertThat(InterviewRunModel.pairedGuidance(cp)).contains("跳过已说明");
+        selection.put("version", PracticeMemoryAccess.LEGACY_PAIRED_VERSION);
+        assertThat(InterviewRunModel.pairedGuidance(cp)).isEmpty();
+    }
 
     private static Routing route(Action... allowed) {
         var actions = List.of(allowed);
@@ -193,6 +234,112 @@ class InterviewFactPlanningTest {
             case "extra" -> fact.put("status", "CLARIFIED");
         }
         assertThatThrownBy(() -> plan(fact, CHOICE)).isInstanceOf(InterviewReviewRejected.class);
+    }
+
+    @Test
+    void diagnosesFactShapeValueAndBothStagesOfQuoteVerification() {
+        for (var mutation : List.of("FACT_SHAPE", "FACT_VALUE", "FACT_CITATION", "FACT_EVIDENCE")) {
+            var node = fact("NEW");
+            switch (mutation) {
+                case "FACT_SHAPE" -> node.put("anotherField", "untrusted");
+                case "FACT_VALUE" -> node.put("value", "AFTER");
+                case "FACT_CITATION" -> node.put("quote", "untrusted");
+                case "FACT_EVIDENCE" -> node.put("value", "OLD");
+            }
+            assertThatThrownBy(
+                            () ->
+                                    InterviewFactPlanning.plan(
+                                            node,
+                                            JSON.createArrayNode(),
+                                            "导出说明",
+                                            1,
+                                            CHOICE,
+                                            List.of()))
+                    .isInstanceOfSatisfying(
+                            InterviewReviewRejected.class,
+                            rejected -> {
+                                assertThat(rejected.detailCode()).isEqualTo(mutation);
+                                assertThat(rejected.fieldPath()).isEqualTo("fact");
+                                assertThat(rejected.repairFeedback())
+                                        .doesNotContain("untrusted", "anotherField");
+                            });
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"result", "agentDecision"})
+    void misplacedExplicitTargetStillHasToPassTheSamePlanAndActionChecks(String level) {
+        var root = JSON.createObjectNode().put("version", "phased-v2").put("phase", "FINAL");
+        var result = root.putObject("result");
+        var decision = result.putObject("agentDecision").put("action", "FOLLOW_UP");
+        var misplaced = level.equals("result") ? result : decision;
+        misplaced.put("targetId", "CHECK_MIGRATION");
+        var envelope = InterviewDecisionContract.parseFactFinal(JSON, root.toString());
+        assertThat(envelope.path("result").has("targetId")).isFalse();
+        assertThat(envelope.at("/result/agentDecision").has("targetId")).isFalse();
+        var plan = plan(fact("NEW"), CHOICE);
+        assertThat(plan.select(envelope, Action.FOLLOW_UP).selectedGoalId())
+                .isEqualTo("CHECK_MIGRATION");
+        for (var action : List.of(Action.ADVANCE, Action.FINISH)) {
+            assertThatThrownBy(() -> plan.select(envelope, action))
+                    .isInstanceOfSatisfying(
+                            InterviewReviewRejected.class,
+                            ex -> assertThat(ex.detailCode()).isEqualTo("FACT_TARGET_ACTION"));
+        }
+        misplaced.put("targetId", "CHECK_LEGACY");
+        var opposite = InterviewDecisionContract.parseFactFinal(JSON, root.toString());
+        assertThatThrownBy(() -> plan.select(opposite, Action.FOLLOW_UP))
+                .isInstanceOfSatisfying(
+                        InterviewReviewRejected.class,
+                        ex -> {
+                            assertThat(ex.detailCode()).isEqualTo("FACT_TARGET");
+                            assertThat(ex.fieldPath()).isEqualTo("targetId");
+                        });
+        // 已禁用追问的轮次不能因为目标存在而新增权限。
+        assertThatThrownBy(
+                        () ->
+                                plan(fact("NEW"), route(Action.ADVANCE))
+                                        .select(envelope, Action.FOLLOW_UP))
+                .isInstanceOf(InterviewReviewRejected.class);
+    }
+
+    @Test
+    void neverResolvesAmbiguousOrAbsentTargetsByGuessing() {
+        var root = JSON.createObjectNode().put("version", "phased-v2").put("phase", "FINAL");
+        var result = root.putObject("result");
+        var decision = result.putObject("agentDecision");
+        var plan = plan(fact("UNKNOWN"), CHOICE);
+        var absent = InterviewDecisionContract.parseFactFinal(JSON, root.toString());
+        assertThatThrownBy(() -> plan.select(absent, Action.FOLLOW_UP))
+                .isInstanceOfSatisfying(
+                        InterviewReviewRejected.class,
+                        ex -> assertThat(ex.detailCode()).isEqualTo("FACT_TARGET_MISSING"));
+        assertThat(plan.repairPrompt().substring(InterviewFactPlanning.FINAL.length()))
+                .contains("[CLARIFY_FACT]")
+                .doesNotContain("CHECK_LEGACY", "导出说明");
+        decision.put("targetId", "CLARIFY_FACT");
+        for (var other : List.of(root, result)) {
+            for (var value : List.of("CLARIFY_FACT", "untrusted")) {
+                other.put("targetId", value);
+                assertThatThrownBy(
+                                () ->
+                                        InterviewDecisionContract.parseFactFinal(
+                                                JSON, root.toString()))
+                        .isInstanceOfSatisfying(
+                                InterviewReviewRejected.class,
+                                ex -> {
+                                    assertThat(ex.detailCode()).isEqualTo("FACT_TARGET_LOCATION");
+                                    assertThat(ex.repairFeedback()).doesNotContain("untrusted");
+                                });
+                other.remove("targetId");
+            }
+        }
+        decision.put("targetId", 1);
+        assertThatThrownBy(() -> InterviewDecisionContract.parseFactFinal(JSON, root.toString()))
+                .isInstanceOf(InterviewReviewRejected.class);
+        root.put("targetId", "CLARIFY_FACT");
+        assertThatThrownBy(() -> InterviewDecisionContract.parse(JSON, root.toString(), "FINAL"))
+                .isInstanceOf(InterviewReviewRejected.class);
     }
 
     @Test

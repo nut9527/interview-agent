@@ -53,6 +53,8 @@ public final class StructuredOutput {
                     "phase",
                     "result",
                     "checks",
+                    "fact",
+                    "targetId",
                     "knowledgeQuestions",
                     "knowledgeQuestion",
                     "knowledgeQuestionSource",

@@ -159,10 +159,10 @@ jobs:
           key: maven-${{ runner.os }}-java21-mq-${{ hashFiles('backend/pom.xml', 'backend/.mvn/project-parent/pom.xml') }}
           restore-keys: maven-${{ runner.os }}-java21-mq-
       - name: Prepare the broker fault suite
-        # 故障验收离线运行，先缓存 Maven 依赖和隔离集群使用的镜像。
+        # 先通过 Failsafe 运行无外部依赖的传输测试，确保离线验收所需的 JUnit 引擎已下载。
         working-directory: backend
         run: |
-          mvn -B -ntp -DskipTests -Djacoco.skip=true verify
+          mvn -B -ntp -Djacoco.skip=true -Dit.test=RocketTransportTest test-compile failsafe:integration-test failsafe:verify
           printf '%s\n' apache/rocketmq:5.3.2 mysql:8.4 redis:7.4.2 | xargs -n1 -P3 docker pull
       - name: Exercise RocketMQ delivery and recovery with owned fault targets
         run: node scripts/verify-run-retry-live.mjs

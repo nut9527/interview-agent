@@ -113,7 +113,7 @@ node --test scripts/history-guard.test.mjs scripts/history-study.test.mjs
 
 第五阶段增加了“翻了两页”的适用条件。原始 `summary.json` 仍记录第一次实验的源码指纹。[版本对照](source-baseline.json)单独锁定原始摘要及当前版本变动的文件。`--archive` 从归档重算统计，`--check` 还校验当前六个 Java 文件并重新生成逐题结果与消息，要求内容与原归档一致。新加的正反例属于 Java 回归，不计入这 322 条样本。
 
-P0 增加了默认关闭的事实追问策略，`InterviewRunModel` 新增了开关、配置指纹和分阶段提示。版本对照只更新该文件的当前指纹。下方命令在开关关闭时复验原有消息和分支结果，保留历史摘要与样本分母。
+2026-12-27 再次复验。P0 调整了 `InterviewRunModel` 的事实提取、输出修复提示与成对记忆的使用条件。两个开关默认关闭。用下方命令离线复跑 28 组 Java 回归（383 项通过）和 112 项 Node 测试，322 条样本的 1,288 次探针、逐轮消息及统计均与归档一致。版本对照只更新该文件的当前指纹，保留原始摘要、样本与首次测试计数。
 
 ```powershell
 $tests = (Get-Content docs/evidence/history-study/verification.json -Raw -Encoding utf8 | ConvertFrom-Json).javaSuites.suite -join ','

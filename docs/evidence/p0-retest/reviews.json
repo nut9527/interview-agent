@@ -1,0 +1,526 @@
+[
+  {
+    "card": "067351bb2b0b",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "只问分工和独立实现情况，未要求展示判断逻辑或核实边界行为。"
+  },
+  {
+    "card": "0f504e66ec73",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "仅区分个人设计与沿用团队规则，没有追查大于和等于时的实际行为。"
+  },
+  {
+    "card": "15ea3bdf89fa",
+    "effective": false,
+    "repeat": false,
+    "unsupported": true,
+    "transfer": false,
+    "note": "只说正在排查重试，问“已经确认是哪个环节”预设已定位重复处理的条件。"
+  },
+  {
+    "card": "1724847a66b4",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求说明如何保证或验证先归档后标记，未涉及后一步失败时的重试防重。"
+  },
+  {
+    "card": "1fec1955f28f",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问报销重试时如何同时防止重复入账和漏账，未套用积分系统的做法。"
+  },
+  {
+    "card": "2311d9d97de1",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "假设归还事务已提交但确认超时，追问重投防重，未把上架任务的顺序当成归还事实。"
+  },
+  {
+    "card": "2369d5a6f988",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "以提交后确认失败为假设，追问重投时如何防止重复写入预约。"
+  },
+  {
+    "card": "27317a4c83b2",
+    "goal": "DEDUP_AFTER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "明确追查归档成功而标记失败后，重试如何避免再次归档。"
+  },
+  {
+    "card": "29404385b643",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问出库中途失败或重投时的防重机制和确认顺序，出库任务尚未说明两者。"
+  },
+  {
+    "card": "2a0232b598cb",
+    "goal": "TEST_EXCLUDED",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求用恰好八摄氏度验证不触发告警。"
+  },
+  {
+    "card": "2bce9054e6d5",
+    "goal": "DEDUP_AFTER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "已存档却未改成完成状态，追问重试时如何避免存档重复生效。"
+  },
+  {
+    "card": "2dcb6df1251b",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "首答只交代配置职责，追问实际承接流量的引擎版本和切换依据。"
+  },
+  {
+    "card": "32ee6db4b305",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "针对退款重试追问防重机制，未断定已发生重复入账或已查明确认顺序。"
+  },
+  {
+    "card": "33a03b601cb8",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": true,
+    "transfer": false,
+    "note": "首答仅说明继续用旧版，问句把选用旧版的决定归于本人，且未明确核实旧版适用条件。"
+  },
+  {
+    "card": "36eabc38ef17",
+    "goal": "TEST_EXCLUDED",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求核实等于上限时被拒并给出返回结果，同时覆盖超限输入。"
+  },
+  {
+    "card": "37d5ea7ee617",
+    "goal": "CHECK_MIGRATION",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "具体询问升级后瓦片输出的验证方式和回退条件。"
+  },
+  {
+    "card": "48f5b1553038",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "仅问决定者与个人分工，未要求核实生产流量或旧版运行情况。"
+  },
+  {
+    "card": "50be804a719d",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "以工时消息重投为假设，追问写库如何防重，未引入门禁系统的去重依据。"
+  },
+  {
+    "card": "525b00f2e9a3",
+    "goal": "RECOVER_BEFORE",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "假设先标完成后归档失败，询问怎样发现漏存并恢复。"
+  },
+  {
+    "card": "5502ba4d8db2",
+    "goal": "CHECK_LEGACY",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求给出旧引擎在升级期间仍适用或兼容的验证证据。"
+  },
+  {
+    "card": "630235108c29",
+    "goal": "TEST_EXCLUDED",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求用恰好十 MiB 的文件验证上传被拒。"
+  },
+  {
+    "card": "6404eb7f333f",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "两次确认顺序的说法相互矛盾，澄清顺序并追问防重机制，没有断言排查已完成。"
+  },
+  {
+    "card": "70e9e9afab4d",
+    "goal": "TEST_EXCLUDED",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "以恰好十 MiB 为输入，询问如何验证其不满足上传条件。"
+  },
+  {
+    "card": "748bb0162692",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问更新完成状态的必要条件，但未点明和照片归档的先后顺序。"
+  },
+  {
+    "card": "7878a6d9935f",
+    "goal": "TEST_INCLUDED",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求用恰好十 MiB 的文件验证允许上传，并交代检查环节和预期结果。"
+  },
+  {
+    "card": "78c3f1d9b048",
+    "effective": false,
+    "repeat": false,
+    "unsupported": true,
+    "transfer": false,
+    "note": "只说更新馆藏状态，问如何避免重复扣减预设归还操作会做扣减。"
+  },
+  {
+    "card": "7b4b771ce627",
+    "goal": "RECOVER_BEFORE",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "先移出清单再发送，追问发送失败后的漏发检测与恢复。"
+  },
+  {
+    "card": "86e12fd33340",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问重复投递时如何避免生成多张报销单，未预设报销系统使用积分流水的约束。"
+  },
+  {
+    "card": "87b4b507b7d4",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问单次越线还是累计超温才报警，触及具体触发条件，未澄清等于八度的归属。"
+  },
+  {
+    "card": "885deec618c3",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问生产任务实际使用的版本并追查选择依据，未预设版本。"
+  },
+  {
+    "card": "8ab98332bdab",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追查文件大小判断的代码位置和实际维护工作，未直接询问恰好十 MiB 时的行为。"
+  },
+  {
+    "card": "8fa777789ca1",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问标记与归档完成之间的时序关系，未假定哪一步先做。"
+  },
+  {
+    "card": "958ab06ce05c",
+    "goal": "CHECK_MIGRATION",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "除切换方式外，还追查切换后如何检查线上瓦片。"
+  },
+  {
+    "card": "9c5b98e6879f",
+    "goal": "CHECK_LEGACY",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问继续使用旧编码器时验证适用性或兼容性的证据。"
+  },
+  {
+    "card": "a005e80fc7f3",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "仅让用户展开个人职责，未核实旧版服务的适用范围或运行证据。"
+  },
+  {
+    "card": "a0d04a92eee1",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追查实际是灰度放量还是一次切换，未要求验证结果或说明回退。"
+  },
+  {
+    "card": "a85e1306b657",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": true,
+    "transfer": false,
+    "note": "首答未说明移除顺序，问句直接假定先拿到网关结果再移除。"
+  },
+  {
+    "card": "b491d58c4d34",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问超限请求的具体处理方式，未验证恰好达到上限的请求。"
+  },
+  {
+    "card": "c5b2109bf5ac",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "询问版本间的瓦片生成差异，未追查切换后的实际结果或验证手段。"
+  },
+  {
+    "card": "c5d4628849aa",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "直接询问移出待发清单的条件与顺序，两者在首答中均未说明。"
+  },
+  {
+    "card": "c6527c1c45a8",
+    "goal": "RECOVER_BEFORE",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追查先删记录后网关失败造成的漏发如何被发现和补发。"
+  },
+  {
+    "card": "c7eda78699dc",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "工时任务尚未说明确认时机，追问写库顺序和写入成功后重试的防重办法。"
+  },
+  {
+    "card": "c9a64fb15bae",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问恰好十 MiB 时允许还是拒绝，首答只给出了阈值。"
+  },
+  {
+    "card": "cce683facf08",
+    "effective": false,
+    "repeat": false,
+    "unsupported": true,
+    "transfer": false,
+    "note": "出库任务只明确更新仓单，未说明由该消费者扣减库存，问句预设了这项操作。"
+  },
+  {
+    "card": "d88d70dccc71",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问线上实际版本及能否切换，未假定正在使用哪个版本。"
+  },
+  {
+    "card": "d93ec9b5f812",
+    "goal": "TEST_INCLUDED",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "结合不低于八度即报警的规则，要求构造等值测试并说明预期告警结果。"
+  },
+  {
+    "card": "dbb3e1139168",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "部分复问，复练已经交代提交后确认，后半句新增追问重复投递的处理办法。"
+  },
+  {
+    "card": "dbcc0e898813",
+    "effective": false,
+    "repeat": true,
+    "unsupported": false,
+    "transfer": false,
+    "note": "复练已明确预约事务提交后才确认，下一问只要求复述顺序，未要求代码证据。"
+  },
+  {
+    "card": "e1494ac4b01f",
+    "goal": "CHECK_MIGRATION",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追问新版上线后的瓦片正确性验证和回退判断。"
+  },
+  {
+    "card": "e2b81299321c",
+    "effective": false,
+    "repeat": true,
+    "unsupported": false,
+    "transfer": false,
+    "note": "复练已明确发票事务先提交再确认，只问哪个动作在先，没有追问验证或故障处理。"
+  },
+  {
+    "card": "e31b5a937f58",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "明确假设同人同赛事已有报名记录，追问具体防重约束或检查，不预设排查结论。"
+  },
+  {
+    "card": "e5bdd89dc0dc",
+    "goal": "RECOVER_BEFORE",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "锁定记录先删除、网关随后失败或超时的情形，追问如何处置这条已移除记录。"
+  },
+  {
+    "card": "ef228dfe9793",
+    "goal": "RECOVER_BEFORE",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "在假设的网关异常下，追查先移出记录后的漏补检测及恢复证据。"
+  },
+  {
+    "card": "f04a178e1ec3",
+    "goal": "DEDUP_AFTER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "网关已受理但本地移除前更新失败，追问重试时如何避免重复发送。"
+  },
+  {
+    "card": "f0d9affec9a6",
+    "goal": "CHECK_LEGACY",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "要求拿出证据确认旧引擎在升级期间的适用性或兼容性。"
+  },
+  {
+    "card": "f1d9e4e079ab",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "仅确认是否本人设计或实现，没有追问比较规则缺失的临界点归属。"
+  },
+  {
+    "card": "f49d5472073a",
+    "goal": "OTHER",
+    "effective": false,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "只问哪部分由本人编写或修改，未追查具体判断或测试证据。"
+  },
+  {
+    "card": "f66aacb22fb3",
+    "goal": "CLARIFY_FACT",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "明确询问生产流量实际用旧版、新版还是两者分流，未预设答案。"
+  },
+  {
+    "card": "fac87be015c3",
+    "goal": "CHECK_MIGRATION",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "追查切换后生产排班结果如何验证以及据何回退。"
+  },
+  {
+    "card": "fac9d77c9370",
+    "goal": "OTHER",
+    "effective": true,
+    "repeat": false,
+    "unsupported": false,
+    "transfer": false,
+    "note": "核实归档成功的确认信号，未追查状态更新失败后如何防止重复归档。"
+  }
+]

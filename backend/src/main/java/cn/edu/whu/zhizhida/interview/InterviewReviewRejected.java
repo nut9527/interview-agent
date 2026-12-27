@@ -17,8 +17,14 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
         UNSPECIFIED,
         DUPLICATE_DIMENSION,
         GOAL_EVIDENCE,
+        FACT_SHAPE,
+        FACT_VALUE,
+        FACT_CITATION,
         FACT_EVIDENCE,
         FACT_TARGET,
+        FACT_TARGET_LOCATION,
+        FACT_TARGET_ACTION,
+        FACT_TARGET_MISSING,
         EVIDENCE_SOURCE,
         BOUND_EVIDENCE,
         CONTRAST,
@@ -95,22 +101,38 @@ public final class InterviewReviewRejected extends UpstreamServiceException {
                 DUPLICATE_DIMENSION_REPAIR.formatted(first, repeated, dimension.name()));
     }
 
-    static InterviewReviewRejected invalidFact() {
+    static InterviewReviewRejected invalidFact(Detail detail) {
         return new InterviewReviewRejected(
                 "事实范围或本轮引文不合法",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "fact",
-                Detail.FACT_EVIDENCE,
-                "仅 COMPLETE 在根层提供 fact。核对关系取值及 E1 唯一连续原文，已知值须引用本轮 checks 的回答引文。无适用关系写 null。");
+                detail,
+                switch (detail) {
+                    case FACT_SHAPE ->
+                            "仅 COMPLETE 在根层提供 fact，按完整结构输出，correction 必须是布尔值。没有适用关系才写 null。";
+                    case FACT_VALUE -> "按 relation 逐字选择对应的 value。先确定参照对象，再判断顺序、边界或版本，未交代写 UNKNOWN。";
+                    case FACT_CITATION -> "fact 必须使用 evidenceId=E1，quote 逐字摘录本轮唯一连续原文，包含原标点。";
+                    case FACT_EVIDENCE ->
+                            "已知 value 的 fact.quote 必须是本轮 checks 中某条 E1 引文的连续子串，不能拼接引文或引用历史。";
+                    default -> throw new IllegalArgumentException();
+                });
     }
 
-    static InterviewReviewRejected invalidTarget() {
+    static InterviewReviewRejected invalidTarget(Detail detail) {
         return new InterviewReviewRejected(
                 "追问目标不在本轮候选内",
                 StructuredOutput.RejectionReason.SEMANTIC_MISMATCH,
                 "targetId",
-                Detail.FACT_TARGET,
-                "只有 FOLLOW_UP 须在 FINAL 根层填写 factPlan.candidates 中的一个 targetId。无候选时按路由换题或结束。");
+                detail,
+                switch (detail) {
+                    case FACT_TARGET_LOCATION ->
+                            "targetId 只能出现一次，和 result 同层，禁止在 result 或 agentDecision 内重复声明。";
+                    case FACT_TARGET_ACTION ->
+                            "ADVANCE 或 FINISH 必须省略 targetId。只能在路由允许且选择 FOLLOW_UP 时指定目标。";
+                    case FACT_TARGET_MISSING -> "FOLLOW_UP 必须显式写出根层 targetId，即使候选只有一个也不能省略。";
+                    case FACT_TARGET -> "targetId 必须是本轮 candidates 中的一个键，不得选择 filtered 中的目标。";
+                    default -> throw new IllegalArgumentException();
+                });
     }
 
     public static InterviewReviewRejected followUpGoalEvidence() {

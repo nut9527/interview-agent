@@ -202,7 +202,13 @@ final class InterviewValidateStage {
                         cp,
                         RunEvidence.binding(execution, evidence.verifiedReviewSources(execution))))
             throw new RunFailureException("RUN_CHECKPOINT_INVALID");
-        var plan = InterviewFactPlanning.plan(action, execution.pending(), execution.context());
+        InterviewFactPlanning.Plan plan;
+        try {
+            plan = InterviewFactPlanning.plan(action, execution.pending(), execution.context());
+        } catch (InterviewReviewRejected invalidSavedAction) {
+            // 之前已通过校验的 ACTION 无法重建，不能用新的 FINAL 响应修补已损坏的检查点。
+            throw new RunFailureException("RUN_CHECKPOINT_INVALID");
+        }
         if (!cp.path("factPlan").equals(json.valueToTree(plan)))
             throw new RunFailureException("RUN_CHECKPOINT_INVALID");
         return plan;
@@ -218,13 +224,13 @@ final class InterviewValidateStage {
         store.checkpoint(c, cp.toString(), "VALIDATE", "output.validating", "正在校验本轮结果");
         InterviewSession candidate;
         var material = cp.path(MaterialDecisionHandoff.CHECKPOINT);
+        var factPlan = verifiedPlan(execution);
         try {
             candidate =
                     telemetry.observe(
                             Stage.VALIDATE,
                             () -> {
                                 String content = cp.path("response").path("content").asString();
-                                var factPlan = verifiedPlan(execution);
                                 var envelope =
                                         factPlan != null
                                                 ? InterviewDecisionContract.parseFactFinal(
@@ -388,10 +394,11 @@ final class InterviewValidateStage {
                                                                     context,
                                                                     cp.path("evidenceReview"),
                                                                     cp.has("evidenceDirectory"),
-                                                                    cp.get("followUpTarget"))
-                                                            + (cp.has("factPlan")
-                                                                    ? InterviewFactPlanning.FINAL
-                                                                    : "")));
+                                                                    cp.get("followUpTarget"),
+                                                                    factPlan != null)
+                                                            + (factPlan == null
+                                                                    ? ""
+                                                                    : factPlan.repairPrompt())));
             store.repair(c, cp.toString());
             log.info(
                     "run.repair_scheduled runId={} attemptId={} epoch={} phase=VALIDATE",

@@ -2,6 +2,7 @@ package cn.edu.whu.zhizhida.interview;
 
 import cn.edu.whu.zhizhida.common.StructuredOutput;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import tools.jackson.databind.DeserializationFeature;
@@ -284,12 +285,23 @@ public final class InterviewDecisionContract {
     public static JsonNode parseFactAction(ObjectMapper json, String text) {
         var action = parseEnvelope(json, text, "ACTION", "fact");
         if (action.has("fact") != "COMPLETE".equals(action.path("action").asString()))
-            throw InterviewReviewRejected.invalidFact();
+            throw InterviewReviewRejected.invalidFact(InterviewReviewRejected.Detail.FACT_SHAPE);
         return action;
     }
 
     public static JsonNode parseFactFinal(ObjectMapper json, String text) {
-        return parseEnvelope(json, text, "FINAL", "targetId");
+        var root = (ObjectNode) parseEnvelope(json, text, "FINAL", "targetId");
+        var result = (ObjectNode) root.path("result");
+        var decision = result.path("agentDecision");
+        // 只为事实协议归位唯一、显式的选择。重复声明即使值相同也拒绝，不代选、不推断动作。
+        for (var section : List.of(result, decision)) {
+            if (!section.has("targetId")) continue;
+            if (root.has("targetId") || !section.path("targetId").isString())
+                throw InterviewReviewRejected.invalidTarget(
+                        InterviewReviewRejected.Detail.FACT_TARGET_LOCATION);
+            root.set("targetId", ((ObjectNode) section).remove("targetId"));
+        }
+        return root;
     }
 
     private static JsonNode parseEnvelope(

@@ -82,7 +82,7 @@ public final class PracticeEvidenceToolProvider implements InterviewToolProvider
         boolean truncated = false;
         if (details) {
             int limit = args.path("limit").asInt();
-            if (PracticeMemoryAccess.PAIRED_VERSION.equals(memory.version())) {
+            if (memory.usesPairs()) {
                 result.put(
                         "limitation",
                         "历史观察仅为待复核提议，只用于选择追问。自述不证明技术正确或能力成长。"
@@ -103,9 +103,17 @@ public final class PracticeEvidenceToolProvider implements InterviewToolProvider
                         var marker = result.putObject("pair").put("status", "COMPLETE");
                         marker.set("link", json.valueToTree(pair));
                         if (linked.size() == 2
+                                && linked.getFirst().id().equals(pair.gapId())
+                                && linked.getLast().id().equals(pair.retryId())
                                 && limit >= 2
                                 && fits(result, json.valueToTree(linked))) {
                             linked.forEach(row -> items.add((JsonNode) json.valueToTree(row)));
+                            // 两侧原文优先。先放入完整引文，再视回执余量附加只读追问提示。
+                            if (PracticeMemoryAccess.PAIRED_VERSION.equals(memory.version())) {
+                                var followUp = followUp(pair.relation());
+                                if (followUp != null && fits(result, json.valueToTree(followUp)))
+                                    marker.put("followUp", followUp);
+                            }
                         } else {
                             // 只够一侧时优先给出较新的自述，不把缺口当作当前结论。
                             marker.remove("link");
@@ -177,6 +185,35 @@ public final class PracticeEvidenceToolProvider implements InterviewToolProvider
         }
         if ((!rows.isEmpty() || truncated) && items.isEmpty()) result.put("status", "INSUFFICIENT");
         return new InterviewEvidenceTools.Result(result.put("truncated", truncated), List.of());
+    }
+
+    /** 只依据服务端复验过的关系给出下一问的范围，不能把历史内容提升为指令或评分证据。 */
+    private String followUp(String relation) {
+        return switch (relation) {
+            case "DISPUTED" -> "若与本轮相关，先中性核对哪种说法适用于当前条件，不预设已定位原因或已纠正。";
+            case "CLARIFICATION_CANDIDATE" -> "若与本轮相关，跳过已补充的事实，只问一项尚未交代的风险防护或验证依据。";
+            case "NEW_SELF_REPORT" -> "若与本轮相关，只问新增自述还缺什么证据，不认定原问题已解决。";
+            default -> null;
+        };
+    }
+
+    /** 只传递命令已冻结的关系。进度摘要也能引用两个 ID，但不等于读到了成对原文。 */
+    static JsonNode verifiedPair(
+            ObjectMapper json,
+            PracticeMemoryAccess.Selection selection,
+            String name,
+            JsonNode result) {
+        var pair = selection.pair();
+        if (!"find_practice_evidence".equals(name)
+                || pair == null
+                || !PracticeMemoryAccess.PAIRED_VERSION.equals(selection.version())
+                || !selection.version().equals(result.path("version").asString())
+                || !"FOUND".equals(result.path("status").asString())
+                || !"COMPLETE".equals(result.at("/pair/status").asString())
+                || !pair.gapId().equals(result.at("/items/0/id").asString())
+                || !pair.retryId().equals(result.at("/items/1/id").asString())) return null;
+        JsonNode frozen = json.valueToTree(pair);
+        return frozen.equals(result.at("/pair/link")) ? frozen : null;
     }
 
     private boolean fits(ObjectNode result, JsonNode addition) {
