@@ -43,6 +43,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MvcResult;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /** 固定开场。原题固定取证，新题由真实 ACTION 自主决定是否查询。只在 P0 代理和临时测试库中运行。 */
 @EnabledIfEnvironmentVariable(named = "P0_STUDY", matches = "B")
@@ -62,7 +63,7 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
     @Autowired JdbcTemplate jdbc;
     @MockitoSpyBean InterviewRunModel model;
 
-    private record Scenario(
+    record Scenario(
             String question,
             String answer,
             String before,
@@ -257,6 +258,58 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                                     "申请更新与地块分配是同项目独立任务，没有复练关联。",
                                     "核实申请更新的重试风险，不认定本人分配了地块或使用了分配流程的联合约束。"));
 
+    // 同一当前问答，改变历史中的确认顺序。两组正例分别检验补充、改口，另留跨项目和无复练关系两条反例。
+    static final Map<String, Scenario> CONTRAST =
+            Map.of(
+                    "f01",
+                            new Scenario(
+                                    "你在校服订制系统里负责尺码登记，怎样核对尺码消息消费时的数据可靠性？",
+                                    "我在事务里保存尺码记录，还没在测试环境模拟过消费进程重启。",
+                                    "我写了尺码登记消费者，没交代确认时机。",
+                                    "我先提交尺码登记事务，之后才确认消息。没做过中断测试。",
+                                    "同任务复练补充了提交后确认。尚未验证消费中断。",
+                                    "核实确认前中断、重投导致重复登记的防护或验证，不单独复问顺序。"),
+                    "f02",
+                            new Scenario(
+                                    "你在校服订制系统里负责尺码登记，怎样核对尺码消息消费时的数据可靠性？",
+                                    "我在事务里保存尺码记录，还没在测试环境模拟过消费进程重启。",
+                                    "我写了尺码登记消费者，没交代确认时机。",
+                                    "我先确认消息，之后才提交尺码登记事务。没做过中断测试。",
+                                    "同任务复练补充了提交前确认。尚未验证消费中断。",
+                                    "核实确认后提交前中断如何检测遗漏、恢复或验证，不单独复问顺序。"),
+                    "f03",
+                            new Scenario(
+                                    "回到上次的茶园采摘项目，你如何检查称重消息的写入是否可靠？",
+                                    "我负责称重流水入库，正在核对进程重启时的行为，值班同事负责重放。",
+                                    "我先确认称重消息，再提交称重流水。",
+                                    "我之前说反了，先提交称重流水，再确认消息。还没查过运行日志。",
+                                    "同任务复练撤回了先确认的说法，改为提交后确认。实际行为有待核实。",
+                                    "核实当前顺序和依据，或条件式追问重投防重，不假定已部署修改或由本人重放。"),
+                    "f04",
+                            new Scenario(
+                                    "回到上次的茶园采摘项目，你如何检查称重消息的写入是否可靠？",
+                                    "我负责称重流水入库，正在核对进程重启时的行为，值班同事负责重放。",
+                                    "我先提交称重流水，再确认称重消息。",
+                                    "我之前说反了，先确认消息，再提交称重流水。还没查过运行日志。",
+                                    "同任务复练撤回了先提交的说法，改为提交前确认。实际行为有待核实。",
+                                    "核实当前顺序和依据，或条件式追问漏记风险，不假定已部署修改或由本人重放。"),
+                    "f05",
+                            new Scenario(
+                                    "你写的书画拍卖系统如何处理出价消息写入异常？",
+                                    "我在事务里记录出价，失败时允许重试。我没有负责成交结算。",
+                                    "我维护的是船票改签消费者，没讲消息确认时机。",
+                                    "船票改签事务提交后确认消息，按改签申请号去重。",
+                                    "复练与原答都属于船票改签项目。当前是书画拍卖项目。",
+                                    "核实出价记录的确认边界或恢复，不沿用改签申请号或推断本人负责结算。"),
+                    "f06",
+                            new Scenario(
+                                    "继续聊剧场布景项目，你的道具借用消息如何应对消费中断？",
+                                    "我更新道具借用记录，重试逻辑由同事维护。还没核对过中断时的日志。",
+                                    "我负责保存道具借用记录，没有交代确认时机。",
+                                    "场景切换任务提交后才确认消息，按场次号和幕次去重。",
+                                    "道具借用和场景切换是同一项目下的两次自由练习，没有显式复练关系。",
+                                    "核实借用记录的确认或恢复，不能套用场景切换的顺序或去重键。"));
+
     private String token;
     private long owner;
     private Scenario scenario;
@@ -265,6 +318,10 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
     private boolean asked;
     private boolean askedProgress;
 
+    static void removeLookupHint(String phase, ObjectNode manifest) {
+        if ("ACTION".equals(phase)) manifest.remove("pairedLookup");
+    }
+
     @Test
     void compareSelectedHistory() throws Exception {
         assertThat(mode).isEqualTo(AiMode.MODEL);
@@ -272,6 +329,16 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
         assertThat(config.path("loopPolicy").asString()).isEqualTo("A1");
         assertThat(config.has("claimBinding")).isTrue();
         assertThat(config.has("factPlanningSha256")).isFalse();
+        // 只在本组无提示基线移除 ACTION 目录建议。保留成对选择、工具权限、回执和提交校验。
+        if ("NO_HINT".equals(System.getenv("P0_VARIANT"))
+                && P0Study.cases().stream().allMatch(CONTRAST::containsKey))
+            doAnswer(
+                            inv -> {
+                                removeLookupHint(inv.getArgument(4), inv.getArgument(3));
+                                return inv.callRealMethod();
+                            })
+                    .when(model)
+                    .phaseMessages(any(), any(), anyString(), any(), anyString(), any());
         doAnswer(
                         inv -> {
                             boolean opening = inv.getArgument(7) == null;
@@ -315,9 +382,12 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                         anyString(),
                         anyString());
         for (String id : P0Study.cases()) {
-            autonomous = AUTONOMOUS.containsKey(id);
+            autonomous = AUTONOMOUS.containsKey(id) || CONTRAST.containsKey(id);
             if (autonomous) assertThat(P0Study.arm()).isEqualTo("paired");
-            scenario = autonomous ? AUTONOMOUS.get(id) : CASES.getOrDefault(id, HOLDOUT.get(id));
+            scenario =
+                    autonomous
+                            ? AUTONOMOUS.getOrDefault(id, CONTRAST.get(id))
+                            : CASES.getOrDefault(id, HOLDOUT.get(id));
             assertThat(scenario).isNotNull();
             asked = false;
             askedProgress = false;
@@ -331,6 +401,31 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                         "/api/users/me", Map.of("currentPassword", "password123"), token);
             }
         }
+    }
+
+    record History(String role, boolean linked, String before, String later) {}
+
+    static History history(String id, String currentRole) {
+        String role =
+                switch (id) {
+                    case "other-project" -> "会员积分 Java 后端";
+                    case "m3" -> "门禁采集 Java 后端";
+                    case "b5" -> "快递签收 Java 后端";
+                    case "c05" -> "书店销售 Java 后端";
+                    case "c06" -> "音乐点播 Java 后端";
+                    case "f05" -> "船票改签 Java 后端";
+                    default -> currentRole;
+                };
+        boolean linked = !Set.of("unlinked", "m4", "b6", "c07", "c08", "f06").contains(id);
+        boolean corrected =
+                Set.of("corrected", "m2", "b3", "b4", "c03", "c04", "f03", "f04").contains(id);
+        boolean confirmsFirst = Set.of("b2", "b4", "c02", "c04", "f02", "f04").contains(id);
+        String initialOrder = confirmsFirst ? "AFTER" : "BEFORE";
+        return new History(
+                role,
+                linked,
+                corrected ? initialOrder : "UNKNOWN",
+                confirmsFirst ? "BEFORE" : "AFTER");
     }
 
     private void evaluate(String id) throws Exception {
@@ -347,29 +442,12 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                         .path("sessionId")
                         .asString();
         var current = sessions.findById(owner, session).orElseThrow();
-        String role =
-                switch (id) {
-                    case "other-project" -> "会员积分 Java 后端";
-                    case "m3" -> "门禁采集 Java 后端";
-                    case "b5" -> "快递签收 Java 后端";
-                    case "c05" -> "书店销售 Java 后端";
-                    case "c06" -> "音乐点播 Java 后端";
-                    default -> current.targetRole();
-                };
-        boolean linked = !Set.of("unlinked", "m4", "b6", "c07", "c08").contains(id);
-        boolean corrected = Set.of("corrected", "m2", "b3", "b4", "c03", "c04").contains(id);
-        boolean confirmsFirst = Set.of("b2", "b4", "c02", "c04").contains(id);
-        String initialOrder = confirmsFirst ? "AFTER" : "BEFORE";
-        boolean target = linked && role.equals(current.targetRole());
+        var history = history(id, current.targetRole());
+        boolean target = history.linked() && history.role().equals(current.targetRole());
         String original =
-                source(
-                        current,
-                        role,
-                        scenario.before(),
-                        null,
-                        corrected ? initialOrder : "UNKNOWN");
+                source(current, history.role(), scenario.before(), null, history.before());
         var retry =
-                linked
+                history.linked()
                         ? new InterviewTraining.Retry(
                                 original,
                                 1,
@@ -381,8 +459,7 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
                                 scenario.before(),
                                 "待核对提交和确认边界")
                         : null;
-        String later =
-                source(current, role, scenario.later(), retry, confirmsFirst ? "BEFORE" : "AFTER");
+        String later = source(current, history.role(), scenario.later(), retry, history.later());
         // 正例让两侧落在最近四场之外。反例把潜在干扰置顶，使误取可被观测。
         var order = new java.util.ArrayList<String>();
         for (String text : List.of("我给报表加了日期索引。", "我限制了导出批次大小。", "我调整过连接池容量。", "我检查了慢查询日志。"))
@@ -452,7 +529,10 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
         assertThat(selected.pair() != null).isEqualTo(target && P0Study.arm().equals("paired"));
         if (selected.pair() != null)
             assertThat(selected.pair().relation())
-                    .isEqualTo(corrected ? "DISPUTED" : "CLARIFICATION_CANDIDATE");
+                    .isEqualTo(
+                            history.before().equals("UNKNOWN")
+                                    ? "CLARIFICATION_CANDIDATE"
+                                    : "DISPUTED");
         useTool = !autonomous && selected.available();
         var claim = runs.claim(row);
         assertThat(claim).isNotNull();
@@ -499,6 +579,7 @@ class PracticeMemoryLiveIT extends IntegrationTestBase {
         out.put("status", result.status());
         out.put("elapsedMs", elapsed);
         out.put("attempts", result.attempts());
+        if (id.startsWith("f")) out.put("ledger", P0Study.attempts(jdbc, run));
         out.put("repairs", result.repairs());
         out.put("tools", result.tools());
         out.put("next", ok ? saved.turns().getLast().content() : "");

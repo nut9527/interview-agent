@@ -31,7 +31,29 @@ public final class InterviewPromptBuilder {
         SCOPED,
         SCOPED_PREFIX,
         CONTEXTUAL,
-        HISTORY;
+        HISTORY,
+        FINAL_PREFIX,
+        ROUND_PREFIX,
+        RULES_PREFIX,
+        FACT_PREFIX,
+        SESSION_PREFIX,
+        SESSION_PREFIX_V3;
+
+        boolean roundHistory() {
+            return this == FINAL_PREFIX || actionHistory();
+        }
+
+        boolean actionHistory() {
+            return this == ROUND_PREFIX || rulesFirst();
+        }
+
+        boolean rulesFirst() {
+            return this == RULES_PREFIX || this == FACT_PREFIX || sessionPrefix();
+        }
+
+        boolean sessionPrefix() {
+            return this == SESSION_PREFIX || this == SESSION_PREFIX_V3;
+        }
 
         boolean contextual() {
             return this == CONTEXTUAL || this == HISTORY;
@@ -45,13 +67,17 @@ public final class InterviewPromptBuilder {
             return this == QUALITY || scoped();
         }
 
+        boolean separatePhases() {
+            return this == HYBRID || roundHistory() || qualityControls();
+        }
+
         Layout actionLayout() {
-            return this == HYBRID || qualityControls() ? LEGACY : this;
+            return separatePhases() ? LEGACY : this;
         }
 
         Layout finalLayout() {
             if (this == HISTORY) return HISTORY;
-            return this == HYBRID || qualityControls() ? RECOVERY : this;
+            return separatePhases() ? RECOVERY : this;
         }
 
         boolean recoveryFinal() {
@@ -306,16 +332,35 @@ public final class InterviewPromptBuilder {
                 !agent
                         ? input.toString()
                         : stable && (layout == Layout.PREFIX || layout.recoveryFinal())
-                                ? prefixInput(input, layout == Layout.HISTORY)
+                                ? prefixInput(input, layout)
                                 : boundedInput(input),
                 0.35,
                 agent ? 2000 : 1400);
     }
 
     // 先按原规则截断和校验。变更只影响出站投影，不改变检查点、原始引文或历史回放。
-    private String prefixInput(ObjectNode input, boolean compactHistory) {
+    private String prefixInput(ObjectNode input, Layout layout) {
         for (var turn : input.path("transcript")) ((ObjectNode) turn).remove("requestId");
-        String fallback = boundedInput(input);
+        return orderHistory(input, boundedInput(input), layout);
+    }
+
+    // 普通面试保留取证对话。仅重排 ACTION 实际发送过的副本，不能用重建后的目录补回已裁剪的证据。
+    String finalPrefix(String bounded) {
+        return roundPrefix(bounded, null);
+    }
+
+    // 布尔开关与条件提示必须同时生效。添加开关后超限时，调用方沿用原本的分轮提示。
+    String roundPrefix(String bounded, Boolean factRequired) {
+        var input = objectMapper.readTree(bounded);
+        String fallback = factRequired == null ? bounded : null;
+        if (!(input instanceof ObjectNode data)
+                || !(data.get("agentRouting") instanceof ObjectNode route)) return fallback;
+        if (factRequired != null) route.put("factRequired", factRequired.booleanValue());
+        for (var turn : data.path("transcript")) ((ObjectNode) turn).remove("requestId");
+        return orderHistory(data, fallback, Layout.FINAL_PREFIX);
+    }
+
+    private String orderHistory(ObjectNode input, String fallback, Layout layout) {
         var route = (ObjectNode) input.remove("agentRouting");
         var control = (ObjectNode) input.path("agentCheckpoint");
         route.set("activeCompetencyId", control.remove("activeCompetencyId"));
@@ -343,9 +388,13 @@ public final class InterviewPromptBuilder {
         input.set("finalRound", last);
         input.set("untrustedEvidence", evidence);
         if (catalog != null) input.set("evidenceCatalog", catalog);
+        // 长答成为历史时才出现的截断标记，不应打断更早的完整轮次。
+        if (layout == Layout.FINAL_PREFIX)
+            for (String flag : List.of("contextTruncated", "digestCondensed"))
+                if (input.has(flag)) input.set(flag, input.remove(flag));
         String rendered = input.toString();
         if (rendered.length() > MAX_INPUT_CHARS) return fallback;
-        if (compactHistory
+        if (layout == Layout.HISTORY
                 && rounds > 0
                 && transcript.size() == rounds * 3 + 2
                 && !input.path("contextTruncated").asBoolean()) {

@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.Map;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -43,6 +44,14 @@ public final class P0Study {
         properties.add("agent.vector.enabled", () -> false);
         properties.add("interview.runs.worker-enabled", () -> false);
         properties.add("interview.runs.loop-policy", () -> "A1");
+        if (System.getenv("P0_VARIANT") != null) {
+            properties.add(
+                    "interview.runs.prompt-layout",
+                    () ->
+                            "FINAL_PREFIX".equals(System.getenv("P0_VARIANT"))
+                                    ? "FINAL_PREFIX"
+                                    : "LEGACY");
+        }
         properties.add("interview.agent.adaptive-routing-enabled", () -> true);
         properties.add("interview.runs.claim-binding-enabled", () -> true);
         properties.add("interview.runs.fact-planning-enabled", () -> arm().equals("tuned"));
@@ -50,6 +59,20 @@ public final class P0Study {
         properties.add("learning.practice-tools-enabled", () -> !a);
         properties.add("learning.paired-practice-enabled", () -> arm().equals("paired"));
         properties.add("spring.test.mockmvc.print", () -> "none");
+    }
+
+    // 使用服务端实际预占的阶段。ACTION 停用工具时也会要求 JSON，不能靠 tool_choice 猜阶段。
+    public static List<Map<String, Object>> attempts(JdbcTemplate jdbc, String run) {
+        return jdbc.queryForList(
+                """
+                SELECT SHA2(a.attempt_id,256) AS attempt, a.ordinal, a.budget_phase AS phase,
+                       r.expected_turn AS roundNumber,
+                       JSON_UNQUOTE(JSON_EXTRACT(r.config_json,'$.claimBinding.templateSha256')) AS template,
+                       COALESCE(JSON_UNQUOTE(JSON_EXTRACT(r.config_json,'$.claimBinding.layout')), 'LEGACY') AS layout
+                FROM interview_model_attempts a JOIN interview_runs r ON r.id=a.run_id
+                WHERE a.run_id=? ORDER BY a.ordinal
+                """,
+                run);
     }
 
     public static void begin(String id) throws IOException {

@@ -71,7 +71,7 @@ function dialogue(r) {
   validateDialogue(r, 'tuned');
 }
 
-function memory(r) {
+export function validateMemory(r) {
   const n = Number(r.id.slice(1));
   assert.equal(r.targetPair, n <= 4);
   assert(nonempty(r.history));
@@ -135,7 +135,7 @@ export function audit({ study, plans, rows, protocol: signature, regression }) {
       assert(r.answerSources.every(v => typeof v === 'boolean' && (!spec.baseline || !v)));
       if (isDialogue(study)) dialogue(r);
       else {
-        memory(r);
+        validateMemory(r);
         if (regressionOf[study]) assert.equal(r.lookupHint,r.targetPair);
       }
       let offset = 0;
@@ -292,22 +292,30 @@ function scoreB(rows, lookup) {
   return result;
 }
 
-export function report(data, reviews) {
-  const usage = audit(data);
+// 新评测沿用相同的匿名卡片、双评一致性和质量分母，批次与预算由各自协议核对。
+export function reviewScores(data, reviews) {
   const {pairs, agreement} = validateReviews(data,reviews);
   const score = isDialogue(data.study) ? scoreA : scoreB;
+  function calculate(rows, labels = pairs) {
+    return score(rows, r => labels.map(index => index.get(blind(r).card)));
+  }
+  return { agreement, calculate, reviewers: rows => pairs.map(index => calculate(rows, [index])) };
+}
+
+export function report(data, reviews) {
+  const usage = audit(data);
+  const {agreement, calculate, reviewers} = reviewScores(data, reviews);
   const result = { agreement };
   for (const version of Object.keys(usage)) {
     const rows = data.rows.filter(r => fidelity[r.batch].version === version);
-    const calculate = labels => score(rows, r => labels.map(index => index.get(blind(r).card)));
-    const stats = calculate(pairs);
+    const stats = calculate(rows);
     const calls = rows.flatMap(r => r.calls);
     const { count: requests, spent: tokens } = usage[version];
     result[version] = { ...stats, requests,tokens,input:sum(calls,'input'),output:sum(calls,'output'),
       cached:sum(calls,'cached'),repairs:sum(rows,'repairs'),rejections:rows.flatMap(r => r.rejections).length,
       sourcePrompts:count(rows.flatMap(r => r.answerSources), Boolean),
       perFaithful:stats.faithful ? Math.round(tokens / stats.faithful) : null,
-      reviewers:pairs.map(index => calculate([index])) };
+      reviewers:reviewers(rows) };
   }
   // 定向回归只与同一批输入的上一版本配对，沿用第一次的盲评。
   const main = referenceStudy(data.study);
@@ -316,7 +324,7 @@ export function report(data, reviews) {
     const prior = validateReviews(base, reviewsFor(main)).pairs;
     const ids = new Set(data.rows.map(r => r.id));
     const subset = base.rows.filter(r => fidelity[r.batch].version === referenceVersion(data.study) && ids.has(r.id));
-    result.reference = score(subset, r => prior.map(index => index.get(blind(r).card)));
+    result.reference = calculate(subset, prior);
   }
   const before = main ? result.reference : result.old;
   const after = main ? result[data.study] : result.new;

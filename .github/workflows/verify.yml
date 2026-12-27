@@ -83,6 +83,11 @@ jobs:
           node scripts/p0-evidence.mjs --retest --check
           node scripts/p0-multi.mjs --check
           node scripts/p0-fidelity.mjs --check
+          node scripts/p0-cache-stats.mjs --check
+          node scripts/p0-prefix-study.mjs --check
+          node scripts/p0-session-study.mjs --check
+          node scripts/p0-pair-study.mjs --check
+          node scripts/p0-pair-retry-study.mjs --check
       - name: Check guide links and documented API operations
         if: steps.changes.outputs.docs_only == 'true'
         run: node --test scripts/documentation.test.mjs

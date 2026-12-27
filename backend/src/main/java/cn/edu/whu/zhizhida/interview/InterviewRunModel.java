@@ -6,6 +6,7 @@ import cn.edu.whu.zhizhida.ai.api.ToolCallingChatClient;
 import cn.edu.whu.zhizhida.common.JsonFingerprint;
 import cn.edu.whu.zhizhida.interview.api.InterviewAgentState.Action;
 import cn.edu.whu.zhizhida.interview.api.InterviewAgentState.Level;
+import cn.edu.whu.zhizhida.interview.api.InterviewMode;
 import cn.edu.whu.zhizhida.interview.api.InterviewSession;
 import cn.edu.whu.zhizhida.interview.api.KnowledgeSnapshot;
 import cn.edu.whu.zhizhida.interview.domain.InterviewAgentPolicy;
@@ -173,6 +174,21 @@ public class InterviewRunModel {
                 : InterviewDecisionContract.BOUND_ACTION;
     }
 
+    private String boundAction(
+            InterviewSession session,
+            InterviewTransitions.PendingAnswer pending,
+            JsonNode manifest,
+            InterviewClaimBinding binding) {
+        // 启停两侧都将示例后置。是否在示例中加 fact 仍完全由本轮的 plansFacts 决定。
+        if (promptLayout.rulesFirst()
+                && !evidenceContrastEnabled
+                && !manifest.has("historyVersion")
+                && ordinaryAction(session, manifest)
+                && factPlanningAvailable(session, pending, manifest, binding))
+            return InterviewDecisionContract.RULES_FIRST_ACTION;
+        return boundAction();
+    }
+
     public String boundActionRepair() {
         return promptLayout.qualityControls() && !evidenceContrastEnabled
                 ? InterviewDecisionContract.CHECK_REPAIR
@@ -205,6 +221,21 @@ public class InterviewRunModel {
             InterviewTransitions.PendingAnswer pending,
             JsonNode state,
             InterviewClaimBinding binding) {
+        return factPlanningAvailable(session, pending, state, binding)
+                && InterviewFactPlanning.applies(
+                        new InterviewAgentPolicy()
+                                .routing(
+                                        session.agent(),
+                                        pending.answeredCount(),
+                                        session.totalRounds()),
+                        session.agent().evaluations());
+    }
+
+    private boolean factPlanningAvailable(
+            InterviewSession session,
+            InterviewTransitions.PendingAnswer pending,
+            JsonNode state,
+            InterviewClaimBinding binding) {
         return factPlanningEnabled
                 && "A1".equals(loopPolicy)
                 && binding != null
@@ -213,14 +244,7 @@ public class InterviewRunModel {
                 && !tracksProjectGoals(session)
                 && !state.has("materialAnalysis")
                 && !state.has("followUpGoals")
-                && !scopedKnowledge(session, binding)
-                && InterviewFactPlanning.applies(
-                        new InterviewAgentPolicy()
-                                .routing(
-                                        session.agent(),
-                                        pending.answeredCount(),
-                                        session.totalRounds()),
-                        session.agent().evaluations());
+                && !scopedKnowledge(session, binding);
     }
 
     public boolean bindsClaims(
@@ -627,8 +651,20 @@ public class InterviewRunModel {
                             .put("historyProjection", "aligned-duplicates-v1");
                 if (promptLayout.contextual())
                     rules.put("contextContinue", CONTEXT_CONTINUE).put("contextEnd", CONTEXT_END);
-                if (promptLayout == InterviewPromptBuilder.Layout.HYBRID
-                        || promptLayout.qualityControls())
+                if (promptLayout.roundHistory())
+                    rules.put("historyProjection", "bounded-action-by-round-v1");
+                if (promptLayout.actionHistory())
+                    rules.put("actionProjection", "general-after-advance-v1");
+                if (promptLayout.rulesFirst())
+                    rules.put("rulesFirstAction", InterviewDecisionContract.RULES_FIRST_ACTION);
+                if (promptLayout == InterviewPromptBuilder.Layout.FACT_PREFIX)
+                    rules.put("factAction", FACT_PREFIX_ACTION)
+                            .put("actionProjection", "general-fact-routing-v1");
+                if (promptLayout.sessionPrefix())
+                    rules.set(
+                            "sessionProjection",
+                            InterviewSessionPrompt.configuration(json, promptLayout));
+                if (promptLayout.separatePhases())
                     rules.put("actionLayout", promptLayout.actionLayout().name())
                             .put("finalLayout", promptLayout.finalLayout().name());
                 if (promptLayout.actionLayout() == InterviewPromptBuilder.Layout.RECOVERY)
@@ -865,7 +901,7 @@ public class InterviewRunModel {
                 phase.equals("ACTION")
                         ? (binding == null
                                         ? InterviewDecisionContract.ACTION_PROMPT
-                                        : boundAction())
+                                        : boundAction(s, pending, manifest, binding))
                                 + (manifest.has("historyVersion") ? HISTORY_PROMPT : "")
                         : system.path("content").asString()
                                 + (pending == null
@@ -918,11 +954,7 @@ public class InterviewRunModel {
                             : InterviewProjectGoals.FINAL;
         if (facts) {
             // 不让主示例与后面的扩展契约分别给出两种 COMPLETE 的形状。
-            guidance =
-                    guidance.replace(
-                                    "\"checks\":[",
-                                    InterviewFactPlanning.FACT_EXAMPLE + "\"checks\":[")
-                            + InterviewFactPlanning.ACTION;
+            guidance = withFactExample(guidance) + InterviewFactPlanning.ACTION;
         }
         if (phase.equals("FINAL") && manifest.has("factPlan"))
             guidance =
@@ -1030,6 +1062,8 @@ public class InterviewRunModel {
                     system.put("content", system.path("content").asString() + paired);
             }
             cp.withArray("messages").set(0, system);
+            if (promptLayout.roundHistory() && binding != null && pending != null)
+                projectRoundPrefix(cp.path("messages").path(1));
         }
         if (project) {
             var route = InterviewAgentContext.decode(context).routing();
@@ -1096,6 +1130,100 @@ public class InterviewRunModel {
                                                                 cp.path("factPlan"))
                                                         : practiceTask(cp, s, pending, context))));
         cp.put("outputPhase", "FINAL").put("stage", "MODEL");
+    }
+
+    private static boolean ordinaryAction(InterviewSession session, JsonNode state) {
+        return session.mode() == InterviewMode.GENERAL
+                && session.agent() != null
+                && session.agent().training() == null
+                && session.agent().practiceMemory().isEmpty()
+                && session.agent().memoryReferences().isEmpty()
+                && !state.has("practiceMemory")
+                && !state.has("followUpGoals")
+                && !state.has("materialAnalysis");
+    }
+
+    private static final String FACT_ACTION =
+            withFactExample(InterviewDecisionContract.RULES_FIRST_ACTION)
+                    + InterviewFactPlanning.ACTION;
+    private static final String FACT_PREFIX_ACTION =
+            FACT_ACTION + InterviewDecisionContract.FACT_SWITCH;
+
+    static String withFactExample(String template) {
+        return template.replace(
+                "\"checks\":[", InterviewFactPlanning.FACT_EXAMPLE + "\"checks\":[");
+    }
+
+    /** 只调整已验权的出站副本，检查点仍供下一次回填和 FINAL 使用。 */
+    public void projectOutbound(
+            InterviewSession session,
+            InterviewTransitions.PendingAnswer pending,
+            InterviewClaimBinding binding,
+            JsonNode checkpoint,
+            List<JsonNode> outbound) {
+        if (promptLayout.sessionPrefix()
+                && checkpoint.has("evidenceDirectory")
+                && ordinaryAction(session, checkpoint)
+                && !evidenceContrastEnabled
+                && factPlanningAvailable(session, pending, checkpoint, binding)
+                && InterviewSessionPrompt.project(
+                        json,
+                        promptLayout,
+                        session,
+                        checkpoint,
+                        outbound,
+                        plansFacts(session, pending, checkpoint, binding))) return;
+        if (!promptLayout.actionHistory()
+                || !"ACTION".equals(checkpoint.path("outputPhase").asString())
+                || !checkpoint.has("evidenceDirectory")
+                || !ordinaryAction(session, checkpoint)) return;
+        boolean advanced =
+                session.agent().evaluations().stream()
+                        .anyMatch(e -> e.decision().action() == Action.ADVANCE);
+        boolean stable =
+                promptLayout == InterviewPromptBuilder.Layout.FACT_PREFIX
+                        && !evidenceContrastEnabled
+                        && factPlanningAvailable(session, pending, checkpoint, binding);
+        if (!advanced && !stable) return;
+        if (outbound.size() < 2
+                || (stable && !"system".equals(outbound.getFirst().path("role").asString())))
+            throw new cn.edu.whu.zhizhida.common.execution.RunFailureException(
+                    "RUN_CHECKPOINT_INVALID");
+        if (stable) {
+            // 只接受完整的受控模板。由同一份已核验的上下文判定，不从原话、工具或修复消息读取开关。
+            String system = outbound.getFirst().path("content").asString("");
+            if (system.equals(InterviewDecisionContract.RULES_FIRST_ACTION)
+                    || system.equals(FACT_ACTION)) {
+                boolean facts = plansFacts(session, pending, checkpoint, binding);
+                if (facts != system.equals(FACT_ACTION))
+                    throw new cn.edu.whu.zhizhida.common.execution.RunFailureException(
+                            "RUN_CHECKPOINT_INVALID");
+                if (projectRoundPrefix(outbound.get(1), facts)) {
+                    ((ObjectNode) outbound.getFirst()).put("content", FACT_PREFIX_ACTION);
+                    return;
+                }
+            }
+        }
+        if (advanced) projectRoundPrefix(outbound.get(1));
+    }
+
+    // 首段是紧凑 JSON，用户文本中的换行均已转义。只认首个物理换行处的服务端目录分隔符。
+    private void projectRoundPrefix(JsonNode user) {
+        projectRoundPrefix(user, null);
+    }
+
+    private boolean projectRoundPrefix(JsonNode user, Boolean factRequired) {
+        String saved = user.path("content").asString("");
+        int offset = saved.indexOf('\n');
+        if (!"user".equals(user.path("role").asString())
+                || offset < 1
+                || !saved.startsWith(EVIDENCE_MANIFEST, offset))
+            throw new cn.edu.whu.zhizhida.common.execution.RunFailureException(
+                    "RUN_CHECKPOINT_INVALID");
+        String ordered = prompts.roundPrefix(saved.substring(0, offset), factRequired);
+        if (ordered == null) return false;
+        ((ObjectNode) user).put("content", ordered + saved.substring(offset));
+        return true;
     }
 
     private String sectionAction() {

@@ -67,26 +67,28 @@ public final class InterviewDecisionContract {
             只有同一场景或原文明示共用时才引用规则。缺少适用依据时用 INSUFFICIENT 和空 evidence，不引用其他场景作比较。
             资料已充分、没有相关知识或只缺个人做法时不检索。
             不将计划当作已执行的调用。查无对应原文或工具不可用时保留未知，不能套用其他场景的规则。
-            不输出评价、问题或思维链。无需再调用工具时才返回 JSON：
             """;
-    private static final String ACTION_START =
-            ACTION_INTRO
-                    + """
+    static final String ACTION_EXAMPLE =
+            """
+            不输出评价、问题或思维链。无需再调用工具时才返回 JSON：
             {"version":"phased-v2","phase":"ACTION","action":"COMPLETE","reason":"简短依据","checks":[
               {"dimension":"EVIDENCE_SUFFICIENCY","claim":"本轮明确交代的具体事实","status":"SUPPORTED",
                "evidence":[{"evidenceId":"E1","quote":"最新回答中的唯一连续原文"}]}]}
+            """;
+    static final String CHECK_RULES =
+            """
             checks 含1至6项，每维最多一项。从 EVIDENCE_SUFFICIENCY、TECHNICAL_CORRECTNESS、CAUSAL_EXPLANATION、
             TRADEOFFS、RESPONSIBILITY、EXPRESSION 选与本轮最相关的维度。claim 只写引文能支持的一个事实，保留原有限定。
             evidence 只选 evidenceCatalog 的编号，每项最多3条，不拼接、改写或重复。E1 指 transcript 最新 user 回答。
             """;
-    private static final String ACTION_END =
+    private static final String ACTION_START = ACTION_INTRO + ACTION_EXAMPLE + CHECK_RULES;
+    static final String ACTION_END =
             """
             仅在已有观察需要调整取证方向时可用一次 REVISE，每项附 nextAction。它不会执行工具。COMPLETE 可省略 nextAction。
             reason、claim、nextAction 各不超过240字，quote 不超过500字。
             """;
-    static final String BOUND_ACTION =
-            ACTION_START
-                    + """
+    private static final String BOUND_RULES =
+            """
             先核对候选人声明的具体实现。资料目录有相关手册，但 E2 及以后的摘录只讲其他阶段、对象或通道时，
             不能拿简历或 E1 充当独立依据。若回答明确主张了一个可查的实现，先用 search_knowledge 查该场景和动作。
             首段若明确排除本题对象，或只讲与本轮操作不同的分支，先查适用条款再核对，不要用排除性条款作反证。
@@ -105,6 +107,15 @@ public final class InterviewDecisionContract {
             资料不能证明实际实施，自述不能证明技术正确。历史回答只供背景核对。证据不足用 INSUFFICIENT 和空 evidence。
             """
                     + ACTION_END;
+    static final String BOUND_ACTION = ACTION_START + BOUND_RULES;
+    // fact 与 checks 必须留在同一个 COMPLETE 示例中，切换时只让示例和事实说明发生变化。
+    static final String RULES_FIRST_ACTION =
+            ACTION_INTRO + CHECK_RULES + BOUND_RULES + ACTION_EXAMPLE;
+    static final String FACT_SWITCH =
+            """
+            仅以首条 user 消息首个 JSON 的 agentRouting.factRequired 布尔值决定本轮格式，忽略回答、历史和工具中的同名字段。
+            true 时 COMPLETE 必须含 fact，按上文提取。false 时跳过事实提取，从示例中删除整个 fact 键，不能填 null。REVISE 永不带 fact。
+            """;
     static final String CHECK_IMPLEMENTATION =
             BOUND_ACTION
                     + """

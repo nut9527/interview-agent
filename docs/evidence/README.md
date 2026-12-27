@@ -84,6 +84,10 @@ node scripts/phase4-report.mjs
 | 模型根据回答改变下一步 | [同题改变回答](material-agent/deep-dive.md) · [自主检索](tool-choice/active/README.md) · [规则适用范围](tool-choice/scoped/README.md) | 比对新回答、模型发起的调用、工具回执和最终问句。已有资料足够时允许零调用，预取不计为模型主动调用。 |
 | 证据约束与复核 | [证据编号和主张绑定](material-agent/evidence-claims.md) · [独立复核](evidence-review/README.md) | 逐字定位、允许使用某条主张、语义上支持结论分别核对。提交后的复核保留原评价。 |
 | 追问策略是否值得采用 | [评测方法与分母](agent-quality.md) · [第六批配对对照](project-followup-v6/README.md) | 对照分类、动作、实际提交、问句双评和总用量。每批只和本批对照组比较。 |
+| 后半场输入从哪里变化，证据和修复是否保留 | [出站诊断与配对验收](p0-prefix/README.md) · [小额协议](p0-prefix/protocol.md) · [A 补跑](p0-prefix/recovery.md) · [B 补跑](p0-prefix/no-hint-recovery.md) | 12 场离线回放，第 4–6 轮 FINAL_PREFIX 相对 LEGACY 的 FINAL 非公共后缀减少 56.63%，ROUND_PREFIX 相对 FINAL_PREFIX 的 ACTION 非公共后缀减少 60.91%。后者未实测。A 一对完整六轮的后半场命中率为 47.82% 和 62.14%，两场均未通过整场忠实。B 完成 1/2 对，正例只有提示版问到漏写。36 次请求含 2 笔未知，反例最终生成在发送前被限额拦截。 |
+| 缩短两阶段输入后，修复是否仍能复用前缀 | [整场试验](p0-prefix/README.md#session) · [独立协议](p0-prefix/session.md) | 单场首次版本用 32,801 Token，完成 4/6 轮。前四轮命中 46.65%，低于历史 FINAL_PREFIX 的 63.58%。修复版仅经离线验证，保留默认布局。 |
+| 修复版是否提高整场命中率并降低每完成场消耗 | [第一阶段同题实测](p0-prefix/README.md#pair-retry) | 基线两次分别提交 2 轮和 5 轮，共 19 笔、82,119 Token。重开触及单场 13 笔上限，未启动修复版，尚无完整场次可供比较。 |
+| 首轮两次修复与后半场取证增长如何处理 | [第三版离线对照](p0-prefix/README.md#session-v3) | 原校验器复现两类拒绝。12 场同轨迹回放中，第三版相对第二版的整场非公共后缀减少 10.83%，总字节减少 1.66%。真实修复率与命中率待测。 |
 | 整场反馈和总结能否追溯到回答，模型是否主动查历史 | [12 个新情境与自主检索](p0-fidelity/README.md) · [盲评协议](p0-fidelity/protocol.md) | A 失实总结 6/12 → 1/12，整场忠实 3/12 → 4/12。B 主实验正例均未查明细，追加回归取齐 3/4。已见题与独立验收分开，默认关闭。 |
 | 事实追问能否贯穿六轮，历史如何减少复问 | [六轮验收和记忆复测](p0-multi/README.md) · [定向回归](p0-multi/regression.md) | A 首答严格命中 1/6 → 5/6，六轮完成 6/6 → 4/6。B 新题有效 6/6 → 4/6。补丁只重测已知问题，原分母保留，默认关闭。 |
 | 两项 P0 优化复测 | [独立新题与原题回归](p0-retest/README.md) · [逐句盲评](p0-retest/reviews.json) | 新题两版均开启功能。事实追问严格命中 6/12 → 11/12，整组全中 0/3 → 2/3。记忆有效追问 3/4 → 3/4，原题回归有退步。 |

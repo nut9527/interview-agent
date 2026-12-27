@@ -95,7 +95,8 @@ export function replayRequestGate(model, record, recordCandidate, maxRequests = 
           response = await send(body, id);
         } catch (error) {
           stopped = true;
-          const code = error?.cause?.code;
+            // fetch 在 cause 上报告网络错误，原生 HTTPS 请求通常直接返回 code。
+            const code = error?.cause?.code ?? error?.code;
           await record({ kind: 'UNKNOWN', attemptId: id, reason: 'TRANSPORT',
             ...(typeof code === 'string' && /^[A-Z0-9_]{1,48}$/.test(code) ? { transportCode: code } : {}) });
           throw error;

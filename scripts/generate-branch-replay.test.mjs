@@ -108,6 +108,24 @@ test('missing usage or a transport failure is retained as unknown and blocks add
   }
 });
 
+test('HTTPS 和 fetch 的传输错误只记录安全错误码，未知用量后关闭代理', async () => {
+  for (const [fields, expected] of [
+    [{ code: 'SELF_SIGNED_CERT_IN_CHAIN' }, 'SELF_SIGNED_CERT_IN_CHAIN'],
+    [{ cause: { code: 'ECONNRESET' } }, 'ECONNRESET'],
+    [{ code: 'private detail' }, undefined],
+  ]) {
+    const journal = [];
+    const gate = replayRequestGate(model, (event) => journal.push(event));
+    await assert.rejects(gate.exchange('first', request(), async () => {
+      throw Object.assign(new Error('private detail'), fields);
+    }));
+    assert.equal(journal.at(-1).kind, 'UNKNOWN');
+    assert.equal(journal.at(-1).transportCode, expected);
+    assert.doesNotMatch(JSON.stringify(journal), /private detail/);
+    await assert.rejects(gate.exchange('second', request(), success));
+  }
+});
+
 test('a failed durable pre-dispatch reservation blocks the sender', async () => {
   const gate = replayRequestGate(model, async () => {
     throw new Error('full disk');

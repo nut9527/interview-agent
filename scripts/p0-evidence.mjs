@@ -13,21 +13,24 @@ const write = (path, data) => writeFileSync(path, JSON.stringify(data, null, 2) 
 const digest = relative => sha(readFileSync(join(PROJECT_ROOT, relative), 'utf8').replaceAll('\r\n', '\n'));
 const java = 'backend/src/test/java/cn/edu/whu/zhizhida/';
 
-export function readCalls(work) {
+export function readCalls(work, { diagnostics = false } = {}) {
   const journal = readFileSync(join(work, 'usage.jsonl'), 'utf8').trim().split('\n').map(JSON.parse);
   assert.equal(journal.length % 2, 0);
   const calls = new Map();
   const attempts = new Set();
   for (let i = 0; i < journal.length; i += 2) {
     const a = journal[i], b = journal[i + 1];
-    assert(a.kind === 'RESERVED' && b.kind === 'REPORTED' && a.attempt === b.attempt
-      && a.name === b.name && a.caseId === b.caseId && b.httpStatus === 200);
+    const unknown = diagnostics && b.kind === 'UNKNOWN';
+    assert(a.kind === 'RESERVED' && (unknown || b.kind === 'REPORTED' && b.httpStatus === 200)
+      && a.attempt === b.attempt && a.name === b.name && a.caseId === b.caseId);
     assert.match(a.attempt, /^[0-9a-f]{64}$/);
     assert(!attempts.has(a.attempt));
     attempts.add(a.attempt);
     const key = a.name + '/' + a.caseId;
     if (!calls.has(key)) calls.set(key, []);
-    calls.get(key).push({ request: a.requestSha256, bytes: a.requestBytes, maxOutput: a.maxOutputTokens,
+    calls.get(key).push({ ...(diagnostics ? { attempt: a.attempt } : {}),
+      ...(unknown ? { unknown: b.reason, transportCode: b.transportCode } : {}),
+      request: a.requestSha256, bytes: a.requestBytes, maxOutput: a.maxOutputTokens,
       input: b.prompt_tokens, output: b.completion_tokens, total: b.total_tokens,
       cached: b.prompt_cache_hit_tokens, uncached: b.prompt_cache_miss_tokens });
   }

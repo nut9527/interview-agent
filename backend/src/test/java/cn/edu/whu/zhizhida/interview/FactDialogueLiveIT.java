@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
@@ -144,6 +145,7 @@ class FactDialogueLiveIT extends SixRoundLiveDialogue {
 
 /** 对照套件共用服务端执行和逐轮记录，回答脚本只依赖轮次及当前能力。 */
 abstract class SixRoundLiveDialogue extends InterviewRunScenario {
+    @Autowired JdbcTemplate jdbc;
     @Autowired InterviewSessionRepository sessions;
     @Autowired InterviewRunModel model;
     @Autowired AiMode mode;
@@ -166,7 +168,7 @@ abstract class SixRoundLiveDialogue extends InterviewRunScenario {
         P0Study.begin(id);
         long start = System.nanoTime();
         try {
-            dialogue(row, rounds, answer);
+            dialogue(id, row, rounds, answer);
         } catch (Exception | AssertionError error) {
             // 保留已完成的各轮，不归档可能含运行上下文的异常原文。
             row.put("status", "FAILED");
@@ -184,6 +186,7 @@ abstract class SixRoundLiveDialogue extends InterviewRunScenario {
     }
 
     private void dialogue(
+            String id,
             Map<String, Object> row,
             List<Map<String, Object>> rounds,
             BiFunction<Integer, InterviewAgentState, String> answer)
@@ -237,6 +240,7 @@ abstract class SixRoundLiveDialogue extends InterviewRunScenario {
                 var result = store.get(owner, command);
                 step.put("status", result.status());
                 step.put("attempts", result.attempts());
+                if (id.startsWith("e")) step.put("ledger", P0Study.attempts(jdbc, command));
                 step.put("repairs", result.repairs());
                 step.put("tools", result.tools());
                 if (result.checkpoint() != null) {

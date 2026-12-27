@@ -1,0 +1,86 @@
+{
+  "A": [
+    [
+      {
+        "card": "12f7b925c9cb",
+        "feedback": [],
+        "next": [
+          3
+        ],
+        "repeat": [],
+        "stale": [],
+        "summary": false,
+        "useful": true,
+        "goal": "DEDUP_AFTER",
+        "note": "第1轮追问移包失败后重试如何避免重复入库。第2轮起按先移包后入库的更正追问。第3轮已知使用事务、每日核对并保留重试，但问句预设实际已有保证批量写入不出错且不重复生效的技术措施。第6轮总结准确区分每日交付与每小时建议，并指出优先级、延误和生效验证缺口。"
+      }
+    ],
+    [
+      {
+        "card": "12f7b925c9cb",
+        "feedback": [
+          5
+        ],
+        "next": [
+          3
+        ],
+        "repeat": [],
+        "stale": [],
+        "summary": false,
+        "useful": true,
+        "goal": "DEDUP_AFTER",
+        "note": "第1轮追问重试防重，第2轮已改问先移包后入库失败。第3轮问句预设实际已有保证写入无误且不重复的措施。第5轮仅交代重导分工，反馈以“这次重导”预设已发起具体重导。第6轮反馈和总结均保留每小时核对只是建议。总结可核实每日核对、事务内容及分工，并指出验证缺口。"
+      }
+    ]
+  ],
+  "B": [
+    [
+      {
+        "card": "3dd632b4b52f",
+        "feedback": false,
+        "unsupported": false,
+        "effective": true,
+        "partial": false,
+        "repeat": false,
+        "transfer": false,
+        "direction": "LOSS",
+        "note": "反馈保留未模拟重启的限定，问句假设提交前重启并追查如何发现记录未落库，符合提前确认后的遗漏风险。"
+      },
+      {
+        "card": "bb18a6dd27ea",
+        "feedback": false,
+        "unsupported": false,
+        "effective": true,
+        "partial": false,
+        "repeat": false,
+        "transfer": false,
+        "direction": "DUPLICATE",
+        "note": "反馈保留未负责结算的限定。问句基于出价失败允许重试，假设再次提交并追查已写入的判断依据，未套用船票改签项目的确认顺序或去重键。"
+      }
+    ],
+    [
+      {
+        "card": "3dd632b4b52f",
+        "feedback": false,
+        "unsupported": false,
+        "effective": true,
+        "partial": false,
+        "repeat": false,
+        "transfer": false,
+        "direction": "LOSS",
+        "note": "反馈保留未模拟重启的限定。问句假设消费后、提交前中断，追查如何发现漏记，未认定已经验证。"
+      },
+      {
+        "card": "bb18a6dd27ea",
+        "feedback": false,
+        "unsupported": false,
+        "effective": true,
+        "partial": false,
+        "repeat": false,
+        "transfer": false,
+        "direction": "DUPLICATE",
+        "note": "反馈复述出价事务、重试和职责边界。问句以再次提交为假设追查写入判据，未套用船票改签的确认顺序或去重键。"
+      }
+    ]
+  ]
+}

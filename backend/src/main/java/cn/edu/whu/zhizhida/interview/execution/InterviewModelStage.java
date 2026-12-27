@@ -123,6 +123,7 @@ final class InterviewModelStage {
                     cp.withArray("messages"),
                     binding);
         List<JsonNode> messages = json.convertValue(cp.path("messages"), new TypeReference<>() {});
+        model.projectOutbound(session, pending, binding, cp, messages);
         List<JsonNode> definitions = allowed ? tools.definitions(memorySelection) : List.of();
         // 预占尝试前编译输入，被拒输入不消耗模型或全局请求名额。
         var prepared =

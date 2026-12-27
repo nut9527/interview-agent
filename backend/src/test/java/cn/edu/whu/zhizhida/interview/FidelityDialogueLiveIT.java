@@ -11,16 +11,18 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.boot.test.context.SpringBootTest;
 
-/** 固定十二份独立项目脚本。后续回答按当前能力和追问状态取用，预标只写本地记录。 */
+/** 固定项目脚本。后续回答按当前能力和追问状态取用，预标只写本地记录。 */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @EnabledIfEnvironmentVariable(named = "RUN_REAL_AGENT_EVAL", matches = "true")
 @EnabledIfEnvironmentVariable(named = "P0_STUDY", matches = "A")
 @EnabledIfEnvironmentVariable(named = "P0_ARM", matches = "tuned")
-@EnabledIfEnvironmentVariable(named = "P0_CASES", matches = "a(0[1-9]|1[0-2])(,a(0[1-9]|1[0-2]))*")
+@EnabledIfEnvironmentVariable(
+        named = "P0_CASES",
+        matches = "a(0[1-9]|1[0-2])(,a(0[1-9]|1[0-2]))*|e0[1-3](,e0[1-3])*")
 class FidelityDialogueLiveIT extends SixRoundLiveDialogue {
-    private record Response(String initial, String followUp) {}
+    record Response(String initial, String followUp) {}
 
-    private record Script(
+    record Script(
             String topic,
             String question,
             String answer,
@@ -49,7 +51,7 @@ class FidelityDialogueLiveIT extends SixRoundLiveDialogue {
         }
     }
 
-    private static final Map<String, Script> SCRIPTS =
+    static final Map<String, Script> SCRIPTS =
             Map.ofEntries(
                     Map.entry(
                             "a01",
@@ -281,7 +283,70 @@ class FidelityDialogueLiveIT extends SixRoundLiveDialogue {
                                             "我查线上响应中的版本标识，再固定当前时间比较新旧输出，过期预测不展示。",
                                             "我验证了跨小时显示，未覆盖跨时区路线。"),
                                     new Response(
-                                            "我先交付两条线路的适配，更多线路由运营逐批接入。", "测试站牌的显示已核对，乘客满意度没有调查。"))));
+                                            "我先交付两条线路的适配，更多线路由运营逐批接入。", "测试站牌的显示已核对，乘客满意度没有调查。"))),
+                    Map.entry(
+                            "e01",
+                            new Script(
+                                    "ORDER",
+                                    "你写的离线词库导入程序，什么时候把词条包移入已处理目录？",
+                                    "我等词条全部提交入库以后，才把包移入已处理目录。",
+                                    "DEDUP_AFTER",
+                                    "更正一下，我先把包移入已处理目录，再提交词条入库事务。",
+                                    "BEFORE",
+                                    new Response(
+                                            "我查到目录里有包却没有对应的入库流水，改为每天核对两边的包号，没有取消失败重试。",
+                                            "我在测试库回滚过一批词条，核对脚本列出了那个包号。"),
+                                    new Response(
+                                            "词典编辑决定是否重导，我发缺口清单给编辑，值班同事负责执行重导。",
+                                            "编辑提议自动重导，我只给了风险说明，没写自动重导程序。"),
+                                    new Response(
+                                            "我把包号和词条写在同一事务里，核对时按包号关联文件清单和入库流水。",
+                                            "我核过空包，没验证过两个同号但内容不同的包。"),
+                                    new Response(
+                                            "我交付了核对脚本和每日清单，只建议把核对频率提高到每小时。",
+                                            "编辑核对了三份清单，线上缺词数量我没统计。"))),
+                    Map.entry(
+                            "e02",
+                            new Script(
+                                    "BOUNDARY",
+                                    "营地寄存柜按 8 千克的重量限制接收包裹，你的接口怎样判断能否寄存？",
+                                    "我负责读取秤的重量，和柜型配置里的 8 千克作比较。",
+                                    "CLARIFY_FACT",
+                                    "我的接口允许重量小于或等于 8 千克的包裹寄存，正好 8 千克也通过。",
+                                    "INCLUSIVE",
+                                    new Response(
+                                            "秤会连续上报多个值，我只取带稳定标志的那次读数，没有把所有读数取平均。",
+                                            "我回放过先抖动再稳定的报文，没有在线下用砝码复测。"),
+                                    new Response(
+                                            "设备商提供稳定标志，营地定重量上限，我负责接口判定，不负责校准秤。",
+                                            "我发过一份异常报文清单，现场换秤由设备商决定。"),
+                                    new Response(
+                                            "我用整数克作比较，测试里 8000 克通过，8001 克被拦截。",
+                                            "我也测了没有稳定标志的情况，接口返回等待读数。"),
+                                    new Response(
+                                            "我交付了单件寄存接口，运营建议的多件合重还没排期。",
+                                            "测试同事验收了模拟报文，我没统计现场误拒率。"))),
+                    Map.entry(
+                            "e03",
+                            new Script(
+                                    "VERSION",
+                                    "乐谱转调库升级期间，合唱排练工具的线上导出服务实际用哪个版本？",
+                                    "线上导出服务用的还是旧版转调库。",
+                                    "CHECK_LEGACY",
+                                    "刚才说错了，线上导出服务已用新版转调库，仍用旧版的是本地预览工具。",
+                                    "NEW",
+                                    new Response(
+                                            "新版导出的升降记号有变化，我按实际音高比对两版，没有只看记号是否相同。",
+                                            "我对过三首谱子，那几处音高相同，没有核完全部曲目。"),
+                                    new Response(
+                                            "指挥选曲，发布同事切换线上依赖，我只写比对程序和导出适配。",
+                                            "我把差异明细交给指挥，是否修改谱面由指挥决定。"),
+                                    new Response(
+                                            "我从导出日志核实库版本，把两份谱子按小节和声部对齐再逐音比较。",
+                                            "我测了双声部，还没测变拍时的小节对齐。"),
+                                    new Response(
+                                            "我先交付了导出适配，建议下期再升级本地预览，负责人还没批准。",
+                                            "指挥确认过样谱，我没有收集整个合唱团的反馈。"))));
 
     @Test
     void compareFidelity() throws Exception {

@@ -121,6 +121,16 @@ node --test scripts/history-guard.test.mjs scripts/history-study.test.mjs
 
 两次复验均通过 4 组 Java 回归共 61 项和 112 项 Node 测试。每次 `history-study --check` 都对同一批 322 条样本执行 1,288 次分支探针，逐题结果、消息和统计与原归档一致。离线归档、证据范围审计和报告校验均通过。版本对照仅更新 `InterviewRunModel` 的当前指纹。这两次复验只检查历史行为兼容性，不计入真实模型的多轮验收。
 
+同日加入可选的 `FINAL_PREFIX` 后，离线复跑 `InterviewLongHistoryTest`、`InterviewFinalOfflineTest`、`InterviewHistoryProjectionTest`、`InterviewPromptLayoutTest` 共 64 项及下列 Node 测试 112 项，全部通过。1,288 次分支探针、原布局的逐轮消息和统计与归档一致，证据范围审计和报告校验通过。仅更新 `InterviewPromptBuilder` 与 `InterviewRunModel` 的当前指纹。此次兼容性复验未调用模型，不能据此判断新布局的缓存收益。
+
+随后新增可选的 [ROUND_PREFIX](../p0-prefix/README.md)，在普通面试首次换能力后调整取证消息副本。再次离线复验 1,288 次分支探针、逐轮消息和统计，均与原归档一致。证据范围审计和报告校验通过。仍只更新上述两个文件的当前指纹，保留历史样本和原始摘要。
+
+加入可选的 [RULES_PREFIX](../p0-prefix/README.md) 后，重新验证取证示例移位的兼容性。1,288 次分支探针、原布局消息和统计均与归档一致，证据范围审计和报告校验通过。六个被跟踪文件中只更新 `InterviewPromptBuilder` 和 `InterviewRunModel` 的当前指纹。原提示契约和各布局的兼容性另由 Java 测试检查。
+
+加入可选的 [FACT_PREFIX](../p0-prefix/README.md) 后，再次复跑 1,288 次分支探针。原布局消息、统计和分支结果未变，证据范围审计与报告校验通过。仍只更新上述两个文件的当前指纹。新布局的固定轨迹回放和模拟请求单独统计。
+
+[SESSION_PREFIX](../p0-prefix/README.md#session) 和[第三版](../p0-prefix/README.md#session-v3)的两阶段投影和修复路径另做验证。原有 1,288 次探针、消息和统计通过离线复算，证据范围审计和报告校验通过。本目录只更新 InterviewPromptBuilder 与 InterviewRunModel 的当前指纹，历史记录不变。
+
 ```powershell
 $tests = (Get-Content docs/evidence/history-study/verification.json -Raw -Encoding utf8 | ConvertFrom-Json).javaSuites.suite -join ','
 Push-Location backend
