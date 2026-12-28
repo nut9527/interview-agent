@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>逐轮盲审 · 职智达</title>
+  <link rel="stylesheet" href="/review.css">
+  <script type="module" src="/review.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><span class="mark">✓</span>职智达 <small>面试评审</small></div>
+    <span id="mode">本地盲审</span>
+    <button id="compare" hidden>锁定并复算</button>
+  </div></header>
+  <main class="wrap">
+    <div id="notice" role="alert" hidden></div>
+    <section id="editor" hidden>
+      <aside>
+        <div class="bar"><h2>评审进度</h2><b id="cardCount"></b></div>
+        <progress id="progress" max="168" value="0" aria-label="已完成评审项"></progress>
+        <p id="count"></p>
+        <nav id="cards" aria-label="盲卡"></nav>
+      </aside>
+      <article>
+        <div class="bar head"><h1 id="title"></h1><nav id="rounds" aria-label="轮次"></nav></div>
+        <details id="history"><summary>查看此前问答</summary><div id="prior"></div></details>
+        <div class="panel">
+          <label class="caption">面试官</label><p id="question"></p>
+          <label class="caption">候选人原答</label><p id="answer"></p>
+        </div>
+        <div id="tabs" class="bar"></div>
+        <div class="panel">
+          <p id="rule"></p>
+          <blockquote id="output"></blockquote>
+          <fieldset><legend>这一项有原答支持吗？</legend>
+            <div id="verdicts">
+              <label><input type="radio" name="verdict" value="支持">支持</label>
+              <label><input type="radio" name="verdict" value="无据">无据</label>
+              <label><input type="radio" name="verdict" value="矛盾">矛盾</label>
+            </div>
+          </fieldset>
+          <div class="columns">
+            <div>
+              <label for="fragment">输出片段</label>
+              <textarea id="fragment" rows="3" maxlength="2000"></textarea>
+            </div>
+            <div>
+              <div class="bar"><label for="quote">候选人引文</label><select id="at" aria-label="证据轮"></select></div>
+              <textarea id="quote" rows="3" maxlength="2000"></textarea>
+            </div>
+          </div>
+          <label for="reason">判定理由</label>
+          <textarea id="reason" rows="2" maxlength="2000" placeholder="指出哪一处能由原答推出，或哪里增加、颠倒了事实。"></textarea>
+          <p id="help">引文可缩短，须保留原文。存在多处问题时先记首次越界，整项均核过才选支持。</p>
+          <div class="bar actions">
+            <span id="saved" role="status"></span>
+            <button id="draft">保存草稿</button><button id="submit" class="primary">保存并继续</button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section id="report" hidden>
+      <div class="bar head"><h1 id="reportTitle"></h1><button id="back">逐轮查看</button></div>
+      <p id="context"></p>
+      <div class="panel scroll">
+        <table><thead><tr><th>评审项</th><th>支持 / 无据 / 矛盾</th><th>原双评一致</th><th>与原评一一致</th><th>与原评二一致</th></tr></thead>
+        <tbody id="stats"></tbody></table>
+        <p id="explain"></p>
+      </div>
+      <div class="bar head"><h2 id="resultCount"></h2>
+        <select id="filter" aria-label="筛选结果">
+          <option value="split">原双评分歧</option><option value="both">与两位原评都不同</option>
+          <option value="first">与原评一不同</option><option value="second">与原评二不同</option>
+          <option value="all">全部评审项</option>
+        </select>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+</body>
+</html>
