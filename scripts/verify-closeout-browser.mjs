@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises';
 import { join, sep } from 'node:path';
-import { liveStack } from './live-stack.mjs';
+import { liveStack } from './verify/live-stack.mjs';
 import { evaluationEnv } from './evaluate-closeout.mjs';
 import { capture, findExecutable } from './dev.mjs';
 import { projectRoot } from './release-candidate.mjs';

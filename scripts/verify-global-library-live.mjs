@@ -8,7 +8,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { referenceServer } from '../services/mcp-reference/server.mjs';
 import { command } from './global-library.mjs';
-import { liveStack } from './live-stack.mjs';
+import { liveStack } from './verify/live-stack.mjs';
 
 async function warmup(control) {
   const deadline = Date.now() + 60000;

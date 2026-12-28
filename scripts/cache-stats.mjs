@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { reconcile } from './behavior-ledger.mjs';
+import { reconcile } from './eval/interview/behavior/behavior-ledger.mjs';
 import { unknownFamilies } from './behavior-dialogues.mjs';
 import { hasStudyFile, readStudyFile, studyBatches } from './study-fixtures.mjs';
 

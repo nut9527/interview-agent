@@ -11,13 +11,13 @@
 | 后端单元测试 | 1,486 通过 / 14 条件跳过 / 0 失败 | 1,500 项，含本轮新增的 144 项 |
 | 后端集成测试 | 380 通过 / 30 条件跳过 / 0 失败 | 410 项，普通构建与额外开关测试分别统计 |
 | JaCoCo 行、分支 | 14,463/15,513 = 93.23%，7,802/9,540 = 81.78% | 两项要求均为 80%，分支由首个完成集成的版本提升约 4.97 个百分点。代码有变动，分母同步列出 |
-| 工具脚本、文档、MCP | 447/447 | `node --test --test-concurrency=3 scripts/*.test.mjs frontend/scripts/*.test.mjs services/mcp-reference/*.test.mjs` |
+| 工具脚本、文档、MCP | 447/447 | 当时按三个目录的顶层文件执行，`--test-concurrency=3`。当前复跑用 `node scripts/test-scripts.mjs`，包含子目录中的脚本测试 |
 | 中间件 | 212 通过、4 条件跳过 | [常规 5 组](middleware.md)最后一组单独复验。另跑 [14 项故障实验](rocketmq.md)，不累加 |
 | 本地检索 | 公开正例 48/48 首位命中，3/3 负例为空。追加合成资料后重启重算 0 | [公共与全局库回归](rag.md)、[消融与 91 题诊断](diagnostics.md)。合成小集 P03 排名回落一位，Recall@6 不变 |
 
 15:30:51–15:39:42，独立副本运行 `node scripts/verify-backend.mjs --offline`，进程退出码 0，使用本机 MySQL 8.0.46 临时空库和端口 13347。验证进程设置 `-XX:ActiveProcessorCount=4 -XX:TieredStopAtLevel=1 -XX:ReservedCodeCacheSize=256m -XX:-UsePerfData`。主构建执行后端全部 372 个源文件与 269 个测试文件的编译。核对该副本与清单中的后端文件零差异。此前独立的 `--integration-only` 复跑 410 项同样无断言失败，沿用旧单测数据时覆盖率仍未过。
 
-初次 Node 检查暴露 5 份文档缺失链接，修完后又遇到历史实验的代码指纹差异，第二次为 443/444。修订[历史复算](../../../scripts/history-study.mjs)后保留原始摘要的固定哈希，归档使用当时指纹，实跑另按[版本记录](../history-study/source-baseline.json)校验当前 6 份源码。按[原复跑命令](../history-study/README.md)执行 381 项定向 Java 测试和 `--check`，322 条、1,288 次探针、消息及汇总一致。`node scripts/scope-audit.mjs --check --build offline-study-long` 通过。最终 Node 数量增加也包含本报告新增的 Markdown 文件检查。
+初次 Node 检查暴露 5 份文档缺失链接，修完后又遇到历史实验的代码指纹差异，第二次为 443/444。修订[历史复算](../../../scripts/eval/interview/history/history-study.mjs)后保留原始摘要的固定哈希，归档使用当时指纹，实跑另按[版本记录](../history-study/source-baseline.json)校验当前 6 份源码。按[原复跑命令](../history-study/README.md)执行 381 项定向 Java 测试和 `--check`，322 条、1,288 次探针、消息及汇总一致。`node scripts/scope-audit.mjs --check --build offline-study-long` 通过。最终 Node 数量增加也包含本报告新增的 Markdown 文件检查。
 
 同一修订内按依赖范围复验。最终 JAR 再跑第一阶段 24 个浏览器检查和空目录 35 条资料校验，前后两次均通过。演示、六轮接三轮、首次迁移、容器冒烟及消息故障等先行项目没有在最后一次打包后全部重跑。检索排序修改后重跑两套 Docker 检索实验，Windows 分进程用例修复后只重跑受影响组。没有同一冻结镜像的全链路验收。
 
@@ -47,7 +47,7 @@
 3. 隔离进程设置 `AI_PROVIDER=mock`、清空两类模型密钥、关闭 Corepack 联网和浏览器下载。前端在 `frontend` 运行 `pnpm install --offline --frozen-lockfile --store-dir <副本缓存> --package-import-method=copy`、`pnpm lint`、`pnpm test` 和 `pnpm build`。安装复用 311 个包，下载 0 个。安装时有 Node 的 `DEP0169` 弃用提示。
 4. 临时 MySQL 8.4 仅绑定回环地址，数据目录使用 tmpfs，测试账号限独立库，开启 `log_bin_trust_function_creators` 供故障触发器使用。按工作流指定 `IT_DATABASE_URL`、`IT_DATABASE_USERNAME`、`IT_DATABASE_PASSWORD`。两套临时 Redis 7.4.2 用 26379 和 26380。浏览器组共用 13308、16379、18080、15173，依次启动，每组独立数据。RocketMQ 故障组与常规组使用自己的临时资源。
 5. 在 `backend` 目录执行 `mvn -o -B -ntp verify`，兼容套件为 `mvn -o -B -ntp -f compatibility/langchain4j/pom.xml test -Dmaven.repo.local=<副本根>/.m2/repository`。Docker Compose 在副本运行 `docker compose --env-file .env.example --profile "*" -f docker-compose.yml … config --quiet`，依次不叠加、叠加 split、叠加 middleware、依次叠加 middleware 与 split。后两文件名分别为 `docker-compose.middleware.yml` 与 `docker-compose.split.yml`。
-6. 真实模型和需要操作者数据的专项保持关闭。执行 `node scripts/scope-report.mjs --check`、`node scripts/offline-study.mjs --archive`、`node scripts/history-study.mjs --archive`，三项均通过。归档显示历史错段拦截 106/120 → 115/120，不能据此推断本轮实时成本或缓存命中率。
+6. 真实模型和需要操作者数据的专项保持关闭。执行 `node scripts/scope-report.mjs --check`、`node scripts/offline-study.mjs --archive`、`node scripts/eval/interview/history/history-study.mjs --archive`，三项均通过。归档显示历史错段拦截 106/120 → 115/120，不能据此推断本轮实时成本或缓存命中率。
 
 ## 后端失败时间线
 

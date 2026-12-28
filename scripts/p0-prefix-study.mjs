@@ -5,13 +5,13 @@ import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
 import { readArchived } from './evidence-archive.mjs';
 import { evidenceOutput } from './evidence-output.mjs';
-import { model, reserve, settle, sha } from './p0-design.mjs';
+import { model, reserve, settle, sha } from './eval/interview/p0/p0-design.mjs';
 import { readCalls } from './p0-evidence.mjs';
 import { validateDialogue } from './p0-multi.mjs';
 import { cardsFor, reviewScores, validateMemory } from './p0-fidelity.mjs';
 import { cacheStats } from './p0-cache-stats.mjs';
 import { noHintAttempt, noHintBatches, prefixBatches, prefixLimits, recoveryAttempt, recoveryBatches,
-  traceCalls } from './p0-prefix.mjs';
+  traceCalls } from './eval/interview/p0/p0-prefix.mjs';
 
 const home = join(PROJECT_ROOT, 'docs/evidence/p0-prefix');
 const read = path => JSON.parse(readFileSync(path, 'utf8'));

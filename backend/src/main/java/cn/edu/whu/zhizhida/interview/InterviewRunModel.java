@@ -354,7 +354,8 @@ public class InterviewRunModel {
         var training = session.agent().training();
         if (training != null && training.knowledge() != null && !training.knowledge().isEmpty())
             return "";
-        return InterviewAnswerSources.render(json, pending);
+        return InterviewAnswerSources.render(
+                json, pending, session.mode() == InterviewMode.GENERAL && !paired);
     }
 
     private static final String MATERIAL_ANALYSIS =

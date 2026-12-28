@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT as root } from './dev.mjs';
 import { cases } from './behavior-cases.mjs';
-import { qualityHome } from './behavior-review.mjs';
-import { collect, summarizeRows } from './behavior-report.mjs';
+import { qualityHome } from './eval/interview/behavior/behavior-review.mjs';
+import { collect, summarizeRows } from './eval/interview/behavior/behavior-report.mjs';
 import { verifySources } from './quality-review.mjs';
 import { packedBatch } from './study-fixtures.mjs';
 

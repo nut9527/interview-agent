@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { evidenceOutput } from './evidence-output.mjs';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
-import { acceptance, model, reserve, settle, sha, studyLimits } from './p0-design.mjs';
-import { readCalls } from './p0-evidence.mjs';
+import { acceptance, model, reserve, settle, sha, studyLimits } from './eval/interview/p0/p0-design.mjs';
+import { collectBatches } from './p0-evidence.mjs';
 
 const home = join(PROJECT_ROOT, 'docs/evidence/p0-multi');
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -24,22 +24,8 @@ export function collectStudy(study) {
   assert(studies.includes(study));
   const dir = join(PROJECT_ROOT, '.runtime/p0-live-multi-' + study);
   const fixture = study === 'A' ? 'interview/FactDialogueLiveIT.java' : 'learning/PracticeMemoryLiveIT.java';
-  const java = join(PROJECT_ROOT, 'backend/src/test/java/cn/edu/whu/zhizhida');
-  const ledger = readCalls(dir);
-  const plans = {}, rows = [];
-  for (const [name] of scheduled(study)) {
-    const plan = json(join(dir, name + '.json'));
-    assert.equal(plan.fixture, digest(join(java, fixture)));
-    assert.equal(plan.config, digest(join(java, 'P0Study.java')));
-    plans[name] = plan;
-    for (const row of json(join(dir, name + '-rows.json'))) {
-      const key = name + '/' + row.id;
-      assert(ledger.has(key), key);
-      rows.push({ ...row, batch: name, calls: ledger.get(key) });
-      ledger.delete(key);
-    }
-  }
-  assert.equal(ledger.size, 0);
+  const groups = scheduled(study).map(([name]) => name);
+  const { plans, rows } = collectBatches(dir, groups, () => fixture);
   const data = { protocol: protocol(), study, plans, rows,
     regression: digest(join(home, 'regression.md')) };
   auditStudy(data);

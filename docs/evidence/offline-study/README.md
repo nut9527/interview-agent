@@ -143,7 +143,7 @@ node scripts/scope-report.mjs --check
 复核完整测试范围时，在同一条 Maven 命令将 `-Dtest` 的值换为 `verification.json` 的 `javaSuites[].suite` 以英文逗号连接的列表。Node 选取如下。
 
 ```powershell
-$testFiles = Get-ChildItem -Path scripts/behavior-*.test.mjs,scripts/phase2-*.test.mjs,scripts/cache-*.test.mjs,scripts/quality-*.test.mjs,scripts/claim-study.test.mjs,scripts/scope-*.test.mjs,scripts/offline-*.test.mjs
+$testFiles = Get-ChildItem -Path scripts/eval/interview/behavior/behavior-*.test.mjs,scripts/phase2-*.test.mjs,scripts/cache-*.test.mjs,scripts/quality-*.test.mjs,scripts/claim-study.test.mjs,scripts/scope-*.test.mjs,scripts/offline-*.test.mjs
 node --test $testFiles.FullName
 ```
 

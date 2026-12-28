@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
 import { readArchived } from './evidence-archive.mjs';
 import { encode } from './evidence-codec.mjs';
-import { sha } from './p0-design.mjs';
+import { sha } from './eval/interview/p0/p0-design.mjs';
 import { auditArms, collectArms, pairReport } from './p0-pair-study.mjs';
 import { sessionStats } from './p0-session-study.mjs';
 

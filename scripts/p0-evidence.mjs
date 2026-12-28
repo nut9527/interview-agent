@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { evidenceOutput } from './evidence-output.mjs';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
-import { batches, retest, model, reserve, settle, sha } from './p0-design.mjs';
+import { batches, retest, model, reserve, settle, sha } from './eval/interview/p0/p0-design.mjs';
 
 const home = join(PROJECT_ROOT, 'docs/evidence/p0-live');
 const directory = v2 => v2 ? 'docs/evidence/p0-retest' : 'docs/evidence/p0-live';
@@ -37,26 +37,34 @@ export function readCalls(work, { diagnostics = false } = {}) {
   return calls;
 }
 
-export function collect(v2 = false) {
-  const groups = Object.keys(v2 ? retest : batches);
-  const work = join(PROJECT_ROOT, '.runtime', v2 ? 'p0-live-v2' : 'p0-live-v1');
+// 一次只读一个目录。每条回执只可归入一行，不允许剩余回执跨版本补账。
+export function collectBatches(work, groups, fixtureFor, driver) {
   const calls = readCalls(work);
   const plans = {}, rows = [];
   for (const name of groups) {
     const plan = read(join(work, name + '.json'));
-    assert.equal(plan.real, true);
-    const test = plan.study === 'A' ? 'interview/FactPlanningLiveIT' : 'learning/PracticeMemoryLiveIT';
-    assert.equal(plan.fixture, digest(java + test + '.java'));
+    assert.equal(plan.fixture, digest(java + fixtureFor(plan)));
     assert.equal(plan.config, digest(java + 'P0Study.java'));
+    if (driver) assert.equal(plan.driver, digest(java + driver));
     plans[name] = plan;
     for (const row of read(join(work, name + '-rows.json'))) {
       const key = name + '/' + row.id;
-      assert(calls.has(key));
+      assert(calls.has(key), key);
       rows.push({ ...row, batch: name, calls: calls.get(key) });
       calls.delete(key);
     }
   }
   assert.equal(calls.size, 0);
+  return { plans, rows };
+}
+
+export function collect(v2 = false) {
+  const groups = Object.keys(v2 ? retest : batches);
+  const work = join(PROJECT_ROOT, '.runtime', v2 ? 'p0-live-v2' : 'p0-live-v1');
+  const { plans, rows } = collectBatches(work, groups, plan => {
+    assert.equal(plan.real, true);
+    return plan.study === 'A' ? 'interview/FactPlanningLiveIT.java' : 'learning/PracticeMemoryLiveIT.java';
+  });
   return { protocol: digest(directory(v2) + '/protocol.md'), plans, rows };
 }
 

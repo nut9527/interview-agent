@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { PROJECT_ROOT } from './dev.mjs';
 import { verifyBackend } from './verify-backend.mjs';
-import { testVersions } from './langchain4j-test-versions.mjs';
-import { passingSuite } from './maven-test-report.mjs';
+import { testVersions } from './verify/langchain4j-test-versions.mjs';
+import { passingSuite } from './verify/maven-test-report.mjs';
 
 // 仅使用本机合成 HTTP 和项目内一次性 MySQL，不读取 .env。
 const args = process.argv.slice(2);
@@ -55,7 +55,7 @@ if (args.includes('--help')) {
   const hashes = {};
   const ai = 'backend/src/main/java/cn/edu/whu/zhizhida/ai';
   const files = ['backend/pom.xml', 'backend/.mvn/project-parent/pom.xml', 'backend/src/main/resources/application.yml',
-    'scripts/langchain4j-test-versions.mjs', 'scripts/maven-test-report.mjs',
+    'scripts/verify/langchain4j-test-versions.mjs', 'scripts/verify/maven-test-report.mjs',
     'scripts/verify-langchain4j-runtime.mjs', '.env.example', 'docker-compose.yml',
     ...(await readdir(join(PROJECT_ROOT, ai))).filter(name => /^(LangChain4j|DeepSeek).*\.java$/.test(name)).map(name => `${ai}/${name}`),
     ...suites.map(suite => `backend/src/test/java/${suite.name.split('$')[0].replaceAll('.', '/')}.java`)];

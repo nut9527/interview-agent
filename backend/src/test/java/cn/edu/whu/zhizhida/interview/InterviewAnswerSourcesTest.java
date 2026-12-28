@@ -70,6 +70,31 @@ class InterviewAnswerSourcesTest {
     }
 
     @Test
+    void lastFeedbackReferencesOnlyThisAnswerEvenWhenTheQuestionIntroducesAHypothesis() {
+        var round = fixture.rounds(InterviewPromptLayoutTest.ANSWER, correction).get(1);
+        var session = round.pending().complete("旧反馈", "假设有人要求立即提频，你如何沟通？", "");
+        var transitions = new InterviewTransitions();
+        for (String answer : List.of("我发缺口清单给编辑，值班同事负责执行重导。", "我跟编辑讨论过提频的分歧。")) {
+            var last =
+                    (InterviewTransitions.PendingAnswer)
+                            transitions.answer(session, answer, "last", 3);
+            String content = InterviewAnswerSources.render(json, last);
+            assertThat(content)
+                    .containsOnlyOnce("feedback 只取表中 round=3 的回答")
+                    .contains("逐字引用该答中的动作", "不承接旧答或面试官的假设", "finalSummary")
+                    .doesNotContain("要求立即提频", "旧反馈");
+            assertThat(sources(content).size()).isEqualTo(3);
+            assertThat(sources(content).at("/2/answer").asString()).isEqualTo(answer);
+        }
+        var longAnswer =
+                (InterviewTransitions.PendingAnswer)
+                        transitions.answer(session, "很长的回答".repeat(300), "last", 3);
+        assertThat(InterviewAnswerSources.render(json, longAnswer))
+                .contains("本轮过长未入表")
+                .doesNotContain("feedback 只取表中");
+    }
+
+    @Test
     void planningAlsoCoversAdvancesAndFinishWithoutAFactPlan() {
         var model = fixture.model(Layout.QUALITY);
         var original = json.readTree(model.configuration());
@@ -153,7 +178,8 @@ class InterviewAnswerSourcesTest {
         assertThat(model.practiceTask(cp, session, round.pending(), round.context()))
                 .isEqualTo(previous);
         assertThat(model.answerSources(cp, session, round.pending()))
+                .isEqualTo(InterviewAnswerSources.render(json, round.pending(), false))
                 .contains("answerSources=")
-                .doesNotContain("上一场的主张");
+                .doesNotContain("上一场的主张", InterviewAnswerSources.RULE);
     }
 }

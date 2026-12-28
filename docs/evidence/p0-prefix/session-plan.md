@@ -1,6 +1,6 @@
 # 六轮缓存对照预算与下一阶段计划
 
-2026-12-27 · 只读估算 · [首版实测](README.md#session) · [离线复算脚本](../../../scripts/p0-session-plan.mjs)
+2026-12-27 · 只读估算 · [首版实测](README.md#session) · [离线复算脚本](../../../scripts/eval/interview/p0/p0-session-plan.mjs)
 
 **建议先做一对六轮可行性对照，规划共用上限 18 万 Token、32 笔，每场最多 16 笔。** 一对包含 FINAL_PREFIX 基线和 SESSION_PREFIX 修复版各一场。无修复时预计实耗约 8.22 万，修复版重现首版三次拒绝时约 8.94 万。若只测修复版，建议预算 9 万、16 笔，只能与历史样本比较。
 
@@ -65,6 +65,6 @@
 离线复算无需真实凭据。
 
 ```powershell
-node scripts/p0-session-plan.mjs
-node --test scripts/p0-session-plan.test.mjs
+node scripts/eval/interview/p0/p0-session-plan.mjs
+node --test scripts/eval/interview/p0/p0-session-plan.test.mjs
 ```

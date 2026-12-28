@@ -11,27 +11,33 @@ import { join, relative } from 'node:path';
 import { budgetProxy } from './closeout-budget.mjs';
 import { capture, findExecutable, parseEnv, PROJECT_ROOT as root } from './dev.mjs';
 import { replayProvider, replayRequestGate } from './generate-branch-replay.mjs';
-import { acceptance, batches as original, retest, studyLimits, model, limit, reserve, settle, sha } from './p0-design.mjs';
-import { fidelity, fidelityLimits, fidelitySource } from './p0-design.mjs';
+import { acceptance, batches as original, retest, studyLimits, model, limit, reserve, settle, sha } from './eval/interview/p0/p0-design.mjs';
+import { fidelity, fidelityLimits, fidelitySource } from './eval/interview/p0/p0-design.mjs';
 import { parseRejection } from './behavior-diagnostics.mjs';
 import { fingerprint, noHintAttempt, noHintBatches, prefixBatches, prefixLimits, recoveryAttempt, recoveryBatches,
-  recoveryBudget, traceCalls } from './p0-prefix.mjs';
-import { pairBatches, pairLimits, retryBatches, retryLimits, sessionBatch, sessionGate, sessionLimits, sessionStop } from './p0-session-budget.mjs';
-import { pairRun } from './p0-pair-run.mjs';
+  recoveryBudget, traceCalls } from './eval/interview/p0/p0-prefix.mjs';
+import { pairBatches, pairLimits, retryBatches, retryLimits, sessionBatch, sessionGate, sessionLimits, sessionStop,
+  fixLimits, groundedLimits, v3Batches, v3Limits } from './eval/interview/p0/p0-session-budget.mjs';
+import { pairRun } from './eval/interview/p0/p0-pair-run.mjs';
 
 const [flag, name, ...extra] = process.argv.slice(2);
 const real = flag === '--real';
 const pairRetry = Object.hasOwn(retryBatches, name);
-const paired = pairRetry || Object.hasOwn(pairBatches, name);
+const pairV3 = Object.hasOwn(v3Batches, name);
+const paired = pairV3 || pairRetry || Object.hasOwn(pairBatches, name);
 const sessionV3 = name === 'sessionV3';
 if (sessionV3) assert.equal(flag, '--probe', 'sessionV3 is an offline probe only');
-const sessionTrial = name === 'sessionTrial' || paired || sessionV3;
+const v3Grounded = name === 'v3Grounded';
+const v3Fix = name === 'v3Fix' || v3Grounded;
+const fixName = v3Grounded ? 'v3-grounded' : 'v3-fix';
+const sessionTrial = name === 'sessionTrial' || paired || sessionV3 || v3Fix;
 // 这些布局仅对本地协议替身开放，不加入任何真实批次或恢复序列。
 const probeLayouts = { prefixRound:'ROUND_PREFIX', prefixRules:'RULES_PREFIX', prefixFact:'FACT_PREFIX' };
 const roundProbe = Object.hasOwn(probeLayouts, name);
 if (roundProbe) assert.equal(flag, '--probe', name + ' is an offline probe only');
 const factProbe = name === 'prefixFact';
-const rulesProbe = name === 'pairFinal' || name === 'pairFinalRetry' ? null : sessionTrial ? { session:true, singleRepair:pairRetry, sessionV3 }
+const rulesProbe = name === 'pairFinal' || name === 'pairFinalRetry' || name === 'v3Final' ? null
+  : sessionTrial ? { session:true, singleRepair:pairRetry, sessionV3:sessionV3 || pairV3 || v3Fix, v3Fix }
   : name === 'prefixRules' || factProbe ? { factProbe } : null;
 const v2 = Object.hasOwn(retest, name);
 const multi = Object.hasOwn(acceptance, name);
@@ -40,7 +46,7 @@ const recovery = real && extra.length === 2 && extra[0] === '--resume-after'
   && (resumeB ? extra[1] === noHintAttempt : extra[1] === recoveryAttempt && Object.keys(recoveryBatches).slice(2).includes(name));
 const prefix = sessionTrial || roundProbe || recovery || Object.hasOwn(prefixBatches, name);
 const faith = prefix || Object.hasOwn(fidelity, name);
-const batches = pairRetry ? retryBatches : paired ? pairBatches
+const batches = v3Fix ? { [name]:v3Batches.v3Session } : pairV3 ? v3Batches : pairRetry ? retryBatches : paired ? pairBatches
   : sessionV3 ? { sessionV3:{ ...sessionBatch, variant:'SESSION_PREFIX_V3' } } : sessionTrial ? { sessionTrial:sessionBatch }
   : roundProbe ? { [name]:{ ...prefixBatches.prefixFinal, variant:probeLayouts[name] } }
   : recovery ? (resumeB ? noHintBatches : recoveryBatches)
@@ -48,16 +54,18 @@ const batches = pairRetry ? retryBatches : paired ? pairBatches
 assert((!extra.length || recovery || paired) && (real || flag === '--probe') && Object.hasOwn(batches, name),
   'node --experimental-strip-types scripts/p0-live.mjs --probe|--real ' + Object.keys(batches).join('|'));
 const { study, arm, cases, baseline } = batches[name];
-const limits = pairRetry ? retryLimits : paired ? pairLimits : sessionTrial ? sessionLimits : prefix ? prefixLimits : faith ? fidelityLimits[batches[name].regression ? batches[name].version : study]
+const limits = v3Fix ? (v3Grounded ? groundedLimits : fixLimits) : pairV3 ? v3Limits : pairRetry ? retryLimits : paired ? pairLimits : sessionTrial ? sessionLimits : prefix ? prefixLimits : faith ? fidelityLimits[batches[name].regression ? batches[name].version : study]
   : multi ? studyLimits[study] : undefined;
 const runtime = join(root, '.runtime');
 mkdirSync(runtime, { recursive: true });
 assert.equal(realpathSync(runtime), join(realpathSync(root), '.runtime'));
-const folder = sessionTrial ? 'p0-live-session' : prefix ? 'p0-live-prefix' : faith ? 'p0-live-faith-' + study + '-' + batches[name].version
+if (real && v3Grounded) (await import('./eval/interview/p0/p0-v3-fix-study.mjs')).verifyFixOpening();
+const folder = v3Fix ? 'p0-live-' + fixName : sessionTrial ? 'p0-live-session' : prefix ? 'p0-live-prefix' : faith ? 'p0-live-faith-' + study + '-' + batches[name].version
   : multi ? 'p0-live-multi-' + study : v2 ? 'p0-live-v2' : 'p0-live-v1';
 const pair = paired ? pairRun(runtime, real, name, extra) : null;
 const dir = pair?.dir ?? (real ? join(runtime, folder) : mkdtempSync(join(runtime, 'p0-live-probe-')));
-if (real) mkdirSync(dir, { recursive: true });
+// 两次独立单场各自使用独占目录，进程异常退出后也不能从零重开。
+if (real) mkdirSync(dir, { recursive: !v3Fix });
 assert.equal(realpathSync(dir), dir);
 const file = key => join(dir, key);
 const lines = key => readFileSync(file(key), 'utf8').split('\n').filter(Boolean).map(JSON.parse);
@@ -119,7 +127,7 @@ async function verifiedConnection() {
   const targets = await lookup(host, { all:true });
   const deadline = Date.now() + 7000;
   // 同题对照有时只解析到一个地址。允许在原有时限内重做握手，绝不重发 POST。
-  const attempts = paired && targets.length ? Math.max(12, targets.length * 3) : targets.length * 3;
+  const attempts = (paired || v3Fix) && targets.length ? Math.max(12, targets.length * 3) : targets.length * 3;
   for (let i = 0; i < attempts && Date.now() < deadline; i++) {
     const target = targets[i % targets.length];
     const socket = connect({ host:target.address, port:443, servername:host, rejectUnauthorized:true });
@@ -173,7 +181,7 @@ async function send(body, id) {
     }
     if (study === 'B' && (prefix || batches[name].regression)) lookupHints.push(typeof content === 'string' && content.includes('"pairedLookup"'));
     answerSources.push(typeof content === 'string' && content.includes('answerSources='));
-    if (prefix && !real) return (await import('./p0-probe.mjs')).probeReply(request, rulesProbe, sessionTrial);
+    if (prefix && !real) return (await import('./eval/interview/p0/p0-probe.mjs')).probeReply(request, rulesProbe, sessionTrial);
   }
   if (multi && study === 'B') {
     // 只记录末条控制消息中服务端给出的任务类别，含修复请求。
@@ -212,7 +220,7 @@ function rememberQuestion({ attemptId, choices }) {
 }
 let pending;
 const gate = sessionTrial ? sessionGate({
-  pair:pair?.pair,
+  pair:pair?.pair, single:v3Fix ? name : undefined,
   async preflight() { if (real) verified = await verifiedConnection(); },
   append: event => {
     append(event);
@@ -304,7 +312,7 @@ async function execute() {
     plan.variant = batches[name].variant;
     plan.thinking = 'disabled';
     plan.limits = limits;
-    plan.protocol = sha(readFileSync(join(root, 'docs/evidence/p0-prefix', pairRetry ? 'pair-retry.md' : paired ? 'pair.md' : sessionTrial ? 'session.md' : 'protocol.md'),
+    plan.protocol = sha(readFileSync(join(root, 'docs/evidence/p0-prefix', v3Fix ? fixName + '.md' : pairV3 ? 'v3-protocol.md' : pairRetry ? 'pair-retry.md' : paired ? 'pair.md' : sessionTrial ? 'session.md' : 'protocol.md'),
       'utf8').replaceAll('\r\n', '\n'));
     if (recovery) plan.recovery = sha(readFileSync(join(root, 'docs/evidence/p0-prefix/recovery.md'), 'utf8').replaceAll('\r\n', '\n'));
     if (resumeB) plan.noHintRecovery = sha(readFileSync(join(root, 'docs/evidence/p0-prefix/no-hint-recovery.md'), 'utf8').replaceAll('\r\n', '\n'));
@@ -421,8 +429,8 @@ async function execute() {
       assert.equal(row.status, 'SUCCEEDED');
       if (study === 'A') {
         assert.equal(row.rounds.length, 6);
-        if (sessionTrial && rulesProbe?.session) (await import('./p0-probe.mjs')).verifySessionPrefix(row, pairRetry, sessionV3);
-        else if (roundProbe) (await import('./p0-probe.mjs')).verifyRoundPrefix(row, factProbe);
+        if (sessionTrial && rulesProbe?.session) (await import('./eval/interview/p0/p0-probe.mjs')).verifySessionPrefix(row, pairRetry, rulesProbe.sessionV3, v3Fix);
+        else if (roundProbe) (await import('./eval/interview/p0/p0-probe.mjs')).verifyRoundPrefix(row, factProbe);
       } else {
         const lookup = plan.variant === 'HINT' && row.targetPair;
         assert.equal(row.lookupHint, lookup);

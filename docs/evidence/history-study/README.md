@@ -12,13 +12,13 @@
 
 沿用[上一轮逐题输出](../offline-study/branches.jsonl)。旧题 238 条包括[原始 120 条](../../../scripts/behavior-cases.mjs)、[上轮扩充 60 条](../../../scripts/quality-holdout.mjs)、[迁移 24 条](../../../scripts/cache-transfer.mjs)、[广播 2 条](../../../scripts/scope-fresh.mjs)和[前次独立题 32 条](../../../scripts/offline-branch-guard.mjs)。前两组为历史集，14 条漏判只从这里取。五组既有输出逐项复算，无变化。
 
-本轮另有[开发用条件对照 28 条](../../../scripts/history-conditions.mjs)、[首批独立题 32 条](../../../scripts/history-guard.mjs)和[最终留出题 24 条](../../../scripts/history-transfer.mjs)。分组单报，重复同题或改变顺序不增加独立题量。新题均为合成题，别名是项目内候选规则，尚无业务人员确认的别名词典。
+本轮另有[开发用条件对照 28 条](../../../scripts/eval/interview/history/history-conditions.mjs)、[首批独立题 32 条](../../../scripts/eval/interview/history/history-guard.mjs)和[最终留出题 24 条](../../../scripts/eval/interview/history/history-transfer.mjs)。分组单报，重复同题或改变顺序不增加独立题量。新题均为合成题，别名是项目内候选规则，尚无业务人员确认的别名词典。
 
 [新判断逻辑](../../../backend/src/main/java/cn/edu/whu/zhizhida/interview/InterviewBranchAliases.java)在原有标题匹配结果上增加核对。先处理他人职责、界面调整、回答转题、单笔与批量、操作前后状态，再验证别名是否有独立的对象或操作线索。若另一节也符合就放弃。标题判断只读标题、问题、回答，不能拿正文某个数值或做法与回答相似来选节。提供给模型的线索必须来自本轮原文。
 
 [证据范围](../../../backend/src/main/java/cn/edu/whu/zhizhida/interview/InterviewEvidenceScope.java)和[主张绑定](../../../backend/src/main/java/cn/edu/whu/zhizhida/interview/InterviewClaimBinding.java)仍校验单篇同级标题、来源版本、内容摘要和原文区间。E1 是本轮回答，E2 是首节，模拟检索后补入 E3 第二节。首次投影、回填和提交前用同一规则，不能提前引用 E3，旧编号不能变。放弃定位时仍保留原权限，两侧均可能被引用。
 
-[Java 探针](../../../backend/src/test/java/cn/edu/whu/zhizhida/interview/InterviewScopeAudit.java)只接收三项文本，预标、题号、工具预期留在 [Node 统计端](../../../scripts/history-study.mjs)。每条输入各跑对照版与候选版，后者再对调两节整体、固定标题只交换正文。共 322 × 4 = 1,288 次正式分支验证，不含开发期间重放。两项干预各 322/322 通过。完整挪动章节时同一业务对象跟随位置移动，换正文时选择与许可位置不变。交换正文只检验分支选择是否依赖实现结论。
+[Java 探针](../../../backend/src/test/java/cn/edu/whu/zhizhida/interview/InterviewScopeAudit.java)只接收三项文本，预标、题号、工具预期留在 [Node 统计端](../../../scripts/eval/interview/history/history-study.mjs)。每条输入各跑对照版与候选版，后者再对调两节整体、固定标题只交换正文。共 322 × 4 = 1,288 次正式分支验证，不含开发期间重放。两项干预各 322/322 通过。完整挪动章节时同一业务对象跟随位置移动，换正文时选择与许可位置不变。交换正文只检验分支选择是否依赖实现结论。
 
 ## 2. 对剩余 14 条的处理
 
@@ -105,8 +105,8 @@
 在项目根目录只读复核已有数据。`--archive` 复算分组、长度、文件摘要与样本约束，使用归档的 Java 输出，不要求保留构建目录。
 
 ```powershell
-node scripts/history-study.mjs --archive
-node --test scripts/history-guard.test.mjs scripts/history-study.test.mjs
+node scripts/eval/interview/history/history-study.mjs --archive
+node --test scripts/eval/interview/history/history-guard.test.mjs scripts/eval/interview/history/history-study.test.mjs
 ```
 
 完整复算使用项目已有的 Maven 本地依赖和 JDK 21。以下命令使用本次实验独立的构建目录，`--check` 会复跑 Java 探针并核对归档，不覆盖文件。
@@ -138,11 +138,11 @@ try {
     mvn -o -q '-Dzhizhida.build.directory=target/offline-study-long' '-Djacoco.skip=true' "-Dtest=$tests" test
     if ($LASTEXITCODE -ne 0) { throw 'Maven tests failed' }
 } finally { Pop-Location }
-node scripts/history-study.mjs --check
+node scripts/eval/interview/history/history-study.mjs --check
 node scripts/offline-study.mjs --archive
 node scripts/scope-audit.mjs --check --build offline-study-long
 node scripts/scope-report.mjs --check
-$testFiles = Get-ChildItem -Path scripts/behavior-*.test.mjs,scripts/phase2-*.test.mjs,scripts/cache-*.test.mjs,scripts/quality-*.test.mjs,scripts/claim-study.test.mjs,scripts/scope-*.test.mjs,scripts/offline-*.test.mjs,scripts/history-*.test.mjs
+$testFiles = Get-ChildItem -Path scripts/eval/interview/behavior/behavior-*.test.mjs,scripts/phase2-*.test.mjs,scripts/cache-*.test.mjs,scripts/quality-*.test.mjs,scripts/claim-study.test.mjs,scripts/scope-*.test.mjs,scripts/offline-*.test.mjs,scripts/eval/interview/history/history-*.test.mjs
 node --test $testFiles.FullName
 ```
 

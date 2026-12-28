@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { sources } from './quality-review.mjs';
 import { detail, summarizeQuality } from './quality-report.mjs';
-import { judgeBehavior, auditBehavior } from './behavior-judge.mjs';
+import { judgeBehavior, auditBehavior } from './eval/interview/behavior/behavior-judge.mjs';
 import { cases } from './behavior-cases.mjs';
 
 test('blind review source lists isolate the old splits, new questions and pending cards',()=>{

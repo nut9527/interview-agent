@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { archived, evaluate, qualityHome } from './behavior-review.mjs';
+import { archived, evaluate, qualityHome } from './eval/interview/behavior/behavior-review.mjs';
 import { cases } from './behavior-cases.mjs';
 import { readStudyFile } from './study-fixtures.mjs';
 

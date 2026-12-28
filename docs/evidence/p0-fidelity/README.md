@@ -92,12 +92,12 @@ a01、a11 通过，a07 的总结被一名评审标记，它称去重实现没有
 node scripts/p0-fidelity.mjs --check
 node scripts/p0-fidelity.mjs --cards A
 node scripts/p0-fidelity.mjs --cards B
-node --experimental-strip-types --test scripts/p0-fidelity.test.mjs scripts/p0-multi.test.mjs scripts/p0-evidence.test.mjs
+node --experimental-strip-types --test scripts/eval/interview/p0/p0-fidelity.test.mjs scripts/eval/interview/p0/p0-multi.test.mjs scripts/eval/interview/p0/p0-evidence.test.mjs
 ```
 
 ### 重跑说明
 
-真实重跑会消耗额度，参见[运行环境](../p0-live/README.md)与[批次定义](../../../scripts/p0-design.mjs)。请在独立的干净副本运行，按相对路径将本轮的 `FactDialogueLiveIT.java`、`FidelityDialogueLiveIT.java`、`PracticeMemoryLiveIT.java` 和 `P0Study.java` 放入各版本的测试目录。每版共用各自账本，不可混入历史账本。默认使用 `node --experimental-strip-types scripts/p0-live.mjs --probe faithScope` 模拟拒绝，显式改为 `--real` 才会使用真实模型。真实复测后用 `node scripts/p0-fidelity.mjs --collect A` 在 `outputs/evidence/p0-fidelity/` 独占生成记录，其他组替换为 B、feedback、lookup、scope。先收集主实验，再收集同题回归。用 `--cards A --local` 导出新盲卡，另行双评并将 `reviews-A.json` 放入同一目录，再用 `--check A --local` 复算。省略 `--local` 时只读仓库基线。详见[归档说明](../归档说明.md)。
+真实重跑会消耗额度，参见[运行环境](../p0-live/README.md)与[批次定义](../../../scripts/eval/interview/p0/p0-design.mjs)。请在独立的干净副本运行，按相对路径将本轮的 `FactDialogueLiveIT.java`、`FidelityDialogueLiveIT.java`、`PracticeMemoryLiveIT.java` 和 `P0Study.java` 放入各版本的测试目录。每版共用各自账本，不可混入历史账本。默认使用 `node --experimental-strip-types scripts/p0-live.mjs --probe faithScope` 模拟拒绝，显式改为 `--real` 才会使用真实模型。真实复测后用 `node scripts/p0-fidelity.mjs --collect A` 在 `outputs/evidence/p0-fidelity/` 独占生成记录，其他组替换为 B、feedback、lookup、scope。先收集主实验，再收集同题回归。用 `--cards A --local` 导出新盲卡，另行双评并将 `reviews-A.json` 放入同一目录，再用 `--check A --local` 复算。省略 `--local` 时只读仓库基线。详见[归档说明](../归档说明.md)。
 
 | 实验 | 批次 | 生产源码指纹前缀 | 复现要点 |
 | --- | --- | --- | --- |

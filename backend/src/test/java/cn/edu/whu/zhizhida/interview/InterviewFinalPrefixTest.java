@@ -47,6 +47,7 @@ class InterviewFinalPrefixTest {
     private final EnumMap<Layout, InterviewRunModel> models = new EnumMap<>(Layout.class);
     private final ObjectNode sessionTotals = json.createObjectNode();
     private final ObjectNode lateTotals = json.createObjectNode();
+    private final InterviewSessionEvidenceAudit audit = new InterviewSessionEvidenceAudit();
 
     InterviewFinalPrefixTest() {
         for (var layout :
@@ -81,6 +82,7 @@ class InterviewFinalPrefixTest {
             }
         }
         assertThat(sessions).isEqualTo(12);
+        audit.verifyTotals();
         for (String phase : List.of("ACTION", "FINAL"))
             for (String field : List.of("suffix", "utf8"))
                 assertThat(sessionTotals.at("/SESSION_PREFIX/" + phase + "/" + field).asInt())
@@ -125,6 +127,20 @@ class InterviewFinalPrefixTest {
         System.out.println("FINAL_PREFIX_JSON=" + report);
     }
 
+    @Test
+    void calibrateBudgetOnSeparateCompletedPairingCase() throws Exception {
+        var archive = Path.of("../docs/evidence/p0-prefix/recovery.json.gz");
+        try (var in = new GZIPInputStream(Files.newInputStream(archive))) {
+            for (var row : json.readTree(in).path("rows")) {
+                if (!"prefixFinalRecovery".equals(row.path("batch").asString())) continue;
+                assertThat(row.path("id").asString()).isEqualTo("e01");
+                assertThat(row.path("calls").size()).isEqualTo(12);
+                replay(row, json.createObjectNode(), json.createObjectNode());
+            }
+        }
+        audit.verifyCalibration();
+    }
+
     InterviewSession start(String question) {
         var state =
                 policy.adaptivePlan(policy.plan(InterviewMode.GENERAL, 6, "Java 后端", "deepseek"));
@@ -166,6 +182,15 @@ class InterviewFinalPrefixTest {
     }
 
     private void replay(JsonNode row, ObjectNode totals, ObjectNode actionTotals) {
+        replay(row, totals, actionTotals, false);
+    }
+
+    InterviewSession beforeLast(JsonNode row) {
+        return replay(row, json.createObjectNode(), json.createObjectNode(), true);
+    }
+
+    private InterviewSession replay(
+            JsonNode row, ObjectNode totals, ObjectNode actionTotals, boolean prefixOnly) {
         var session = start(row.path("question").asString());
         var steps = row.path("rounds");
         assertThat(steps.size()).isEqualTo(6);
@@ -174,6 +199,7 @@ class InterviewFinalPrefixTest {
         var previousSession = new HashMap<String, byte[]>();
         for (var step : steps) {
             int n = step.path("round").asInt();
+            if (prefixOnly && n == 6) return session;
             String answer = step.path("answer").asString();
             var round = round(session, answer);
             var route = round.routing();
@@ -201,6 +227,8 @@ class InterviewFinalPrefixTest {
                 action.set("fact", fact);
             }
             var proposal = round.binding().prepare(action);
+            if (!prefixOnly && n == 2 && "CORRECTION".equals(row.path("change").asString()))
+                audit.checkCorrection(row, round, proposal.action());
             var plan =
                     action.has("fact")
                             ? InterviewFactPlanning.plan(
@@ -209,7 +237,7 @@ class InterviewFinalPrefixTest {
             var cp = fixture.action(models.get(Layout.LEGACY), round);
             for (var layout : List.of(Layout.HYBRID, Layout.FINAL_PREFIX, Layout.ROUND_PREFIX))
                 assertThat(fixture.action(models.get(layout), round)).isEqualTo(cp);
-            compareAction(round, cp, priorActions, actionTotals);
+            if (!prefixOnly) compareAction(round, cp, priorActions, actionTotals);
             cp.set("approvedClaims", proposal.claims());
             cp.set("evidenceDirectory", round.binding().directory());
             cp.set("evidenceReview", proposal.action());
@@ -225,8 +253,10 @@ class InterviewFinalPrefixTest {
                     .addObject()
                     .put("role", "assistant")
                     .put("content", action.toString());
-            compare(round, cp, previous, totals);
-            compareSession(round, cp, previousSession);
+            if (!prefixOnly) {
+                compare(round, cp, previous, totals);
+                compareSession(row, round, cp, previousSession);
+            }
 
             var kind = Action.valueOf(step.path("action").asString());
             if (kind == Action.FINISH) {
@@ -252,11 +282,17 @@ class InterviewFinalPrefixTest {
                                     "")
                             .withAgent(next);
         }
+        return session;
     }
 
-    private void compareSession(Round round, ObjectNode reviewed, Map<String, byte[]> previous) {
+    private void compareSession(
+            JsonNode row, Round round, ObjectNode reviewed, Map<String, byte[]> previous) {
         for (var layout :
-                List.of(Layout.FACT_PREFIX, Layout.SESSION_PREFIX, Layout.SESSION_PREFIX_V3)) {
+                List.of(
+                        Layout.FINAL_PREFIX,
+                        Layout.FACT_PREFIX,
+                        Layout.SESSION_PREFIX,
+                        Layout.SESSION_PREFIX_V3)) {
             var model = models.get(layout);
             var action = fixture.action(model, round).put("outputPhase", "ACTION");
             action.set("evidenceDirectory", round.binding().directory());
@@ -271,6 +307,8 @@ class InterviewFinalPrefixTest {
                         json.convertValue(cp.path("messages"), new TypeReference<>() {});
                 model.projectOutbound(round.session(), round.pending(), round.binding(), cp, sent);
                 assertThat(cp).isEqualTo(frozen);
+                if (layout == Layout.FINAL_PREFIX || layout == Layout.SESSION_PREFIX_V3)
+                    audit.check(row, round, layout, cp, sent);
                 var bytes = json.writeValueAsBytes(sent);
                 var prior = previous.put(layout.name() + phase, bytes);
                 int prefix = prior == null ? 0 : Arrays.mismatch(prior, bytes);

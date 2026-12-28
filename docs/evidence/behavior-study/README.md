@@ -18,7 +18,7 @@
 ### 什么叫通过
 
 1. 后端真实返回 `SUCCEEDED`。模型有响应但协议校验失败，不能算提交。服务端原有修复机会及其消耗计入本轮。
-2. [盲评模型](../../../scripts/behavior-judge.mjs)同时认为下一问问到了缺口或合理推进、只问一件事、前提有依据。重复已回答的问题应判未命中。只对有下一问的成功提交评分，失败和终局总结不进入问句分母。
+2. [盲评模型](../../../scripts/eval/interview/behavior/behavior-judge.mjs)同时认为下一问问到了缺口或合理推进、只问一件事、前提有依据。重复已回答的问题应判未命中。只对有下一问的成功提交评分，失败和终局总结不进入问句分母。
 3. [程序](../../../scripts/phase2-results.mjs)比较六维评价中的技术关系和预标。支持、证据不足、冲突三类中，服务端保存的 `DISPUTED` 对应预标 `CONTRADICTED`。流程判断正确仍可能缺乏充分评价，未观察到的维度保持未知。
 4. [主张与证据审计](../../../scripts/phase2-assessment.mjs)无告警。采集时对实际会话核验主张编号、来源身份、版本、UTF-16 区间、引文原文、引用关系和技术规则所在段落。能定位原文只说明引用可追溯，不保证语义推断正确。
 
@@ -77,7 +77,7 @@
 | 答不上 unanswered | 8 → 10 | 10 → 10 | 18 → 20 |
 
 - **配对差值。** 留出组 44 条两版都过、9 条仅新版过、2 条仅基线过、5 条都没过。从 76.67% 到 88.33%，按未舍入分数相减为 +11.67 个百分点。只看都提交的 58 条，46 → 51，另两条由未提交转为通过。合计 120 条中依次为 90、16、7、7，综合通过率 80.83% → 88.33%。只看共同提交的 117 条为 97 → 103。
-- **不确定性。** [统计程序](../../../scripts/behavior-stats.mjs)在分区内成对、有放回抽取完整情境，保留其下全部样本，重算 10,000 次差值，种子 20261225。留出差值的经验 95% 区间为 +5.00 至 +18.33 个百分点，合计为 +1.67 至 +14.17。合计仅取共同提交的区间为 −0.85 至 +11.21。留出仅 10 个情境，区间未体现再次生成、评委偏差或版本先后顺序的影响。
+- **不确定性。** [统计程序](../../../scripts/eval/interview/behavior/behavior-stats.mjs)在分区内成对、有放回抽取完整情境，保留其下全部样本，重算 10,000 次差值，种子 20261225。留出差值的经验 95% 区间为 +5.00 至 +18.33 个百分点，合计为 +1.67 至 +14.17。合计仅取共同提交的区间为 −0.85 至 +11.21。留出仅 10 个情境，区间未体现再次生成、评委偏差或版本先后顺序的影响。
 - **问得好和判得对分开看。** 全部首答命中缺口 113 → 120，单问 116 → 119，前提有据 114 → 120，重复 2 → 0，分母分别为 117 和 120。基线 3 个未提交均为 `MODEL_OUTPUT_INVALID`。唯一一次证据告警为跨范围引用，且该行本已未通过其他条件。两版首答所有成功动作均为 FOLLOW_UP，首答结果不能证明会切换考点。
 - **代价。** 全部首答增加 82,298 Token（8.08%），计入失败的每条综合通过平均用量约 10,502 → 10,387 Token。P50 为 3,383 → 3,396 ms。耗时从发出受理 POST 开始，到看到终态为止，含失败、排队、修复和约 450 ms 一次的轮询，按最近秩计算。首答成本不含开场、后续轮次或评审。
 
@@ -148,17 +148,17 @@
 **离线复核。** 在项目根目录运行以下 PowerShell。Node 24 可复核盲评、计分和调用账本，无需密钥或 Docker。[主张实验说明](../claim-study/README.md)另有 Java 绑定和复核请求的离线回放命令。合并执行下列 Node 测试 44 项通过。下列 14 组 Java 定向测试共 160 项通过，无失败、错误或跳过。主张实验的部分 Java 测试在此也有覆盖，不能累加。
 
 ```powershell
-$tests = Get-ChildItem -Path scripts/behavior-*.test.mjs,scripts/phase2-*.test.mjs,scripts/claim-study.test.mjs
+$tests = Get-ChildItem -Path scripts/eval/interview/behavior/behavior-*.test.mjs,scripts/phase2-*.test.mjs,scripts/claim-study.test.mjs
 node --test $tests.FullName
-node scripts/behavior-ledger.mjs --check
-node scripts/behavior-report.mjs --check
+node scripts/eval/interview/behavior/behavior-ledger.mjs --check
+node scripts/eval/interview/behavior/behavior-report.mjs --check
 Push-Location backend
 mvn -o -q '-Dzhizhida.build.directory=target/behavior-study-checks' '-Djacoco.skip=true' '-Dtest=InterviewAdaptiveRoutingTest,InterviewClaimBindingTest,InterviewBoundaryQuestionTest,InterviewAgentPolicyV2Test,InterviewRunConfigurationTest,InterviewDecisionContractTest,InterviewPromptConfigurationTest,InterviewPromptTemplatesTest,ShadowEvidenceReviewTest,ShadowReviewSchedulingTest,InterviewAgentGuardrailsTest,InterviewAgentTest,InterviewTrainingTest,InterviewRunAdmissionTest' test
 Pop-Location
 ```
 
 - [开发批次清单](blind-dev/plan.json)和[留出批次清单](blind-heldout/plan.json)各含两版的 `pairs`、`repeat`、`dialogues`。编号 `1-10` 为开发，`11-20` 为留出，最后一位是批次号。每批的 `plan.json` 和 `config.jsonl` 记录构建、样本和配置指纹，`runs.jsonl` 按题记录问答、技术评价、引文、工具结果、动作与尝试摘要，`diagnostics.json` 记录校验拒绝及锁相关计数，`usage.jsonl` 和 `end.json` 记录调用与结束状态。
-- 各 `blind-` 目录保存匿名映射、请求摘要、逐次判定和汇总。[评分复算](../../../scripts/behavior-report.mjs)从原判和缺项补判按键关联。[核账](../../../scripts/behavior-ledger.mjs)独立核对每笔调用、文件摘要、输入输出和本地拦截。[归档测试](../../../scripts/behavior-evidence.test.mjs)另核对题组、样本输入、诊断事件和人工结果。
+- 各 `blind-` 目录保存匿名映射、请求摘要、逐次判定和汇总。[评分复算](../../../scripts/eval/interview/behavior/behavior-report.mjs)从原判和缺项补判按键关联。[核账](../../../scripts/eval/interview/behavior/behavior-ledger.mjs)独立核对每笔调用、文件摘要、输入输出和本地拦截。[归档测试](../../../scripts/eval/interview/behavior/behavior-evidence.test.mjs)另核对题组、样本输入、诊断事件和人工结果。
 - 留存的是合成问答与脱敏业务记录。原始数据库、完整请求、临时会话标识与服务日志不归档。可从归档复算统计，无法仅靠这些文件重建数据库、重新做全量原始锚点审计或重现每次远程采样。
 
 **重新采样会产生费用。** 使用独立实验副本，避免新批次改变冻结账本的目录清单。准备 Node 24、Java 21、Maven、MySQL 客户端、Docker 本地镜像 `mysql:8.4` 和 `redis:7.4.2`，用本地 `.env` 提供 DeepSeek Flash 凭据。端口 13308、16379、18080 须空闲。[运行器](../../../scripts/behavior-run.mjs)使用[一次性数据库和本地计量代理](../../../scripts/phase2-runtime.mjs)，数据库派发、A1、动态路由和主张绑定，关闭思考、资料分析、影子复核、向量服务与 MCP。没有覆盖 RocketMQ 或生产流量。
@@ -173,4 +173,4 @@ if ($LASTEXITCODE -ne 0) { throw '构建失败' }
 node --use-system-ca scripts/behavior-run.mjs --real tuned pairs 11 20 3 verified
 ```
 
-完整对照需在对应实现下分别执行两种分区、三种模式并使用新批次号，再向 [behavior-review.mjs](../../../scripts/behavior-review.mjs) 的 `--real` 传入新评审名和该分区六个批次名，顺序见上方清单。仅有缺项时才以评审名追加 `-missing` 单卡补判。固定报告命令核验原归档，不自动将新实验纳入原分数。清理新实验临时文件前，可用 [behavior-diagnostics.mjs](../../../scripts/behavior-diagnostics.mjs) 按 `批次名=临时目录名` 生成脱敏诊断。
+完整对照需在对应实现下分别执行两种分区、三种模式并使用新批次号，再向 [behavior-review.mjs](../../../scripts/eval/interview/behavior/behavior-review.mjs) 的 `--real` 传入新评审名和该分区六个批次名，顺序见上方清单。仅有缺项时才以评审名追加 `-missing` 单卡补判。固定报告命令核验原归档，不自动将新实验纳入原分数。清理新实验临时文件前，可用 [behavior-diagnostics.mjs](../../../scripts/behavior-diagnostics.mjs) 按 `批次名=临时目录名` 生成脱敏诊断。

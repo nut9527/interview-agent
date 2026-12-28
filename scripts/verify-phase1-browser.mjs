@@ -6,8 +6,8 @@ import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { join, sep } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { startBrowserStack } from './browser-stack.mjs';
-import { browserAccount } from './browser-account.mjs';
+import { startBrowserStack } from './browser/browser-stack.mjs';
+import { browserAccount } from './browser/browser-account.mjs';
 import { PROJECT_ROOT, assertPortFree, capture, findExecutable } from './dev.mjs';
 import { referenceServer } from '../services/mcp-reference/server.mjs';
 import { loadChromium, browserLaunchOptions } from '../frontend/scripts/browser-runtime.mjs';
@@ -110,7 +110,7 @@ try {
         current.privateMarker = 'Cobalt' + randomUUID().replace(/[^a-z]/g, '') + 'Quasar';
         secrets.push(current.privateMarker);
       }
-      const module = await import('./phase1-' + name + '.mjs');
+      const module = await import('./browser/phase1-' + name + '.mjs');
       await module[name](current);
       assert.deepEqual(errors, [], 'Browser runtime error: ' + errors.join(', '));
     } catch (error) {

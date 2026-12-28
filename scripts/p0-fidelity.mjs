@@ -6,8 +6,8 @@ import { readArchived } from './evidence-archive.mjs';
 import { evidenceOutput } from './evidence-output.mjs';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
-import { fidelity, fidelityLimits, fidelitySource, model, reserve, settle, sha } from './p0-design.mjs';
-import { readCalls } from './p0-evidence.mjs';
+import { fidelity, fidelityLimits, fidelitySource, model, reserve, settle, sha } from './eval/interview/p0/p0-design.mjs';
+import { collectBatches } from './p0-evidence.mjs';
 import { validateDialogue } from './p0-multi.mjs';
 
 const home = join(PROJECT_ROOT, 'docs/evidence/p0-fidelity');
@@ -31,27 +31,15 @@ const sum = (list, key) => list.reduce((n, row) => n + row[key], 0);
 
 export function collect(study) {
   assert(studies.includes(study));
-  const java = join(PROJECT_ROOT, 'backend/src/test/java/cn/edu/whu/zhizhida');
   const fixture = isDialogue(study) ? 'interview/FidelityDialogueLiveIT.java' : 'learning/PracticeMemoryLiveIT.java';
   const plans = {}, rows = [];
   for (const version of regressionOf[study] ? [study] : versions) {
     const dir = join(PROJECT_ROOT, '.runtime/p0-live-faith-' + (regressionOf[study] ?? study) + '-' + version);
-    const ledger = readCalls(dir);
-    for (const [name, spec] of entries(study)) {
-      if (spec.version !== version) continue;
-      const plan = read(join(dir, name + '.json'));
-      assert.equal(plan.fixture, digest(join(java, fixture)));
-      assert.equal(plan.config, digest(join(java, 'P0Study.java')));
-      if (isDialogue(study)) assert.equal(plan.driver, digest(join(java, 'interview/FactDialogueLiveIT.java')));
-      plans[name] = plan;
-      for (const row of read(join(dir, name + '-rows.json'))) {
-        const key = name + '/' + row.id;
-        assert(ledger.has(key), key);
-        rows.push({ ...row, batch: name, calls: ledger.get(key) });
-        ledger.delete(key);
-      }
-    }
-    assert.equal(ledger.size, 0);
+    const groups = entries(study).filter(([, spec]) => spec.version === version).map(([name]) => name);
+    const driver = isDialogue(study) ? 'interview/FactDialogueLiveIT.java' : undefined;
+    const batch = collectBatches(dir, groups, () => fixture, driver);
+    Object.assign(plans, batch.plans);
+    rows.push(...batch.rows);
   }
   const data = { protocol: protocol(), study, plans, rows };
   if (regressionOf[study]) data.regression = regressionProtocol(study);

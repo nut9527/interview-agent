@@ -8,9 +8,9 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { promisify } from 'node:util';
 import { PROJECT_ROOT as root, capture, findExecutable } from './dev.mjs';
 import { loadChromium, browserLaunchOptions } from '../frontend/scripts/browser-runtime.mjs';
-import { interview } from './phase1-interview.mjs';
-import { browserAccount } from './browser-account.mjs';
-import { disposableCompose } from './a1-compose.mjs';
+import { interview } from './browser/phase1-interview.mjs';
+import { browserAccount } from './browser/browser-account.mjs';
+import { disposableCompose } from './browser/a1-compose.mjs';
 
 const args = process.argv.slice(2);
 if (args.includes('--help')) {

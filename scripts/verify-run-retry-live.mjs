@@ -5,7 +5,7 @@ import { finished } from 'node:stream/promises';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { testCluster } from './rocketmq-test-cluster.mjs';
+import { testCluster } from './verify/rocketmq-test-cluster.mjs';
 import { capture, findExecutable, assertPortFree } from './dev.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));

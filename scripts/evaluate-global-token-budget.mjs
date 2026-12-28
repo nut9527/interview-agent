@@ -1,9 +1,10 @@
 // 离线编译，容器内用相同的 BGE 服务分别执行两版分块和检索。只导出完整的配对实验。
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
-import { basename, delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { PROJECT_ROOT as root, capture, findExecutable } from './dev.mjs';
+import { copyFile, mkdir, mkdtemp, readFile, realpath, writeFile } from 'node:fs/promises';
+import { basename, delimiter, join } from 'node:path';
+import { PROJECT_ROOT as root, findExecutable } from './dev.mjs';
+import { mount, openRetrievalDocker } from './verify/retrieval-docker.mjs';
 import { evidenceOutput } from './evidence-output.mjs';
 
 const command = 'node scripts/evaluate-global-token-budget.mjs';
@@ -13,7 +14,7 @@ if (process.argv[2] === '--help') {
 Requires JDK 21, offline Maven dependencies in .m2/repository and the original date/ corpus and local Docker images ${image} and pgvector/pgvector:pg17. Writes outputs/evidence/global-token-budget-<runId>.json by default.
 --live-search also requires public.ecr.aws/docker/library/node:22.14.0-alpine and writes outputs/evidence/live-search-<runId>.json.
 --phase4-search writes outputs/evidence/phase4/search-<runId>.json. --phase3 keeps its private pool under .runtime for phase3-report.mjs.
-The --source-* options keep an isolated index for source comparisons with the same images. See the corresponding docs/evidence/source-*.md. Use close or Ctrl-C to clean up.`);
+The --source-* options keep an isolated index for source comparisons with the same images. See the corresponding docs/evidence/retrieval/source-*.md. Use close or Ctrl-C to clean up.`);
   process.exit(0);
 }
 const phase3 = process.argv.length === 3 && process.argv[2] === '--phase3';
@@ -25,13 +26,12 @@ const sourceCheck = support || recovery || (process.argv.length === 3 && process
 const searchLoad = sourceCheck || liveSearch || (process.argv.length === 3 && process.argv[2] === '--phase4-search');
 assert(phase3 || searchLoad || process.argv.length === 2, command);
 const docker = findExecutable('docker'), maven = findExecutable('mvn');
-const repo = join(root, '.m2', 'repository'), backend = join(root, 'backend');
 const runId = randomUUID(), runtime = join(root, '.runtime');
 const pkg = 'cn/edu/whu/zhizhida';
 const main = `backend/src/main/java/${pkg}`, test = `backend/src/test/java/${pkg}/knowledge`;
 const baseline = 'backend/src/test/resources/rag-corpus/baseline/KnowledgeText.java';
 const server = `services/embedding/src/main/java/${pkg}/embedding/EmbeddingServer.java`;
-const sources = ['scripts/evaluate-global-token-budget.mjs', 'scripts/rag-token-budget-report.mjs',
+const sources = ['scripts/evaluate-global-token-budget.mjs', 'scripts/verify/retrieval-docker.mjs', 'scripts/eval/retrieval/rag-token-budget-report.mjs',
   'services/embedding/global-vectors.sql', 'services/embedding/init-vectors.sql', 'backend/pom.xml', 'backend/.mvn/project-parent/pom.xml', 'services/embedding/pom.xml',
   server, baseline, `${test}/GlobalBudgetCorpus.java`, `${test}/TokenBudgetContext.java`,
   `${test}/KnowledgeCorpusFixture.java`, `${main}/knowledge/domain/KnowledgeText.java`,
@@ -49,13 +49,11 @@ const fingerprint = async () => Object.fromEntries(await Promise.all(sources.map
 const sourceSha256 = await fingerprint();
 const source = join(root, 'date');
 assert.equal(await realpath(source), join(await realpath(root), 'date'));
-const network = 'zhizhida-global-budget-' + runId, label = 'zhizhida.global.budget=' + runId;
-await mkdir(runtime, { recursive: true });
-assert.equal(await realpath(runtime), join(await realpath(root), '.runtime'));
 const workPrefix = sourceCheck ? 'source-check-' : liveSearch ? 'live-search-' : searchLoad ? 'phase4-search-' : 'rag-budget-';
-const work = await mkdtemp(join(runtime, workPrefix));
-const env = { ...process.env, TMP: work, TEMP: work, TMPDIR: work,
-  MAVEN_OPTS: `-Djava.io.tmpdir="${work}" -XX:-UsePerfData` };
+const stages = [];
+const { work, repo, env, controller, run: stage, exec: dockerExec, createNetwork, start, close,
+  compileBackend, classpath, startPgvector, waitForBge } =
+  await openRetrievalDocker({ docker, prefix: 'global-budget', workPrefix, runId, stages });
 if (liveSearch || sourceCheck) {
   env.JAVA_TOOL_OPTIONS = `-Djava.io.tmpdir="${work}" -Duser.home="${work}" -XX:-UsePerfData`;
   env.AI_PROVIDER = 'mock';
@@ -66,43 +64,7 @@ if (liveSearch || sourceCheck) {
 env.POSTGRES_PASSWORD = randomUUID();
 env.PGUSER = 'agent_vectors';
 env.PGPASSWORD = env.AGENT_VECTOR_PG_PASSWORD = randomUUID();
-const controller = new AbortController();
-const interrupt = () => controller.abort();
-process.on('SIGINT', interrupt);
-process.on('SIGTERM', interrupt);
-const stages = [];
-let container, creatingNetwork = false;
-
-async function stage(label, executable, args, cwd = root) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const start = performance.now();
-    const heartbeat = setInterval(() => console.log(`[global-budget] ${label} running`), 30000);
-    console.log(`[global-budget] ${label} (${attempt})`);
-    try {
-      const { code, output } = await capture(executable, args, { cwd, env, signal: controller.signal, timeout: 300000 });
-      if (code === 124) throw new Error(`${label} 命令超时`);
-      if (code !== 0) throw new Error(`${label}: ${output}`);
-      stages.push({ label, attempt, wallMs: Math.round(performance.now() - start) });
-      return output.trim();
-    } catch (error) {
-      if (attempt === 2 || !error.message.includes('命令超时')) throw error;
-    } finally { clearInterval(heartbeat); }
-  }
-}
-
-// Maven 保持原依赖顺序。通过 JVM 参数文件传递 Linux 类路径，避开 Windows 命令行长度上限。
-async function dependencies(name) {
-  const files = (await readFile(join(work, name + '.txt'), 'utf8')).trim().split(delimiter);
-  const paths = files.map(file => {
-    const path = relative(repo, resolve(backend, file));
-    assert(!isAbsolute(path) && !path.startsWith('..') && path.endsWith('.jar'), 'Dependency outside project Maven cache');
-    return '/repo/' + path.split(sep).join('/');
-  });
-  const prefix = name === 'embedding' ? '/work/embedding:' : '/tmp/measure:/work/backend/test-classes:/work/backend/classes:';
-  await writeFile(join(work, name + '.args'), `-cp "${prefix}${paths.join(':')}"\n`);
-  if (name === 'backend') await writeFile(join(work, 'old.args'), `-cp "/tmp/old:${prefix}${paths.join(':')}"\n`);
-  return files;
-}
+let container;
 
 async function artifact(files, prefix) {
   const file = files.find(path => basename(path).startsWith(prefix));
@@ -110,32 +72,9 @@ async function artifact(files, prefix) {
   return { file: basename(file), sha256: await sha256(file) };
 }
 
-const mount = (source, target) => ['--mount', 'type=bind,source=' + source + ',target=' + target + ',readonly'];
-async function start(alias, ...args) {
-  const output = await stage('Start ' + alias, docker, ['run', '-d', '--pull=never', '--label', label,
-    '--network', network, '--network-alias', alias, '--name', network + '-' + alias, ...args]);
-  const id = output.match(/^[0-9a-f]{64}$/m)?.[0];
-  assert(id, 'Missing container ID for ' + alias);
-  return id;
-}
-const local = args => capture(docker, args, { env, timeout: 30000 });
-
-// 用本次随机标签回收，覆盖 docker run 已成功、客户端尚未收到容器 ID 时中断的情形。
-async function cleanup() {
-  for (const kind of ['container', 'network']) {
-    const result = await local([kind, 'ls', ...(kind === 'container' ? ['-a'] : []), '--no-trunc', '-q', '--filter', 'label=' + label]);
-    assert.equal(result.code, 0, result.output);
-    const ids = result.output.trim().split(/\s+/).filter(Boolean);
-    if (!ids.length) continue;
-    assert(ids.every(id => /^[a-f0-9]{64}$/.test(id)));
-    const removed = await local([kind, 'rm', ...(kind === 'container' ? ['--force', '--volumes'] : []), ...ids]);
-    assert.equal(removed.code, 0, removed.output);
-  }
-}
-
 try {
   if (sourceCheck) {
-    const { readBaseline,pinnedVersion } = await import('./source-check-baseline.mjs');
+    const { readBaseline,pinnedVersion } = await import('./eval/retrieval/source-check-baseline.mjs');
     for (const version of precision ? ['before'] : ['before','after']) {
       await mkdir(join(work,version));
       for (const {file, source} of readBaseline(pinnedVersion({support,recovery,precision},version))) {
@@ -149,12 +88,11 @@ try {
   assert.match(imageId, /^sha256:[0-9a-f]{64}$/);
   const pgImage = await stage('Inspect pgvector', docker, ['image', 'inspect', '--format', '{{.Id}}', 'pgvector/pgvector:pg17']);
   assert.match(pgImage, /^sha256:[0-9a-f]{64}$/);
-  const offline = ['-o', '-B', '-ntp', '-Dmaven.repo.local=' + repo];
-  await stage('Compile backend and tests', maven, [...offline, '-Dzhizhida.build.directory=' + join(work, 'backend'),
-    '-Djacoco.skip=true', 'test-compile', 'dependency:build-classpath', '-Dmdep.outputFile=' + join(work, 'backend.txt')], backend);
-  await stage('Resolve embedding dependencies', maven, [...offline, '-f', 'services/embedding/pom.xml',
-    'dependency:build-classpath', '-Dmdep.outputFile=' + join(work, 'embedding.txt')]);
-  const backendJars = await dependencies('backend'), embeddingJars = await dependencies('embedding');
+  await compileBackend(maven, 'Compile backend and tests', 'Resolve embedding dependencies');
+  const backendJars = await classpath('backend', '/tmp/measure:/work/backend/test-classes:/work/backend/classes');
+  const args = await readFile(join(work, 'backend.args'), 'utf8');
+  await writeFile(join(work, 'old.args'), args.replace('-cp "', '-cp "/tmp/old:'));
+  const embeddingJars = await classpath('embedding', '/work/embedding');
   const tokenizerArtifact = { encoding: 'cl100k_base', ...await artifact(backendJars, 'jtokkit-') };
   const modelArtifact = { model: 'bge-small-zh-v1.5-q', dimension: 512,
     ...await artifact(embeddingJars, 'langchain4j-embeddings-bge-small-zh-v15-q-') };
@@ -164,12 +102,8 @@ try {
 
   const jvm = ['-XX:-UsePerfData', '-XX:ActiveProcessorCount=4', '-Duser.home=/tmp', '-Dfile.encoding=UTF-8'];
   await mkdir(join(work, 'out'));
-  creatingNetwork = true;
-  await stage('Create isolated network', docker, ['network', 'create', '--internal', '--label', label, network]);
-  const pg = await start('pgvector', '--tmpfs', '/var/lib/postgresql/data:rw',
-    ...mount(join(root, 'services/embedding/init-vectors.sql'), '/docker-entrypoint-initdb.d/01-vectors.sql'),
-    ...mount(join(root, 'services/embedding/global-vectors.sql'), '/docker-entrypoint-initdb.d/02-global-vectors.sql'),
-    '-e', 'POSTGRES_DB=agent_vectors', '-e', 'POSTGRES_PASSWORD', '-e', 'AGENT_VECTOR_PG_PASSWORD', pgImage);
+  await createNetwork('Create isolated network');
+  const pg = await startPgvector(pgImage);
   container = await start('backend', ...mount(repo, '/repo'), ...mount(work, '/work'), ...mount(source, '/library'),
     '--mount', 'type=bind,source=' + join(work, 'out') + ',target=/out', '-e', 'PGUSER', '-e', 'PGPASSWORD',
     '-e', 'DJL_CACHE_DIR=/tmp/djl', '-e', 'ENGINE_CACHE_DIR=/tmp/djl', '--entrypoint', 'java',
@@ -177,9 +111,8 @@ try {
   await stage('Wait for pgvector', docker, ['exec', pg, 'sh', '-c', 'for i in $(seq 1 60); do ' +
     'PGPASSWORD="$AGENT_VECTOR_PG_PASSWORD" psql -h 127.0.0.1 -U agent_vectors -d agent_vectors -Atq ' +
     '-c "SELECT count(*) FROM public.global_knowledge_manifests" && exit 0; sleep 1; done; exit 1']);
-  const exec = (label, ...args) => stage(label, docker, ['exec', container, 'timeout', '-k', '3', '290', ...args]);
-  await exec('Wait for warmed BGE', 'sh', '-c',
-    'for i in $(seq 1 30); do java -cp /work/embedding Healthcheck http://127.0.0.1:18093/health && exit 0; sleep 1; done; exit 1');
+  const exec = (label, ...args) => dockerExec(label, container, ...args);
+  await waitForBge(container, 'Wait for warmed BGE');
   const javaVersion = await exec('Check JVM', 'java', '-version');
   await exec('Compile frozen chunker', 'javac', '-encoding', 'UTF-8', '-proc:none', '@/work/backend.args',
     '-d', '/tmp/old', '/work/KnowledgeText.java');
@@ -211,7 +144,7 @@ try {
     await copyFile(join(root,'backend/src/test/resources/rag-corpus/global-cases.json'),join(work,'global-cases.json'));
     await writeFile(join(work,'session.json'),JSON.stringify({runId,container,corpus,counts,sourceSha256,recovery,support,precision,
       modelArtifact,javaVersion,imageId,pgImage,node,stages}),{flag:'wx'});
-    console.log('[source-check] Ready. Run node scripts/source-check.mjs',basename(work),
+    console.log('[source-check] Ready. Run node scripts/eval/retrieval/source-check.mjs',basename(work),
       recovery?'pool|before|after|repeat-before|repeat-after|quotes-after|close':
         support?'pool|before|after|repeat-before|repeat-after|quotes-before|quotes-after|close':
           'pool|before|after|quotes-before|quotes-after|close');
@@ -269,13 +202,5 @@ try {
   console.log('[global-budget] ' + output);
   }
 } finally {
-  try {
-    if (creatingNetwork) await cleanup();
-  } finally {
-    process.off('SIGINT', interrupt);
-    process.off('SIGTERM', interrupt);
-    const actual = await realpath(work);
-    assert(actual === resolve(work) && actual.startsWith((await realpath(runtime)) + sep + workPrefix));
-    await rm(actual, { recursive: true, maxRetries: 5, retryDelay: 200 });
-  }
+  await close();
 }

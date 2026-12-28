@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, realpathSync } from 'node:fs';
 import { isAbsolute, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { firstAnswerGroups, followUpGroups, verifyControlledRun } from './behavior-stats.mjs';
+import { firstAnswerGroups, followUpGroups, verifyControlledRun } from './eval/interview/behavior/behavior-stats.mjs';
 
 const args = process.argv.slice(2);
 if (!args.length) {
   const { cases } = await import('./behavior-cases.mjs');
-  const { collect } = await import('./behavior-report.mjs');
+  const { collect } = await import('./eval/interview/behavior/behavior-report.mjs');
   const archived = Object.fromEntries(['dev', 'heldout'].map(split =>
     [split, firstAnswerGroups(collect(split), cases.filter(c => c.split === split))]));
   console.log(JSON.stringify({ kind: 'archived', ...archived }, null, 2));

@@ -56,7 +56,7 @@
 node scripts/p0-multi.mjs --check
 node scripts/p0-multi.mjs --cards A
 node scripts/p0-multi.mjs --cards B
-node --experimental-strip-types --test scripts/p0-multi.test.mjs scripts/p0-evidence.test.mjs
+node --experimental-strip-types --test scripts/eval/interview/p0/p0-multi.test.mjs scripts/eval/interview/p0/p0-evidence.test.mjs
 ```
 
 每批保存 Java 生产源码、装配和协议指纹。[源码摘要算法](../p0-retest/README.md)按相对路径排序并统一换行。离线验证检查输入配对、原题一致性、轮次衔接、路由动作、取用证据、修复前后指引、用量与匿名评分的一一对应。AI 盲评没有人工复核。相同卡片只计一份判定。每题每版一次，样本同源、数量有限，不能据此推断真人或线上收益。

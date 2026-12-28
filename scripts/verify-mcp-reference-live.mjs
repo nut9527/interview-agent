@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { referenceServer } from '../services/mcp-reference/server.mjs';
-import { liveStack } from './live-stack.mjs';
+import { liveStack } from './verify/live-stack.mjs';
 
 // 独立端口确保探测的是本次验收后端的公共接口。
 const reservation = createServer().listen(0, '127.0.0.1');

@@ -19,7 +19,7 @@
 
 | P0 | 实现和适用范围 | 如何验证 |
 | --- | --- | --- |
-| 缓存计量 | [DeepSeekUsage](../../../backend/src/main/java/cn/edu/whu/zhizhida/ai/DeepSeekUsage.java) 和 [ModelUsage](../../../backend/src/main/java/cn/edu/whu/zhizhida/ai/api/ModelUsage.java) 分开验证总量和缓存拆分。非负整数且命中 + 未命中 = 输入才记作 REPORTED。缺失记 MISSING，冲突记 INVALID，拆分无效时保留合法总量。[盲评](../../../scripts/behavior-judge.mjs)沿用同一口径。 | 用 `attempts[].id` 对应代理 `attemptId`，逐次核对数据库 `usage_json` 和供应商回执。阶段取发送时的 `budget_phase`，含工具往返、无效响应与修复。旧记录不补零。Micrometer 提供 `zhizhida.ai.cache.usage` 和 `zhizhida.ai.cache.tokens`，跟踪属性以 `agent.usage.cache.` 开头。 |
+| 缓存计量 | [DeepSeekUsage](../../../backend/src/main/java/cn/edu/whu/zhizhida/ai/DeepSeekUsage.java) 和 [ModelUsage](../../../backend/src/main/java/cn/edu/whu/zhizhida/ai/api/ModelUsage.java) 分开验证总量和缓存拆分。非负整数且命中 + 未命中 = 输入才记作 REPORTED。缺失记 MISSING，冲突记 INVALID，拆分无效时保留合法总量。[盲评](../../../scripts/eval/interview/behavior/behavior-judge.mjs)沿用同一口径。 | 用 `attempts[].id` 对应代理 `attemptId`，逐次核对数据库 `usage_json` 和供应商回执。阶段取发送时的 `budget_phase`，含工具往返、无效响应与修复。旧记录不补零。Micrometer 提供 `zhizhida.ai.cache.usage` 和 `zhizhida.ai.cache.tokens`，跟踪属性以 `agent.usage.cache.` 开头。 |
 | 固定规则前置 | [InterviewRunModel](../../../backend/src/main/java/cn/edu/whu/zhizhida/interview/InterviewRunModel.java) 将取证边界改为固定条件。[输出契约](../../../backend/src/main/java/cn/edu/whu/zhizhida/interview/InterviewOutputContract.java)将通常轮和末轮要求放在同一份规则里，引用后面的服务端动作、追问策略和末轮控制值。 | RULES 做单项试跑。ACTION 和 FINAL 分别比较同阶段系统消息摘要。服务端继续校验动作和工具预算。教学资料的 FINAL 只使用已核验的资料规则与批准主张，不重新带入原始召回。 |
 | 跨轮排序 | [InterviewPromptBuilder](../../../backend/src/main/java/cn/edu/whu/zhizhida/interview/InterviewPromptBuilder.java) 的 PREFIX 在 RULES 上保留岗位、材料和稳定计划，将当前能力移入路由区，按轮追加历史，再放路由、计数、末轮标识和证据目录。移除传输用 requestId。 | 仅当轮次和反馈位置匹配，才把 digest、planningHistory、routingDecisions 的观察放入对应轮次。截断导致无法匹配时保留数组，超过 30,000 字符回退。只改变请求投影。引用坐标、原始检查点与不可信数据边界不变。不同布局的指纹阻止跨配置续跑。见[布局测试](../../../backend/src/test/java/cn/edu/whu/zhizhida/interview/InterviewPromptLayoutTest.java)。 |
 
@@ -138,12 +138,10 @@ LEGACY 先执行，之后 RULES 与 PREFIX 分别启动。单独固定规则在�
 ```sh
 node scripts/cache-stats.mjs --check
 node scripts/cache-quality.mjs --check
-node scripts/behavior-ledger.mjs --check
-node scripts/behavior-report.mjs --check
-node --test scripts/cache-stats.test.mjs scripts/cache-evidence.test.mjs scripts/behavior-judge.test.mjs
+node --test scripts/cache-stats.test.mjs scripts/cache-evidence.test.mjs scripts/eval/interview/behavior/behavior-judge.test.mjs
 ```
 
-本次 Java 21 离线测试覆盖用量解析、观测、工具对话、提示词、路由、主张绑定、复核与恢复边界，22 个测试类 298 项通过。Node 执行 `scripts/behavior-*.test.mjs`、`scripts/phase2-*.test.mjs`、`scripts/cache-*.test.mjs` 和 `scripts/claim-study.test.mjs`，57 项通过。上述四个核账命令均通过。未执行全项目发布验收。
+本次 Java 21 离线测试覆盖用量解析、观测、工具对话、提示词、路由、主张绑定、复核与恢复边界，22 个测试类 298 项通过。Node 执行 `scripts/eval/interview/behavior/behavior-*.test.mjs`、`scripts/phase2-*.test.mjs`、`scripts/cache-*.test.mjs` 和 `scripts/claim-study.test.mjs`，57 项通过。本节两条核账命令与[行为实验](../behavior-study/README.md#7-查证和复测)的账本、报告检查共四条，均通过。未执行全项目发布验收。
 
 **重新采样会产生真实费用。** 在独立工作副本中保留源码、题集和原行为实验，给新实验使用空的 `docs/evidence/cache-study` 目录。入口拒绝覆盖既有批次。准备好 Docker、本机 mysql 客户端、JDK 21、Maven、Node 24 和本地 DeepSeek 配置。旧版试跑仅保留首构建摘要与回执，当前源码对应修正后的正式方案。用新构建重新登记摘要，无法保证复现相同生成内容、缓存状态或耗时。
 

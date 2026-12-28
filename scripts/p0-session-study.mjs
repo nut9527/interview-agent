@@ -6,9 +6,9 @@ import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
 import { readArchived } from './evidence-archive.mjs';
 import { encode } from './evidence-codec.mjs';
-import { model, reserve, settle, sha } from './p0-design.mjs';
+import { model, reserve, settle, sha } from './eval/interview/p0/p0-design.mjs';
 import { validateDialogue } from './p0-multi.mjs';
-import { minimumToFinish, traceCalls } from './p0-prefix.mjs';
+import { minimumToFinish, traceCalls } from './eval/interview/p0/p0-prefix.mjs';
 import { archived, audit } from './p0-prefix-study.mjs';
 
 const batch = 'sessionTrial', layout = 'SESSION_PREFIX';
@@ -98,7 +98,10 @@ export function assembleSession({ plan, usage, traces, progress, rows, stop }, {
     original.attempts -= remove;
   }
   assert.deepEqual(row, original);
-  row.rejections = raw.rejections.map(r => pick(r, 'call kind'));
+  // V3 对照增加已脱敏的拒绝分类，保留旧试验的归档格式。不记录错误草稿或动态错误文本。
+  const rejectionFields = ['v3Final','v3Session','v3Fix','v3Grounded'].includes(batch)
+    ? 'call kind phase code reason fieldPath repaired detail' : 'call kind';
+  row.rejections = raw.rejections.map(r => pick(r, rejectionFields));
   assert(raw.answerSources.every(v => typeof v === 'boolean'));
   row.answerSources = raw.answerSources;
   data.row = row;
@@ -277,7 +280,7 @@ export function sessionReport(data, protocol) {
   return result;
 }
 
-export function collectSession(dir = join(PROJECT_ROOT, '.runtime/p0-live-session'), spec = trial) {
+export function collectSession(dir = join(PROJECT_ROOT, '.runtime/p0-live-session'), spec = trial, archivedSource) {
   const { batch } = spec;
   const file = name => join(dir, name);
   const read = name => {
@@ -291,9 +294,15 @@ export function collectSession(dir = join(PROJECT_ROOT, '.runtime/p0-live-sessio
   assert.equal(plan.fixture, digest(join(java, 'interview/FidelityDialogueLiveIT.java')));
   assert.equal(plan.driver, digest(join(java, 'interview/FactDialogueLiveIT.java')));
   assert.equal(plan.config, digest(join(java, 'P0Study.java')));
-  const main = join(PROJECT_ROOT, 'backend/src/main/java');
-  const files = readdirSync(main, { recursive:true }).filter(f => f.endsWith('.java')).map(f => f.replaceAll('\\','/')).sort();
-  assert.equal(plan.source, sha(JSON.stringify(files.map(f => [f, digest(join(main, f))]))));
+  if (archivedSource !== undefined) {
+    // 新生成规则已生效时，前一场按其已登记的 Java 源码指纹复核。
+    assert.equal(batch, 'v3Fix');
+    assert.equal(plan.source, archivedSource);
+  } else {
+    const main = join(PROJECT_ROOT, 'backend/src/main/java');
+    const files = readdirSync(main, { recursive:true }).filter(f => f.endsWith('.java')).map(f => f.replaceAll('\\','/')).sort();
+    assert.equal(plan.source, sha(JSON.stringify(files.map(f => [f, digest(join(main, f))]))));
+  }
   return assembleSession({ plan, usage:lines('usage'), traces:lines(batch + '-prefix'), progress:lines('progress'),
     rows:optional(batch + '-rows.json'), stop:optional(batch + '-stop.json') }, spec);
 }

@@ -100,9 +100,9 @@ test('curated snapshots round-trip in a clean checkout and never replace existin
 
 test('P0 offline replay reads only the pinned run and requires an explicit local review', t => {
   const { cwd, home } = fixture(t);
-  mkdirSync(join(cwd, 'scripts'));
+  mkdirSync(join(cwd, 'scripts/eval/interview/p0'), { recursive: true });
   for (const script of ['evidence-archive', 'evidence-output', 'evidence-codec', 'p0-fidelity',
-    'p0-design', 'p0-multi', 'p0-evidence', 'dev', 'startup-progress', 'mysql-startup']) {
+    'eval/interview/p0/p0-design', 'p0-multi', 'p0-evidence', 'dev', 'startup-progress', 'mysql-startup']) {
     copyFileSync(join(root, 'scripts', script + '.mjs'), join(cwd, 'scripts', script + '.mjs'));
   }
   const series = 'p0-fidelity';

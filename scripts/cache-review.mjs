@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { archived, cacheHome, recoveryHome, evaluate } from './behavior-review.mjs';
+import { archived, cacheHome, recoveryHome, evaluate } from './eval/interview/behavior/behavior-review.mjs';
 import { readStudyFile } from './study-fixtures.mjs';
 
 // 批次名在两轮对照中相同。一次运行只允许从一个目录读取样本、盲评和补判。

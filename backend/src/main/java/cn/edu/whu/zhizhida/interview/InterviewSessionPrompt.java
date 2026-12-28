@@ -39,12 +39,16 @@ final class InterviewSessionPrompt {
     private static final String ACTION_V3 =
             ACTION_RULES
                     + """
-            无需工具时只返回 JSON，不写评价、问题或思维链。仅认首条 user 首个 JSON 的 agentRouting。
-            COMPLETE 只替换 completeExample 的值。维度不重复。REVISE 不带 fact。
-            factRequired=false 时省略 fact 并跳过下述规则。为 true 时 COMPLETE 根层必填 fact。
-            非空 fact 恰含示例八键，correction 为布尔值，其余为字符串。无条件写 "condition":""。
+            无需工具时只返回一个 JSON 对象。仅按首条 user 首个 JSON 的 agentRouting.completeExample 填值。
+            根层必填 version、phase、action、reason、checks。action 写 COMPLETE 或 REVISE，禁用 allowedActions 中的路由。
+            仅 COMPLETE 且 factRequired=true 时另加必填 fact，否则省略并跳过下述事实规则。禁止其他根键。
+            非空 fact 严守示例八键，仅 correction 为布尔值，其余为字符串。
             """
                     + InterviewFactPlanning.ACTION;
+
+    private static final String REBUILD =
+            "\n按首条 user 的 agentRouting.completeExample 从空对象重写。COMPLETE 根层只能且必须有 %s。"
+                    + "上稿缺少 %s，多出 %d 个根键。补全缺项，删除多余键，reason 写一句取证依据。";
 
     private static final String FINAL_RULES =
             """
@@ -101,8 +105,9 @@ final class InterviewSessionPrompt {
         if (layout == Layout.SESSION_PREFIX_V3) {
             var config =
                     json.createObjectNode()
-                            .put("version", "plain-dialogue-v3")
+                            .put("version", "plain-dialogue-v3.1")
                             .put("action", ACTION_V3)
+                            .put("rebuild", REBUILD)
                             .put("final", FINAL_V3)
                             .put("targets", TARGETS);
             config.set("example", example(json, false));
@@ -143,6 +148,26 @@ final class InterviewSessionPrompt {
                                 .path("content")
                                 .asString()
                                 .contains(InterviewDecisionContract.BOUND_FINAL_REPAIR));
+    }
+
+    // 只对已被拒绝的草稿提示 COMPLETE 所需键。诊断仅使用服务端示例中的键名和多余键的数量。
+    private static void guideRepair(ObjectMapper json, List<JsonNode> messages, JsonNode example) {
+        JsonNode draft;
+        try {
+            draft = json.readTree(messages.get(2).required("content").asString());
+        } catch (JacksonException malformed) {
+            return;
+        }
+        if (draft == null || !draft.isObject()) return;
+        var expected = example.propertyNames();
+        var missing = expected.stream().filter(key -> !draft.has(key)).toList();
+        int extra = draft.size() - (expected.size() - missing.size());
+        if (missing.isEmpty() && extra == 0) return;
+        var repair = (ObjectNode) messages.get(3);
+        repair.put(
+                "content",
+                repair.required("content").asString()
+                        + REBUILD.formatted(expected, missing, extra));
     }
 
     // 仅把固定常量放到系统段。表内回答经过 JSON 转义，不可能产生裸换行的规则分隔符。
@@ -259,6 +284,8 @@ final class InterviewSessionPrompt {
         String system = action ? ACTION : FINAL;
         if (compact) {
             system = action ? ACTION_V3 : FINAL_V3;
+            if (action && cp.path("actionRepaired").asBoolean())
+                guideRepair(json, messages, shared.at("/agentRouting/completeExample"));
             if (!action) {
                 var control =
                         (ObjectNode) messages.get(cp.path("actionRepaired").asBoolean() ? 5 : 3);

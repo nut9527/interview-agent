@@ -4,8 +4,8 @@ import { existsSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
-import { cacheHome, recoveryHome } from './behavior-review.mjs';
-import { collect, summarizeStudy } from './behavior-report.mjs';
+import { cacheHome, recoveryHome } from './eval/interview/behavior/behavior-review.mjs';
+import { collect, summarizeStudy } from './eval/interview/behavior/behavior-report.mjs';
 import { cacheArgs, verifySources } from './cache-review.mjs';
 import { packedBatch } from './study-fixtures.mjs';
 

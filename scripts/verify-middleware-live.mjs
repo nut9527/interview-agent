@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { capture, findExecutable } from './dev.mjs';
-import { testCluster } from './rocketmq-test-cluster.mjs';
-import { verifyMiddleware } from './verify-middleware.mjs';
+import { testCluster } from './verify/rocketmq-test-cluster.mjs';
+import { verifyMiddleware } from './verify/verify-middleware.mjs';
 
 // 显式运行的中间件验收：仅使用本地镜像、随机回环端口和本次创建的容器。
 // 镜像需提前单独拉取，避免 --offline 验收隐式下载到 Docker 镜像存储。

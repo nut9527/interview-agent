@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { copyFile, mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { startBrowserStack } from '../../scripts/browser-stack.mjs';
+import { startBrowserStack } from '../../scripts/browser/browser-stack.mjs';
 import { loadChromium, browserLaunchOptions } from './browser-runtime.mjs';
-import { verifyUnsentDraft } from '../../scripts/phase1-interview.mjs';
+import { verifyUnsentDraft } from '../../scripts/browser/phase1-interview.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const args = process.argv.slice(2);

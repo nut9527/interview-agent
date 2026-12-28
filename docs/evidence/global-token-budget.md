@@ -2,7 +2,7 @@
 
 **1,000 Token 时旧分块更有利，2,000 Token 时两版 BM25F 几乎持平，4,000 Token 时新分块配混合检索的平均引文召回率最高，达到 80.00%。** 当前分块若只给 2,000 Token，BM25F 比混合检索高 6.07 个百分点。在这批问题上，混合检索的收益取决于预算和候选深度。
 
-[Docker 复跑入口](../../scripts/evaluate-global-token-budget.mjs) · [逐题排名、引文位置和预算窗口](global-token-budget.json) · [新增问题及哈希标注](../../backend/src/test/resources/rag-corpus/global-cases.json) · [原 25 篇实验](rag-token-budget.md)
+[Docker 复跑入口](../../scripts/evaluate-global-token-budget.mjs) · [逐题排名、引文位置和预算窗口](global-token-budget.json) · [新增问题及哈希标注](../../backend/src/test/resources/rag-corpus/global-cases.json) · [原 25 篇实验](retrieval/rag-token-budget.md)
 
 ## 1. 全库结果
 

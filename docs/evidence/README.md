@@ -19,10 +19,10 @@
 | [复核顺序与并发](p2-schedule.md) | 48 次真实复核共 28,404 Token。双路交错组比连续组少 297 个未命中输入。单路两组命中总量相同 | 固定来源前置布局，四组用不同合成主张。[历史重复请求](p2-history.md)另算。线上配置未变。 |
 | [独立换题演练](live-practice.md) | 六组从岗位到复练，五组保存换题首答，一组按设计中止。另有窄屏、键盘和错误恢复 | 浏览器使用 Mock 与合成题答，未测真人学习效果。 |
 | [全库并发与等锁](live-search.md) | 508 篇、12,139 块。288 次正式请求，限时后锁等待段末残留降至 0。另追踪 151 题的正确来源 | 旧版基线使用相同参数的专用连接。当时 11 道无答案题均有误返。 |
-| [来源筛选与无答案](source-check.md) | 相同的 151 题，混合检索实收 119 → 144 个正确来源，词项检索 120 → 144。两路无答案误返均从 11 降到 0 | 按原句核对时混合路径新增 74 条、失去 7 条。使用本地真实索引与生产工厂，未调用对话模型。 |
-| [来源恢复与独立题](source-recovery.md) | 混合检索实收 144 → 156 个标注来源，完整引文 90 → 110 条，恢复此前失去的 7 条。[独立新题](answerability-holdout.md)中，正例均收到指定来源，混合检索误返 18/24 → 15/24，纯词项 18/24 → 14/24 | 151 道调试题与 36 道新题分开。误返按缺乏依据却返回资料计，未测生成答案。 |
-| [补查正文与第二批新题](source-support.md) | 混合检索完整引文从 110 增至 126 条，保留所有旧命中。第一批开发题误返 15/24 → 0/24。[第二批 48 题](answerability-holdout-v2.md)正例仍为 16/16 送达，误返 24/32 → 20/32 | 补查不计入初排召回。两批合成题难度不同，结论按同题新旧版比较。 |
-| [现场记录与摘要篇幅](source-precision.md) | 第二批误返 20/32 → 0/32。混合检索引文 126 → 133，摘要总长减少 8.9%。[第三批 48 题](answerability-holdout-v3.md)误返 16/32 → 10/32，正例来源 14/16 → 13/16 | 前两批已用于开发。第三批仍有 3 道误拒，其中 1 道新增。长度按 UTF-16 码元计。 |
+| [来源筛选与无答案](retrieval/source-check.md) | 相同的 151 题，混合检索实收 119 → 144 个正确来源，词项检索 120 → 144。两路无答案误返均从 11 降到 0 | 按原句核对时混合路径新增 74 条、失去 7 条。使用本地真实索引与生产工厂，未调用对话模型。 |
+| [来源恢复与独立题](retrieval/source-recovery.md) | 混合检索实收 144 → 156 个标注来源，完整引文 90 → 110 条，恢复此前失去的 7 条。[独立新题](retrieval/answerability-holdout.md)中，正例均收到指定来源，混合检索误返 18/24 → 15/24，纯词项 18/24 → 14/24 | 151 道调试题与 36 道新题分开。误返按缺乏依据却返回资料计，未测生成答案。 |
+| [补查正文与第二批新题](retrieval/source-support.md) | 混合检索完整引文从 110 增至 126 条，保留所有旧命中。第一批开发题误返 15/24 → 0/24。[第二批 48 题](retrieval/answerability-holdout-v2.md)正例仍为 16/16 送达，误返 24/32 → 20/32 | 补查不计入初排召回。两批合成题难度不同，结论按同题新旧版比较。 |
+| [现场记录与摘要篇幅](retrieval/source-precision.md) | 第二批误返 20/32 → 0/32。混合检索引文 126 → 133，摘要总长减少 8.9%。[第三批 48 题](retrieval/answerability-holdout-v3.md)误返 16/32 → 10/32，正例来源 14/16 → 13/16 | 前两批已用于开发。第三批仍有 3 道误拒，其中 1 道新增。长度按 UTF-16 码元计。 |
 | [错例与换题复核](paired-results.md) | V2 和 V3 对照 18/24 → 22/24。补测三条原错例与四条检查通过。换题另测关联性 | [预算和样本](paired-protocol.md)单列。含开发补测共 62 次 DeepSeek 调用，41,803 Token。默认策略未变。 |
 | [动态追问与评价](phase2/README.md) | DeepSeek Flash 对五组题、每组六种回答进行三版对照。最终版首答后提交 29/30，综合通过 19/30 | 已提交问句、需主动取证的 10 题和多轮尝试分别计分。使用程序校验和 AI 评审，无人工评分。 |
 | [主张绑定与独立复核](claim-study/README.md) | 27 个情境、162 条主张。留出三分类正确 107/114 → 109/114，支持类误报 6/38 → 0/38 | 逐字交接与语义判断分开测。证据不足误判为矛盾从 1/38 增至 5/38。 |
@@ -36,44 +36,7 @@
 | [固定预算检索与回答](phase3/README.md) | 508 篇资料、140 道有答案检索题。另选 24 道正例与 11 道资料不足题，在三档预算下共执行 420 次生成 | 分别看引文召回、答案与引用同时通过、正确拒答和耗时。重排仅用于离线实验。 |
 | [故障恢复与压测](phase4/README.md) | 数据库锁竞争、消息重投、跨 API 重复提交、强制中断 Worker、SSE 续读及[公共检索故障](phase4/search.md) | Mock 用于发布批次对照，合成 HTTP 上游用于 Worker 数量对照。实际 BGE 检索单独测量，未重测付费生成模型吞吐。 |
 
-已有归档可在项目根目录直接复核。以下命令读取项目内的样本，不启动 Docker，也不调用远程模型。
-
-```sh
-node --test scripts/phase2-evidence.test.mjs scripts/phase3-evidence.test.mjs scripts/phase4-report.test.mjs scripts/phase4-search.test.mjs
-node --test scripts/claim-study.test.mjs scripts/behavior-evidence.test.mjs
-node --test scripts/p2-history.test.mjs scripts/p2-schedule.test.mjs
-node --test scripts/paired-review.test.mjs scripts/live-practice-cases.test.mjs scripts/live-search-report.test.mjs
-node --test scripts/source-check-report.test.mjs
-node scripts/source-check-report.mjs
-node --test scripts/answerability-holdout.test.mjs scripts/source-recovery-report.test.mjs
-node scripts/source-recovery-report.mjs
-node --test scripts/answerability-holdout-v2.test.mjs scripts/source-support-report.test.mjs
-node scripts/source-support-report.mjs
-node --test scripts/answerability-holdout-v3.test.mjs scripts/source-precision-report.test.mjs
-node scripts/source-precision-report.mjs
-node scripts/behavior-ledger.mjs --check
-node scripts/behavior-report.mjs --check
-node scripts/cache-stats.mjs --check
-node scripts/cache-quality.mjs --check
-node scripts/cache-stats.mjs --check --recovery
-node scripts/cache-quality.mjs --check --recovery
-node scripts/cache-quality.mjs --check --hybrid
-node scripts/cache-stats.mjs --check --quality
-node scripts/quality-ledger.mjs --check
-node scripts/quality-trace.mjs --check
-node scripts/quality-report.mjs --check
-node scripts/scope-report.mjs --check
-node scripts/offline-study.mjs --archive
-node scripts/history-study.mjs --archive
-node --test scripts/history-guard.test.mjs scripts/history-study.test.mjs
-node --test scripts/offline-branch-guard.test.mjs scripts/offline-study.test.mjs
-node --test scripts/scope-budget.test.mjs scripts/scope-evidence.test.mjs scripts/scope-fresh.test.mjs
-node --test scripts/quality-cache.test.mjs scripts/quality-holdout.test.mjs scripts/quality-report.test.mjs scripts/quality-evidence.test.mjs
-node --test scripts/cache-stats.test.mjs scripts/cache-evidence.test.mjs scripts/behavior-judge.test.mjs
-node scripts/phase4-report.mjs
-```
-
-浏览器和中间件实测的环境要求、重新采样与真实模型调用入口见[开发与验证](../开发与验证.md)。下方按具体问题列出专项对照和历史记录。
+**离线复核入口**　从[归档说明](归档说明.md#直接复算)核对清单。按专题查[检索四轮报告](retrieval/source-check.md#只读复算四轮归档)、[行为账本](behavior-study/README.md#7-查证和复测)、[缓存](cache-study/README.md#归档和复算)、[质量修复](cache-recovery/README.md#数据位置与复算)、[质量与独立测试](quality-study/README.md#复算与重跑)、[范围](scope-study/README.md#5-复算)、[跨分支](offline-study/README.md#5-复算与文件说明)、[长历史](history-study/README.md#5-复算与后续)和[任务恢复](phase4/README.md#如何读指标与复跑)。运行环境、脚本测试和重新采样见[开发与验证](../开发与验证.md#按专题查脚本)。
 
 ## 按问题查找证据
 
@@ -114,11 +77,11 @@ node scripts/phase4-report.mjs
 
 ## 检索与协议回放
 
-[公共 RAG 与 MCP 联调](public-rag-mcp.md)记录 31 条来源迁移、混合检索、个人资料隔离、导入验证和题库故障降级。日常扩充请用[本地全局目录](../本地全局资料库.md)，更新随版本分发的种子资料见[内置资料导入](../公共资料导入.md)。
+[公共 RAG 与 MCP 联调](retrieval/public-rag-mcp.md)记录 31 条来源迁移、混合检索、个人资料隔离、导入验证和题库故障降级。日常扩充请用[本地全局目录](../本地全局资料库.md)，更新随版本分发的种子资料见[内置资料导入](../公共资料导入.md)。
 
 [508 篇全库基线](global-token-budget.md)固定 1,000、2,000 和 4,000 Token 预算，在同一批 140 道题上对比两种分块和 BM25F、BGE、RRF。后续[窗口与回答实验](phase3/README.md)沿用这些排名。下方 25 份资料的早期实验使用更小的候选范围，不能直接比较百分比。
 
-[固定 Token 预算对照](rag-token-budget.md)在 1,000、2,000 和 4,000 Token 下分别比较新旧分块的 BM25F、BGE 向量和混合检索。固定取 6 块时，新版混合检索平均消耗的正文 Token 是旧版的 3.38 倍。限制在 1,000 Token 内，旧版与新版的混合引文召回率分别为 85.63% 和 80.63%。[逐题数据](rag-token-budget.json)
+[固定 Token 预算对照](retrieval/rag-token-budget.md)在 1,000、2,000 和 4,000 Token 下分别比较新旧分块的 BM25F、BGE 向量和混合检索。固定取 6 块时，新版混合检索平均消耗的正文 Token 是旧版的 3.38 倍。限制在 1,000 Token 内，旧版与新版的混合引文召回率分别为 85.63% 和 80.63%。[逐题数据](rag-token-budget.json)
 
 [分块对照](chunking-comparison.md)使用 25 份资料和 91 道题，其中 80 道有答案题用于统计引文 Recall@6，11 道资料不足题单列。固定混合检索配置时，选定资料内的引文 Recall@6 由 80.63% 升至 90.00%。全库词项与混合的引文 Recall@6 分别由 78.13%、75.63% 升至 89.38%、85.63%。 在新分块的选定资料范围，单用词项检索为 90.63%。这组对照支持分块调整带来的变化，不能把增量归给向量融合。
 
@@ -151,14 +114,7 @@ RAG 回答层的 5 个无答案样本正确拒答，误拒修正后的 2 个定�
 | 策略泛化与留出集 | [策略台账](kernel-model-budget.json)为开发分区实验，`heldoutExecuted=false` | 不提供留出集表现或泛化效果结论；[内核质量标准](../../contracts/agent-release-criteria.v1.json)要求的最终评测是另外的验收范围 |
 | 知识检索 | 下述 25 条正例与 5 条无答案合成题的检索对照 | 只衡量特定数据与环境的召回和排序；混合检索无答案空检索为 `0/5`，不能据此宣称拒答可靠或答案正确 |
 
-**只读状态检查。** 在项目根目录执行：
-
-```sh
-node scripts/release-status.mjs check
-node --test scripts/release-status.test.mjs
-```
-
-检查器核对冻结登记与历史预算台账哈希链，输出历史批次、专项结果及尚未完成的登记工作。`check` 返回 0 只表示状态清单检查通过，输出仍为 `releaseAccepted: false`；它不重新评判模型答案，也不认证所有专项文件的内容。`node scripts/release-status.mjs require-accepted` 是拒绝把当前候选当作已验收版本的门禁，当前应返回非零退出码。检查器只支持现有候选登记；未来发布状态变化时，必须同时补齐验收证据及验证实现，不能只更改状态字符串。
+[发布核对](../开发与验证.md#发布核对)区分登记检查与发布门禁。当前登记检查通过，`releaseAccepted` 仍为 `false`，发布门禁应拒绝该候选。
 
 **完成真实 AI 发布验收的条件。** 按登记顺序完成以下工作，并保留历史记录：
 

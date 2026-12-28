@@ -44,7 +44,7 @@ A 和 B 各由一个独立 AI 评审在打乱顺序后评分，无人工复核�
 ```sh
 node scripts/p0-evidence.mjs --check
 node scripts/p0-evidence.mjs --cards
-node --test scripts/p0-evidence.test.mjs
+node --test scripts/eval/interview/p0/p0-evidence.test.mjs
 ```
 
 [运行器](../../../scripts/p0-live.mjs)需要 Node 22.14 以上、Java 21、已缓存依赖的 Maven，以及本地 MySQL 8.4 和 Redis 7.4.2 镜像。每批专用容器只绑定回环随机端口。以下命令用空对象模拟协议拒绝，只检查链路、失败保留和工具装配，不读模型密钥。

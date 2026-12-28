@@ -2,7 +2,7 @@ import { readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROJECT_ROOT } from './dev.mjs';
-import { ensurePostgres } from './rag-postgres.mjs';
+import { ensurePostgres } from './eval/retrieval/rag-postgres.mjs';
 import { ensureEmbedding } from '../services/embedding/launcher.mjs';
 
 // 只改当前项目的显式键，保留用户的模型密钥、注释和其它运行配置。

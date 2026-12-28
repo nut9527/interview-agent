@@ -58,7 +58,7 @@ A、B 各由一个独立 AI 评审按匿名卡片评判，只看问题、回答�
 ```sh
 node scripts/p0-evidence.mjs --retest --check
 node scripts/p0-evidence.mjs --retest --cards
-node --experimental-strip-types --test scripts/p0-evidence.test.mjs
+node --experimental-strip-types --test scripts/eval/interview/p0/p0-evidence.test.mjs
 ```
 
 旧版和新版各有 379 个生产 Java 文件，10 个有差异。以 `backend/src/main/java/` 下使用正斜杠的相对路径升序排列，逐文件按 UTF-8 读取、CRLF 转 LF，取 SHA-256 小写十六进制。对所有 `[路径, 摘要]` 组成的数组执行 `JSON.stringify` 再取 SHA-256。旧版为 `ffea4563fc00598ec3d77b8f7ea176a05a8d0af0f95954f865184e220604f691`，新版为 `e45645cc3900d532a22547f300e97dd5511c393eb69def76c02659ab2725a7ea`。测试装配和协议指纹见 runs.json。

@@ -336,8 +336,7 @@ jobs:
         working-directory: frontend
         run: pnpm install --frozen-lockfile
       - name: Test scripts, documentation, MCP reference service and startup smoke checks
-        # Node 22.14 需要显式启用类型擦除，回放测试复用前端的 .ts 解析器。
-        run: node --experimental-strip-types --test scripts/*.test.mjs frontend/scripts/*.test.mjs services/mcp-reference/*.test.mjs
+        run: node scripts/test-scripts.mjs
       - name: Check types, lint, tests and production build
         working-directory: frontend
         run: |

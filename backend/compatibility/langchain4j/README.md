@@ -24,4 +24,4 @@ node scripts/verify-langchain4j-runtime.mjs
 
 该验证使用本机 HTTP 模拟服务和一次性 MySQL，PATH 中需提供 `mysqld`、`mysql` 和 `mysqladmin`。检查范围包括响应大小限制、JSON 取消与截止时间、原始字段保留、工具回执恢复、持久终态复用、模块依赖约束及跨线程追踪。通过后，测试套件统计和源码 SHA-256 写入 `docs/evidence/agent-langchain4j-runtime.json`。缓存齐全时可追加 `--offline`。
 
-两个脚本的模型调用均在本机模拟服务中完成。真实供应商的业务结果、用量和质量由[供应商验收脚本](../../../scripts/verify-provider-acceptance.mjs)及[评测记录](../../../docs/evidence/README.md)管理。验证入口见[兼容性脚本](../../../scripts/verify-langchain4j.mjs)和[运行时脚本](../../../scripts/verify-langchain4j-runtime.mjs)。
+两个脚本的模型调用均在本机模拟服务中完成。真实供应商的业务结果、用量和质量由[供应商验收脚本](../../../scripts/verify/verify-provider-acceptance.mjs)及[评测记录](../../../docs/evidence/README.md)管理。验证入口见[兼容性脚本](../../../scripts/verify-langchain4j.mjs)和[运行时脚本](../../../scripts/verify-langchain4j-runtime.mjs)。

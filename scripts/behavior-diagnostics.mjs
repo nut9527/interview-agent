@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { PROJECT_ROOT as root } from './dev.mjs';
-import { home, lines } from './behavior-review.mjs';
+import { home, lines } from './eval/interview/behavior/behavior-review.mjs';
 import { sha } from './phase2-runtime.mjs';
 import { packedBatch } from './study-fixtures.mjs';
 

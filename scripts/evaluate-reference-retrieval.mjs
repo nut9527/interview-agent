@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, open, readFile, realpath, rm, writeFile } from 'node:fs
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { delimiter, join, resolve, sep } from 'node:path';
 import { PROJECT_ROOT as root, assertPortFree, capture, findExecutable, stopChild, waitForHttp } from './dev.mjs';
-import { loadCorpus, validateCorpus } from './rag-corpus.mjs';
+import { loadCorpus, validateCorpus } from './eval/retrieval/rag-corpus.mjs';
 import { evidenceOutput } from './evidence-output.mjs';
 
 if (process.argv.includes('--help')) {
@@ -198,7 +198,7 @@ public class ReferenceCorpusStats {
           latencySamplesMicros: runs.map(run => run[mode].details.find(item => item.id === row.id).micros) })) };
     }
   }
-  const sourcePaths = ['scripts/evaluate-reference-retrieval.mjs', 'scripts/rag-corpus.mjs',
+  const sourcePaths = ['scripts/evaluate-reference-retrieval.mjs', 'scripts/eval/retrieval/rag-corpus.mjs',
     'backend/src/test/java/cn/edu/whu/zhizhida/knowledge/KnowledgeHybridRetrievalEvaluationTest.java',
     'backend/src/test/java/cn/edu/whu/zhizhida/knowledge/KnowledgeCorpusFixture.java',
     'backend/src/test/java/cn/edu/whu/zhizhida/knowledge/KnowledgeRetrievalMetrics.java',

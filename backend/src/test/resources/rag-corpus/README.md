@@ -31,11 +31,11 @@ JavaGuide 文件原样复制；PDF 按章节提取文字，统一 Unicode 排版
 项目根目录执行，无需模型、数据库或网络：
 
 ```sh
-node scripts/rag-corpus.mjs check
-node --test scripts/rag-corpus.test.mjs
+node scripts/eval/retrieval/rag-corpus.mjs check
+node --test scripts/eval/retrieval/rag-corpus.test.mjs
 ```
 
-源资料目录仍在本机时，可运行 `node scripts/rag-corpus.mjs sources` 逐个核对原文件指纹。
+源资料目录仍在本机时，可运行 `node scripts/eval/retrieval/rag-corpus.mjs sources` 逐个核对原文件指纹。
 
 在 `backend/` 执行（`-o` 使用项目已有的 Maven 离线依赖）：
 

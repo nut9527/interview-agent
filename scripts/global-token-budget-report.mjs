@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { paired, visibleCount } from './rag-token-budget-report.mjs';
+import { paired, visibleCount } from './eval/retrieval/rag-token-budget-report.mjs';
 
 const budgets = [1000, 2000, 4000];
 const depths = [30, 100];

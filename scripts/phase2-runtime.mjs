@@ -5,7 +5,7 @@ import { randomUUID, createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, realpath, writeFile, rm, open, appendFile } from 'node:fs/promises';
 import { join, resolve, sep } from 'node:path';
 import { PROJECT_ROOT as root, parseEnv, findExecutable, capture, assertPortFree, stopChild, waitForHttp, acceptsBackend } from './dev.mjs';
-import { browserEnvironment } from './browser-stack.mjs';
+import { browserEnvironment } from './browser/browser-stack.mjs';
 import { budgetProxy } from './closeout-budget.mjs';
 import { replayProvider, replayRequestGate } from './generate-branch-replay.mjs';
 

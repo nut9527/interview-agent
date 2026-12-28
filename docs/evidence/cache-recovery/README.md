@@ -203,12 +203,9 @@ total 为版本总量，pairs 包含开场、首答和连续未知第二答。fi
 node scripts/cache-stats.mjs --check --recovery
 node scripts/cache-quality.mjs --check --recovery
 node scripts/cache-quality.mjs --check --hybrid
-node --test scripts/cache-evidence.test.mjs scripts/cache-stats.test.mjs scripts/behavior-judge.test.mjs
-node scripts/cache-stats.mjs --check
-node scripts/cache-quality.mjs --check
-node scripts/behavior-ledger.mjs --check
-node scripts/behavior-report.mjs --check
 ```
+
+与旧版交叉核对时，另跑[缓存主实验的核账及单测](../cache-study/README.md#归档和复算)和[行为实验的账本及报告检查](../behavior-study/README.md#7-查证和复测)。
 
 **重新采样会产生费用。** 在独立工作副本中使用空的 `docs/evidence/cache-recovery` 输出目录，保留旧实验数据和脚本。目录已存在时脚本拒绝覆盖。使用本地 DeepSeek 配置、Docker、MySQL 客户端、JDK 21、Maven 和 Node 24。计划中的 SHA-256 标识实际测量的包，当前源码含后续追加布局，可用同一份新构建按开关复现各最终版本的请求规则。重新登记构建指纹，不保证相同回答、缓存或耗时。
 

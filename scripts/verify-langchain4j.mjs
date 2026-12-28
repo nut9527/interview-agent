@@ -3,8 +3,8 @@ import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 import { PROJECT_ROOT, capture, findExecutable } from './dev.mjs';
-import { testVersions } from './langchain4j-test-versions.mjs';
-import { passingSuite } from './maven-test-report.mjs';
+import { testVersions } from './verify/langchain4j-test-versions.mjs';
+import { passingSuite } from './verify/maven-test-report.mjs';
 
 // 独立本机兼容门禁，不读取 .env，不启动数据库或供应商请求。
 const args = process.argv.slice(2);
@@ -61,8 +61,8 @@ if (args.includes('--help')) {
     throw new Error('Expected at least five compatibility suites and 45 tests; evidence not replaced.');
   const hashes = {};
   const sources = [join(moduleDir, 'pom.xml'), join(PROJECT_ROOT, 'backend/.mvn/project-parent/pom.xml'),
-    join(PROJECT_ROOT, 'scripts/langchain4j-test-versions.mjs'), join(PROJECT_ROOT, 'scripts/verify-langchain4j.mjs'),
-    join(PROJECT_ROOT, 'scripts/maven-test-report.mjs'), ...testSources.filter(name => name.endsWith('.java'))
+    join(PROJECT_ROOT, 'scripts/verify/langchain4j-test-versions.mjs'), join(PROJECT_ROOT, 'scripts/verify-langchain4j.mjs'),
+    join(PROJECT_ROOT, 'scripts/verify/maven-test-report.mjs'), ...testSources.filter(name => name.endsWith('.java'))
       .map(name => join(moduleDir, 'src/test/java/compatibility', name))];
   for (const path of sources) hashes[relative(PROJECT_ROOT, path).replaceAll('\\', '/')] =
     createHash('sha256').update(await readFile(path)).digest('hex');

@@ -1,7 +1,7 @@
 // 只读归档。按出站先后和每轮尝试数分配回执，旧数据不从请求顺序猜阶段。
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-import { fidelity } from './p0-design.mjs';
+import { fidelity } from './eval/interview/p0/p0-design.mjs';
 import { archive, report, reviewsFor } from './p0-fidelity.mjs';
 
 const phases = ['ACTION', 'ACTION_TOOL', 'ACTION_CONTINUE', 'ACTION_REPAIR', 'FINAL', 'FINAL_REPAIR'];

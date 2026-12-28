@@ -1,10 +1,11 @@
 // 离线验收。date/ 仅读挂载，MySQL、pgvector、BGE 和 MCP 使用独立内部网络，不发布宿主机端口。
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
-import { delimiter, isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { realpath } from 'node:fs/promises';
+import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { PROJECT_ROOT as root, capture, findExecutable } from './dev.mjs';
+import { PROJECT_ROOT as root, findExecutable } from './dev.mjs';
+import { mount, openRetrievalDocker } from './verify/retrieval-docker.mjs';
 
 const images = ['maven:3.9-eclipse-temurin-21',
   process.env.PUBLIC_RAG_NODE_IMAGE || 'public.ecr.aws/docker/library/node:22.14.0-alpine',
@@ -20,76 +21,17 @@ const full = process.argv[2] === '--full';
 assert.equal(process.argv.length, full ? 3 : 2, 'Expected no flag or --full');
 const limit = full ? 0 : 8;
 const docker = findExecutable('docker'), mvn = findExecutable('mvn');
-const backend = join(root, 'backend'), repo = join(root, '.m2', 'repository');
-const runtime = join(root, '.runtime'), source = join(root, 'date');
+const source = join(root, 'date');
 assert.equal(await realpath(source), join(await realpath(root), 'date'), 'date must be a local directory');
-await mkdir(runtime, { recursive: true });
-assert.equal(await realpath(runtime), join(await realpath(root), '.runtime'));
-const work = await mkdtemp(join(runtime, 'global-rag-docker-'));
-const env = { ...process.env, TEMP: work, TMP: work, TMPDIR: work,
-  MAVEN_OPTS: '-Djava.io.tmpdir="' + work + '" -XX:-UsePerfData',
+const { work, repo, controller, run, exec, local, createNetwork, start, close,
+  inspectImages, compileBackend, classpath, compileEmbedding, waitForBge, env, startPgvector } =
+  await openRetrievalDocker({ docker, prefix: 'global-rag', workPrefix: 'global-rag-docker-' });
+Object.assign(env, {
   MYSQL_USER: 'it_user', MYSQL_PASSWORD: randomUUID(), POSTGRES_PASSWORD: randomUUID(),
-  PGUSER: 'agent_vectors', PGPASSWORD: randomUUID() };
+  PGUSER: 'agent_vectors', PGPASSWORD: randomUUID() });
 env.AGENT_VECTOR_PG_PASSWORD = env.PGPASSWORD;
-const label = 'zhizhida.global-rag=' + randomUUID();
-const network = 'zhizhida-global-rag-' + randomUUID();
 const probe = 'cn.edu.whu.zhizhida.knowledge.GlobalLibraryDockerProbe';
-const controller = new AbortController();
-const interrupt = () => controller.abort();
-process.on('SIGINT', interrupt);
-process.on('SIGTERM', interrupt);
-
-async function run(title, executable, args, cwd = root) {
-  for (let n = 1; n <= 2; n++) {
-    const heartbeat = setInterval(() => console.log('[global-rag] ' + title + ' running'), 30000);
-    if (title) console.log('[global-rag] ' + title + ' (' + n + ')');
-    try {
-      const { code, output } = await capture(executable, args, { cwd, env, signal: controller.signal, timeout: 300000 });
-      if (code === 124) throw new Error(title + ' 命令超时');
-      if (code !== 0) throw new Error(title + ': ' + output);
-      return output.trim();
-    } catch (error) {
-      if (n === 2 || !error.message.includes('命令超时')) throw error;
-    } finally { clearInterval(heartbeat); }
-  }
-}
-
-async function classpath(name, prefix) {
-  const jars = (await readFile(join(work, name + '.txt'), 'utf8')).trim().split(delimiter);
-  const paths = jars.map(file => {
-    const path = relative(repo, resolve(backend, file));
-    assert(!isAbsolute(path) && !path.startsWith('..') && path.endsWith('.jar'));
-    return '/repo/' + path.split(sep).join('/');
-  });
-  await writeFile(join(work, name + '.args'), '-cp "' + prefix + ':' + paths.join(':') + '"\n');
-  return jars;
-}
-
-const mount = (source, target) => ['--mount', 'type=bind,source=' + source + ',target=' + target + ',readonly'];
-async function start(alias, ...args) {
-  const output = await run('Start ' + alias, docker, ['run', '-d', '--pull=never', '--label', label,
-    '--network', network, '--network-alias', alias, '--name', network + '-' + alias, ...args]);
-  const id = output.match(/^[0-9a-f]{64}$/m)?.[0];
-  assert(id, 'Missing container ID for ' + alias);
-  return id;
-}
-const exec = (name, container, ...args) => run(name, docker, ['exec', container, 'timeout', '-k', '3', '290', ...args]);
-const local = args => capture(docker, args, { env, timeout: 30000 });
-
-// 用本次随机标签回收，覆盖 docker run 已成功、客户端尚未收到容器 ID 时中断的情形。
-async function cleanup() {
-  for (const kind of ['container', 'network']) {
-    const result = await local([kind, 'ls', ...(kind === 'container' ? ['-a'] : []), '--no-trunc', '-q', '--filter', 'label=' + label]);
-    assert.equal(result.code, 0, result.output);
-    const ids = result.output.trim().split(/\s+/).filter(Boolean);
-    if (!ids.length) continue;
-    assert(ids.every(id => /^[a-f0-9]{64}$/.test(id)));
-    const removed = await local([kind, 'rm', ...(kind === 'container' ? ['--force', '--volumes'] : []), ...ids]);
-    assert.equal(removed.code, 0, removed.output);
-  }
-}
-
-let java, node, pg, creatingNetwork = false, launch = 0;
+let java, node, pg, launch = 0;
 const jvm = ['-XX:-UsePerfData', '-XX:ActiveProcessorCount=4', '-Duser.home=/tmp', '-Dfile.encoding=UTF-8'];
 const checker = '/check.mjs';
 async function launchProbe() {
@@ -161,34 +103,21 @@ async function persisted(expected) {
 }
 
 try {
-  const inspected = await run('Check local images', docker, ['image', 'inspect', '--format', '{{.Id}}', ...images]);
-  const [jdk, js, mysqlImage, pgImage] = inspected.split(/\s+/);
-  for (const id of [jdk, js, mysqlImage, pgImage]) assert.match(id, /^sha256:[0-9a-f]{64}$/);
-  const offline = ['-o', '-B', '-ntp', '-Dmaven.repo.local=' + repo];
-  await run('Compile backend and probe', mvn, [...offline, '-Dzhizhida.build.directory=' + join(work, 'backend'),
-    '-Djacoco.skip=true', 'test-compile', 'dependency:build-classpath', '-Dmdep.outputFile=' + join(work, 'backend.txt')], backend);
-  await run('Resolve BGE dependencies', mvn, [...offline, '-f', 'services/embedding/pom.xml', 'dependency:build-classpath',
-    '-Dmdep.outputFile=' + join(work, 'embedding.txt')]);
+  const [jdk, js, mysqlImage, pgImage] = await inspectImages(images);
+  await compileBackend(mvn);
   await classpath('backend', '/work/backend/test-classes:/work/backend/classes');
-  const jars = await classpath('embedding', '/work/embedding');
-  await run('Compile embedding server', findExecutable('javac'), ['-J-XX:-UsePerfData', '-proc:none', '-encoding', 'UTF-8',
-    '-cp', jars.join(delimiter), '-d', join(work, 'embedding'), 'backend/docker/Healthcheck.java',
-    'services/embedding/src/main/java/cn/edu/whu/zhizhida/embedding/EmbeddingServer.java']);
+  await compileEmbedding();
 
-  creatingNetwork = true;
-  await run('Create internal network', docker, ['network', 'create', '--internal', '--label', label, network]);
+  await createNetwork();
   const mysql = await start('mysql', '--tmpfs', '/var/lib/mysql:rw', '-e', 'MYSQL_RANDOM_ROOT_PASSWORD=yes',
     '-e', 'MYSQL_DATABASE=zhizhida_test', '-e', 'MYSQL_USER', '-e', 'MYSQL_PASSWORD', mysqlImage);
-  pg = await start('pgvector', '--tmpfs', '/var/lib/postgresql/data:rw',
-    ...mount(join(root, 'services/embedding/init-vectors.sql'), '/docker-entrypoint-initdb.d/01-vectors.sql'),
-    ...mount(join(root, 'services/embedding/global-vectors.sql'), '/docker-entrypoint-initdb.d/02-global-vectors.sql'),
-    '-e', 'POSTGRES_DB=agent_vectors', '-e', 'POSTGRES_PASSWORD', '-e', 'AGENT_VECTOR_PG_PASSWORD', pgImage);
+  pg = await startPgvector(pgImage);
   java = await start('backend', ...mount(repo, '/repo'), ...mount(work, '/work'), ...mount(source, '/library'),
     '-e', 'MYSQL_USER', '-e', 'MYSQL_PASSWORD', '-e', 'PGUSER', '-e', 'PGPASSWORD', '-e', 'GLOBAL_VERIFY_LIMIT=' + limit,
     '-e', 'DJL_CACHE_DIR=/tmp/djl', '-e', 'ENGINE_CACHE_DIR=/tmp/djl', '--entrypoint', 'java',
     jdk, ...jvm, '-Xmx1g', '-Dembedding.port=18093', '@/work/embedding.args', 'cn.edu.whu.zhizhida.embedding.EmbeddingServer');
   node = await start('mcp-reference', ...mount(join(root, 'services/mcp-reference'), '/app'),
-    ...mount(join(root, 'scripts/global-library-docker-check.mjs'), checker),
+    ...mount(join(root, 'scripts/verify/global-library-docker-check.mjs'), checker),
     '-e', 'GLOBAL_VERIFY_QUERY', '-e', 'PUBLIC_RAG_URL=http://backend:18094/internal/public-rag/search', '-e', 'MCP_BIND_HOST=0.0.0.0',
     '--user', 'node', '--entrypoint', 'node', js, '/app/server.mjs');
   await run('Wait for MySQL', docker, ['exec', mysql, 'sh', '-c', 'i=0; while [ "$i" -lt 90 ]; do i=$((i+1)); ' +
@@ -197,8 +126,7 @@ try {
   await exec('Wait for pgvector', pg, 'sh', '-c', 'for i in $(seq 1 60); do ' +
     'PGPASSWORD="$AGENT_VECTOR_PG_PASSWORD" psql -h 127.0.0.1 -U agent_vectors -d agent_vectors -Atq ' +
     '-c "SELECT count(*) FROM public.global_knowledge_manifests" && exit 0; sleep 1; done; exit 1');
-  await exec('Wait for BGE', java, 'sh', '-c',
-    'for i in $(seq 1 30); do java -cp /work/embedding Healthcheck http://127.0.0.1:18093/health && exit 0; sleep 1; done; exit 1');
+  await waitForBge(java);
   await launchProbe();
   const first = await waitForIndex();
   assert(first.added > 0 && first.embeddings > 0);
@@ -221,13 +149,5 @@ try {
   }
   throw error;
 } finally {
-  try {
-    if (creatingNetwork) await cleanup();
-  } finally {
-    process.off('SIGINT', interrupt);
-    process.off('SIGTERM', interrupt);
-    const actual = await realpath(work);
-    assert(actual === resolve(work) && actual.startsWith((await realpath(runtime)) + sep + 'global-rag-docker-'));
-    await rm(actual, { recursive: true, maxRetries: 5, retryDelay: 200 });
-  }
+  await close();
 }
